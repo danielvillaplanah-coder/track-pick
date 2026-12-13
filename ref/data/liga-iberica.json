@@ -1,0 +1,1151 @@
+{
+ "_nota": "Archivo editable. Puedes cambiar nombres, colores (formato #rrggbb), estadios y jugadores. Mantén los 'id' sin espacios. pos: POR, DEF, MED o DEL. temperamento: calmado, normal o caliente.",
+ "id": "liga-iberica",
+ "nombre": "Liga Ibérica",
+ "division": "1.ª División",
+ "pais": "Iberia",
+ "tieneVAR": true,
+ "sueldoPorPartido": 3000,
+ "derbis": [
+  {
+   "equipos": [
+    "rcap",
+    "barc"
+   ],
+   "nombre": "El Gran Clásico"
+  },
+  {
+   "equipos": [
+    "rcap",
+    "aman"
+   ],
+   "nombre": "Derbi de la Capital"
+  },
+  {
+   "equipos": [
+    "hisp",
+    "beti"
+   ],
+   "nombre": "Derbi de Hispalis"
+  },
+  {
+   "equipos": [
+    "rian",
+    "dono"
+   ],
+   "nombre": "Derbi del Norte"
+  }
+ ],
+ "equipos": [
+  {
+   "id": "rcap",
+   "nombre": "Real Capital CF",
+   "corto": "Capital",
+   "abrev": "RCA",
+   "ciudad": "Capital",
+   "estadio": "Estadio del Paseo Real",
+   "colores": [
+    "#f4f4f2",
+    "#1d3a8a"
+   ],
+   "nivel": 88,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Álvaro Hidalgo",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Sergio Requena",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Héctor Uribe",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Gael Otero",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Asier Mancebo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Joel Otero",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Fran Rivas",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Asier Montero",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Toni Otero",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Bruno Gil",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Gonzalo Toral",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Héctor Cifuentes",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Jaime Peñalver",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Gael Requena",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Hugo Robles",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Tomás Mediavilla",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "barc",
+   "nombre": "Barcino FC",
+   "corto": "Barcino",
+   "abrev": "BAR",
+   "ciudad": "Barcino",
+   "estadio": "Camp de les Corts Noves",
+   "colores": [
+    "#7a1a3d",
+    "#1f3f9a"
+   ],
+   "nivel": 87,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Quique Quintana",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Iván Mora",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Tomás Cifuentes",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Nacho Galindo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Héctor Ochoa",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Óscar Gil",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Brais Llorente",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Tomás Baena",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Toni Iturbe",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Raúl Vidal",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Héctor Iturbe",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Brais Solano",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Mateo Carrasco",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Mateo Muñiz",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Nico Villalba",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Martín Villalba",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "aman",
+   "nombre": "Atlético Manzanares",
+   "corto": "Manzanares",
+   "abrev": "ATM",
+   "ciudad": "Capital",
+   "estadio": "Estadio de la Ribera",
+   "colores": [
+    "#c8202f",
+    "#f4f4f2"
+   ],
+   "nivel": 82,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Oier Funes",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Quique Uribe",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Álvaro Mancebo",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Álvaro Gamboa",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Teo Zamora",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Óscar Espinar",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Gonzalo Funes",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Samuel Ferrán",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Nico Hidalgo",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Quique Lozano",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Bruno Navas",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Óscar Escobar",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Hugo Vela",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Joel Zamora",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Diego Hidalgo",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Fran Funes",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "hisp",
+   "nombre": "Hispalis CF",
+   "corto": "Hispalis",
+   "abrev": "HIS",
+   "ciudad": "Hispalis",
+   "estadio": "Estadio del Giraldillo",
+   "colores": [
+    "#f4f4f2",
+    "#c8202f"
+   ],
+   "nivel": 76,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Oier Duarte",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Pau Uribe",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Raúl Requena",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Aitor Mancebo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Oier Pizarro",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Nico Soler",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Enzo Mediavilla",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Dani Muñiz",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Nico Espinar",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Rubén Llorente",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Samuel Pizarro",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Pau Rivas",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Mario Cifuentes",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Victor Pizarro",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Teo Galindo",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Adrián Peñalver",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "beti",
+   "nombre": "Bética Balompié",
+   "corto": "Bética",
+   "abrev": "BET",
+   "ciudad": "Hispalis",
+   "estadio": "Estadio de la Palmera",
+   "colores": [
+    "#1f8a4c",
+    "#f4f4f2"
+   ],
+   "nivel": 75,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Nacho Mancebo",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Jaime Ballesteros",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Lander Gil",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Fran Jover",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Leo Benítez",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Oier Garrido",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Pablo Solano",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Álvaro Benítez",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Rubén Villalba",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Carlos Mancebo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Arnau Mediavilla",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Leo Iturbe",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Mateo Valverde",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Biel Cifuentes",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Tomás Montero",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Lucas Bermejo",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "vale",
+   "nombre": "Valentia CF",
+   "corto": "Valentia",
+   "abrev": "VAL",
+   "ciudad": "Valentia",
+   "estadio": "Estadio del Turia",
+   "colores": [
+    "#f4f4f2",
+    "#151515"
+   ],
+   "nivel": 74,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Javier Llorente",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Samuel Muñiz",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Borja Cuesta",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Álvaro Carrasco",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Óscar Hidalgo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Leo Sanz",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Biel Ayala",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Bruno Toral",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Samuel Zamora",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Enzo Mora",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Enzo Funes",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Arnau Sanz",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Pau Lema",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Mateo Toral",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Joel Soler",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Íñigo Escobar",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "rian",
+   "nombre": "Club Ría Norte",
+   "corto": "Ría Norte",
+   "abrev": "RIA",
+   "ciudad": "Ría",
+   "estadio": "Estadio de la Ría",
+   "colores": [
+    "#d22a2a",
+    "#151515"
+   ],
+   "nivel": 76,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Íñigo Solano",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Asier Llorente",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Victor Sanz",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Bruno Espinar",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Fran Sanz",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Rubén Vidal",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Oier Bustos",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Fran Espinar",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Dani Hidalgo",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Iker Iturbe",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Marcos Escobar",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Fran Bermejo",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Nico Ferrán",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Martín Uribe",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Héctor Prado",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Gael Vidal",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "dono",
+   "nombre": "Real Donosti",
+   "corto": "Donosti",
+   "abrev": "RDO",
+   "ciudad": "Donosti",
+   "estadio": "Estadio de la Concha",
+   "colores": [
+    "#1f5fbf",
+    "#f4f4f2"
+   ],
+   "nivel": 77,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Martín Solano",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Lucas Valverde",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Raúl Valverde",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Nico Ayala",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Fran Carrasco",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Ander Ayala",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Quique Baena",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Jaime Duarte",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Enzo Gil",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Rubén Requena",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Iker Ibarra",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Hugo Ballesteros",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Pau Espinar",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Javier Lozano",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Rodrigo Pizarro",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Héctor Rivas",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "atla",
+   "nombre": "Atlántico Vigués",
+   "corto": "Atlántico",
+   "abrev": "ATV",
+   "ciudad": "Vigo Bajo",
+   "estadio": "Estadio de las Rías",
+   "colores": [
+    "#8ec9ee",
+    "#16324f"
+   ],
+   "nivel": 70,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Hugo Garrido",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Nico Rivas",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Enzo Baena",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Aitor Benítez",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Leo Jover",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Lucas Ayala",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Mateo Requena",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Jaime Larrea",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Samuel Montero",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Mateo Galindo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Sergio Llorente",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Hugo Ferrán",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Brais Garrido",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Dani Carrasco",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Íñigo Ferrán",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Jaime Olmedo",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "subm",
+   "nombre": "Submarino CF",
+   "corto": "Submarino",
+   "abrev": "SUB",
+   "ciudad": "Vilanova",
+   "estadio": "Estadio de la Cerámica Vieja",
+   "colores": [
+    "#f2d21b",
+    "#1d3a8a"
+   ],
+   "nivel": 78,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Teo Uribe",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Xabi Ayala",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Mario Peñalver",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Oier Espinar",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Samuel Espinar",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Asier Uribe",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Fran Peñalver",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Héctor Duarte",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Xabi Mora",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Rodrigo Yáñez",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Hugo Valverde",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Adrián Tejero",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Nico Duarte",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Asier Escobar",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Mario Iturbe",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Teo Ochoa",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "_nota": "Textos de los momentos clave. 'claro' = lo que ve un árbitro bien colocado y en forma. 'dudoso' = lo que ve si está lejos o cansado. Puedes añadir o cambiar frases. {atk} = atacante, {def} = defensor.",
+  "falta": {
+    "titulo": "Entrada en el centro del campo",
+    "claro": {
+      "nada": ["{def} llega primero y toca el balón limpiamente. {atk} cae después del contacto con la pelota.", "Disputa limpia: {def} se lleva el balón con el pie bien colocado.", "{atk} se deja caer en cuanto nota a {def}, que ya había jugado el balón."],
+      "falta": ["{def} llega tarde y engancha el tobillo de {atk}. Contacto leve, sin violencia.", "{def} desequilibra a {atk} con el cuerpo, sin opción de jugar el balón.", "Agarrón de {def} a la camiseta de {atk}. Sin peligro, pero es falta."],
+      "amarilla": ["{def} corta el contragolpe con una entrada imprudente y a destiempo.", "Entrada fuerte de {def}, que no busca el balón. {atk} salía con espacio.", "{def} derriba a {atk} de forma temeraria, sin control."],
+      "roja": ["Entrada por detrás de {def}, con los tacos por delante y a la altura del tobillo.", "{def} se lanza con las dos piernas y con fuerza excesiva. Pone en peligro la integridad de {atk}.", "Plancha de {def} sobre la espinilla de {atk}. Muy violenta."]
+    },
+    "dudoso": ["Desde tu posición, un jugador te tapa la jugada. Ves a {atk} en el suelo.", "Estás lejos y solo ves el final de la acción: {atk} cae y protesta.", "Hay contacto entre {def} y {atk}, pero no sabes si ha llegado al balón."],
+    "ventaja": "El balón ha seguido rodando hacia un compañero de {atk}, que corre con espacio."
+  },
+  "penalti": {
+    "titulo": "Jugada dentro del área",
+    "claro": {
+      "penalti": ["{def} no toca el balón y zancadillea a {atk} dentro del área.", "{def} llega tarde y arrolla a {atk}, que iba a disparar.", "Clara zancadilla de {def} a {atk} dentro del área."],
+      "nada": ["{def} mete el pie y saca el balón limpiamente. Después llega el choque.", "{def} juega el balón primero. El contacto posterior es inevitable.", "Disputa hombro con hombro, legal, entre {atk} y {def}."],
+      "simulacion": ["{def} retira la pierna a tiempo y no hay contacto. {atk} se tira.", "{atk} se deja caer antes de que {def} llegue a tocarle.", "Ves claramente que no hay contacto: {atk} exagera la caída."]
+    },
+    "dudoso": ["Un bosque de piernas te tapa la acción. {atk} está en el suelo pidiendo penalti.", "Estás lejos del área y la jugada es muy rápida. Ves caer a {atk}.", "Puede haber contacto entre {def} y {atk}, pero no lo ves claro."]
+  },
+  "fuera": {
+    "titulo": "Posible fuera de juego",
+    "claro": {
+      "fuera": ["En el momento del pase, {atk} parece estar ligeramente por delante del penúltimo defensor.", "{atk} sale desde una posición adelantada respecto a la línea defensiva."],
+      "legal": ["{atk} parece salir en línea con el penúltimo defensor o por detrás.", "La línea defensiva parece habilitar a {atk} en el momento del pase."]
+    },
+    "dudoso": ["Desde el centro del campo no puedes juzgar la línea. Dependes del asistente.", "Estás mal colocado para ver la línea. Mira bien el instante del pase."],
+    "pista": "Fíjate en la imagen congelada del pase: compara al atacante resaltado con el defensor resaltado."
+  },
+  "gol": {
+    "titulo": "¿Gol válido?",
+    "claro": {
+      "valido": ["Jugada limpia: centro, remate y gol. No ves ninguna infracción.", "{atk} remata sin cometer falta y sin tocar el balón con la mano."],
+      "mano": ["Te parece que {atk} controla el balón con el brazo antes de rematar.", "El balón golpea en la mano de {atk} justo antes del remate."],
+      "falta_ataque": ["{atk} empuja con las dos manos a {def} para ganar la posición.", "Antes de rematar, {atk} derriba a {def} con un empujón."],
+      "fuera_previo": ["En el momento del centro, {atk} estaba adelantado respecto a la defensa.", "{atk} parece partir en posición antirreglamentaria cuando sale el centro."]
+    },
+    "dudoso": ["Hay mucho jaleo en el área y no tienes buena visión del remate.", "Estás lejos de la jugada. Solo ves el balón entrar."]
+  },
+  "tangana": {
+    "titulo": "Tangana entre jugadores",
+    "claro": {
+      "leve": ["Empujones y gestos, nada más. Nadie golpea a nadie.", "Calentura tras la falta: se encaran, pero sin violencia."],
+      "amarillas": ["Varios jugadores se encaran con empujones fuertes y provocaciones.", "La tangana sube de tono: empujones por ambos lados."],
+      "agresion": ["{agresor} lanza un manotazo a la cara de {victima}.", "{agresor} agrede a {victima} con un cabezazo."]
+    },
+    "dudoso": ["Hay un tumulto de jugadores y no ves bien qué ha pasado dentro.", "Llegas tarde al tumulto. Alguien está en el suelo."]
+  },
+  "protesta": {
+    "titulo": "Protestas al árbitro",
+    "claro": {
+      "queja": ["Los jugadores protestan airadamente, pero sin insultos.", "{atk} gesticula y pide explicaciones, sin faltarte al respeto."],
+      "insulto": ["{atk} te insulta a la cara delante de todo el estadio.", "{atk} aplaude con ironía a escasos centímetros de tu cara y te falta al respeto."]
+    },
+    "dudoso": ["Te rodean varios jugadores a la vez y no oyes bien lo que dicen."]
+  }
+}
