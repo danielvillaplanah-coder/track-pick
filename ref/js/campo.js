@@ -15,7 +15,7 @@ export class Campo {
   destruir() { this.ro.disconnect(); }
 
   redimensionar() {
-    const w = Math.max(240, (this.cv.parentElement || this.cv).clientWidth);
+    const w = Math.max(60, (this.cv.parentElement || this.cv).clientWidth);
     if (w === this.anchoCss) return;
     this.anchoCss = w;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);

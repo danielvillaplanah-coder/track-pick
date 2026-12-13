@@ -9,6 +9,10 @@ El juego lee sus datos de archivos JSON, y los navegadores no permiten leerlos s
 - **GitHub Pages**: publicando el repositorio, el juego queda en `…/ref/`.
 - **En tu ordenador**: dentro de esta carpeta, ejecuta `python3 -m http.server` y abre `http://localhost:8000`.
 
+## Vista 3D
+
+En cada jugada clave la acción se ve en 3D. Cámaras: Árbitro (lo que ve tu árbitro), TV, Asistente (a ras de la línea del fuera de juego), Portería y Libre (arrastra para girar, rueda para acercar). Se puede desactivar durante el partido con el botón «Jugadas en 3D». Si el navegador no admite 3D, el juego sigue en 2D.
+
 ## Cambiar nombres y textos (sin tocar código)
 
 Todo está en la carpeta `data/`:
@@ -25,6 +29,9 @@ Consejos: respeta las comillas y las comas del formato JSON y no cambies los cam
 ## Estructura del código
 
 - `js/motor.js`: simulación del partido, momentos clave, puntuación y nota.
+- `js/escena3d.js`: estadio, jugadores, balón y cámaras en 3D de las jugadas clave.
+- `js/visor3d.js`: reproductor 3D (cámaras, pausa, cámara lenta, imagen a imagen, minimapa).
+- `lib/three.min.js`: Three.js 0.187.0 (licencia MIT, ver `lib/three-LICENSE.txt`), la librería del 3D.
 - `js/campo.js`: dibujo del campo 2D.
 - `js/sobornos.js`: ofertas y consecuencias (sueldo, reputación, sospecha, prensa e investigación).
 - `js/app.js`: pantallas e interfaz.

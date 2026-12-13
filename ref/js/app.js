@@ -13,6 +13,11 @@ let partido = null;    // partido en curso / recién terminado
 let resumen = null;
 let acciones = {};
 let limpiar = [];      // funciones a ejecutar al cambiar de pantalla
+let Visor3D = null;    // se carga aparte: si falla, el juego sigue en 2D
+const CLAVE_3D = 'ref-vista-3d';
+const leer3D = () => { try { return localStorage.getItem(CLAVE_3D) !== 'no'; } catch { return true; } };
+const guardar3D = (v) => { try { localStorage.setItem(CLAVE_3D, v ? 'si' : 'no'); } catch { /* nada */ } };
+let usar3D = leer3D();
 
 app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]');
@@ -51,6 +56,10 @@ async function iniciar() {
       <p class="sutil">Detalle: ${esc(err.message)}</p></section>`);
     return;
   }
+  try {
+    const [{ soporta3D }, mod] = await Promise.all([import('./escena3d.js'), import('./visor3d.js')]);
+    if (soporta3D()) Visor3D = mod.Visor3D;
+  } catch (err) { console.warn('Vista 3D no disponible:', err); }
   pInicio();
 }
 
@@ -263,7 +272,11 @@ function pPartido() {
     </div>
     <div class="zona-juego">
       <div class="col-campo">
-        <div class="lienzo"><canvas id="cv"></canvas><div class="avisos" id="avisos"></div></div>
+        <div class="escenario">
+          <div class="lienzo" id="lz2d"><canvas id="cv"></canvas></div>
+          <div id="v3" class="oculto"></div>
+          <div class="avisos" id="avisos"></div>
+        </div>
         <div class="indicadores">
           <div class="ind"><span>Autoridad</span>${barra(70, 'azul')}</div>
           <div class="ind"><span>Físico</span>${barra(100, 'verde')}</div>
@@ -274,14 +287,19 @@ function pPartido() {
         <div class="panel-espera">
           <p><b>Observa el partido.</b> El juego se detendrá en los momentos clave para que decidas.</p>
           <p class="sutil peq">Si tu físico baja, te colocarás peor y verás peor las jugadas. Si tu autoridad cae, los jugadores protestarán más.</p>
-          <button class="btn sec peq" data-a="vel" id="btnVel">⏩ Velocidad ×1</button>
+          <div class="fila-botones">
+            <button class="btn sec peq" data-a="vel" id="btnVel">⏩ Velocidad ×1</button>
+            ${Visor3D ? `<button class="btn sec peq" data-a="modo3d" id="btn3d">🎥 Jugadas en 3D: ${usar3D ? 'sí' : 'no'}</button>` : ''}
+          </div>
+          ${Visor3D ? '<p class="sutil peq">En las jugadas clave verás la acción en 3D. Cambia de cámara, pausa, avanza imagen a imagen o arrastra para girar la vista.</p>' : ''}
         </div>
       </aside>
     </div>
   </div>`, {
     vel: (b) => { vel = vel === 1 ? 2 : vel === 2 ? 3 : 1; b.textContent = `⏩ Velocidad ×${vel}`; },
     decidir: (b) => { partido.decidir(b.dataset.op); mostrarEspera(); },
-    repe: () => partido.verRepeticion(),
+    repe: () => (visor && usar3D ? visor.repetir(0.5) : partido.verRepeticion()),
+    modo3d: (b) => { usar3D = !usar3D; guardar3D(usar3D); b.textContent = `🎥 Jugadas en 3D: ${usar3D ? 'sí' : 'no'}`; },
   });
 
   const panel = document.getElementById('panel');
@@ -290,6 +308,7 @@ function pPartido() {
     panel.innerHTML = panelEspera;
     panel.classList.remove('activo');
     const bv = document.getElementById('btnVel'); if (bv) bv.textContent = `⏩ Velocidad ×${vel}`;
+    const b3 = document.getElementById('btn3d'); if (b3) b3.textContent = `🎥 Jugadas en 3D: ${usar3D ? 'sí' : 'no'}`;
   };
   const avisos = document.getElementById('avisos');
   const aviso = (texto, tipo) => {
@@ -330,6 +349,18 @@ function pPartido() {
   });
 
   const campo = new Campo(document.getElementById('cv'));
+  const lz2d = document.getElementById('lz2d');
+  let visor = null;
+  if (Visor3D) {
+    try {
+      visor = new Visor3D(document.getElementById('v3'), {
+        partido, factores,
+        desenfoque: () => (partido.ind.fisico < 0.45 ? (0.45 - partido.ind.fisico) * 6 : 0),
+      });
+      visor.mostrar(false);
+    } catch (err) { console.warn('No se pudo crear la vista 3D:', err); visor = null; }
+  }
+  const EN_JUGADA = new Set(['intro', 'jugada', 'decision', 'repeticion']);
   const elMin = document.getElementById('min'), elGL = document.getElementById('gl'), elGV = document.getElementById('gv');
   const bars = document.querySelectorAll('.indicadores .barra i');
   let ultimo = performance.now(), raf = 0, vivo = true;
@@ -338,7 +369,14 @@ function pPartido() {
     const dt = (ahora - ultimo) / 1000; ultimo = ahora;
     const pasos = partido.estado === 'juego' ? vel : 1;
     for (let k = 0; k < pasos; k++) partido.update(dt);
-    campo.dibujar(partido.vista());
+    const en3D = visor && usar3D && EN_JUGADA.has(partido.estado);
+    if (en3D) {
+      const m = partido.actual, directo = partido.estado === 'intro' || partido.estado === 'jugada';
+      if (visor.m !== m) { visor.usarCamara('arbitro'); visor.cargar(m, directo ? 'vivo' : 'analisis'); }
+      else if (!directo && visor.modo === 'vivo') visor.cargar(m, 'analisis');
+    }
+    if (visor && visor.visible !== !!en3D) { visor.mostrar(!!en3D); lz2d.style.display = en3D ? 'none' : ''; }
+    if (!en3D) campo.dibujar(partido.vista());
     const mm = Math.floor(partido.min);
     elMin.textContent = mm >= 90 ? `90+${Math.min(partido.anadido, mm - 89)}'` : `${mm + 1}'`;
     elGL.textContent = partido.marcador.L; elGV.textContent = partido.marcador.V;
@@ -352,7 +390,7 @@ function pPartido() {
     if (partido.estado !== 'fin') raf = requestAnimationFrame(bucle);
   };
   raf = requestAnimationFrame(bucle);
-  limpiar.push(() => { vivo = false; cancelAnimationFrame(raf); campo.destruir(); });
+  limpiar.push(() => { vivo = false; cancelAnimationFrame(raf); campo.destruir(); if (visor) visor.destruir(); });
 }
 
 // ---------------- Informe ----------------
@@ -407,6 +445,7 @@ function pInforme() {
 }
 
 function abrirRepeticion(m) {
+  if (Visor3D && usar3D) return abrirRepeticion3D(m);
   const cont = document.createElement('div');
   cont.className = 'modal';
   cont.innerHTML = `<div class="caja repe">
@@ -433,6 +472,34 @@ function abrirRepeticion(m) {
     if (!b && e.target !== cont) return;
     if (b && b.dataset.r === 'otra') { cancelAnimationFrame(raf); inicio = performance.now(); raf = requestAnimationFrame(paso); return; }
     cancelAnimationFrame(raf); campo.destruir(); cont.remove();
+  });
+}
+
+function abrirRepeticion3D(m) {
+  const cont = document.createElement('div');
+  cont.className = 'modal';
+  cont.innerHTML = `<div class="caja repe">
+    <div class="dec-cab"><span class="dec-tipo">${m.minuto}' · ${NOMBRE_TIPO[m.tipo]}</span><button class="btn sec peq" data-r="cerrar">Cerrar ✕</button></div>
+    <div class="repe-visor"></div>
+    <p class="peq">Tu decisión: <b>${etiquetaOp(m.tipo, m.decision)}</b> · Lo correcto: <b>${etiquetaOp(m.tipo, m.correcta)}</b>
+    ${m.guion.lineaFuera != null ? '<br><span class="sutil">La línea azul marca la posición del penúltimo defensor. Prueba la cámara «Asistente».</span>' : ''}</p>
+    <div class="fila"><button class="btn sec" data-r="otra">Ver otra vez</button><button class="btn primario" data-r="cerrar">Cerrar</button></div>
+  </div>`;
+  document.body.appendChild(cont);
+  let visor;
+  try {
+    visor = new Visor3D(cont.querySelector('.repe-visor'), {
+      partido, factores: prox?.factores, conLinea: true,
+      camara: m.tipo === 'fuera' ? 'asistente' : m.tipo === 'gol' ? 'porteria' : 'tv',
+    });
+  } catch (err) { cont.remove(); usar3D = false; return abrirRepeticion(m); }
+  visor.cargar(m, 'analisis', 0);
+  visor.repetir(0.5);
+  cont.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-r]');
+    if (!b && e.target !== cont) return;
+    if (b && b.dataset.r === 'otra') { visor.repetir(0.5); return; }
+    visor.destruir(); cont.remove();
   });
 }
 

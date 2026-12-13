@@ -7,6 +7,16 @@ const FORMACION = [
 ];
 const IDX_ARB = 22, IDX_A1 = 23, IDX_A2 = 24;
 const kf = (t, x, y, c = 0) => ({ t, x, y, c });
+const bk = (t, x, y, z = 0) => ({ t, x, y, c: 0, z });
+// Trayectoria parabólica del balón entre dos puntos (h = altura máxima añadida)
+function arco(t0, t1, x0, y0, x1, y1, z0, z1, h, n = 8) {
+  const out = [];
+  for (let k = 1; k <= n; k++) {
+    const f = k / n;
+    out.push(bk(lerp(t0, t1, f), lerp(x0, x1, f), lerp(y0, y1, f), lerp(z0, z1, f) + 4 * h * f * (1 - f)));
+  }
+  return out;
+}
 
 export const OPCIONES = {
   falta: [['nada', 'Seguir (nada)'], ['ventaja', 'Ley de la ventaja'], ['falta', 'Falta'], ['amarilla', 'Falta + 🟨'], ['roja', 'Falta + 🟥']],
@@ -246,6 +256,7 @@ export class Partido {
 
   _jugarLibre(dt) {
     const b = this.balon;
+    b.z = 0;
     if (b.vuelo) {
       const d = Math.hypot(b.vuelo.x - b.x, b.vuelo.y - b.y), paso = 22 * dt;
       if (d <= paso) {
@@ -394,7 +405,7 @@ export class Partido {
       e.x = p.x; e.y = p.y; e.caido = p.c;
     }
     const bp = interp(g.balon, t);
-    this.balon.x = bp.x; this.balon.y = bp.y;
+    this.balon.x = bp.x; this.balon.y = bp.y; this.balon.z = bp.z || 0;
     while (this.evIdx < g.eventos.length && g.eventos[this.evIdx].t <= t) {
       const ev = g.eventos[this.evIdx++];
       if (ev.tipo === 'bandera') this.ents[ev.asis].bandera = ev.valor ? 1 : 0;
@@ -410,7 +421,7 @@ export class Partido {
     return {
       t,
       p: this.ents.map((e) => [e.x, e.y, e.caido ? 1 : 0, e.fuera ? 1 : 0, e.bandera ? 1 : 0]),
-      b: [this.balon.x, this.balon.y],
+      b: [this.balon.x, this.balon.y, this.balon.z || 0],
       ef: this.efectos.map((ef) => ({ ...ef })),
     };
   }
@@ -432,7 +443,7 @@ export class Partido {
     if (m.bandera != null) m.textos.push(m.bandera ? '🚩 El asistente levanta la bandera.' : 'El asistente no señala nada.');
     m.textosVars = vars;
     m.opciones = OPCIONES[m.tipo];
-    const tiempo = clamp(15 - this.ind.tension * 0.05, 9, 15);
+    const tiempo = clamp(24 - this.ind.tension * 0.1, 14, 24);
     this.restante = tiempo; this.tiempoTotal = tiempo;
     this.estado = 'decision';
     this.on.decision(m);
@@ -560,7 +571,7 @@ export class Partido {
   frameAVista(frame, extra = {}) {
     return {
       ents: this.meta.map((mt, k) => ({ ...mt, x: frame.p[k][0], y: frame.p[k][1], caido: frame.p[k][2], fuera: frame.p[k][3], bandera: frame.p[k][4] })),
-      balon: { x: frame.b[0], y: frame.b[1] },
+      balon: { x: frame.b[0], y: frame.b[1], z: frame.b[2] || 0 },
       efectos: frame.ef,
       ...extra,
     };
@@ -648,7 +659,7 @@ export class Partido {
     if (v === 'nada') kB.push(kf(tc + 0.6, X(u + 1), y0 + ys * 9));
     else if (vp) {
       const atk2 = this._elegir(A, ['MED', 'DEL'], [atk]);
-      kB.push(kf(tc + 0.05, X(u + 6.9), y0 + ys), kf(tc + 0.75, X(u + 17), y0 + ys * 6), kf(2.7, X(u + 23.8), y0 + ys * 7));
+      kB.push(kf(tc + 0.05, X(u + 6.9), y0 + ys), ...arco(tc + 0.05, tc + 0.75, X(u + 6.9), y0 + ys, X(u + 17), y0 + ys * 6, 0, 0, 0.6, 5), kf(2.7, X(u + 23.8), y0 + ys * 7));
       act.set(atk2, [kf(0, X(u + 6), y0 + ys * 11), kf(tc + 0.75, X(u + 16.4), y0 + ys * 6.3), kf(2.7, X(u + 23), y0 + ys * 7)]);
       dur = 2.7;
     } else kB.push(kf(tc + 0.05, X(u + 6.9), y0 + ys), kf(tc + 0.6, X(u + 9.5), y0 + ys * 2.6));
@@ -671,7 +682,7 @@ export class Partido {
       ev.push({ t: tc, tipo: 'contacto', x: X(91.4), y: y0 + ys * 2.4, int: 2 });
     } else if (v === 'nada') {
       kDef = [kf(0, X(96), y0 + ys * 6), kf(tc - 0.2, X(90.8), y0 + ys * 2.6), kf(tc + 0.4, X(90), y0 + ys * 3)];
-      kB.push(kf(tc - 0.2, X(90.4), y0 + ys * 2.1), kf(tc + 0.7, X(104), y0 + ys * 12));
+      kB.push(kf(tc - 0.2, X(90.4), y0 + ys * 2.1), ...arco(tc - 0.2, tc + 0.7, X(90.4), y0 + ys * 2.1, X(104), y0 + ys * 12, 0, 0, 1.2, 6));
       if (Math.random() < 0.55) { kAtk.push(kf(tc + 0.15, X(91.6), y0 + ys * 2.2, 1)); ev.push({ t: tc + 0.05, tipo: 'contacto', x: X(91), y: y0 + ys * 2.3, int: 0.6 }); }
       else kAtk.push(kf(tc + 0.5, X(93), y0 + ys * 2.5));
     } else {
@@ -694,7 +705,7 @@ export class Partido {
     act.set(run, [kf(0, X(uL + margen - 2.5), yr), kf(tp, X(uL + margen), yr), kf(tp + 0.9, X(uL + 10.6), yr + ys * 2), kf(2.6, X(uL + 15), yr + ys * 3)]);
     const yl = clamp(yr + ys * rnd(3, 7), 4, 64);
     act.set(lin, [kf(0, X(uL + 1.2), yl), kf(tp, X(uL), yl), kf(2.6, X(uL + 9), yl + ys * 2)]);
-    const kB = [kf(0, X(uL - 21), yp), kf(tp, X(uL - 17.1), yp), kf(tp + 0.9, X(uL + 11.4), yr + ys * 2), kf(2.6, X(uL + 15.9), yr + ys * 3)];
+    const kB = [kf(0, X(uL - 21), yp), kf(tp, X(uL - 17.1), yp), ...arco(tp, tp + 0.9, X(uL - 17.1), yp, X(uL + 11.4), yr + ys * 2, 0, 0, 2.2), kf(2.6, X(uL + 15.9), yr + ys * 3)];
     const acierto = Math.random() < (mag < 1.2 ? 0.68 : 0.85);
     m.bandera = acierto ? m.verdad === 'fuera' : m.verdad !== 'fuera';
     m.margen = Math.round(mag * 10) / 10;
@@ -723,7 +734,7 @@ export class Partido {
     act.set(dm, kDm);
     const yFin = clamp(34 + rnd(-2.8, 2.8), 31, 37);
     act.set(gk, [kf(0, X(103), 34 - lado * 2), kf(1.6, X(103), 34 + lado), kf(2.15, X(103.4), yFin + (yFin > 34 ? -2.5 : 2.5), 1)]);
-    const kB = [kf(0, X(80.8), yw), kf(0.8, X(90.8), yw), kf(1.6, X(98.2), yS), kf(2.15, X(105.6), yFin)];
+    const kB = [kf(0, X(80.8), yw), kf(0.8, X(90.8), yw), ...arco(0.8, 1.6, X(90.8), yw, X(98.2), yS, 0, 1.75, 4.5, 10), bk(2.15, X(105.6), yFin, 1.1)];
     if (v === 'mano') ev.push({ t: 1.6, tipo: 'mano', x: X(97.6), y: yS - 1.5, dur: 0.9, tam: 2.2 });
     ev.push({ t: 2.2, tipo: 'texto', texto: '¿GOL?', x: X(100), y: 26, dur: 1.2, color: '#ffe14d', tam: 3 });
     const acierto = Math.random() < 0.75;
@@ -794,7 +805,7 @@ function interp(kfs, t) {
     const a = kfs[k], b = kfs[k + 1];
     if (t < b.t) {
       const f = (t - a.t) / (b.t - a.t);
-      return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), c: a.c };
+      return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), c: a.c, z: lerp(a.z || 0, b.z || 0, f) };
     }
   }
   return kfs[kfs.length - 1];
