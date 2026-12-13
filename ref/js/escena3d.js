@@ -106,6 +106,7 @@ export class Escena3D {
     this.scene = new THREE.Scene();
     this.noche = factores.horario === '21:00';
     this.lluvia = factores.clima === 'lluvia';
+    this.aforo = factores.aforo || 'grande'; // tamaño de las gradas según la categoría
     const cielo = this.noche ? 0x0b1430 : this.lluvia ? 0x8d99a3 : 0x9fd3f5;
     this.scene.background = new THREE.Color(cielo);
     this.scene.fog = new THREE.Fog(cielo, 110, this.lluvia ? 190 : 280);
@@ -269,7 +270,7 @@ export class Escena3D {
     this._quad(P(-v, -v), P(-v, 68 + v), P(-v, 68 + v, hv), P(-v, -v, hv), mPub, [3, 1]);
     this._quad(P(105 + v, -v), P(105 + v, 68 + v), P(105 + v, 68 + v, hv), P(105 + v, -v, hv), mPub, [3, 1]);
     // gradas inclinadas
-    const a = 9, b = 34, alto = 20;
+    const a = 9, [b, alto] = { pequeno: [15, 4.5], mediano: [23, 11] }[this.aforo] || [34, 20];
     const lados = [
       [P(-a, -a, 1.5), P(105 + a, -a, 1.5), P(105 + b, -b, alto), P(-b, -b, alto)],
       [P(105 + a, 68 + a, 1.5), P(-a, 68 + a, 1.5), P(-b, 68 + b, alto), P(105 + b, 68 + b, alto)],

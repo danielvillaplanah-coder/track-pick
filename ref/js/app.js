@@ -3,6 +3,7 @@ import { Partido, NOMBRE_TIPO, OPCIONES } from './motor.js';
 import { Campo } from './campo.js';
 import * as G from './guardado.js';
 import { generarOferta, cerrarPartido, ICONO_EMISOR, NOMBRE_EMISOR } from './sobornos.js';
+import * as K from './carrera.js';
 import { pick, pickW, shuffle, esc, euros, rellenar } from './util.js';
 
 const app = document.getElementById('app');
@@ -43,13 +44,16 @@ const escudo = (eq) => `<span class="escudo" style="--c1:${eq.colores[0]};--c2:$
 // ---------------- Arranque ----------------
 async function iniciar() {
   try {
-    const rutas = { liga: 'data/liga-iberica.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json' };
+    const rutas = { carrera: 'data/carrera.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json' };
     D = {};
-    for (const [k, r] of Object.entries(rutas)) {
+    const leer = async (r) => {
       const res = await fetch(r, { cache: 'no-cache' });
       if (!res.ok) throw new Error(r);
-      D[k] = await res.json();
-    }
+      return res.json();
+    };
+    for (const [k, r] of Object.entries(rutas)) D[k] = await leer(r);
+    D.ligas = {};
+    for (const c of D.carrera.categorias) D.ligas[c.liga] = await leer(`data/${c.liga}.json`);
   } catch (err) {
     pantalla(`<section class="tarjeta error"><h2>No se han podido cargar los datos</h2>
       <p>El juego necesita abrirse desde una dirección web (por ejemplo, GitHub Pages o un servidor local), no con doble clic sobre el archivo.</p>
@@ -63,45 +67,78 @@ async function iniciar() {
   pInicio();
 }
 
+// Categoría y liga en las que está el árbitro ahora mismo
+const cat = () => K.categoria(D.carrera, perfil.categoria);
+const liga = () => D.ligas[cat().liga];
+
+// El próximo partido se guarda en la partida (solo los identificadores de los equipos)
+function guardarProx() {
+  perfil.prox = prox ? { liga: prox.liga, L: prox.L.id, V: prox.V.id, derbi: prox.derbi, factores: prox.factores, oferta: prox.oferta, respuesta: prox.respuesta } : null;
+  G.guardar(perfil);
+}
+function cargarProx() {
+  const s = perfil.prox, lg = s && D.ligas[s.liga];
+  if (!lg || s.liga !== cat().liga) return null;
+  const L = lg.equipos.find((e) => e.id === s.L), V = lg.equipos.find((e) => e.id === s.V);
+  return L && V ? { ...s, L, V } : null;
+}
+function asegurarProx() {
+  if (!prox) prox = cargarProx() || generarProximo();
+  guardarProx();
+  return prox;
+}
+
+// Ventana emergente dentro de la página (el entorno no permite alert/confirm)
+function abrirModal(html, alPulsar, clase = '') {
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `<div class="caja ${clase}">${html}</div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-c]');
+    if (!b && e.target !== m) return;
+    m.remove();
+    if (b && alPulsar) alPulsar(b.dataset.c, b);
+  });
+  limpiar.push(() => m.remove());
+  return m;
+}
+
 // ---------------- Portada ----------------
 function pInicio() {
   perfil = G.cargar();
+  if (perfil && (perfil.version || 1) < 2) { K.migrar(perfil, D.carrera); G.guardar(perfil); }
+  prox = null;
   pantalla(`
   <section class="portada">
     <div class="tarjetas-deco"><span class="t-am"></span><span class="t-ro"></span></div>
     <h1>REF<span>.</span></h1>
     <p class="lema">Simulador de Árbitro</p>
-    <p class="intro">Pita, decide en segundos y aguanta la presión de jugadores, grada y prensa. ¿Llegarás a la cima… o acabarás en los titulares por un escándalo?</p>
+    <p class="intro">Empieza pitando en campos de tierra y sube hasta la élite. Decide en segundos, entrena, cuida tu imagen y aguanta la presión… o acaba en los titulares por un escándalo.</p>
     <div class="acciones">
       ${perfil ? `<button class="btn primario" data-a="continuar">Continuar · ${esc(perfil.nombre)}</button>
                   <button class="btn" data-a="nueva">Nueva carrera</button>`
                : `<button class="btn primario" data-a="nueva">Empezar carrera</button>`}
     </div>
-    <p class="version">Fase 1 · versión de prueba · ${esc(D.liga.nombre)}</p>
+    ${perfil ? `<p class="sutil peq">${esc(cat().nombre)} · Temporada ${perfil.temporada} · Jornada ${perfil.jornada}</p>` : ''}
+    <p class="version">Fase 2 · modo carrera · versión de prueba</p>
   </section>`, {
     continuar: () => (perfil.estado === 'expulsado' ? pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion') : pDespacho()),
     nueva: () => {
       if (!perfil) return pNuevo();
-      const m = document.createElement('div');
-      m.className = 'modal';
-      m.innerHTML = `<div class="caja"><h3>¿Empezar de cero?</h3><p>Se borrará la carrera de ${esc(perfil.nombre)}.</p>
-        <div class="fila"><button class="btn sec" data-c="no">Cancelar</button><button class="btn peligro" data-c="si">Borrar y empezar</button></div></div>`;
-      document.body.appendChild(m);
-      m.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-c]');
-        if (!b && e.target !== m) return;
-        m.remove();
-        if (b && b.dataset.c === 'si') pNuevo();
-      });
+      abrirModal(`<h3>¿Empezar de cero?</h3><p>Se borrará la carrera de ${esc(perfil.nombre)}.</p>
+        <div class="fila"><button class="btn sec" data-c="no">Cancelar</button><button class="btn peligro" data-c="si">Borrar y empezar</button></div>`,
+      (c) => { if (c === 'si') pNuevo(); });
     },
   });
 }
 
 function pNuevo() {
+  const c0 = K.categoria(D.carrera, D.carrera.categoriaInicial);
   pantalla(`
   <section class="tarjeta estrecha">
     <h2>Tu ficha de árbitro</h2>
-    <p class="sutil">Empiezas tu primera temporada en la ${esc(D.liga.division)} de la ${esc(D.liga.nombre)}.</p>
+    <p class="sutil">Empiezas desde abajo: ${esc(c0.nombre)} (${esc(D.ligas[c0.liga].nombre)}). Si lo haces bien, la federación te irá subiendo de categoría hasta Primera.</p>
     <label class="campo-texto">Nombre o apellido arbitral
       <input id="nombre" maxlength="24" placeholder="Ej.: Martínez Ruiz" autocomplete="off">
     </label>
@@ -111,9 +148,11 @@ function pNuevo() {
     crear: () => {
       const n = document.getElementById('nombre').value.trim() || 'Árbitro';
       G.borrar();
-      perfil = G.perfilNuevo(n);
+      perfil = K.prepararNuevo(G.perfilNuevo(n), D.carrera);
       G.guardar(perfil);
       prox = null;
+      pestana = 'semana';
+      mensaje = null;
       pDespacho();
     },
     volver: pInicio,
@@ -122,77 +161,245 @@ function pNuevo() {
 }
 
 // ---------------- Despacho (centro de la carrera) ----------------
+let pestana = 'semana';
+let mensaje = null; // resultado de la última acción de la semana
+const PESTANAS = [['semana', '📅 Semana'], ['ficha', '🧑‍⚖️ Ficha'], ['dinero', '💶 Dinero'], ['temporada', '🏆 Temporada']];
+const NOMBRE_ACCION = { entrenar: '🏋️ Entrenar', descansar: '🛌 Descansar', estudiar: '🎞️ Estudiar vídeo', prensa: '🎙️ Rueda de prensa' };
+const fisicoInicial = (p) => Math.round(100 - p.fatiga / 2);
+
 function pDespacho() {
-  const p = perfil;
-  const ult = p.historial[0];
-  const noticias = p.noticias.slice(0, 5).map((n) => `<li><span class="medio">${esc(n.medio)}</span>${esc(n.texto)}</li>`).join('') || '<li class="sutil">Aún no has salido en la prensa.</li>';
-  const hist = p.historial.slice(0, 5).map((h) => `<li><span>J${h.jornada} · ${esc(h.local)} ${h.marcador} ${esc(h.visitante)}</span><b class="nota-mini ${claseNota(h.nota)}">${fmtNota(h.nota)}</b></li>`).join('') || '<li class="sutil">Todavía no has pitado ningún partido.</li>';
+  const p = perfil, C = D.carrera, c = cat();
   const suspendido = p.suspension > 0;
+  if (!suspendido) asegurarProx();
+  const tabs = PESTANAS.map(([id, t]) => `<button class="pest ${pestana === id ? 'activa' : ''}" data-a="pest" data-p="${id}">${t}</button>`).join('');
+  const contenido = { semana: tabSemana, ficha: tabFicha, dinero: tabDinero, temporada: tabTemporada }[pestana]();
   pantalla(`
   <header class="cabecera">
-    <div><div class="cab-nombre">${esc(p.nombre)}</div><div class="sutil">${esc(D.liga.division)} · ${esc(D.liga.nombre)} · Jornada ${p.jornada}</div></div>
+    <div><div class="cab-nombre">${esc(p.nombre)}</div><div class="sutil">${esc(c.nombre)} · Temporada ${p.temporada} · Jornada ${p.jornada}/${C.jornadasPorTemporada}</div></div>
     <button class="btn sec peq" data-a="inicio">Salir</button>
   </header>
-  <div class="rejilla">
-    <section class="tarjeta">
-      <h3>Tu carrera</h3>
-      <div class="cifras">
-        <div><b>${p.partidos}</b><span>partidos</span></div>
-        <div><b class="${p.notas.length ? claseNota(media(p)) : ''}">${p.notas.length ? fmtNota(media(p)) : '–'}</b><span>nota media</span></div>
-        <div><b>${ult ? fmtNota(ult.nota) : '–'}</b><span>última nota</span></div>
-      </div>
-      <div class="medidor"><span>Reputación</span>${barra(p.reputacion, 'verde')}<b>${p.reputacion}</b></div>
-      <div class="medidor"><span>Sospecha</span>${barra(p.sospecha, 'roja')}<b>${p.sospecha}</b></div>
-    </section>
-    <section class="tarjeta">
-      <h3>Dinero</h3>
-      <div class="cifras dos">
-        <div><b>${euros(p.dinero)}</b><span>cuenta corriente</span></div>
-        <div><b class="${p.dineroNegro ? 'negro' : ''}">${euros(p.dineroNegro)}</b><span>dinero negro</span></div>
-      </div>
-      <p class="sutil peq">El dinero negro no se puede gastar todavía sin levantar sospechas (llegará en la fase de carrera).</p>
-    </section>
-    <section class="tarjeta">
-      <h3>Prensa</h3>
-      <ul class="noticias">${noticias}</ul>
-    </section>
-    <section class="tarjeta">
-      <h3>Últimos partidos</h3>
-      <ul class="historial">${hist}</ul>
-    </section>
-  </div>
+  <nav class="pestanas">${tabs}</nav>
+  ${contenido}
   <div class="barra-accion">
     ${suspendido
       ? `<button class="btn primario ancho" data-a="sancion">Cumplir jornada de sanción (quedan ${p.suspension})</button>`
-      : `<button class="btn primario ancho" data-a="siguiente">Siguiente partido · Jornada ${p.jornada}</button>`}
+      : `<button class="btn primario ancho" data-a="siguiente">Ir al partido · Jornada ${p.jornada}${K.accionesRestantes(p, C) > 0 ? ` <span class="sutil">(te quedan ${K.accionesRestantes(p, C)} acciones)</span>` : ''}</button>`}
   </div>`, {
     inicio: pInicio,
-    siguiente: () => { if (!prox) prox = generarProximo(); pPrevia(); },
+    pest: (b) => { pestana = b.dataset.p; mensaje = null; pDespacho(); },
+    siguiente: () => {
+      const quedan = K.accionesRestantes(p, C);
+      if (quedan > 0) {
+        abrirModal(`<h3>¿Ir ya al partido?</h3><p>Te quedan ${quedan} acciones esta semana. Si vas ahora, las pierdes.</p>
+          <div class="fila"><button class="btn sec" data-c="no">Seguir en el despacho</button><button class="btn primario" data-c="si">Ir al partido</button></div>`,
+        (r) => { if (r === 'si') { mensaje = null; pPrevia(); } });
+      } else { mensaje = null; pPrevia(); }
+    },
     sancion: () => {
-      p.suspension--; p.jornada++;
-      p.noticias.unshift({ medio: pick(D.prensa.medios), texto: `${p.nombre} sigue apartado del arbitraje por sanción`, jornada: p.jornada - 1 });
+      p.suspension--;
+      p.noticias.unshift({ medio: pick(D.prensa.medios), texto: `${p.nombre} sigue apartado del arbitraje por sanción`, jornada: p.jornada });
+      p.noticias = p.noticias.slice(0, 12);
+      K.cerrarSemana(p, C, false);
+      p.jornada++;
+      prox = null; p.prox = null;
+      G.guardar(p);
+      if (K.temporadaTerminada(p, C)) return pTemporada(K.cerrarTemporada(p, C));
+      pDespacho();
+    },
+    accion: (b) => hacerAccion(b.dataset.x),
+    preparador: () => { p.preparador = !p.preparador; G.guardar(p); pDespacho(); },
+    negro: (b) => {
+      const cant = b.dataset.n === 'todo' ? p.dineroNegro : Math.min(p.dineroNegro, +b.dataset.n);
+      const sosp = K.gastarNegro(p, C, cant);
+      mensaje = { tono: 'mal', texto: `Has movido ${euros(cant)} de dinero negro a tu cuenta. Sospecha +${sosp}.` };
       G.guardar(p); pDespacho();
     },
   });
 }
 
+function tabSemana() {
+  const p = perfil, C = D.carrera, pr = prox;
+  const quedan = K.accionesRestantes(p, C);
+  const hechas = p.semana.hechas.map((h) => `<span class="chip-accion">${NOMBRE_ACCION[h]}</span>`).join('') || '<span class="sutil peq">Aún no has hecho nada esta semana.</span>';
+  const btn = (x, txt, desc, extra = '') => `<button class="btn accion-semana" data-a="accion" data-x="${x}" ${quedan <= 0 || extra === 'off' ? 'disabled' : ''}><b>${txt}</b><span>${desc}</span></button>`;
+  const noticias = p.noticias.slice(0, 4).map((n) => `<li><span class="medio">${esc(n.medio)}</span>${esc(n.texto)}</li>`).join('') || '<li class="sutil">Aún no has salido en la prensa.</li>';
+  const hist = p.historial.slice(0, 4).map((h) => `<li><span>T${h.temporada || 1} J${h.jornada} · ${esc(h.local)} ${h.marcador} ${esc(h.visitante)}</span><b class="nota-mini ${claseNota(h.nota)}">${fmtNota(h.nota)}</b></li>`).join('') || '<li class="sutil">Todavía no has pitado ningún partido.</li>';
+  const fis = fisicoInicial(p);
+  return `
+  ${mensaje ? `<div class="mensaje-accion ${mensaje.tono || ''}">${esc(mensaje.texto)}</div>` : ''}
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h3>Esta semana <span class="contador-acc">quedan ${quedan} de ${C.accionesPorSemana}</span></h3>
+      <div class="acciones-semana">
+        ${btn('entrenar', NOMBRE_ACCION.entrenar, 'Mejora una habilidad. Cansa.')}
+        ${btn('descansar', NOMBRE_ACCION.descansar, 'Recuperas fuerzas para el partido.')}
+        ${btn('estudiar', NOMBRE_ACCION.estudiar, 'Verás mejor las jugadas del próximo partido.', p.semana.estudio || !pr ? 'off' : '')}
+        ${btn('prensa', NOMBRE_ACCION.prensa, 'Cuida tu imagen… o arriésgala.', p.semana.prensa ? 'off' : '')}
+      </div>
+      <div class="hechas">${hechas}</div>
+      <div class="medidor"><span>Cansancio</span>${barra(p.fatiga, 'roja')}<b>${Math.round(p.fatiga)}</b></div>
+      <p class="sutil peq">Si jugaras hoy empezarías el partido con un ${fis}% de físico.${p.fatiga >= 50 ? ' <b class="mala">Te conviene descansar.</b>' : ''}</p>
+    </section>
+    ${pr ? `<section class="tarjeta">
+      <h3>Próximo partido</h3>
+      <div class="prox-mini">${escudo(pr.L)}<b>${esc(pr.L.corto)}</b><span class="sutil">vs</span><b>${esc(pr.V.corto)}</b>${escudo(pr.V)}</div>
+      <p class="sutil peq centro">${esc(pr.L.estadio)}${pr.derbi ? ` · <b class="derbi">${esc(pr.derbi)}</b>` : ''}</p>
+      ${p.semana.estudio ? `<div class="informe-video">${informeVideo(pr)}</div>` : '<p class="sutil peq">Estudia el vídeo de los equipos para llegar mejor preparado.</p>'}
+    </section>` : ''}
+    <section class="tarjeta"><h3>Prensa</h3><ul class="noticias">${noticias}</ul></section>
+    <section class="tarjeta"><h3>Últimos partidos</h3><ul class="historial">${hist}</ul></section>
+  </div>`;
+}
+
+// Lo que aprendes al estudiar el vídeo de los dos equipos
+function informeVideo(pr) {
+  const calientes = (eq) => eq.jugadores.filter((j) => j.temperamento === 'caliente');
+  const lineas = [];
+  for (const eq of [pr.L, pr.V]) {
+    const c = calientes(eq);
+    lineas.push(c.length
+      ? `<li><b>${esc(eq.corto)}</b>: vigila a ${c.slice(0, 2).map((j) => `${esc(j.nombre)} (${j.dorsal})`).join(' y ')}, suelen perder los nervios.</li>`
+      : `<li><b>${esc(eq.corto)}</b>: equipo tranquilo, pocas protestas.</li>`);
+  }
+  return `<b>🎞️ Has estudiado el vídeo</b><ul>${lineas.join('')}</ul><span class="sutil peq">Verás las jugadas con más claridad y tendrás algo más de tiempo para decidir.</span>`;
+}
+
+function tabFicha() {
+  const p = perfil, C = D.carrera, H = C.habilidades;
+  const habs = Object.entries(H).map(([k, h]) => `
+    <div class="habilidad">
+      <div class="hab-cab"><span>${h.icono} ${esc(h.nombre)}</span><b>${p.habilidades[k]}</b></div>
+      ${barra(p.habilidades[k], k === 'var' ? 'gris' : 'azul')}
+      <span class="sutil peq">${esc(h.efecto)}</span>
+    </div>`).join('');
+  const reps = Object.entries(K.REPS).map(([k, r]) => `
+    <div class="medidor" title="${esc(r.efecto)}"><span>${r.icono} ${r.nombre}</span>${barra(p.rep[k], 'verde')}<b>${p.rep[k]}</b></div>
+    <p class="sutil peq rep-efecto">${esc(r.efecto)}</p>`).join('');
+  return `
+  <div class="rejilla">
+    <section class="tarjeta"><h3>Habilidades</h3><div class="habilidades">${habs}</div>
+      <p class="sutil peq">Mejoran entrenando en el despacho. Cuanto más alto el nivel, más cuesta subir.</p></section>
+    <section class="tarjeta"><h3>Reputación</h3>${reps}
+      <div class="medidor"><span>🔎 Sospecha</span>${barra(p.sospecha, 'roja')}<b>${p.sospecha}</b></div>
+      <div class="medidor"><span>😮‍💨 Cansancio</span>${barra(p.fatiga, 'roja')}<b>${Math.round(p.fatiga)}</b></div>
+    </section>
+  </div>`;
+}
+
+function tabDinero() {
+  const p = perfil, c = cat();
+  const gastos = c.gastosSemana + (p.preparador ? c.preparador : 0);
+  const opciones = [c.sueldo, c.sueldo * 5].filter((v) => v < p.dineroNegro);
+  return `
+  ${mensaje ? `<div class="mensaje-accion ${mensaje.tono || ''}">${esc(mensaje.texto)}</div>` : ''}
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h3>Tus cuentas</h3>
+      <div class="cifras dos">
+        <div><b class="${p.dinero < 0 ? 'mala' : ''}">${euros(p.dinero)}</b><span>cuenta corriente</span></div>
+        <div><b class="${p.dineroNegro ? 'negro' : ''}">${euros(p.dineroNegro)}</b><span>dinero negro</span></div>
+      </div>
+      <ul class="lineas-dinero">
+        <li><span>Sueldo por partido (${esc(c.nombre)})</span><b class="buena">+${euros(c.sueldo)}</b></li>
+        <li><span>Gastos fijos por semana</span><b class="mala">−${euros(c.gastosSemana)}</b></li>
+        ${p.preparador ? `<li><span>Preparador físico</span><b class="mala">−${euros(c.preparador)}</b></li>` : ''}
+        <li class="total"><span>Balance semanal</span><b>${euros(c.sueldo - gastos)}</b></li>
+      </ul>
+      ${p.dinero < 0 ? '<p class="aviso-mini">Estás en números rojos. Con deudas te llegarán más ofertas turbias.</p>' : ''}
+    </section>
+    <section class="tarjeta">
+      <h3>🏃 Preparador físico</h3>
+      <p>Cuesta ${euros(c.preparador)} por semana. Con él, entrenar el físico rinde un 50% más y entrenar te cansa menos.</p>
+      <button class="btn ${p.preparador ? 'sec' : 'primario'} ancho" data-a="preparador">${p.preparador ? 'Despedir al preparador' : 'Contratar preparador'}</button>
+    </section>
+    <section class="tarjeta">
+      <h3>💼 Dinero negro</h3>
+      ${p.dineroNegro > 0 ? `<p>Puedes pasar dinero negro a tu cuenta para pagar gastos, pero cada movimiento llama la atención: <b>sube la sospecha</b>. Cuanto más dinero respecto a tu sueldo, más se nota.</p>
+      <div class="fila-botones">
+        ${opciones.map((v) => `<button class="btn sec" data-a="negro" data-n="${v}">Usar ${euros(v)}</button>`).join('')}
+        <button class="btn peligro" data-a="negro" data-n="todo">Usarlo todo (${euros(p.dineroNegro)})</button>
+      </div>` : '<p class="sutil">No tienes dinero negro. Y mejor que siga así.</p>'}
+    </section>
+  </div>`;
+}
+
+function tabTemporada() {
+  const p = perfil, C = D.carrera, c = cat(), i = K.indiceCat(D.carrera, c.id);
+  const med = K.mediaDe(p.notasTemporada);
+  const escalera = [...C.categorias].reverse().map((x) => `<li class="${x.id === c.id ? 'actual' : K.indiceCat(C, x.id) < i ? 'pasada' : ''}">${x.id === c.id ? '➤ ' : ''}${esc(x.nombre)} <span class="sutil">· ${esc(D.ligas[x.liga].nombre)}</span></li>`).join('');
+  const req = c.ascenso
+    ? `<div class="medidor"><span>Nota media</span>${barra(med * 10, med >= c.ascenso.media ? 'verde' : 'roja')}<b>${p.notasTemporada.length ? fmtNota(med) : '–'}</b></div>
+       <p class="sutil peq">Para ascender: media de ${fmtNota(c.ascenso.media)} o más y reputación en la federación de ${c.ascenso.federacion} o más (tienes ${p.rep.federacion}).</p>`
+    : `<div class="medidor"><span>Nota media</span>${barra(med * 10, 'verde')}<b>${p.notasTemporada.length ? fmtNota(med) : '–'}</b></div><p class="sutil peq">Estás en la máxima categoría nacional. Las competiciones internacionales llegarán en próximas fases.</p>`;
+  const desc = c.descenso != null ? `<p class="sutil peq">Si tu media baja de ${fmtNota(c.descenso)}, descenderás de categoría.</p>` : '';
+  const temps = p.temporadas.map((t) => `<li><span>Temporada ${t.temporada} · ${esc(K.categoria(C, t.categoria).nombre)}</span><b>${t.partidos ? fmtNota(t.media) : '–'} · ${{ ascenso: '⬆️ Ascenso', descenso: '⬇️ Descenso', permanencia: '➖ Permanencia' }[t.resultado]}</b></li>`).join('') || '<li class="sutil">Esta es tu primera temporada.</li>';
+  return `
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h3>Temporada ${p.temporada} · ${esc(c.nombre)}</h3>
+      <div class="cifras">
+        <div><b>${p.jornada > C.jornadasPorTemporada ? C.jornadasPorTemporada : p.jornada - 1}</b><span>de ${C.jornadasPorTemporada} jornadas</span></div>
+        <div><b>${p.notasTemporada.length}</b><span>partidos pitados</span></div>
+        <div><b>${p.partidos}</b><span>partidos en total</span></div>
+      </div>
+      ${req}${desc}
+    </section>
+    <section class="tarjeta"><h3>Tu camino</h3><ol class="escalera">${escalera}</ol></section>
+    <section class="tarjeta"><h3>Temporadas anteriores</h3><ul class="historial">${temps}</ul></section>
+  </div>`;
+}
+
+function hacerAccion(x) {
+  const p = perfil, C = D.carrera;
+  if (K.accionesRestantes(p, C) <= 0) return;
+  const fin = (texto, tono = 'bien') => { mensaje = { texto, tono }; G.guardar(p); pDespacho(); };
+  if (x === 'descansar') { K.descansar(p, C); return fin(`Has descansado. Cansancio: ${Math.round(p.fatiga)}.`); }
+  if (x === 'estudiar') { K.estudiar(p); return fin('Has estudiado el vídeo de los dos equipos. Mira el informe en «Próximo partido».'); }
+  if (x === 'entrenar') {
+    const H = C.habilidades;
+    abrirModal(`<h3>🏋️ ¿Qué quieres entrenar?</h3>
+      <div class="lista-hab">${Object.entries(H).map(([k, h]) => `<button class="btn opcion" data-c="${k}"><b>${h.icono} ${esc(h.nombre)} · ${p.habilidades[k]}</b><span class="sutil peq">${esc(h.efecto)}</span></button>`).join('')}</div>
+      <button class="btn sec ancho" data-c="no">Cancelar</button>`,
+    (k) => {
+      if (!H[k]) return;
+      const r = K.entrenar(p, C, k);
+      fin(`${H[k].nombre} +${r.mejora} (ahora ${p.habilidades[k]}).${r.cansado ? ' Estás muy cansado: entrenar así rinde poco.' : ''}`);
+    });
+  }
+  if (x === 'prensa') {
+    const q = K.preguntaPrensa(C);
+    const TONO = { prudente: '🙂 Prudente', firme: '😐 Firme', polemico: '😏 Polémico' };
+    abrirModal(`<h3>🎙️ Rueda de prensa</h3><p class="pregunta-prensa">«${esc(q.pregunta)}»</p>
+      <div class="lista-hab">${q.respuestas.map((r, k) => `<button class="btn opcion" data-c="${k}"><b>${TONO[r.tono]}</b><span>${esc(r.texto)}</span></button>`).join('')}</div>
+      <p class="sutil peq">Lo que digas afecta a tu reputación con la federación, los aficionados, la prensa y los jugadores.</p>`,
+    (k) => {
+      const r = q.respuestas[+k];
+      if (!r) return;
+      const c = K.responderPrensa(p, r);
+      const txt = Object.entries(c).map(([kk, v]) => `${K.REPS[kk].nombre} ${v > 0 ? '+' : ''}${v}`).join(', ') || 'sin cambios';
+      const malo = Object.values(c).reduce((s, v) => s + v, 0) < 0;
+      fin(`Rueda de prensa: ${txt}.`, malo ? 'mal' : 'bien');
+    }, 'prensa-caja');
+  }
+}
+
 function generarProximo() {
-  const eqs = D.liga.equipos;
+  const lg = liga(), eqs = lg.equipos;
   let L, V, derbi = null;
-  if (Math.random() < 0.25 && D.liga.derbis.length) {
-    const d = pick(D.liga.derbis);
+  if (Math.random() < 0.25 && lg.derbis.length) {
+    const d = pick(lg.derbis);
     const [a, b] = shuffle(d.equipos);
     L = eqs.find((e) => e.id === a); V = eqs.find((e) => e.id === b); derbi = d.nombre;
   }
   if (!L || !V) {
     [L, V] = shuffle(eqs).slice(0, 2);
-    const d = D.liga.derbis.find((x) => x.equipos.includes(L.id) && x.equipos.includes(V.id));
+    const d = lg.derbis.find((x) => x.equipos.includes(L.id) && x.equipos.includes(V.id));
     if (d) derbi = d.nombre;
   }
   const clima = pickW({ soleado: 4, nublado: 3, lluvia: 2, calor: 2 });
-  const horario = clima === 'calor' ? '16:15' : pick(['12:00', '16:15', '18:30', '21:00']);
-  const cesped = pickW({ bueno: 5, regular: 2, malo: 1 });
-  const p = { L, V, derbi, factores: { clima, horario, cesped, importancia: derbi ? 'derbi' : 'normal' }, oferta: null, respuesta: null };
+  const horario = clima === 'calor' ? '16:15' : pick(lg.aforo === 'pequeno' ? ['11:00', '12:00', '16:15', '18:30'] : ['12:00', '16:15', '18:30', '21:00']);
+  const cesped = lg.aforo === 'pequeno' ? pickW({ bueno: 1, regular: 3, malo: 2 }) : lg.aforo === 'mediano' ? pickW({ bueno: 3, regular: 3, malo: 1 }) : pickW({ bueno: 5, regular: 2, malo: 1 });
+  const p = { liga: lg.id, L, V, derbi, factores: { clima, horario, cesped, importancia: derbi ? 'derbi' : 'normal', aforo: lg.aforo || 'grande' }, oferta: null, respuesta: null };
   p.oferta = generarOferta(D, perfil, p);
   return p;
 }
@@ -200,9 +407,10 @@ function generarProximo() {
 // ---------------- Previa del partido ----------------
 const CLIMA = { soleado: '☀️ Soleado', nublado: '☁️ Nublado', lluvia: '🌧️ Lluvia', calor: '🥵 Calor intenso' };
 const CESPED = { bueno: 'Césped perfecto', regular: 'Césped irregular', malo: 'Césped en mal estado' };
+const AFORO = { pequeno: '🪑 Campo pequeño', mediano: '🏟️ Estadio mediano', grande: '🏟️ Gran estadio' };
 
 function pPrevia() {
-  const p = prox, f = p.factores;
+  const p = asegurarProx(), f = p.factores;
   const amenaza = perfil.amenaza;
   const pendiente = p.oferta && !p.respuesta;
   const RESP = {
@@ -210,9 +418,10 @@ function pPrevia() {
     rechazar: 'Has rechazado la oferta. Nadie sabrá nada… por ahora.',
     denunciar: 'Has denunciado el intento de soborno a la federación. Se sabrá después del partido.',
   };
+  const fis = fisicoInicial(perfil);
   pantalla(`
   <header class="cabecera">
-    <div><div class="cab-nombre">Jornada ${perfil.jornada}</div><div class="sutil">${esc(D.liga.nombre)}${p.derbi ? ` · <b class="derbi">${esc(p.derbi)}</b>` : ''}</div></div>
+    <div><div class="cab-nombre">Jornada ${perfil.jornada}</div><div class="sutil">${esc(cat().nombre)} · ${esc(liga().nombre)}${p.derbi ? ` · <b class="derbi">${esc(p.derbi)}</b>` : ''}</div></div>
     <button class="btn sec peq" data-a="volver">Volver</button>
   </header>
   <section class="tarjeta enfrentamiento">
@@ -222,11 +431,17 @@ function pPrevia() {
   </section>
   <section class="tarjeta">
     <ul class="factores">
-      <li>🏟️ ${esc(p.L.estadio)}</li><li>🕘 ${f.horario}</li><li>${CLIMA[f.clima]}</li><li>🌱 ${CESPED[f.cesped]}</li>
+      <li>🏟️ ${esc(p.L.estadio)}</li><li>${AFORO[f.aforo] || AFORO.grande}</li><li>🕘 ${f.horario}</li><li>${CLIMA[f.clima]}</li><li>🌱 ${CESPED[f.cesped]}</li>
       <li>${p.derbi ? '🔥 Derbi: máxima presión' : '⚖️ Partido de liga'}</li>
     </ul>
     ${f.clima === 'calor' ? '<p class="aviso-mini">Con calor te cansarás antes: tu posición en el campo empeorará al final.</p>' : ''}
     ${f.clima === 'lluvia' ? '<p class="aviso-mini">La lluvia dificulta la visión de las jugadas.</p>' : ''}
+  </section>
+  <section class="tarjeta">
+    <div class="medidor"><span>Físico al empezar</span>${barra(fis, fis < 70 ? 'roja' : 'verde')}<b>${fis}</b></div>
+    ${fis < 70 ? '<p class="aviso-mini">Llegas cansado: te costará seguir las jugadas.</p>' : ''}
+    ${perfil.semana.estudio ? '<p class="sutil peq">🎞️ Has estudiado el vídeo: verás mejor las jugadas y tendrás algo más de tiempo.</p>' : ''}
+    ${perfil.rep.aficionados < 40 ? '<p class="aviso-mini">📣 Los aficionados no te tienen aprecio: la grada estará más caliente.</p>' : ''}
   </section>
   ${amenaza ? `<section class="tarjeta alerta"><h3>⚠️ Amenazas</h3><p>Tras tu último partido has recibido mensajes intimidatorios (${esc(NOMBRE_EMISOR[amenaza] || amenaza)}). El ambiente estará más tenso.</p></section>` : ''}
   ${p.respuesta ? `<section class="tarjeta respuesta ${p.respuesta}"><p>${RESP[p.respuesta]}</p></section>` : ''}
@@ -235,11 +450,10 @@ function pPrevia() {
   </div>
   ${pendiente ? modalOferta(p.oferta) : ''}`, {
     volver: pDespacho,
-    responder: (b) => { p.respuesta = b.dataset.r; pPrevia(); },
+    responder: (b) => { p.respuesta = b.dataset.r; guardarProx(); pPrevia(); },
     jugar: () => pPartido(),
   });
 }
-
 function modalOferta(o) {
   const riesgo = { bajo: 'Riesgo bajo', medio: 'Riesgo medio', alto: 'Riesgo alto' }[o.riesgo];
   return `
@@ -326,6 +540,7 @@ function pPartido() {
   partido = new Partido({
     local: p.L, visitante: p.V, factores, textos: D.momentos,
     trato: p.respuesta === 'aceptar' ? p.oferta.peticion : null,
+    mods: K.modsPartido(perfil, D.carrera),
   }, {
     aviso,
     decision: (m) => {
@@ -507,25 +722,65 @@ function abrirRepeticion3D(m) {
 
 // ---------------- Consecuencias ----------------
 function pConsecuencias() {
+  const C = D.carrera;
   const res = cerrarPartido(D, perfil, resumen, prox);
-  G.guardar(perfil);
   const p = prox;
   prox = null;
-  const lineas = res.lineas.map((l) => `<li class="${l.tono}"><span>${l.icono}</span>${esc(l.texto)}</li>`).join('');
+  perfil.prox = null;
+  const semana = res.final ? [] : K.cerrarSemana(perfil, C, true);
+  const finTemp = !res.final && K.temporadaTerminada(perfil, C);
+  G.guardar(perfil);
+  const lineas = [...res.lineas, ...semana].map((l) => `<li class="${l.tono}"><span>${l.icono}</span>${esc(l.texto)}</li>`).join('');
   const tits = res.titulares.map((t) => `<article class="titular ${t.cat}"><span class="medio">${esc(t.medio)}</span><h4>${esc(t.texto)}</h4></article>`).join('');
+  const reps = Object.entries(K.REPS).map(([k, r]) => `<div class="medidor"><span>${r.icono} ${r.nombre}</span>${barra(perfil.rep[k], 'verde')}<b>${perfil.rep[k]}</b></div>`).join('');
   pantalla(`
   <header class="cabecera"><div><div class="cab-nombre">Después del partido</div><div class="sutil">${esc(p.L.corto)} ${resumen.marcador.L}-${resumen.marcador.V} ${esc(p.V.corto)}</div></div></header>
   <section class="tarjeta"><h3>Lo que ha pasado</h3><ul class="lineas">${lineas}</ul></section>
   <section class="tarjeta"><h3>La prensa</h3><div class="titulares">${tits}</div></section>
   <section class="tarjeta">
-    <div class="medidor"><span>Reputación</span>${barra(perfil.reputacion, 'verde')}<b>${perfil.reputacion}</b></div>
-    <div class="medidor"><span>Sospecha</span>${barra(perfil.sospecha, 'roja')}<b>${perfil.sospecha}</b></div>
+    ${reps}
+    <div class="medidor"><span>🔎 Sospecha</span>${barra(perfil.sospecha, 'roja')}<b>${perfil.sospecha}</b></div>
   </section>
   <div class="barra-accion">
-    ${res.final ? `<button class="btn peligro ancho" data-a="final">Continuar…</button>` : `<button class="btn primario ancho" data-a="despacho">Volver al despacho</button>`}
+    ${res.final ? '<button class="btn peligro ancho" data-a="final">Continuar…</button>'
+      : finTemp ? '<button class="btn primario ancho" data-a="temporada">🏁 Fin de temporada: ver resultado</button>'
+      : '<button class="btn primario ancho" data-a="despacho">Volver al despacho</button>'}
   </div>`, {
-    despacho: pDespacho,
+    despacho: () => { pestana = 'semana'; mensaje = null; pDespacho(); },
+    temporada: () => pTemporada(K.cerrarTemporada(perfil, C)),
     final: () => pFinal(res.final),
+  });
+}
+
+// ---------------- Fin de temporada ----------------
+function pTemporada(r) {
+  const p = perfil;
+  const titulo = { ascenso: '⬆️ ¡ASCIENDES!', descenso: '⬇️ Descenso de categoría', permanencia: '➖ Sigues en tu categoría' }[r.resultado];
+  const texto = {
+    ascenso: `La federación te asciende a <b>${esc(r.a.nombre)}</b>. Más sueldo, estadios más grandes… y mucha más presión. Tendrás menos tiempo para decidir.`,
+    descenso: `La federación te baja a <b>${esc(r.a.nombre)}</b>. Toca demostrar que mereces volver.`,
+    permanencia: `La próxima temporada seguirás en <b>${esc(r.a.nombre)}</b>.`,
+  }[r.resultado];
+  const medio = pick(D.prensa.medios);
+  const titular = { ascenso: `${p.nombre}, ascendido a ${r.a.nombre}`, descenso: `${p.nombre} baja a ${r.a.nombre} tras una temporada para olvidar`, permanencia: `${p.nombre} seguirá en ${r.a.nombre}` }[r.resultado];
+  p.noticias = [{ medio, texto: titular, jornada: 0 }, ...p.noticias].slice(0, 12);
+  pestana = 'temporada'; mensaje = null;
+  G.guardar(p);
+  pantalla(`
+  <section class="tarjeta fin-temporada ${r.resultado}">
+    <div class="sutil">Fin de la temporada ${p.temporada - 1} · ${esc(r.de.nombre)}</div>
+    <h2>${titulo}</h2>
+    <div class="cifras">
+      <div><b>${r.jugados}</b><span>partidos</span></div>
+      <div><b class="${r.jugados ? claseNota(r.media) : ''}">${r.jugados ? fmtNota(r.media) : '–'}</b><span>nota media</span></div>
+      <div><b>${p.rep.federacion}</b><span>federación</span></div>
+    </div>
+    <p>${esc(r.motivo)}</p>
+    <p>${texto}</p>
+    <article class="titular"><span class="medio">${esc(medio)}</span><h4>${esc(titular)}</h4></article>
+    <button class="btn primario ancho" data-a="seguir">Empezar la temporada ${p.temporada}</button>
+  </section>`, {
+    seguir: () => { pestana = 'semana'; pDespacho(); },
   });
 }
 

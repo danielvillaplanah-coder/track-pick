@@ -1,0 +1,86 @@
+{
+  "_nota": "Ajustes del modo carrera. Puedes cambiar sueldos, gastos, notas de ascenso, etc. Las cantidades van en euros. 'tiempoDecision' son segundos extra (o de menos) para decidir; 'presion' sube la tensión de la grada.",
+  "jornadasPorTemporada": 10,
+  "accionesPorSemana": 3,
+  "categoriaInicial": "regional",
+  "categorias": [
+    {
+      "id": "regional", "nombre": "Regional", "liga": "regional-meseta",
+      "sueldo": 150, "gastosSemana": 50, "preparador": 60,
+      "presion": -10, "tiempoDecision": 4, "multSoborno": 0.1,
+      "ascenso": { "media": 6.5, "federacion": 50 }, "descenso": null
+    },
+    {
+      "id": "tercera", "nombre": "Tercera División", "liga": "tercera-iberica",
+      "sueldo": 600, "gastosSemana": 150, "preparador": 200,
+      "presion": -4, "tiempoDecision": 2, "multSoborno": 0.3,
+      "ascenso": { "media": 6.8, "federacion": 55 }, "descenso": 4.5
+    },
+    {
+      "id": "segunda", "nombre": "Segunda División", "liga": "segunda-iberica",
+      "sueldo": 1500, "gastosSemana": 300, "preparador": 450,
+      "presion": 3, "tiempoDecision": 0, "multSoborno": 0.6,
+      "ascenso": { "media": 7.0, "federacion": 60 }, "descenso": 4.8
+    },
+    {
+      "id": "primera", "nombre": "Primera División", "liga": "liga-iberica",
+      "sueldo": 3000, "gastosSemana": 500, "preparador": 800,
+      "presion": 8, "tiempoDecision": -2, "multSoborno": 1,
+      "ascenso": null, "descenso": 5.0
+    }
+  ],
+  "habilidades": {
+    "lectura": { "nombre": "Lectura del juego", "icono": "👁️", "efecto": "Ves las jugadas con más claridad." },
+    "fisico": { "nombre": "Físico", "icono": "🏃", "efecto": "Te cansas más despacio durante el partido." },
+    "gestion": { "nombre": "Gestión de jugadores", "icono": "🤝", "efecto": "Pierdes menos autoridad y hay menos tanganas." },
+    "presion": { "nombre": "Manejo de la presión", "icono": "🧊", "efecto": "Más tiempo para decidir y la grada te afecta menos." },
+    "var": { "nombre": "Uso del VAR", "icono": "📺", "efecto": "Revisiones de VAR más útiles (llega en la fase 3)." }
+  },
+  "nivelInicial": { "lectura": 30, "fisico": 35, "gestion": 30, "presion": 30, "var": 20 },
+  "entrenamiento": { "mejoraBase": 6, "bonusPreparador": 0.5 },
+  "fatiga": { "porPartido": 30, "porEntrenamiento": 12, "descanso": 40, "recuperacionSemanal": 10 },
+  "estudioVideo": { "claridad": 0.12, "tiempo": 1 },
+  "dineroNegro": { "sospechaPorSueldo": 3, "maxSospechaPorGasto": 25 },
+  "ruedaPrensa": [
+    {
+      "pregunta": "¿Le preocupa que los clubes digan que el arbitraje está perjudicando siempre a los mismos?",
+      "respuestas": [
+        { "tono": "prudente", "texto": "Respeto todas las opiniones. Yo me centro en mi trabajo.", "efectos": { "prensa": 2, "federacion": 2 } },
+        { "tono": "firme", "texto": "Eso es una excusa. Pitamos lo que vemos, a todos por igual.", "efectos": { "jugadores": 3, "aficionados": -3, "prensa": 1 } },
+        { "tono": "polemico", "texto": "Algunos presidentes deberían mirar más a su plantilla y menos al árbitro.", "efectos": { "prensa": 6, "aficionados": -6, "federacion": -5 } }
+      ]
+    },
+    {
+      "pregunta": "¿Se arrepiente de alguna decisión de su último partido?",
+      "respuestas": [
+        { "tono": "prudente", "texto": "Revisaré las imágenes con el comité, como siempre.", "efectos": { "federacion": 3, "prensa": 1 } },
+        { "tono": "firme", "texto": "No. Estaba bien colocado y tomé la decisión correcta.", "efectos": { "jugadores": 2, "prensa": -1, "aficionados": -1 } },
+        { "tono": "polemico", "texto": "Si los jugadores no se tiraran tanto, nos equivocaríamos menos.", "efectos": { "prensa": 5, "jugadores": -6, "aficionados": 3 } }
+      ]
+    },
+    {
+      "pregunta": "Se dice que hay árbitros que reciben presiones fuera del campo. ¿Le ha pasado?",
+      "respuestas": [
+        { "tono": "prudente", "texto": "No voy a entrar en rumores. Confío en la federación.", "efectos": { "federacion": 3 } },
+        { "tono": "firme", "texto": "Si alguien lo intenta conmigo, lo denunciaré sin dudar.", "efectos": { "prensa": 3, "aficionados": 3, "federacion": 1 } },
+        { "tono": "polemico", "texto": "Digamos que no todo el mundo en este deporte es tan limpio como parece.", "efectos": { "prensa": 7, "federacion": -7 } }
+      ]
+    },
+    {
+      "pregunta": "La afición del próximo equipo local dice que usted les tiene manía. ¿Qué responde?",
+      "respuestas": [
+        { "tono": "prudente", "texto": "Entiendo la pasión de la afición. Iré con la misma ilusión de siempre.", "efectos": { "aficionados": 4, "prensa": 1 } },
+        { "tono": "firme", "texto": "Yo no tengo manía a nadie. Que juzguen mis decisiones, no mi nombre.", "efectos": { "federacion": 2, "jugadores": 2 } },
+        { "tono": "polemico", "texto": "Si se quejan tanto, será que alguna vez les he pitado bien.", "efectos": { "prensa": 6, "aficionados": -8 } }
+      ]
+    },
+    {
+      "pregunta": "¿Cree que está preparado para dar el salto de categoría?",
+      "respuestas": [
+        { "tono": "prudente", "texto": "Eso lo decide la federación. Yo trabajo cada semana para mejorar.", "efectos": { "federacion": 4 } },
+        { "tono": "firme", "texto": "Sí. Mis informes hablan por mí.", "efectos": { "prensa": 2, "jugadores": 1 } },
+        { "tono": "polemico", "texto": "Hace tiempo que debería estar arriba. Hay otros con peores notas que suben antes.", "efectos": { "prensa": 6, "federacion": -6 } }
+      ]
+    }
+  ]
+}

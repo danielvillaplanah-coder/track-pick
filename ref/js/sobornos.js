@@ -1,16 +1,20 @@
 // Ofertas de soborno y consecuencias de cada partido en la carrera.
 import { pick, rellenar, euros, clamp } from './util.js';
+import { categoria, ajustarRep, REPS } from './carrera.js';
 
 const EMISOR = { directivo: 'Directivo', intermediario: 'Intermediario', mafia: 'Mafia de apuestas' };
 export const ICONO_EMISOR = { directivo: '🎩', intermediario: '🕴️', mafia: '🎲' };
 export const NOMBRE_EMISOR = EMISOR;
 
 export function generarOferta(datos, perfil, prox) {
-  const prob = perfil.partidos === 0 ? 1 : 0.4; // el primer partido siempre trae una oferta
+  // el primer partido siempre trae una oferta; las deudas te hacen un blanco más fácil
+  const prob = perfil.partidos === 0 ? 1 : 0.35 + (perfil.dinero < 0 ? 0.2 : 0);
   if (Math.random() > prob) return null;
+  const cat = categoria(datos.carrera, perfil.categoria);
   const o = pick(datos.sobornos.ofertas);
-  const [a, b] = o.dinero;
-  const dinero = Math.round((a + Math.random() * (b - a)) / 500) * 500;
+  const [a, b] = o.dinero.map((v) => v * cat.multSoborno);
+  const paso = b < 10000 ? 100 : 500;
+  const dinero = Math.round((a + Math.random() * (b - a)) / paso) * paso;
   const vars = { local: prox.L.corto, visitante: prox.V.corto, dinero: euros(dinero), arbitro: perfil.nombre };
   return {
     emisor: o.emisor,
@@ -44,17 +48,28 @@ export function cerrarPartido(datos, perfil, res, prox) {
   const tit = (cat) => { const t = titular(datos, cat, vars); if (t) tits.push(t); };
 
   // Sueldo y reputación
-  const sueldo = datos.liga.sueldoPorPartido || 3000;
+  const cat = categoria(datos.carrera, perfil.categoria);
+  const sueldo = cat.sueldo;
   perfil.partidos++;
   perfil.notas.push(res.nota);
+  perfil.notasTemporada.push(res.nota);
   perfil.dinero += sueldo;
   add('💶', `Cobras tu sueldo por el partido: ${euros(sueldo)}.`);
-  const dRep = Math.round((res.nota - 6) * 2.5);
-  perfil.reputacion = clamp(perfil.reputacion + dRep, 0, 100);
-  add(dRep >= 0 ? '📈' : '📉', `Reputación ${dRep >= 0 ? '+' : ''}${dRep} por tu nota (${vars.nota}).`, dRep >= 0 ? 'bien' : 'mal');
+  const base = (res.nota - 6) * 2.5;
+  const polemicas = (res.polemicaPenalti ? 1 : 0) + (res.polemicaGol ? 1 : 0);
+  const repTxt = (cambios) => Object.entries(cambios).map(([k, v]) => `${REPS[k].nombre} ${v > 0 ? '+' : ''}${v}`).join(', ');
+  const cRep = ajustarRep(perfil, {
+    federacion: base,
+    jugadores: (res.ind.autoridad - 60) / 6,
+    aficionados: base * 0.6 - polemicas * 3,
+    prensa: base * 0.8 - polemicas * 2,
+  });
+  const sube = Object.values(cRep).reduce((s, v) => s + v, 0) >= 0;
+  if (Object.keys(cRep).length) add(sube ? '📈' : '📉', `Reputación por tu nota (${vars.nota}): ${repTxt(cRep)}.`, sube ? 'bien' : 'mal');
 
-  // Prensa según la actuación
-  tit(res.nota >= 8 ? 'buen_arbitraje' : res.nota >= 5.5 ? 'arbitraje_normal' : 'mal_arbitraje');
+  // Prensa según la actuación (si la prensa te tiene manía, te trata peor)
+  const notaPrensa = res.nota + (perfil.rep.prensa - 50) / 25;
+  tit(notaPrensa >= 8 ? 'buen_arbitraje' : notaPrensa >= 5.5 ? 'arbitraje_normal' : 'mal_arbitraje');
   if (res.polemicaPenalti) tit('polemica_penalti');
   else if (res.polemicaGol) tit('polemica_gol');
 
@@ -80,14 +95,14 @@ export function cerrarPartido(datos, perfil, res, prox) {
     }
   } else if (of && resp === 'denunciar') {
     perfil.sobornosDenunciados++;
-    perfil.reputacion = clamp(perfil.reputacion + 10, 0, 100);
+    ajustarRep(perfil, { federacion: 10, prensa: 5, aficionados: 3 });
     perfil.sospecha = Math.max(0, perfil.sospecha - 10);
     perfil.enemigos.push(of.emisor);
     if (Math.random() < 0.6) perfil.amenaza = of.emisor;
-    add('🛡️', 'Denunciaste el intento de soborno. Reputación +10, pero te has ganado enemigos.', 'bien');
+    add('🛡️', 'Denunciaste el intento de soborno. Federación +10, prensa +5, pero te has ganado enemigos.', 'bien');
     tit('denuncia');
   } else {
-    if (of && resp === 'rechazar') { perfil.reputacion = clamp(perfil.reputacion + 2, 0, 100); add('✋', 'Rechazaste la oferta en silencio. Reputación +2.', 'bien'); }
+    if (of && resp === 'rechazar') { ajustarRep(perfil, { federacion: 2 }); add('✋', 'Rechazaste la oferta en silencio. Federación +2.', 'bien'); }
     perfil.sospecha = Math.max(0, perfil.sospecha - 3);
   }
   perfil.sospecha = clamp(perfil.sospecha, 0, 100);
@@ -102,6 +117,7 @@ export function cerrarPartido(datos, perfil, res, prox) {
     add('⛔', 'La federación tiene pruebas suficientes. Tu carrera ha terminado.', 'mal');
   } else if (perfil.sospecha >= 70) {
     tit('investigacion');
+    ajustarRep(perfil, { federacion: -5, prensa: -3 });
     if (Math.random() < (perfil.sospecha - 50) / 60) {
       perfil.suspension = 3;
       const confiscado = Math.round(perfil.dineroNegro / 2);
@@ -115,7 +131,7 @@ export function cerrarPartido(datos, perfil, res, prox) {
   }
 
   perfil.historial.unshift({
-    jornada: perfil.jornada, local: prox.L.corto, visitante: prox.V.corto,
+    jornada: perfil.jornada, temporada: perfil.temporada, categoria: perfil.categoria, local: prox.L.corto, visitante: prox.V.corto,
     marcador: vars.marcador, nota: res.nota, soborno: of ? resp : null,
   });
   perfil.historial = perfil.historial.slice(0, 30);

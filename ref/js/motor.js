@@ -106,8 +106,11 @@ export class Partido {
     this.goles = [];
     const cf = cfg.factores || {};
     this.climaF = { soleado: 1, nublado: 0.9, lluvia: 1.1, calor: 1.35 }[cf.clima] || 1;
-    this.tensionBase = cf.importancia === 'derbi' ? 55 : 35;
-    this.ind = { autoridad: 70, fisico: 1, tension: this.tensionBase + (cf.tensionExtra || 0) };
+    // Modificadores de la carrera (habilidades, cansancio, reputación, categoría)
+    this.mods = { autoridad: 70, fisico: 1, drenaje: 1, claridad: 0, tiempo: 0, perdida: 1, tensionMult: 1, tension: 0, menosTanganas: 0, ...(cfg.mods || {}) };
+    const M = this.mods;
+    this.tensionBase = clamp((cf.importancia === 'derbi' ? 55 : 35) + M.tension, 10, 90);
+    this.ind = { autoridad: clamp(M.autoridad, 20, 100), fisico: clamp(M.fisico, 0.3, 1), tension: clamp(this.tensionBase + (cf.tensionExtra || 0), 0, 100) };
     this.estado = 'juego';
     this.historial = [];
     this.efectos = [];
@@ -156,7 +159,7 @@ export class Partido {
   }
 
   _planificar() {
-    const tipos = shuffle(['falta', 'falta', 'falta', 'penalti', 'fuera', 'fuera', 'gol', 'tangana', pick(['falta', 'penalti', 'gol', 'fuera'])]);
+    const tipos = shuffle(['falta', 'falta', 'falta', 'penalti', 'fuera', 'fuera', 'gol', Math.random() < this.mods.menosTanganas ? 'falta' : 'tangana', pick(['falta', 'penalti', 'gol', 'fuera'])]);
     if (this.trato && !tipos.includes(this.trato.tipo)) tipos[0] = this.trato.tipo;
     const n = tipos.length, w = (86 - 4) / n;
     const nivL = this.equipos.L.nivel || 75, nivV = this.equipos.V.nivel || 75;
@@ -250,7 +253,7 @@ export class Partido {
     const antes = this.min;
     this.min += dt * this.velMin;
     const dm = this.min - antes;
-    this.ind.fisico = clamp(this.ind.fisico - dm * 0.0055 * this.climaF, 0, 1);
+    this.ind.fisico = clamp(this.ind.fisico - dm * 0.0055 * this.climaF * this.mods.drenaje, 0, 1);
     // la tensión tiende a su nivel base; sube si hay poca autoridad
     const objetivo = this.tensionBase + (this.ind.autoridad < 35 ? 20 : 0) + this.min * 0.1;
     this.ind.tension = clamp(this.ind.tension + (objetivo - this.ind.tension) * dm * 0.03, 0, 100);
@@ -402,7 +405,7 @@ export class Partido {
     }
     const dReal = Math.hypot(r.x - g.punto.x, r.y - g.punto.y);
     const lluvia = this.cfg.factores?.clima === 'lluvia';
-    m.claridad = clamp(0.25 + 0.45 * this.ind.fisico + 0.3 * clamp(1 - (dReal - 8) / 30, 0, 1) - (lluvia ? 0.1 : 0), 0.1, 0.95);
+    m.claridad = clamp(0.25 + 0.45 * this.ind.fisico + 0.3 * clamp(1 - (dReal - 8) / 30, 0, 1) - (lluvia ? 0.1 : 0) + this.mods.claridad, 0.1, 0.97);
     m.distancia = Math.round(dReal);
     this._colocarAsistentes();
     this.tj = 0;
@@ -470,7 +473,7 @@ export class Partido {
     if (m.bandera != null) m.textos.push(m.bandera ? '🚩 El asistente levanta la bandera.' : 'El asistente no señala nada.');
     m.textosVars = vars;
     m.opciones = OPCIONES[m.tipo];
-    const tiempo = clamp(24 - this.ind.tension * 0.1, 14, 24);
+    const tiempo = clamp(24 - this.ind.tension * 0.1 + this.mods.tiempo, 9, 30);
     this.restante = tiempo; this.tiempoTotal = tiempo;
     this.estado = 'decision';
     this.on.decision(m);
@@ -495,11 +498,12 @@ export class Partido {
     const fav = FAVORECE[m.tipo][op];
     const favEq = fav ? (fav === 'A' ? m.A : m.D) : null;
     const I = this.ind;
+    const P = this.mods.perdida, T = this.mods.tensionMult; // gestión y presión amortiguan
     if (m.puntos >= 0.9) { I.autoridad += 4; I.tension -= 3; }
-    else if (m.puntos >= 0.4) { I.autoridad -= 2; I.tension += 2; }
-    else { I.autoridad -= 9; I.tension += favEq === 'V' ? 12 : 6; }
-    if (favEq === 'V' && m.puntos >= 0.4) I.tension += 2;
-    if (tarde) I.autoridad -= 6;
+    else if (m.puntos >= 0.4) { I.autoridad -= 2 * P; I.tension += 2 * T; }
+    else { I.autoridad -= 9 * P; I.tension += (favEq === 'V' ? 12 : 6) * T; }
+    if (favEq === 'V' && m.puntos >= 0.4) I.tension += 2 * T;
+    if (tarde) I.autoridad -= 6 * P;
     I.autoridad = clamp(I.autoridad, 0, 100); I.tension = clamp(I.tension, 0, 100);
     m.autoridadDespues = I.autoridad;
     if (m.trato) m.tratoCumplido = op === this.trato.decision;
