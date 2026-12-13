@@ -7,7 +7,7 @@ export function cargar() {
 export function guardar(perfil) {
   try { localStorage.setItem(CLAVE, JSON.stringify(perfil)); } catch { /* sin espacio o modo privado */ }
 }
-export function borrar() { localStorage.removeItem(CLAVE); }
+export function borrar() { try { localStorage.removeItem(CLAVE); } catch { /* sin acceso */ } }
 
 export function perfilNuevo(nombre) {
   return {

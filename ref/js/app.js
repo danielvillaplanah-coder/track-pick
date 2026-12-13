@@ -72,8 +72,18 @@ function pInicio() {
   </section>`, {
     continuar: () => (perfil.estado === 'expulsado' ? pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion') : pDespacho()),
     nueva: () => {
-      if (perfil && !confirm('Se borrará tu carrera actual. ¿Seguro?')) return;
-      pNuevo();
+      if (!perfil) return pNuevo();
+      const m = document.createElement('div');
+      m.className = 'modal';
+      m.innerHTML = `<div class="caja"><h3>¿Empezar de cero?</h3><p>Se borrará la carrera de ${esc(perfil.nombre)}.</p>
+        <div class="fila"><button class="btn sec" data-c="no">Cancelar</button><button class="btn peligro" data-c="si">Borrar y empezar</button></div></div>`;
+      document.body.appendChild(m);
+      m.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-c]');
+        if (!b && e.target !== m) return;
+        m.remove();
+        if (b && b.dataset.c === 'si') pNuevo();
+      });
     },
   });
 }
