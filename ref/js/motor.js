@@ -6,7 +6,20 @@ const FORMACION = [
   [38, 10, 'MED'], [36, 26, 'MED'], [36, 42, 'MED'], [38, 58, 'MED'], [52, 26, 'DEL'], [52, 42, 'DEL'],
 ];
 const IDX_ARB = 22, IDX_A1 = 23, IDX_A2 = 24;
-const kf = (t, x, y, c = 0) => ({ t, x, y, c });
+const kf = (t, x, y, c = 0, a) => (a === undefined ? { t, x, y, c } : { t, x, y, c, a });
+// Postura activa (animación) en el instante t: la última definida en los fotogramas clave
+function poseEn(kfs, t) {
+  let a = null, t0 = 0;
+  for (const k of kfs) { if (k.t > t) break; if (k.a !== undefined) { a = k.a || null; t0 = k.t; } }
+  return [a, t - t0];
+}
+// Añade una postura en el instante t sin cambiar la trayectoria
+function conPose(kfs, t, a) {
+  const p = interp(kfs, t);
+  kfs.push({ t, x: p.x, y: p.y, c: p.c, a });
+  kfs.sort((m, n) => m.t - n.t);
+  return kfs;
+}
 const bk = (t, x, y, z = 0) => ({ t, x, y, c: 0, z });
 // Trayectoria parabólica del balón entre dos puntos (h = altura máxima añadida)
 function arco(t0, t1, x0, y0, x1, y1, z0, z1, h, n = 8) {
@@ -107,8 +120,21 @@ export class Partido {
   }
 
   // ---------- Montaje ----------
+  // Si las camisetas se parecen, el visitante usa una segunda equipación
+  _equipaciones() {
+    const rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+    const dif = (a, b) => { const [x, y] = [rgb(a), rgb(b)]; return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+    const luz = (h) => rgb(h).reduce((s, v) => s + v, 0) / 3;
+    const casa = this.equipos.L.colores[0];
+    const vale = (c) => dif(c, casa) > 140 && luz(c) > 55; // distinto del local y no negro como el árbitro
+    const v = this.equipos.V.colores;
+    const opciones = [v, [v[1], v[0]], ['#f28c28', '#151515'], ['#19b3a6', '#f4f4f2'], ['#6c3fd1', '#f4f4f2']];
+    this.kit = { L: this.equipos.L.colores, V: opciones.find((o) => vale(o[0])) || opciones[2] };
+  }
+
   _crearEntidades() {
     this.ents = [];
+    this._equipaciones();
     for (const eq of ['L', 'V']) {
       const equipo = this.equipos[eq];
       const usados = new Set();
@@ -119,7 +145,7 @@ export class Partido {
         this.ents.push({
           i: this.ents.length, eq, jug: j, num: j.dorsal, pos, bx, by, x: bx, y: by,
           caido: 0, fuera: false, amarillas: 0, bandera: 0,
-          color: equipo.colores[0], color2: equipo.colores[1],
+          color: this.kit[eq][0], color2: this.kit[eq][1],
         });
       }
     }
@@ -356,7 +382,7 @@ export class Partido {
     m.frames = [];
     m.minuto = Math.min(90 + this.anadido, Math.floor(this.min) + 1);
     // Recolocar la escena
-    for (const e of this.ents) { e.caido = 0; e.bandera = 0; }
+    for (const e of this.ents) { e.caido = 0; e.bandera = 0; e.pose = null; e.poseT = 0; }
     this.balon.vuelo = null; this.balon.dueno = null;
     this.balon.x = g.balon[0].x; this.balon.y = g.balon[0].y;
     this.posesion = m.A;
@@ -403,6 +429,7 @@ export class Partido {
     for (const [i, kfs] of g.actores) {
       const p = interp(kfs, t); const e = this.ents[i];
       e.x = p.x; e.y = p.y; e.caido = p.c;
+      [e.pose, e.poseT] = poseEn(kfs, t);
     }
     const bp = interp(g.balon, t);
     this.balon.x = bp.x; this.balon.y = bp.y; this.balon.z = bp.z || 0;
@@ -420,7 +447,7 @@ export class Partido {
   _capturar(t) {
     return {
       t,
-      p: this.ents.map((e) => [e.x, e.y, e.caido ? 1 : 0, e.fuera ? 1 : 0, e.bandera ? 1 : 0]),
+      p: this.ents.map((e) => [e.x, e.y, e.caido ? 1 : 0, e.fuera ? 1 : 0, e.bandera ? 1 : 0, e.pose || null, e.poseT || 0]),
       b: [this.balon.x, this.balon.y, this.balon.z || 0],
       ef: this.efectos.map((ef) => ({ ...ef })),
     };
@@ -556,7 +583,7 @@ export class Partido {
   }
 
   _reanudar() {
-    for (const e of this.ents) { e.caido = 0; e.bandera = 0; }
+    for (const e of this.ents) { e.caido = 0; e.bandera = 0; e.pose = null; }
     this.efectos = [];
     const eq = this.siguientePosesion || this.posesion;
     this.siguientePosesion = null;
@@ -570,7 +597,7 @@ export class Partido {
   // ---------- Vista para el dibujo ----------
   frameAVista(frame, extra = {}) {
     return {
-      ents: this.meta.map((mt, k) => ({ ...mt, x: frame.p[k][0], y: frame.p[k][1], caido: frame.p[k][2], fuera: frame.p[k][3], bandera: frame.p[k][4] })),
+      ents: this.meta.map((mt, k) => ({ ...mt, x: frame.p[k][0], y: frame.p[k][1], caido: frame.p[k][2], fuera: frame.p[k][3], bandera: frame.p[k][4], pose: frame.p[k][5] || null, poseT: frame.p[k][6] || 0 })),
       balon: { x: frame.b[0], y: frame.b[1], z: frame.b[2] || 0 },
       efectos: frame.ef,
       ...extra,
@@ -645,27 +672,47 @@ export class Partido {
     const u = rnd(45, 74), y0 = rnd(14, 54), ys = y0 > 34 ? -1 : 1, tc = 1.3;
     const v = m.verdad, vp = m.ventajaPosible;
     const act = new Map(), ev = [];
-    const cae = v !== 'nada' || Math.random() < 0.6;
-    const kAtk = [kf(0, X(u), y0), kf(tc, X(u + 6), y0 + ys)];
-    if (cae) kAtk.push(kf(tc + 0.2, X(u + 7.2), y0 + ys * 1.4, 1));
-    else kAtk.push(kf(tc + 0.5, X(u + 8), y0 + ys * 1.6));
-    let kDef;
-    if (v === 'roja') kDef = [kf(0, X(u - 5), y0 - ys * 3), kf(tc, X(u + 5.4), y0 + ys * 0.7, 1), kf(tc + 0.35, X(u + 8), y0 + ys * 1.1, 1), kf(tc + 1.3, X(u + 8.2), y0 + ys * 1.1, 0)];
-    else if (v === 'amarilla') kDef = [kf(0, X(u + 9), y0 + ys * 7), kf(tc, X(u + 6.2), y0 + ys * 1.9), kf(tc + 0.4, X(u + 6.6), y0 + ys * 0.6)];
-    else if (v === 'falta') kDef = [kf(0, X(u + 11), y0 + ys * 3), kf(tc, X(u + 6.9), y0 + ys * 1.3), kf(tc + 0.4, X(u + 7.1), y0 + ys * 1.2)];
-    else kDef = [kf(0, X(u + 11), y0 + ys * 4), kf(tc - 0.25, X(u + 6.4), y0 + ys * 1.5), kf(tc + 0.5, X(u + 5), y0 + ys * 3.5)];
+    const C = { x: X(u + 6.2), y: y0 + ys * 1.1 };
+    let kAtk, kDef, contacto;
+    const golpe = (t, int) => ev.push({ t, tipo: 'contacto', x: C.x, y: C.y, int });
+    if (v === 'roja') {
+      // plancha con las dos piernas, desde atrás y a toda velocidad
+      kDef = [kf(0, X(u - 9), y0 - ys * 2.5), kf(tc - 0.4, X(u + 2.4), y0 + ys * 0.3, 0, 'plancha2'), kf(tc, X(u + 5.6), y0 + ys * 0.8, 1), kf(tc + 0.45, X(u + 8.3), y0 + ys * 1.1, 1), kf(tc + 1.4, X(u + 8.4), y0 + ys * 1.1, 0, '')];
+      kAtk = [kf(0, X(u), y0), kf(tc, X(u + 6), y0 + ys, 0, 'vuelo'), kf(tc + 0.55, X(u + 9.2), y0 + ys * 1.9, 1)];
+      contacto = { t: tc, parte: 'Tacos al tobillo', texto: 'Plancha con las dos piernas y los tacos por delante, a la altura del tobillo. Llega desde atrás y a gran velocidad: juego brusco grave.' };
+      golpe(tc, 3);
+    } else if (v === 'amarilla') {
+      // entrada lanzada con una pierna, tarde, cuando el balón ya se ha ido
+      kDef = [kf(0, X(u + 9), y0 + ys * 7), kf(tc - 0.32, X(u + 6.6), y0 + ys * 3.2, 0, 'plancha1'), kf(tc, X(u + 6.3), y0 + ys * 1.6, 1), kf(tc + 0.4, X(u + 6.8), y0 + ys * 0.6, 1), kf(tc + 1.3, X(u + 7), y0 + ys * 0.6, 0, '')];
+      kAtk = [kf(0, X(u), y0), kf(tc, X(u + 6), y0 + ys, 0, 'caidaFuerte'), kf(tc + 0.5, X(u + 8), y0 + ys * 1.2, 1)];
+      contacto = { t: tc, parte: 'Pierna en la espinilla', texto: 'Llega tarde y lanzado, con la pierna estirada, y golpea la espinilla cuando el balón ya se ha ido: entrada imprudente.' };
+      golpe(tc, 2);
+    } else if (v === 'falta') {
+      // llega un poco tarde, de pie, y engancha el pie
+      kDef = [kf(0, X(u + 11), y0 + ys * 3), kf(tc - 0.18, X(u + 7.1), y0 + ys * 1.4, 0, 'entradaPie'), kf(tc + 0.4, X(u + 7.2), y0 + ys * 1.3), kf(tc + 0.9, X(u + 7.2), y0 + ys * 1.3, 0, '')];
+      kAtk = [kf(0, X(u), y0), kf(tc, X(u + 6), y0 + ys, 0, 'tropiezo'), kf(tc + 0.6, X(u + 7.4), y0 + ys * 1.3, 1)];
+      contacto = { t: tc, parte: 'Enganche en el pie', texto: 'Llega un poco tarde y engancha el pie del atacante. Contacto leve, sin violencia: es falta, sin tarjeta.' };
+      golpe(tc, 1);
+    } else {
+      // limpia: toca primero el balón
+      kDef = [kf(0, X(u + 11), y0 + ys * 4), kf(tc - 0.45, X(u + 6.7), y0 + ys * 1.7, 0, 'entradaPie'), kf(tc - 0.25, X(u + 6.4), y0 + ys * 1.5), kf(tc + 0.5, X(u + 5), y0 + ys * 3.5, 0, '')];
+      const cae = Math.random() < 0.6;
+      kAtk = [kf(0, X(u), y0), kf(tc, X(u + 6), y0 + ys)];
+      if (cae) kAtk.push(kf(tc + 0.08, X(u + 6.2), y0 + ys, 0, 'piscinazo'), kf(tc + 0.5, X(u + 7.6), y0 + ys * 1.3, 1));
+      else kAtk.push(kf(tc + 0.5, X(u + 8), y0 + ys * 1.6));
+      contacto = { t: tc - 0.25, parte: 'Toca el balón', texto: cae ? 'El defensor toca primero el balón. El atacante se deja caer después, sin golpe: no hay falta.' : 'El defensor toca primero el balón: entrada limpia.' };
+    }
     const kB = [kf(0, X(u + 0.9), y0), kf(tc - 0.25, X(u + 5.4), y0 + ys * 0.9)];
-    let dur = 2.2;
-    if (v === 'nada') kB.push(kf(tc + 0.6, X(u + 1), y0 + ys * 9));
+    let dur = 2.3;
+    if (v === 'nada') kB.push(...arco(tc - 0.25, tc + 0.6, X(u + 5.4), y0 + ys * 0.9, X(u + 1), y0 + ys * 9, 0, 0, 0.5, 5));
     else if (vp) {
       const atk2 = this._elegir(A, ['MED', 'DEL'], [atk]);
       kB.push(kf(tc + 0.05, X(u + 6.9), y0 + ys), ...arco(tc + 0.05, tc + 0.75, X(u + 6.9), y0 + ys, X(u + 17), y0 + ys * 6, 0, 0, 0.6, 5), kf(2.7, X(u + 23.8), y0 + ys * 7));
       act.set(atk2, [kf(0, X(u + 6), y0 + ys * 11), kf(tc + 0.75, X(u + 16.4), y0 + ys * 6.3), kf(2.7, X(u + 23), y0 + ys * 7)]);
       dur = 2.7;
     } else kB.push(kf(tc + 0.05, X(u + 6.9), y0 + ys), kf(tc + 0.6, X(u + 9.5), y0 + ys * 2.6));
-    if (cae) ev.push({ t: v === 'nada' ? tc + 0.05 : tc, tipo: 'contacto', x: X(u + 6.3), y: y0 + ys * 1.1, int: { roja: 3, amarilla: 2, falta: 1, nada: 0.5 }[v] });
     act.set(atk, kAtk); act.set(def, kDef);
-    return { dur, actores: act, balon: kB, eventos: ev, punto: { x: X(u + 6), y: y0 + ys }, inv: { atk, def }, resaltar: [atk, def] };
+    return { dur, actores: act, balon: kB, eventos: ev, punto: { x: X(u + 6), y: y0 + ys }, contacto: { ...C, ...contacto }, clave: { t: contacto.t, nombre: 'Ir al contacto' }, inv: { atk, def }, resaltar: [atk, def] };
   }
 
   _g_penalti(m) {
@@ -673,26 +720,31 @@ export class Partido {
     const atk = this._elegir(A, ['DEL', 'MED']), def = this._elegir(D, ['DEF']), gk = this.portero(D).i;
     const y0 = rnd(22, 46), ys = y0 > 34 ? -1 : 1, tc = 1.2, v = m.verdad;
     const act = new Map(), ev = [];
-    const kAtk = [kf(0, X(80), y0), kf(tc, X(91), y0 + ys * 2)];
-    let kDef, kB = [kf(0, X(81), y0)];
+    const C = { x: X(91.3), y: y0 + ys * 2.4 };
+    let kAtk, kDef, contacto, kB = [kf(0, X(81), y0)];
     if (v === 'penalti') {
-      kDef = [kf(0, X(96), y0 + ys * 6), kf(tc, X(91.6), y0 + ys * 2.9), kf(tc + 0.4, X(92), y0 + ys * 2.9)];
-      kAtk.push(kf(tc + 0.2, X(92.6), y0 + ys * 2.2, 1));
+      kDef = [kf(0, X(96), y0 + ys * 6), kf(tc - 0.22, X(91.9), y0 + ys * 3.1, 0, 'entradaPie'), kf(tc, X(91.6), y0 + ys * 2.9), kf(tc + 0.8, X(91.8), y0 + ys * 2.9, 0, '')];
+      kAtk = [kf(0, X(80), y0), kf(tc, X(91), y0 + ys * 2, 0, 'caidaFuerte'), kf(tc + 0.45, X(92.8), y0 + ys * 2.2, 1)];
       kB.push(kf(tc - 0.05, X(91.6), y0 + ys * 2), kf(tc + 0.6, X(95.5), y0 + ys * 3.2));
-      ev.push({ t: tc, tipo: 'contacto', x: X(91.4), y: y0 + ys * 2.4, int: 2 });
+      contacto = { t: tc, parte: 'Zancadilla', texto: 'El defensor no toca el balón: su pierna golpea el pie del atacante, que cae justo después. Es penalti.' };
+      ev.push({ t: tc, tipo: 'contacto', x: C.x, y: C.y, int: 2 });
     } else if (v === 'nada') {
-      kDef = [kf(0, X(96), y0 + ys * 6), kf(tc - 0.2, X(90.8), y0 + ys * 2.6), kf(tc + 0.4, X(90), y0 + ys * 3)];
+      kDef = [kf(0, X(96), y0 + ys * 6), kf(tc - 0.45, X(91.2), y0 + ys * 3, 0, 'entradaPie'), kf(tc - 0.2, X(90.8), y0 + ys * 2.6), kf(tc + 0.6, X(90), y0 + ys * 3, 0, '')];
       kB.push(kf(tc - 0.2, X(90.4), y0 + ys * 2.1), ...arco(tc - 0.2, tc + 0.7, X(90.4), y0 + ys * 2.1, X(104), y0 + ys * 12, 0, 0, 1.2, 6));
-      if (Math.random() < 0.55) { kAtk.push(kf(tc + 0.15, X(91.6), y0 + ys * 2.2, 1)); ev.push({ t: tc + 0.05, tipo: 'contacto', x: X(91), y: y0 + ys * 2.3, int: 0.6 }); }
+      kAtk = [kf(0, X(80), y0), kf(tc, X(91), y0 + ys * 2)];
+      if (Math.random() < 0.55) kAtk.push(kf(tc + 0.02, X(91.1), y0 + ys * 2, 0, 'tropiezo'), kf(tc + 0.5, X(91.8), y0 + ys * 2.2, 1));
       else kAtk.push(kf(tc + 0.5, X(93), y0 + ys * 2.5));
+      contacto = { t: tc - 0.2, parte: 'Toca el balón', texto: 'El defensor toca primero el balón, que sale desviado. El choque llega después: no es penalti.' };
     } else {
-      kDef = [kf(0, X(96), y0 + ys * 6), kf(tc, X(93.6), y0 + ys * 4.8), kf(tc + 0.5, X(93.4), y0 + ys * 4.6)];
-      kAtk.push(kf(tc + 0.15, X(92), y0 + ys * 2.3, 1));
+      kDef = [kf(0, X(96), y0 + ys * 6), kf(tc - 0.3, X(93.8), y0 + ys * 4.8, 0, 'retira'), kf(tc + 0.6, X(94.2), y0 + ys * 5.2), kf(tc + 1, X(94.2), y0 + ys * 5.2, 0, '')];
+      kAtk = [kf(0, X(80), y0), kf(tc, X(91), y0 + ys * 2, 0, 'piscinazo'), kf(tc + 0.5, X(92.6), y0 + ys * 2.3, 1)];
       kB.push(kf(tc, X(91.8), y0 + ys * 2), kf(tc + 0.7, X(97), y0 + ys * 2.5));
+      const hueco = Math.hypot(this.X(A, 93.9) - X(91), ys * 3).toFixed(1).replace('.', ',');
+      contacto = { t: tc + 0.05, parte: 'Sin contacto', texto: `No hay contacto: el defensor aparta la pierna y está a ${hueco} m cuando el atacante se tira. Simulación.` };
     }
     act.set(atk, kAtk); act.set(def, kDef);
     act.set(gk, [kf(0, X(103), 34), kf(2.2, X(101.5), 34 + (y0 - 34) * 0.3)]);
-    return { dur: 2.2, actores: act, balon: kB, eventos: ev, punto: { x: X(91), y: y0 + ys * 2 }, inv: { atk, def }, resaltar: [atk, def] };
+    return { dur: 2.3, actores: act, balon: kB, eventos: ev, punto: { x: X(91), y: y0 + ys * 2 }, contacto: { ...C, ...contacto }, clave: { t: contacto.t, nombre: 'Ir al contacto' }, inv: { atk, def }, resaltar: [atk, def] };
   }
 
   _g_fuera(m) {
@@ -711,7 +763,7 @@ export class Partido {
     m.margen = Math.round(mag * 10) / 10;
     const ev = [{ t: tp + 0.55, tipo: 'bandera', asis: this.asistenteDe(A), valor: m.bandera }];
     return {
-      dur: 2.6, actores: act, balon: kB, eventos: ev, freezeT: tp, lineaFuera: X(uL),
+      dur: 2.6, actores: act, balon: kB, eventos: ev, freezeT: tp, lineaFuera: X(uL), clave: { t: tp, nombre: 'Instante del pase' },
       restringir: { hasta: tp, uMaxD: uL - 1.5, uMaxA: uL - 3 },
       punto: { x: X(uL), y: yr }, inv: { atk: run, def: lin }, resaltar: [run, lin, pas],
     };
@@ -725,23 +777,32 @@ export class Partido {
     const uSt0 = v === 'fuera_previo' ? uLinea + rnd(1, 2.5) : uLinea - rnd(1, 3);
     const act = new Map(), ev = [];
     act.set(w, [kf(0, X(80), yw), kf(0.8, X(90), yw), kf(2.8, X(92), yw + lado * 2)]);
-    act.set(st, [kf(0, X(uSt0 - 3), yS - lado * 4), kf(0.8, X(uSt0), yS - lado * 3), kf(1.6, X(97.6), yS), kf(2.8, X(99.5), yS - lado)]);
+    const kSt = [kf(0, X(uSt0 - 3), yS - lado * 4), kf(0.8, X(uSt0), yS - lado * 3), kf(1.6, X(97.6), yS), kf(2.8, X(99.5), yS - lado)];
+    if (v === 'falta_ataque') { conPose(kSt, 1.32, 'empujon'); conPose(kSt, 1.75, ''); }
+    if (v === 'mano') { conPose(kSt, 1.45, 'mano'); conPose(kSt, 1.9, ''); }
+    act.set(st, kSt);
     const kDm = [kf(0, X(uLinea + 1), yS - lado * 1), kf(0.8, X(uLinea), yS - lado * 0.5), kf(1.5, X(97.9), yS + 1.3)];
+    let contacto = null;
     if (v === 'falta_ataque') {
-      kDm.push(kf(1.55, X(98.3), yS + 2.2, 1));
+      kDm.push(kf(1.5, X(97.95), yS + 1.4, 0, 'caidaFuerte'), kf(1.95, X(98.3), yS + 2.4, 1));
       ev.push({ t: 1.5, tipo: 'contacto', x: X(97.9), y: yS + 0.8, int: 1.5 });
+      contacto = { t: 1.5, x: X(97.9), y: yS + 0.8, parte: 'Empujón', texto: 'El delantero empuja con las dos manos al defensor para ganar la posición antes de rematar.' };
     } else kDm.push(kf(2.8, X(98.6), yS + 1.6));
     act.set(dm, kDm);
     const yFin = clamp(34 + rnd(-2.8, 2.8), 31, 37);
     act.set(gk, [kf(0, X(103), 34 - lado * 2), kf(1.6, X(103), 34 + lado), kf(2.15, X(103.4), yFin + (yFin > 34 ? -2.5 : 2.5), 1)]);
     const kB = [kf(0, X(80.8), yw), kf(0.8, X(90.8), yw), ...arco(0.8, 1.6, X(90.8), yw, X(98.2), yS, 0, 1.75, 4.5, 10), bk(2.15, X(105.6), yFin, 1.1)];
-    if (v === 'mano') ev.push({ t: 1.6, tipo: 'mano', x: X(97.6), y: yS - 1.5, dur: 0.9, tam: 2.2 });
+    if (v === 'mano') {
+      ev.push({ t: 1.6, tipo: 'mano', x: X(97.6), y: yS - 1.5, dur: 0.9, tam: 2.2 });
+      contacto = { t: 1.6, x: X(97.9), y: yS, parte: 'Mano', texto: 'El balón golpea en el brazo levantado del delantero justo antes del remate.' };
+    }
     ev.push({ t: 2.2, tipo: 'texto', texto: '¿GOL?', x: X(100), y: 26, dur: 1.2, color: '#ffe14d', tam: 3 });
     const acierto = Math.random() < 0.75;
     m.bandera = v === 'fuera_previo' ? acierto : v === 'valido' ? Math.random() < 0.12 : false;
     ev.push({ t: 1.0, tipo: 'bandera', asis: this.asistenteDe(A), valor: m.bandera });
     return {
       dur: 2.8, actores: act, balon: kB, eventos: ev, lineaFuera: v === 'fuera_previo' || m.bandera ? X(uLinea) : null,
+      contacto, clave: { t: 0.8, nombre: 'Instante del centro' },
       restringir: { hasta: 0.8, uMaxD: uLinea - 1, uMaxA: 91 },
       punto: { x: X(97), y: yS }, inv: { atk: st, def: dm }, resaltar: [st, dm],
     };
@@ -763,21 +824,35 @@ export class Partido {
       const ang = (k / todos.length) * Math.PI * 2, rad = rnd(1.6, 3);
       const bx = P.x + Math.cos(ang) * rad, by = P.y + Math.sin(ang) * rad;
       const ks = [];
-      for (let t = 0; t <= 2.4; t += 0.3) ks.push(kf(t, bx + rnd(-0.7, 0.7), by + rnd(-0.7, 0.7)));
+      for (let t = 0; t <= 2.4; t += 0.3) ks.push(kf(t, bx + rnd(-0.6, 0.6), by + rnd(-0.6, 0.6)));
       act.set(e.i, ks);
     });
-    // la víctima y el agresor, cara a cara
-    const kv = act.get(victima.i);
+    const kv = act.get(victima.i), ka = act.get(agresor.i);
+    let contacto;
     if (v === 'agresion') {
       const vx = kv[5].x, vy = kv[5].y;
-      act.set(agresor.i, [...act.get(agresor.i).filter((k) => k.t < 1.2), kf(1.45, vx - 0.9, vy)]);
-      act.set(victima.i, [...kv.filter((k) => k.t < 1.5), kf(1.5, vx, vy), kf(1.65, vx + 0.8, vy + 0.3, 1)]);
-      ev.push({ t: 1.5, tipo: 'contacto', x: vx - 0.4, y: vy, int: 3 });
+      act.set(agresor.i, [...ka.filter((k) => k.t < 1.1), kf(1.3, vx - 0.9, vy, 0, 'golpe'), kf(1.9, vx - 1.1, vy, 0, 'encara')]);
+      act.set(victima.i, [...kv.filter((k) => k.t < 1.4), kf(1.5, vx, vy, 0, 'dolor'), kf(1.9, vx + 0.9, vy + 0.3, 1)]);
+      ev.push({ t: 1.45, tipo: 'contacto', x: vx - 0.4, y: vy, int: 3 });
+      for (const e of todos) if (e !== agresor && e !== victima) conPose(act.get(e.i), 0.3, 'encara');
+      contacto = { t: 1.45, x: vx - 0.4, y: vy, parte: 'Golpe en la cara', texto: `${this.nombreJ(agresor.i)} golpea en la cara a ${this.nombreJ(victima.i)}: agresión, roja directa.` };
     } else if (v === 'amarillas') {
-      for (const t of [0.7, 1.3, 1.9]) ev.push({ t, tipo: 'contacto', x: P.x + rnd(-1.5, 1.5), y: P.y + rnd(-1.5, 1.5), int: 1.3, dur: 0.6 });
-    } else ev.push({ t: 1.0, tipo: 'contacto', x: P.x, y: P.y, int: 0.6, dur: 0.6 });
+      const pares = [[ja[0], jd[0], 0.6], [jd[1], ja[1], 1.2], [agresor, victima, 1.8]];
+      for (const e of todos) conPose(act.get(e.i), 0.1, 'encara');
+      for (const [a, b, t] of pares) {
+        conPose(act.get(a.i), t, 'empujon'); conPose(act.get(a.i), t + 0.4, 'encara');
+        const pb = interp(act.get(b.i), t);
+        ev.push({ t: t + 0.1, tipo: 'contacto', x: pb.x, y: pb.y, int: 1.3, dur: 0.6 });
+      }
+      contacto = { t: 1.8, x: P.x, y: P.y, parte: 'Empujones fuertes', texto: 'Varios jugadores se encaran y se empujan con fuerza por ambos lados: amarilla a los implicados.' };
+    } else {
+      conPose(ka, 0.4, 'encara'); conPose(kv, 0.4, 'encara');
+      conPose(ka, 1.0, 'empujon'); conPose(ka, 1.3, 'encara');
+      ev.push({ t: 1.05, tipo: 'contacto', x: P.x, y: P.y, int: 0.6, dur: 0.6 });
+      contacto = { t: 1.05, x: P.x, y: P.y, parte: 'Empujón leve', texto: 'Solo gestos y algún empujón leve, sin violencia: basta con calmar a los jugadores.' };
+    }
     const kB = [kf(0, P.x + 3, P.y + 3)];
-    return { dur: 2.4, actores: act, balon: kB, eventos: ev, punto: P, inv: { agresor: agresor.i, victima: victima.i }, resaltar: [agresor.i, victima.i] };
+    return { dur: 2.4, actores: act, balon: kB, eventos: ev, punto: P, contacto, clave: { t: contacto.t, nombre: 'Momento clave' }, inv: { agresor: agresor.i, victima: victima.i }, resaltar: [agresor.i, victima.i] };
   }
 
   _g_protesta(m) {

@@ -338,6 +338,7 @@ function pPartido() {
         <ul class="pistas">${m.textos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <div class="vision ${m.vistoClaro ? 'ok' : 'ko'}">${m.vistoClaro ? '👁️ Buena visión' : '🙈 Visión dudosa'} · estás a ${m.distancia} m de la jugada</div>
         <div class="opciones">${m.opciones.map(([id, txt]) => `<button class="btn opcion" data-a="decidir" data-op="${id}">${txt}</button>`).join('')}</div>
+        ${D.momentos[m.tipo].criterios ? `<details class="criterios"><summary>❓ Criterios del reglamento</summary><ul>${D.momentos[m.tipo].criterios.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}
         <button class="btn sec ancho" data-a="repe">🔁 Ver repetición (×0,5)</button>`;
       if (window.innerWidth < 1000) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
@@ -414,6 +415,7 @@ function pInforme() {
       <div class="m-cab"><span class="m-icono">${ic[0]}</span><b>${m.minuto}' · ${NOMBRE_TIPO[m.tipo]}</b>${m.trato ? '<span class="chip-trato">💰 trato</span>' : ''}${m.tarde ? '<span class="chip-tarde">⏱️ tarde</span>' : ''}</div>
       <div class="m-dec">Tu decisión: <b>${etiquetaOp(m.tipo, m.decision)}</b>${m.puntos < 0.9 ? ` · Lo correcto: <b>${etiquetaOp(m.tipo, m.correcta)}</b>` : ''}</div>
       <div class="m-real">${esc(real)}${extra}</div>
+      ${m.guion.contacto?.texto ? `<div class="m-clave">🎯 ${esc(m.guion.contacto.texto)}</div>` : ''}
       <button class="btn sec peq" data-a="repe" data-i="${k}">🔁 Repetición</button>
     </li>`;
   }).join('');

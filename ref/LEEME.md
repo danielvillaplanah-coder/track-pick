@@ -11,7 +11,7 @@ El juego lee sus datos de archivos JSON, y los navegadores no permiten leerlos s
 
 ## Vista 3D
 
-En cada jugada clave la acción se ve en 3D. Cámaras: Árbitro (lo que ve tu árbitro), TV, Asistente (a ras de la línea del fuera de juego), Portería y Libre (arrastra para girar, rueda para acercar). Se puede desactivar durante el partido con el botón «Jugadas en 3D». Si el navegador no admite 3D, el juego sigue en 2D.
+En cada jugada clave la acción se ve en 3D. Cada tipo de entrada tiene su propio gesto (de pie, lanzada con una pierna, plancha a dos piernas con los tacos por delante, piscinazo…). El botón «Ir al contacto» salta al instante del choque y «❓ Criterios del reglamento» recuerda cuándo sacar tarjeta (textos editables en `data/momentos.json`). Cámaras: Árbitro (lo que ve tu árbitro), TV, Primer plano (a ras de césped, junto al choque), Asistente (a ras de la línea del fuera de juego), Portería y Libre (arrastra para girar, rueda para acercar). Se puede desactivar durante el partido con el botón «Jugadas en 3D». Si el navegador no admite 3D, el juego sigue en 2D.
 
 ## Cambiar nombres y textos (sin tocar código)
 

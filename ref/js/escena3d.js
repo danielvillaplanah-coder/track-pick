@@ -3,6 +3,81 @@ import * as THREE from '../lib/three.min.js';
 
 const P = (x, y, h = 0) => new THREE.Vector3(x - 52.5, h, y - 34);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (p, d) => { const x = clamp(p / d, 0, 1); return x * x * (3 - 2 * x); };
+
+// Posturas de las jugadas: p = segundos desde que empezó la postura
+function aplicarPose(f, pose, p) {
+  const C = f.cuerpo, L = f.piernas, B = f.brazos;
+  const R = (o, x, y = 0, z = 0) => o.rotation.set(x, y, z);
+  let k, k2;
+  switch (pose) {
+    case 'entradaPie': // entrada de pie, estirando una pierna
+      k = ease(p, 0.2);
+      C.rotation.x = 0.18 * k; R(L[1], -1.05 * k); R(L[0], 0.25 * k); R(B[0], 0.3, 0, -0.5 * k); R(B[1], 0.3, 0, 0.5 * k);
+      break;
+    case 'plancha1': // entrada lanzada con una pierna (imprudente)
+      k = ease(p, 0.25);
+      C.rotation.x = -1.0 * k; C.position.y = 0.2 * k;
+      R(L[1], -0.25 * k, 0, 0.1); R(L[0], 1.9 * k, 0, -0.1); R(B[0], 0.9 * k, 0, -0.6 * k); R(B[1], -1.6 * k, 0, 0.4 * k);
+      break;
+    case 'plancha2': // plancha con las dos piernas y los tacos por delante (violenta)
+      k = ease(p, 0.22);
+      C.rotation.x = -1.15 * k; C.position.y = 0.15 * k;
+      R(L[0], -0.35 * k, 0, 0.07); R(L[1], -0.35 * k, 0, -0.07); R(B[0], 0.4, 0, -1.1 * k); R(B[1], 0.4, 0, 1.1 * k);
+      break;
+    case 'tropiezo': // pierde el equilibrio y cae despacio, sin rodar
+      k = ease(p, 0.5); k2 = ease(p - 0.5, 0.5);
+      C.rotation.x = 0.9 * k + 0.65 * k2; C.position.y = 0.18 * k2;
+      R(L[0], -0.3 * k + 0.6 * k2); R(L[1], -0.1 * k + 0.4 * k2); R(B[0], -1.4 * k); R(B[1], -1.4 * k);
+      break;
+    case 'caidaFuerte': // derribado con fuerza: cae y rueda
+      k = ease(p, 0.3);
+      C.rotation.set(1.57 * k, ease(p - 0.25, 0.5) * Math.PI, 0); C.position.y = 0.22 * k;
+      R(L[0], 0.3 * k, 0, 0.2); R(L[1], -0.3 * k, 0, -0.2); R(B[0], -0.5, 0, -1.2 * k); R(B[1], -0.5, 0, 1.2 * k);
+      break;
+    case 'vuelo': { // sale despedido por el aire
+      const aire = p < 0.55 ? Math.sin(p / 0.55 * Math.PI) : 0;
+      k = ease(p, 0.3);
+      C.rotation.set(1.57 * k, Math.min(p, 0.55) * 9, 0); C.position.y = 0.22 * k + aire * 0.85;
+      R(L[0], 0.4, 0, 0.5); R(L[1], -0.4, 0, -0.5); R(B[0], -2.4, 0, -0.6); R(B[1], -2.4, 0, 0.6);
+      break;
+    }
+    case 'piscinazo': { // se tira sin contacto, con los brazos en alto
+      const arriba = p < 0.55 ? ease(p, 0.12) : 1 - ease(p - 0.55, 0.3);
+      k = ease(p - 0.1, 0.3);
+      const salto = Math.sin(clamp((p - 0.05) / 0.35, 0, 1) * Math.PI) * 0.35;
+      const balanceo = p > 0.75 ? Math.sin((p - 0.75) * 9) * 0.35 : 0;
+      C.rotation.set(1.57 * k, balanceo, 0); C.position.y = 0.22 * k + salto;
+      R(B[0], -2.9 * arriba, 0, -0.5 * arriba); R(B[1], -2.9 * arriba, 0, 0.5 * arriba);
+      R(L[0], 0.5 * k); R(L[1], 0.9 * k);
+      break;
+    }
+    case 'retira': // aparta la pierna y las manos atrás
+      k = ease(p, 0.2);
+      C.rotation.x = -0.15 * k; R(L[1], 0.9 * k); R(L[0], 0); R(B[0], 0.8 * k, 0, -0.2); R(B[1], 0.8 * k, 0, 0.2);
+      break;
+    case 'empujon':
+      k = p < 0.25 ? ease(p, 0.12) : 1 - ease(p - 0.25, 0.2);
+      C.rotation.x = 0.25 * k; R(B[0], -1.45 * k, 0, 0.1); R(B[1], -1.45 * k, 0, -0.1);
+      break;
+    case 'golpe':
+      k = p < 0.3 ? ease(p, 0.1) : 1 - ease(p - 0.3, 0.25);
+      C.rotation.x = 0.2 * k; R(B[1], -1.7 * k, 0, -0.6 * k); R(B[0], -0.8 * k, 0, 0.2);
+      break;
+    case 'dolor': // se lleva las manos a la cara y cae de espaldas
+      k = ease(p - 0.15, 0.35);
+      C.rotation.x = -1.57 * k; C.position.y = 0.22 * k;
+      R(B[0], -2.7, 0, 0.35); R(B[1], -2.7, 0, -0.35); R(L[0], -0.3 * k); R(L[1], 0.2 * k);
+      break;
+    case 'encara':
+      C.rotation.x = 0.18; R(B[0], 0.2, 0, -0.35); R(B[1], 0.2, 0, 0.35);
+      break;
+    case 'mano':
+      R(B[1], -2.6, 0, 0.3);
+      break;
+  }
+}
+
 const PIELES = ['#f1c7a5', '#d9a577', '#b57a4f', '#8a5634', '#5e3a22', '#e8b98f'];
 
 export function soporta3D() {
@@ -227,6 +302,8 @@ export class Escena3D {
   }
 
   _figura(mt) {
+    this.geoTaco ??= new THREE.BoxGeometry(0.028, 0.03, 0.028);
+    this.matTaco ??= new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.3 });
     const esOficial = mt.eq === 'R' || mt.eq === 'A';
     const camiseta = esOficial ? '#161616' : mt.color;
     const detalle = esOficial ? '#f5d90a' : mt.color2;
@@ -249,6 +326,7 @@ export class Escena3D {
       add(new THREE.CapsuleGeometry(0.075, 0.32, 4, 8), mPiel, 0, -0.2, 0, piv);
       add(new THREE.CapsuleGeometry(0.07, 0.3, 4, 8), mMed, 0, -0.56, 0, piv);
       add(new THREE.BoxGeometry(0.11, 0.08, 0.26), mBota, 0, -0.8, 0.05, piv);
+      for (const zz of [-0.05, 0.04, 0.13]) for (const xx of [-0.03, 0.03]) add(this.geoTaco, this.matTaco, xx, -0.85, zz, piv);
       return piv;
     });
     const brazos = [-1, 1].map((s) => {
@@ -309,16 +387,21 @@ export class Escena3D {
     this.linea.add(suelo, muro);
     this.linea.visible = false;
     this.scene.add(this.linea);
+    this.marcaAnillo = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.5, 32), new THREE.MeshBasicMaterial({ color: 0xff3b5c, side: THREE.DoubleSide, depthWrite: false }));
+    this.marcaAnillo.rotation.x = -Math.PI / 2; this.marcaAnillo.visible = false;
+    this.marcaTexto = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false }));
+    this.marcaTexto.renderOrder = 11; this.marcaTexto.visible = false;
+    this.scene.add(this.marcaAnillo, this.marcaTexto);
     this.sprites = [];
     this.texCache = new Map();
   }
 
   _texEfecto(ef) {
-    const clave = ef.tipo === 'contacto' ? 'c' + (ef.int >= 2.5 ? 3 : ef.int >= 1.5 ? 2 : 1) : ef.tipo === 'mano' ? 'mano' : 't' + ef.texto + ef.color;
+    const clave = ef.tipo === 'contacto' ? 'c' : ef.tipo === 'mano' ? 'mano' : 't' + ef.texto + ef.color;
     if (this.texCache.has(clave)) return this.texCache.get(clave);
     let t;
     if (ef.tipo === 'contacto') {
-      const col = ef.int >= 2.5 ? '#ff3b3b' : ef.int >= 1.5 ? '#ffa31a' : '#fff4a3';
+      const col = 'rgba(255,255,255,.85)'; // neutro: la gravedad se ve en el gesto, no en el color
       t = texturaCanvas(128, 128, (g, w) => {
         g.fillStyle = col; g.beginPath();
         for (let i = 0; i < 16; i++) { const rr = i % 2 ? 22 : 60, a = i / 16 * Math.PI * 2; g.lineTo(64 + Math.cos(a) * rr, 64 + Math.sin(a) * rr); }
@@ -371,10 +454,11 @@ export class Escena3D {
       f.g.position.copy(P(en.x, en.y));
       f.g.rotation.y = rumbo;
       // caída (tumbado) o carrera
-      const caido = en.caido ? 1 : 0;
-      f.cuerpo.rotation.x = caido * Math.PI / 2;
+      const conPose = !!en.pose;
+      const caido = en.caido && !conPose ? 1 : 0;
+      f.cuerpo.rotation.set(caido * Math.PI / 2, 0, 0);
       f.cuerpo.position.y = caido * 0.22;
-      const amp = caido ? 0 : clamp(v / 7, 0, 1) * 0.9;
+      const amp = caido || conPose ? 0 : clamp(v / 7, 0, 1) * 0.9;
       const fase = e.t * (7 + v * 1.1) + i;
       f.piernas[0].rotation.x = Math.sin(fase) * amp;
       f.piernas[1].rotation.x = -Math.sin(fase) * amp;
@@ -383,14 +467,12 @@ export class Escena3D {
       // salto de cabeza
       const dB = Math.hypot(balon.x - en.x, balon.y - en.y);
       let salto = 0;
-      if (!caido && balon.z > 1.1 && dB < 1.6 && en.eq !== 'R' && en.eq !== 'A') {
+      if (!caido && !conPose && balon.z > 1.1 && dB < 1.6 && en.eq !== 'R' && en.eq !== 'A') {
         salto = clamp((balon.z - 1.2) * 0.6, 0, 0.45) * (1 - dB / 1.6) + 0.1;
         f.brazos[0].rotation.set(-1.2, 0, -0.5); f.brazos[1].rotation.set(-1.2, 0, 0.5);
       }
       f.g.position.y = salto;
-      const pose = e.poses[i];
-      if (pose === 'mano') f.brazos[1].rotation.set(-2.6, 0, 0.3);
-      if (pose === 'empuje') { f.brazos[0].rotation.set(-1.45, 0, 0.1); f.brazos[1].rotation.set(-1.45, 0, -0.1); }
+      if (conPose) aplicarPose(f, en.pose, en.poseT);
       if (f.bandera) {
         if (en.bandera) f.brazos[1].rotation.set(-2.9, 0, 0.15);
         else f.brazos[1].rotation.set(0.1, 0, 0.15);
@@ -409,6 +491,23 @@ export class Escena3D {
     // línea de fuera de juego
     this.linea.visible = e.lineaFuera != null;
     if (this.linea.visible) this.linea.position.x = e.lineaFuera - 52.5;
+    // marca del contacto (solo en el informe)
+    const mc = e.marca;
+    this.marcaAnillo.visible = this.marcaTexto.visible = !!mc;
+    if (mc) {
+      this.marcaAnillo.position.copy(P(mc.x, mc.y, 0.05));
+      if (this.marcaTexto.userData.texto !== mc.texto) {
+        this.marcaTexto.material.map = texturaCanvas(512, 96, (g, w, h) => {
+          g.fillStyle = 'rgba(255,59,92,.92)'; g.beginPath(); g.roundRect(4, 8, w - 8, h - 16, 18); g.fill();
+          g.fillStyle = '#fff'; g.font = '800 44px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText(mc.texto, w / 2, h / 2 + 2);
+        });
+        this.marcaTexto.material.needsUpdate = true;
+        this.marcaTexto.userData.texto = mc.texto;
+      }
+      this.marcaTexto.scale.set(3.2, 0.6, 1);
+      this.marcaTexto.position.copy(P(mc.x, mc.y, 2.7));
+    }
     // efectos
     const efs = e.efectos || [];
     while (this.sprites.length < efs.length) {
@@ -424,10 +523,10 @@ export class Escena3D {
       s.material.opacity = a;
       s.material.needsUpdate = true;
       if (ef.tipo === 'contacto') {
-        const tam = (0.7 + ef.int * 0.45) * (0.6 + 0.4 * Math.min(1, ef.edad * 4));
+        const tam = 0.6 * (0.6 + 0.4 * Math.min(1, ef.edad * 4));
         s.scale.set(tam, tam, 1); s.position.copy(P(ef.x, ef.y, 0.9));
       } else if (ef.tipo === 'mano') {
-        s.scale.set(0.7, 0.7, 1); s.position.copy(P(ef.x, ef.y, 2.3));
+        s.visible = false; // en 3D se ve el brazo levantado
       } else {
         s.scale.set(3.2, 1.2, 1); s.position.copy(P(ef.x, ef.y, 3 + (ef.subir ? ef.edad * 1.5 : 0)));
       }
@@ -449,12 +548,24 @@ export class Escena3D {
       if (pos.distanceTo(obj) < 2) pos = P(c.arb.x - 3, c.arb.y - 3, 1.72);
     } else if (tipo === 'tv') {
       const m = mezcla(0.6);
-      pos = P(clamp(m.x, 12, 93), -19, 13); obj = P(m.x, m.y, 0.5); fov = 32;
+      pos = P(clamp(m.x, 12, 93), -19, 13); obj = P(m.x, m.y, 0.5); fov = 19;
     } else if (tipo === 'asistente') {
       const lx = c.linea ?? c.punto.x;
       const arriba = c.A === 'L';
       pos = P(lx, arriba ? -1.6 : 69.6, 1.7); obj = P(lx, arriba ? 68 : 0, 0.7); fov = 32;
       ocultar = arriba ? 23 : 24;
+    } else if (tipo === 'cerca') {
+      const f = c.foco || c.punto;
+      // de los posibles puntos de vista, el que queda más lejos de los implicados
+      const imps = (c.resaltar || []).map((i) => this.figs[i]?.g.position).filter(Boolean);
+      const cands = [[1.5, 6.5], [1.5, -6.5], [6.5, 1.5], [-6.5, 1.5]]
+        .map(([dx, dy]) => P(clamp(f.x + dx, -3, 108), clamp(f.y + dy, -3, 71), 0.75))
+        .map((q) => [q, Math.min(99, ...imps.map((ip) => Math.hypot(ip.x - q.x, ip.z - q.z)))]);
+      cands.sort((m, n) => n[1] - m[1]);
+      pos = cands[0][0]; obj = P(f.x, f.y, 0.45); fov = 40;
+      // ocultar a quien tape la cámara de cerca
+      const imp = new Set(c.resaltar || []);
+      this.figs.forEach((fg, i) => { if (!imp.has(i) && fg.g.visible && fg.g.position.distanceTo(pos) < 4) fg.g.visible = false; });
     } else if (tipo === 'porteria') {
       const gx = c.A === 'L' ? 105 : 0, dir = c.A === 'L' ? 1 : -1;
       pos = P(gx + dir * 9, 34, 4.2); obj = P(c.punto.x, c.punto.y, 0.8); fov = 52;

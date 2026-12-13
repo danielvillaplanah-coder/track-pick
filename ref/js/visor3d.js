@@ -2,7 +2,7 @@
 import { Escena3D } from './escena3d.js';
 import { Campo } from './campo.js';
 
-const CAMARAS = [['arbitro', 'Árbitro'], ['tv', 'TV'], ['asistente', 'Asistente'], ['porteria', 'Portería'], ['libre', 'Libre']];
+const CAMARAS = [['arbitro', 'Árbitro'], ['tv', 'TV'], ['cerca', 'Primer plano'], ['asistente', 'Asistente'], ['porteria', 'Portería'], ['libre', 'Libre']];
 const VELOCIDADES = [1, 0.5, 0.25];
 const IDX_ARB = 22;
 
@@ -29,12 +29,14 @@ export class Visor3D {
         <button class="v3-b" data-v="adelante" title="Avanzar">⏭</button>
         <input class="v3-rango" type="range" min="0" max="1000" value="0" aria-label="Momento de la jugada">
         <button class="v3-b v3-vel" data-v="vel" title="Velocidad">×1</button>
+        <button class="v3-b v3-clave" data-v="clave">🎯 Ir al contacto</button>
       </div>`;
     this.cv = cont.querySelector('.v3-cv');
     this.etq = cont.querySelector('.v3-etq');
     this.rango = cont.querySelector('.v3-rango');
     this.btnPlay = cont.querySelector('.v3-play');
     this.btnVel = cont.querySelector('.v3-vel');
+    this.btnClave = cont.querySelector('.v3-clave');
     this.escena = new Escena3D(this.cv, { factores: opts.factores || {}, meta: this.p.meta });
     this.mini = new Campo(cont.querySelector('.v3-mini canvas'));
     this.camara = opts.camara || 'arbitro';
@@ -103,6 +105,7 @@ export class Visor3D {
       if (b.dataset.v === 'atras') { this.jugando = false; this.t = Math.max(0, this.t - 0.1); }
       if (b.dataset.v === 'adelante') { this.jugando = false; this.t = Math.min(dur, this.t + 0.1); }
       if (b.dataset.v === 'vel') this.velIdx = (this.velIdx + 1) % VELOCIDADES.length;
+      if (b.dataset.v === 'clave' && this.m.guion.clave) { this.jugando = false; this.t = this.m.guion.clave.t; }
       this._actualizarBotones();
     });
     this.rango.addEventListener('input', () => {
@@ -143,6 +146,9 @@ export class Visor3D {
   _actualizarBotones() {
     this.btnPlay.textContent = this.jugando ? '⏸' : '▶';
     this.btnVel.textContent = '×' + String(VELOCIDADES[this.velIdx]).replace('.', ',');
+    const cl = this.m?.guion.clave;
+    this.btnClave.style.display = cl ? '' : 'none';
+    if (cl) this.btnClave.textContent = '🎯 ' + cl.nombre;
     if (this.m) this.rango.value = Math.round(this.t / this.m.guion.dur * 1000);
   }
 
@@ -169,18 +175,9 @@ export class Visor3D {
     const v = p.frameAVista(fr, { resaltar: m.guion.resaltar, lineaFuera: conLinea ? m.guion.lineaFuera : null });
     const vel = fr.p.map((q, i) => (dtt > 0.01 ? [(q[0] - f0.p[i][0]) / dtt, (q[1] - f0.p[i][1]) / dtt] : [0, 0]));
     const rumbo = frames ? fr.p.map(() => null) : fr.p.map((_, i) => this._rumbo(i, t));
-    // posturas: mano, empujones
-    const poses = {};
-    for (const ef of v.efectos || []) {
-      if (ef.tipo !== 'mano' && !(ef.tipo === 'contacto' && ef.int >= 1.2)) continue;
-      const cerca = v.ents
-        .filter((e) => !e.fuera && !e.caido && e.eq !== 'R' && e.eq !== 'A')
-        .map((e) => [e.i, Math.hypot(e.x - ef.x, e.y - ef.y)])
-        .filter(([, d]) => d < (ef.tipo === 'mano' ? 3 : 1.6))
-        .sort((a, b) => a[1] - b[1]);
-      if (cerca[0]) poses[cerca[0][0]] = ef.tipo === 'mano' ? 'mano' : 'empuje';
-    }
-    return { ...v, vel, rumbo, poses, t };
+    const ct = m.guion.contacto;
+    const marca = this.o.conLinea && ct && ct.parte && t >= ct.t - 0.02 ? { x: ct.x, y: ct.y, texto: ct.parte } : null;
+    return { ...v, vel, rumbo, t, marca };
   }
 
   _fotograma(dt) {
@@ -196,7 +193,7 @@ export class Visor3D {
     const arb = est.ents[IDX_ARB];
     this.escena.camara(this.camara, {
       arb: { x: arb.x, y: arb.y }, balon: est.balon, punto: m.guion.punto, A: m.A,
-      linea: m.guion.lineaFuera ?? null, orbita: this.orbita,
+      linea: m.guion.lineaFuera ?? null, orbita: this.orbita, foco: m.guion.contacto || null, resaltar: m.guion.resaltar,
     });
     const blur = this.camara === 'arbitro' && this.o.desenfoque ? this.o.desenfoque() : 0;
     this.cv.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : '';
