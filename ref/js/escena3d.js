@@ -75,6 +75,33 @@ function aplicarPose(f, pose, p) {
     case 'mano':
       R(B[1], -2.6, 0, 0.3);
       break;
+    case 'inmovil': // boca arriba, brazos sueltos, sin moverse (golpe en la cabeza)
+      k = ease(p, 0.3);
+      C.rotation.x = -1.57 * k; C.position.y = 0.22 * k;
+      R(B[0], 0.1, 0, -0.55 * k); R(B[1], 0.1, 0, 0.55 * k); R(L[0], 0, 0, 0.08); R(L[1], 0, 0, -0.08);
+      break;
+    case 'retuerce': { // tumbado, se agarra la rodilla y se retuerce
+      k = ease(p, 0.35);
+      const s = Math.sin(p * 5) * k;
+      C.rotation.set(-1.57 * k, 0.35 * s, 0); C.position.y = 0.22 * k;
+      R(L[0], -1.35 * k - 0.2 * s); R(L[1], -0.35 * k + 0.25 * s);
+      R(B[0], -1.15 * k, 0, 0.35 * k); R(B[1], -1.15 * k, 0, -0.35 * k);
+      break;
+    }
+    case 'sentado': { // sentado en el césped, tocándose el tobillo
+      k = ease(p, 0.45);
+      C.rotation.x = -0.4 * k; C.position.y = -0.68 * k;
+      R(L[0], -1.17 * k); R(L[1], -0.85 * k);
+      R(B[0], -1.25 * k, 0, 0.2 * k); R(B[1], -1.0 * k, 0, -0.3 * k);
+      break;
+    }
+    case 'teatro': { // se deja caer despacio y se tapa la cara
+      k = ease(p, 0.7);
+      const s = p > 0.9 ? Math.sin((p - 0.9) * 6) * 0.3 : 0;
+      C.rotation.set(-1.57 * k, s, 0); C.position.y = 0.22 * k;
+      R(B[0], -2.75 * k, 0, 0.35); R(B[1], -2.75 * k, 0, -0.35); R(L[0], -0.35 * k - s * 0.5); R(L[1], -0.1 * k);
+      break;
+    }
   }
 }
 

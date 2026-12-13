@@ -38,9 +38,13 @@ export const OPCIONES = {
   gol: [['valido', 'Gol válido'], ['anular', 'Anular gol']],
   tangana: [['calmar', 'Calmar sin tarjetas'], ['amarillas', '🟨 a los implicados'], ['roja', '🟥 al agresor']],
   protesta: [['ignorar', 'Dejarlo pasar'], ['amarilla', '🟨 por protestar']],
+  lesion: [['seguir', 'Que siga el juego'], ['parar', 'Parar el juego un momento'], ['asistencias', 'Parar y llamar a las asistencias'], ['amarilla', '🟨 por perder tiempo']],
+  anadido: Array.from({ length: 10 }, (_, n) => [String(n), `${n} min`]),
 };
-const POR_DEFECTO = { falta: 'nada', penalti: 'nada', fuera: 'legal', gol: 'valido', tangana: 'calmar', protesta: 'ignorar' };
-export const NOMBRE_TIPO = { falta: 'Entrada', penalti: 'Jugada en el área', fuera: 'Fuera de juego', gol: 'Gol', tangana: 'Tangana', protesta: 'Protestas' };
+const POR_DEFECTO = { falta: 'nada', penalti: 'nada', fuera: 'legal', gol: 'valido', tangana: 'calmar', protesta: 'ignorar', lesion: 'parar', anadido: '3' };
+export const NOMBRE_TIPO = { falta: 'Entrada', penalti: 'Jugada en el área', fuera: 'Fuera de juego', gol: 'Gol', tangana: 'Tangana', protesta: 'Protestas', lesion: 'Lesión', anadido: 'Tiempo añadido' };
+// Minutos que se pierden según lo que pasa (sirven para calcular el tiempo añadido correcto)
+export const PERDIDA = { gol: 0.5, penalti: 0.5, tangana: 1, var: 1.5, parar: 1, asistencias: 2, amarilla: 0.5, hidratacion: 1, cambios: 1.5, perdidaTiempo: 1 };
 
 // Qué equipo sale beneficiado por cada decisión: A = atacante, D = defensor.
 const FAVORECE = {
@@ -48,7 +52,7 @@ const FAVORECE = {
   penalti: { penalti: 'A', nada: 'D', simulacion: 'D' },
   fuera: { fuera: 'D', legal: 'A' },
   gol: { valido: 'A', anular: 'D' },
-  tangana: {}, protesta: {},
+  tangana: {}, protesta: {}, lesion: {}, anadido: {},
 };
 
 // Puntuación de cada decisión (0 a 1) según lo que pasó de verdad.
@@ -78,6 +82,17 @@ function tablaPuntos(m) {
       agresion: { roja: 1, amarillas: 0.3, calmar: 0 },
     }[v];
     case 'protesta': return v === 'insulto' ? { amarilla: 1, ignorar: 0.1 } : { ignorar: 1, amarilla: 0.4 };
+    case 'lesion': return {
+      cabeza: { asistencias: 1, parar: 0.5, seguir: 0, amarilla: 0 },
+      grave: { asistencias: 1, parar: 0.6, seguir: 0, amarilla: 0 },
+      leve: { parar: 1, asistencias: 0.6, seguir: 0.4, amarilla: 0 },
+      teatro: { amarilla: 1, seguir: 0.8, parar: 0.2, asistencias: 0.1 },
+    }[v];
+    case 'anadido': {
+      const T = {};
+      for (const [id] of OPCIONES.anadido) { const d = Math.abs(+id - m.correcto); T[id] = d === 0 ? 1 : d === 1 ? 0.6 : d === 2 ? 0.25 : 0; }
+      return T;
+    }
   }
 }
 
@@ -100,8 +115,13 @@ export class Partido {
     this.min = 0;
     this.reloj = 0;
     this.velMin = 90 / 80; // 90 minutos en ~80 segundos de juego
-    this.anadido = rint(2, 5);
-    this.descansoHecho = false;
+    this.anadido = null;   // tiempo añadido de la 2.ª parte (lo decide el árbitro)
+    this.anadido1 = null;  // tiempo añadido de la 1.ª parte
+    this.parte = 1;
+    this.perdido = { 1: [], 2: [] };
+    this.hitos = {};
+    this.enVar = false;
+    this.var = cfg.var ? { nivel: cfg.var.nivel ?? 30 } : null;
     this.marcador = { L: 0, V: 0 };
     this.goles = [];
     const cf = cfg.factores || {};
@@ -109,7 +129,9 @@ export class Partido {
     // Modificadores de la carrera (habilidades, cansancio, reputación, categoría)
     this.mods = { autoridad: 70, fisico: 1, drenaje: 1, claridad: 0, tiempo: 0, perdida: 1, tensionMult: 1, tension: 0, menosTanganas: 0, ...(cfg.mods || {}) };
     const M = this.mods;
-    this.tensionBase = clamp((cf.importancia === 'derbi' ? 55 : 35) + M.tension, 10, 90);
+    this.resentido = cf.resentido || []; // equipos que creen que les perjudicaste
+    this.tensionBase = clamp((cf.importancia === 'derbi' ? 55 : 35) + M.tension + (cf.decisivo ? 10 : 0) + this.resentido.length * 6, 10, 90);
+    if (this.resentido.length) M.autoridad -= 5 * this.resentido.length;
     this.ind = { autoridad: clamp(M.autoridad, 20, 100), fisico: clamp(M.fisico, 0.3, 1), tension: clamp(this.tensionBase + (cf.tensionExtra || 0), 0, 100) };
     this.estado = 'juego';
     this.historial = [];
@@ -159,7 +181,8 @@ export class Partido {
   }
 
   _planificar() {
-    const tipos = shuffle(['falta', 'falta', 'falta', 'penalti', 'fuera', 'fuera', 'gol', Math.random() < this.mods.menosTanganas ? 'falta' : 'tangana', pick(['falta', 'penalti', 'gol', 'fuera'])]);
+    const lluvia = this.cfg.factores?.clima === 'lluvia';
+    const tipos = shuffle(['falta', 'falta', 'falta', 'penalti', 'fuera', 'fuera', 'gol', 'lesion', Math.random() < this.mods.menosTanganas ? 'falta' : 'tangana', lluvia ? 'falta' : pick(['falta', 'penalti', 'gol', 'fuera'])]);
     if (this.trato && !tipos.includes(this.trato.tipo)) tipos[0] = this.trato.tipo;
     const n = tipos.length, w = (86 - 4) / n;
     const nivL = this.equipos.L.nivel || 75, nivV = this.equipos.V.nivel || 75;
@@ -168,6 +191,9 @@ export class Partido {
       const A = Math.random() < pL ? 'L' : 'V';
       return this._nuevoMomento(tipo, A, 4 + k * w + rnd(0, w - 3));
     });
+    // el teatro para perder tiempo llega al final
+    for (const m of this.cola) if (m.tipo === 'lesion' && m.verdad === 'teatro') m.min = Math.max(m.min, rnd(74, 84));
+    this.cola.sort((a, b) => a.min - b.min);
     if (this.trato) {
       const cand = this.cola.filter((m) => m.tipo === this.trato.tipo);
       const m = pick(cand.filter((c) => c.min > 15)) || cand[0];
@@ -185,12 +211,13 @@ export class Partido {
   _nuevoMomento(tipo, A, min) {
     const m = { id: Math.random().toString(36).slice(2, 8), tipo, A, D: A === 'L' ? 'V' : 'L', min, trato: false };
     m.verdad = {
-      falta: () => pickW({ nada: 25, falta: 35, amarilla: 28, roja: 12 }),
+      falta: () => pickW({ nada: this.cfg.factores?.clima === 'lluvia' ? 35 : 25, falta: 35, amarilla: 28, roja: 12 }), // con lluvia, más resbalones sin falta
       penalti: () => pickW({ penalti: 45, nada: 35, simulacion: 20 }),
       fuera: () => pickW({ fuera: 1, legal: 1 }),
       gol: () => pickW({ valido: 50, mano: 15, falta_ataque: 15, fuera_previo: 20 }),
       tangana: () => pickW({ leve: 40, amarillas: 40, agresion: 20 }),
       protesta: () => pickW({ queja: 50, insulto: 50 }),
+      lesion: () => pickW({ cabeza: 20, grave: 20, leve: 30, teatro: 30 }),
     }[tipo]();
     m.ventajaPosible = tipo === 'falta' && (m.verdad === 'falta' || m.verdad === 'amarilla') && Math.random() < 0.45;
     return m;
@@ -259,13 +286,18 @@ export class Partido {
     this.ind.tension = clamp(this.ind.tension + (objetivo - this.ind.tension) * dm * 0.03, 0, 100);
     this._jugarLibre(dt);
     this._moverTodos(dt, null);
-    if (!this.descansoHecho && this.min >= 45) {
-      this.descansoHecho = true;
-      this.ind.fisico = clamp(this.ind.fisico + 0.12, 0, 1);
-      this.on.aviso('Descanso. Recuperas algo de aire en el vestuario.', 'info');
-      this.tPausa = 1.6; this.estado = 'pausa';
-      return;
+    if (this._sucesos()) return;
+    if (this.parte === 1 && this.min >= 45) {
+      if (this.anadido1 == null) { this._abrirAnadido(1); return; }
+      if (this.min >= 45 + this.anadido1) {
+        this.parte = 2; this.min = 45;
+        this.ind.fisico = clamp(this.ind.fisico + 0.12, 0, 1);
+        this.on.aviso('Descanso. Recuperas algo de aire en el vestuario.', 'info');
+        this.tPausa = 1.6; this.estado = 'pausa';
+        return;
+      }
     }
+    if (this.parte === 2 && this.min >= 90 && this.anadido == null) { this._abrirAnadido(2); return; }
     const gl = this.golesLibres.find((g) => !g.hecho && this.min >= g.min);
     if (gl) {
       gl.hecho = true;
@@ -277,10 +309,46 @@ export class Partido {
       this._iniciarJugada(prox);
       return;
     }
-    if (this.min >= 90 + this.anadido && !this.cola.length) {
+    if (this.parte === 2 && this.anadido != null && this.min >= 90 + this.anadido && !this.cola.length) {
       this.estado = 'fin';
       this.on.fin(this.resumen());
     }
+  }
+
+  // Minuto que marca el reloj (con el añadido: 45+2, 90+3…)
+  etiquetaMin() {
+    const mm = Math.floor(this.min);
+    const extra = (base, a) => { const k = Math.min(a ?? 0, mm - base + 1); return k > 0 ? `${base}+${k}` : String(base); };
+    if (this.parte === 1 && mm >= 45) return extra(45, this.anadido1);
+    if (this.parte === 2 && mm >= 90) return extra(90, this.anadido);
+    return String(mm + 1);
+  }
+
+  _perder(motivo, minutos) { this.perdido[this.parte].push({ motivo, minutos }); }
+
+  // Pausas que paran el reloj: hidratación, cambios, pérdidas de tiempo
+  _sucesos() {
+    const H = this.hitos, calor = this.cfg.factores?.clima === 'calor';
+    if (calor && !H.hid1 && this.parte === 1 && this.min >= 25) { H.hid1 = true; return this._pausaHid(); }
+    if (calor && !H.hid2 && this.parte === 2 && this.min >= 70) { H.hid2 = true; return this._pausaHid(); }
+    if (!H.cambios && this.parte === 2 && this.min >= 63) {
+      H.cambios = true; this._perder('Cambios de jugadores', PERDIDA.cambios);
+      this.on.aviso('🔁 Cambios en los dos equipos.', 'info');
+    }
+    if (!H.pierde && this.parte === 2 && this.min >= 80 && this.marcador.L !== this.marcador.V) {
+      H.pierde = true;
+      const gana = this.marcador.L > this.marcador.V ? 'L' : 'V';
+      this._perder(`Pérdidas de tiempo de ${this.equipos[gana].corto}`, PERDIDA.perdidaTiempo);
+      this.on.aviso(`⏳ ${this.equipos[gana].corto} tarda una eternidad en cada saque.`, 'info');
+    }
+    return false;
+  }
+  _pausaHid() {
+    this._perder('Pausa de hidratación', PERDIDA.hidratacion);
+    this.ind.fisico = clamp(this.ind.fisico + 0.05, 0, 1);
+    this.on.aviso('💧 Pausa de hidratación por el calor.', 'info');
+    this.tPausa = 1.2; this.estado = 'pausa';
+    return true;
   }
 
   _jugarLibre(dt) {
@@ -383,7 +451,7 @@ export class Partido {
     const g = this['_g_' + m.tipo](m);
     m.guion = g;
     m.frames = [];
-    m.minuto = Math.min(90 + this.anadido, Math.floor(this.min) + 1);
+    m.minuto = this.etiquetaMin();
     // Recolocar la escena
     for (const e of this.ents) { e.caido = 0; e.bandera = 0; e.pose = null; e.poseT = 0; }
     this.balon.vuelo = null; this.balon.dueno = null;
@@ -480,20 +548,69 @@ export class Partido {
   }
 
   verRepeticion() {
-    if (this.estado !== 'decision') return;
+    if (this.estado !== 'decision' || !this.actual.guion) return;
     this.rt = 0; this.estado = 'repeticion';
   }
 
   decidir(op) {
     if (this.estado !== 'decision' && this.estado !== 'repeticion') return;
     const m = this.actual;
+    if (this.enVar) return this._cerrarVar(op);
     const tarde = op == null;
     if (tarde) op = POR_DEFECTO[m.tipo];
+    m.tarde = tarde;
+    if (m.tipo === 'anadido') return this._cerrarAnadido(m, op);
+    // ¿Te llama el VAR? Solo en goles, penaltis, fueras de juego y rojas
+    if (this.var && this._revisable(m, op)) {
+      const error = (tablaPuntos(m)[op] ?? 0) < 0.4, n = this.var.nivel;
+      if (Math.random() < (error ? 0.6 + n * 0.003 : 0.08 - n * 0.0006)) return this._abrirVar(m, op, error);
+    }
+    this._resolver(m, op);
+  }
+
+  _revisable(m, op) {
+    if (m.tipo === 'falta') return op === 'roja' || m.verdad === 'roja';
+    return m.tipo === 'penalti' || m.tipo === 'gol' || m.tipo === 'fuera';
+  }
+
+  _abrirVar(m, op, acertada) {
+    const tabla = tablaPuntos(m);
+    const orden = Object.entries(tabla).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    // si el VAR acierta propone lo correcto; si se equivoca, propone algo erróneo
+    const propuesta = acertada ? orden[0] : pick(orden.filter((o) => o !== op && tabla[o] < 0.4)) || orden[orden.length - 1];
+    m.var = { inicial: op, acertada, propuesta };
+    const T = this.cfg.textos[m.tipo];
+    const claro = Math.random() < 0.55 + this.var.nivel / 250;
+    m.textosVar = [claro ? rellenar(pick(T.claro[m.verdad]), m.textosVars || {}) : 'Las cámaras no dan una imagen concluyente desde ningún ángulo. Tendrás que juzgar tú.'];
+    this._perder('Revisión del VAR', PERDIDA.var);
+    this.enVar = true;
+    this.restante = this.tiempoTotal = 18 + this.var.nivel / 10;
+    this.estado = 'decision';
+    this.on.aviso('📺 El VAR te llama al monitor.', 'info');
+    this.on.var(m);
+  }
+
+  _cerrarVar(op) {
+    const m = this.actual;
+    this.enVar = false;
+    if (op == null) op = m.var.inicial;
+    this._resolver(m, op);
+  }
+
+  _resolver(m, op) {
+    const tarde = m.tarde;
     const tabla = tablaPuntos(m);
     m.decision = op;
     m.puntos = tabla[op] ?? 0;
     m.correcta = Object.entries(tabla).sort((a, b) => b[1] - a[1])[0][0];
-    m.tarde = tarde;
+    if (m.var) {
+      const ini = tabla[m.var.inicial] ?? 0;
+      m.var.final = op;
+      m.var.cambio = op !== m.var.inicial;
+      if (ini < 0.4 && m.puntos >= 0.9) m.puntos = 0.8; // corregido gracias al VAR
+      m.var.ignorado = m.var.acertada && m.puntos < 0.4;
+      m.var.resistio = !m.var.acertada && m.puntos >= 0.9;
+    }
     // indicadores
     const fav = FAVORECE[m.tipo][op];
     const favEq = fav ? (fav === 'A' ? m.A : m.D) : null;
@@ -504,11 +621,14 @@ export class Partido {
     else { I.autoridad -= 9 * P; I.tension += (favEq === 'V' ? 12 : 6) * T; }
     if (favEq === 'V' && m.puntos >= 0.4) I.tension += 2 * T;
     if (tarde) I.autoridad -= 6 * P;
+    if (m.var?.ignorado) { I.autoridad -= 8 * P; I.tension += 8 * T; }
+    if (m.var?.resistio) I.autoridad += 5;
     I.autoridad = clamp(I.autoridad, 0, 100); I.tension = clamp(I.tension, 0, 100);
     m.autoridadDespues = I.autoridad;
     if (m.trato) m.tratoCumplido = op === this.trato.decision;
     const msgs = this._aplicar(m, op);
     if (tarde) msgs.unshift('⏱️ Tardas demasiado en decidir: los jugadores te rodean.');
+    if (m.var) msgs.unshift(m.var.cambio ? '📺 Tras revisar en el monitor, cambias tu decisión.' : '📺 Tras revisar en el monitor, mantienes tu decisión.');
     this.historial.push(m);
     // Protestas si la autoridad es baja
     if (m.tipo !== 'protesta' && I.autoridad < 45 && Math.random() < 0.55 && this.historial.filter((h) => h.tipo === 'protesta').length < 2 && this.min < 85) {
@@ -521,6 +641,53 @@ export class Partido {
     this.tPausa = 1.8;
     this.estado = 'pausa';
     this.siguientePosesion = favEq || m.D;
+  }
+
+  _abrirAnadido(mitad) {
+    const items = this.perdido[mitad];
+    const total = items.reduce((s, x) => s + x.minutos, 0);
+    const [lo, hi] = mitad === 1 ? [0, 5] : [1, 9];
+    const correcto = clamp(Math.round(total), lo, hi);
+    const agrup = {};
+    for (const x of items) agrup[x.motivo] = (agrup[x.motivo] || 0) + 1;
+    const m = {
+      id: Math.random().toString(36).slice(2, 8), tipo: 'anadido', mitad, A: 'L', D: 'V', trato: false,
+      verdad: String(correcto), correcto, perdido: items, guion: null, frames: [],
+      minuto: mitad === 1 ? '45' : '90', vistoClaro: true, distancia: 0,
+    };
+    m.textos = Object.keys(agrup).length
+      ? Object.entries(agrup).map(([k, n]) => `${k}${n > 1 ? ` ×${n}` : ''}`)
+      : ['No ha habido interrupciones importantes en esta parte.'];
+    m.textosVars = {};
+    m.opciones = OPCIONES.anadido.filter(([id]) => +id >= lo && +id <= hi);
+    this.actual = m;
+    this.restante = this.tiempoTotal = 20;
+    this.estado = 'decision';
+    this.on.decision(m);
+  }
+
+  _cerrarAnadido(m, op) {
+    const tabla = tablaPuntos(m);
+    m.decision = op; m.puntos = tabla[op] ?? 0; m.correcta = String(m.correcto);
+    const n = +op, dif = n - m.correcto, I = this.ind;
+    const msgs = [`🟩 El cuarto árbitro levanta el cartel: +${n} min.`];
+    const gana = this.marcador.L > this.marcador.V ? 'L' : this.marcador.V > this.marcador.L ? 'V' : null;
+    if (m.puntos >= 0.9) I.autoridad += 2;
+    else if (dif < 0) {
+      I.tension += 4 * -dif * this.mods.tensionMult; I.autoridad -= 2 * -dif * this.mods.perdida;
+      msgs.push(gana ? `${this.equipos[gana === 'L' ? 'V' : 'L'].corto} protesta: «¡Eso es muy poco!»` : 'Los dos banquillos piden más tiempo.');
+    } else {
+      I.tension += 3 * dif * this.mods.tensionMult; I.autoridad -= 2 * dif * this.mods.perdida;
+      msgs.push(gana ? `El banquillo de ${this.equipos[gana].corto} se desespera: «¡¿Tanto?!»` : 'Los jugadores se miran extrañados: es mucho tiempo.');
+    }
+    if (m.tarde) I.autoridad -= 4;
+    I.autoridad = clamp(I.autoridad, 0, 100); I.tension = clamp(I.tension, 0, 100);
+    if (m.mitad === 1) this.anadido1 = n; else this.anadido = n;
+    this.historial.push(m);
+    for (const t of msgs) this.on.aviso(t, 'jugada');
+    this.tPausa = 1.2;
+    this.estado = 'pausa';
+    this.siguientePosesion = this.posesion;
   }
 
   _tarjeta(i, color, motivo = '') {
@@ -539,7 +706,8 @@ export class Partido {
   _marcarGol(eq, autor, nota) {
     this.marcador[eq]++;
     const goleador = autor != null ? this.ents[autor] : pick(this.jugadores(eq).filter((e) => e.pos !== 'POR'));
-    this.goles.push({ eq, min: Math.floor(this.min) + 1, nombre: goleador.jug.nombre });
+    this.goles.push({ eq, min: this.etiquetaMin(), nombre: goleador.jug.nombre });
+    this._perder('Gol y celebración', PERDIDA.gol);
     this.ind.tension = clamp(this.ind.tension + 6, 0, 100);
     this.on.aviso(`⚽ ¡GOL de ${this.equipos[eq].corto}! ${goleador.jug.nombre}${nota ? ' (' + nota + ')' : ''}. ${this.equipos.L.corto} ${this.marcador.L} - ${this.marcador.V} ${this.equipos.V.corto}`, 'gol');
   }
@@ -557,6 +725,7 @@ export class Partido {
         break;
       case 'penalti':
         if (op === 'penalti') {
+          this._perder('Penalti', PERDIDA.penalti);
           out.push(`¡Penalti a favor de ${A}!`);
           if (Math.random() < 0.76) this._marcarGol(m.A, null, 'de penalti');
           else out.push('¡El portero lo para!');
@@ -574,10 +743,24 @@ export class Partido {
         else out.push(`Gol anulado a ${A}.`);
         break;
       case 'tangana':
+        this._perder('Tangana', PERDIDA.tangana);
         if (op === 'calmar') out.push('Hablas con los capitanes y la cosa se calma.');
         if (op === 'amarillas') { out.push(this._tarjeta(inv.agresor, 'amarilla')); out.push(this._tarjeta(inv.victima, 'amarilla')); }
         if (op === 'roja') out.push(this._tarjeta(inv.agresor, 'roja', ' por agresión'));
         break;
+      case 'lesion': {
+        const nom = this.nombreJ(inv.victima), seria = m.verdad === 'cabeza' || m.verdad === 'grave';
+        if (op === 'seguir') out.push(seria ? `Dejas seguir… mientras ${nom} sigue en el suelo. Los jugadores te piden a gritos que pares.` : 'Indicas que siga el juego.');
+        if (op === 'parar') { this._perder('Atención a un lesionado', PERDIDA.parar); out.push(`Paras el juego para que atiendan a ${nom}.`); }
+        if (op === 'asistencias') {
+          this._perder('Asistencias en el campo', PERDIDA.asistencias);
+          out.push(`Paras el juego y entran las asistencias a atender a ${nom}.`);
+          if (seria) out.push(`${nom} no puede seguir y es sustituido.`);
+        }
+        if (op === 'amarilla') { this._perder('Pérdida de tiempo', PERDIDA.amarilla); out.push(this._tarjeta(inv.victima, 'amarilla', ' por perder tiempo')); }
+        if (seria && op === 'seguir') this.ind.tension = clamp(this.ind.tension + 8, 0, 100);
+        break;
+      }
       case 'protesta':
         if (op === 'amarilla') out.push(this._tarjeta(inv.atk, 'amarilla', ' por protestar'));
         else out.push('Dejas pasar las protestas.');
@@ -620,6 +803,9 @@ export class Partido {
     const base = { lluvia: fact.clima === 'lluvia', cesped: fact.cesped };
     const desenf = this.ind.fisico < 0.45 ? (0.45 - this.ind.fisico) * 8 : 0;
     const m = this.actual;
+    if (m && !m.guion && (this.estado === 'decision' || this.estado === 'repeticion')) {
+      return { ents: this.ents, balon: this.balon, efectos: [], ...base, etiqueta: '⏱️ TIEMPO AÑADIDO' };
+    }
     if (this.estado === 'repeticion') {
       return this.frameAVista(this.frameEn(m, this.rt), { ...base, desenfoque: desenf, etiqueta: 'REPETICIÓN ×0,5', resaltar: m.guion.resaltar });
     }
@@ -650,6 +836,11 @@ export class Partido {
     if (this.ind.autoridad > 80) nota += 0.3;
     nota = Math.round(clamp(nota, 0, 10) * 10) / 10;
     const graves = h.filter((m) => m.puntos < 0.4);
+    // equipos perjudicados por errores graves (se acordarán de ti)
+    const perjudicados = [...new Set(graves.map((m) => {
+      const fav = FAVORECE[m.tipo]?.[m.decision];
+      return fav ? (fav === 'A' ? m.D : m.A) : null;
+    }).filter(Boolean))];
     return {
       nota, marcador: { ...this.marcador }, goles: this.goles, historial: h,
       aciertos: h.filter((m) => m.puntos >= 0.9).length,
@@ -662,6 +853,10 @@ export class Partido {
         rojas: this.ents.filter((e) => e.fuera && e.eq !== 'R').length,
       },
       ind: { ...this.ind },
+      perjudicados,
+      revisionesVar: h.filter((m) => m.var).length,
+      ignoroVar: h.some((m) => m.var?.ignorado),
+      anadidos: h.filter((m) => m.tipo === 'anadido'),
       trato: this.trato ? { ...this.trato, momento: h.find((m) => m.trato) || null } : null,
     };
   }
@@ -857,6 +1052,52 @@ export class Partido {
     }
     const kB = [kf(0, P.x + 3, P.y + 3)];
     return { dur: 2.4, actores: act, balon: kB, eventos: ev, punto: P, contacto, clave: { t: contacto.t, nombre: 'Momento clave' }, inv: { agresor: agresor.i, victima: victima.i }, resaltar: [agresor.i, victima.i] };
+  }
+
+  _g_lesion(m) {
+    // el teatro solo tiene sentido si un equipo va ganando: es ese equipo el que pierde tiempo
+    const gana = this.marcador.L > this.marcador.V ? 'L' : this.marcador.V > this.marcador.L ? 'V' : null;
+    if (m.verdad === 'teatro') {
+      if (!gana) m.verdad = 'leve';
+      else { m.D = gana; m.A = gana === 'L' ? 'V' : 'L'; }
+    }
+    const v = m.verdad, A = m.A, D = m.D;
+    const herido = v === 'teatro' ? D : A, rival = herido === 'L' ? 'V' : 'L';
+    const X = (u) => this.X(A, u);
+    const vic = this._elegir(herido, ['MED', 'DEL', 'DEF']), otro = this._elegir(rival, ['DEF', 'MED']);
+    const u = rnd(42, 72), y0 = rnd(16, 52), ys = y0 > 34 ? -1 : 1, tc = 1.1;
+    const act = new Map(), ev = [];
+    let kV, kO, kB, contacto;
+    if (v === 'cabeza') {
+      // los dos saltan a por un balón aéreo y chocan cabeza con cabeza
+      kV = [kf(0, X(u - 6), y0 - ys * 3), kf(tc, X(u), y0), kf(tc + 0.05, X(u + 0.2), y0, 1, 'inmovil')];
+      kO = [kf(0, X(u + 6), y0 + ys * 3), kf(tc, X(u + 0.7), y0 + ys * 0.3), kf(tc + 0.4, X(u + 1.6), y0 + ys * 0.9, 0, 'tropiezo'), kf(tc + 1, X(u + 2.2), y0 + ys * 1.2, 1)];
+      kB = [bk(0, X(u - 30), y0 + ys * 8, 0), ...arco(0, tc, X(u - 30), y0 + ys * 8, X(u + 0.35), y0 + ys * 0.15, 0, 2.1, 7, 9), ...arco(tc, tc + 1, X(u + 0.35), y0 + ys * 0.15, X(u + 9), y0 - ys * 5, 2.1, 0, 0.8, 5)];
+      ev.push({ t: tc, tipo: 'contacto', x: X(u + 0.35), y: y0 + ys * 0.15, int: 2 });
+      contacto = { t: tc, x: X(u + 0.35), y: y0 + ys * 0.15, parte: 'Choque de cabezas', texto: 'Choque de cabezas en el salto. El jugador cae y se queda inmóvil, sin protegerse: posible conmoción. Hay que parar al instante y llamar a las asistencias.' };
+    } else if (v === 'grave') {
+      // nadie le toca: apoya mal y la rodilla se dobla
+      kV = [kf(0, X(u - 9), y0), kf(tc, X(u), y0, 0, 'tropiezo'), kf(tc + 0.5, X(u + 1.2), y0 + ys * 0.3, 1, 'retuerce')];
+      kO = [kf(0, X(u + 7), y0 + ys * 5), kf(tc + 0.6, X(u + 3), y0 + ys * 2.5), kf(2.6, X(u + 2.4), y0 + ys * 2.2)];
+      kB = [kf(0, X(u - 8.1), y0), kf(tc, X(u + 0.9), y0), kf(tc + 0.8, X(u + 5), y0 + ys * 1.5)];
+      contacto = { t: tc, x: X(u), y: y0, parte: 'Apoyo forzado', texto: 'Nadie le toca: apoya mal y se le dobla la rodilla. Se retuerce agarrándose la pierna: lesión seria, hay que llamar a las asistencias.' };
+    } else if (v === 'leve') {
+      // golpe pequeño en el tobillo: se sienta y se toca la pierna
+      kV = [kf(0, X(u - 8), y0), kf(tc, X(u), y0), kf(tc + 0.15, X(u + 0.4), y0, 1, 'sentado')];
+      kO = [kf(0, X(u + 7), y0 + ys * 4), kf(tc - 0.15, X(u + 1), y0 + ys * 0.8, 0, 'entradaPie'), kf(tc + 0.5, X(u - 0.5), y0 + ys * 1.2, 0, ''), kf(2.6, X(u - 3), y0 + ys * 1.5)];
+      kB = [kf(0, X(u - 7.1), y0), kf(tc - 0.1, X(u + 0.6), y0 + ys * 0.4), kf(tc + 0.8, X(u - 6), y0 + ys * 4)];
+      ev.push({ t: tc, tipo: 'contacto', x: X(u + 0.3), y: y0 + ys * 0.4, int: 0.7, dur: 0.6 });
+      contacto = { t: tc, x: X(u + 0.3), y: y0 + ys * 0.4, parte: 'Golpe en el tobillo', texto: 'Un golpe leve en el tobillo, sin falta clara. Se sienta y se toca la pierna, consciente y moviéndose: basta con parar un momento para que le atiendan.' };
+    } else {
+      // teatro: sin contacto, se deja caer despacio y se tapa la cara
+      kV = [kf(0, X(u + 2), y0), kf(tc - 0.3, X(u + 1), y0 + ys * 0.5), kf(tc, X(u + 0.9), y0 + ys * 0.5, 1, 'teatro')];
+      kO = [kf(0, X(u - 9), y0 + ys * 6), kf(2.6, X(u - 5.5), y0 + ys * 5)];
+      kB = [kf(0, X(u - 10), y0 + ys * 6.5), kf(2.6, X(u - 6), y0 + ys * 5.5)];
+      const lejos = Math.hypot(X(u - 7) - X(u + 0.9), ys * 5).toFixed(0);
+      contacto = { t: tc, x: X(u + 0.9), y: y0 + ys * 0.5, parte: 'Sin contacto', texto: `Nadie le ha tocado (el rival más cercano está a unos ${lejos} m). Se deja caer despacio y se tapa la cara con el partido a punto de acabar y su equipo ganando: está perdiendo tiempo.` };
+    }
+    act.set(vic, kV); act.set(otro, kO);
+    return { dur: 2.6, actores: act, balon: kB, eventos: ev, punto: { x: X(u), y: y0 }, contacto, clave: { t: contacto.t, nombre: 'Momento clave' }, inv: { victima: vic, atk: otro }, resaltar: [vic, otro] };
   }
 
   _g_protesta(m) {

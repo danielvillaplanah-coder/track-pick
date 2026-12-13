@@ -263,3 +263,14 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
 .fin-temporada.descenso { border-color: #7a2722; } .fin-temporada.descenso h2 { color: var(--rojo); }
 .fin-temporada .titular { margin: 14px 0; text-align: left; }
 @media (max-width: 420px) { .acciones-semana { grid-template-columns: 1fr; } .medidor { grid-template-columns: 96px 1fr 30px; } }
+
+/* ---------- Fase 3: VAR, tiempo añadido, lesiones ---------- */
+.dec-cab.var .dec-tipo { color: #7cc4ff; }
+.var-caja { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.var-caja div { background: var(--sup2); border: 1px solid var(--linea); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.var-caja div:last-child { border-color: #2f5f8a; }
+.opcion.actual { border-color: var(--acento); }
+.opcion small { color: var(--sutil); font-weight: 400; }
+.opciones.minutos { grid-template-columns: repeat(5, 1fr); }
+.opciones.minutos .btn:last-child:nth-child(odd) { grid-column: auto; }
+.m-var { font-size: 13px; background: #142233; border: 1px solid #2f5f8a; border-radius: 8px; padding: 6px 9px; margin: 6px 0; }

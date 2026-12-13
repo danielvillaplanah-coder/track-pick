@@ -121,7 +121,7 @@ function pInicio() {
                : `<button class="btn primario" data-a="nueva">Empezar carrera</button>`}
     </div>
     ${perfil ? `<p class="sutil peq">${esc(cat().nombre)} · Temporada ${perfil.temporada} · Jornada ${perfil.jornada}</p>` : ''}
-    <p class="version">Fase 2 · modo carrera · versión de prueba</p>
+    <p class="version">Fase 3 · VAR, tiempo añadido y lesiones · versión de prueba</p>
   </section>`, {
     continuar: () => (perfil.estado === 'expulsado' ? pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion') : pDespacho()),
     nueva: () => {
@@ -399,7 +399,11 @@ function generarProximo() {
   const clima = pickW({ soleado: 4, nublado: 3, lluvia: 2, calor: 2 });
   const horario = clima === 'calor' ? '16:15' : pick(lg.aforo === 'pequeno' ? ['11:00', '12:00', '16:15', '18:30'] : ['12:00', '16:15', '18:30', '21:00']);
   const cesped = lg.aforo === 'pequeno' ? pickW({ bueno: 1, regular: 3, malo: 2 }) : lg.aforo === 'mediano' ? pickW({ bueno: 3, regular: 3, malo: 1 }) : pickW({ bueno: 5, regular: 2, malo: 1 });
-  const p = { liga: lg.id, L, V, derbi, factores: { clima, horario, cesped, importancia: derbi ? 'derbi' : 'normal', aforo: lg.aforo || 'grande' }, oferta: null, respuesta: null };
+  // equipos a los que perjudicaste en tus últimos partidos
+  const quejas = new Set(perfil.historial.slice(0, 5).flatMap((h) => h.perjudicados || []));
+  const resentido = ['L', 'V'].filter((e) => quejas.has((e === 'L' ? L : V).id));
+  const decisivo = perfil.jornada >= D.carrera.jornadasPorTemporada - 1;
+  const p = { liga: lg.id, L, V, derbi, factores: { clima, horario, cesped, importancia: derbi ? 'derbi' : 'normal', aforo: lg.aforo || 'grande', decisivo, resentido }, oferta: null, respuesta: null };
   p.oferta = generarOferta(D, perfil, p);
   return p;
 }
@@ -433,7 +437,12 @@ function pPrevia() {
     <ul class="factores">
       <li>🏟️ ${esc(p.L.estadio)}</li><li>${AFORO[f.aforo] || AFORO.grande}</li><li>🕘 ${f.horario}</li><li>${CLIMA[f.clima]}</li><li>🌱 ${CESPED[f.cesped]}</li>
       <li>${p.derbi ? '🔥 Derbi: máxima presión' : '⚖️ Partido de liga'}</li>
+      ${liga().tieneVAR ? '<li>📺 Con VAR</li>' : '<li>🚫 Sin VAR</li>'}
+      ${f.decisivo ? '<li>🏁 Partido decisivo</li>' : ''}
+      ${(f.resentido || []).map((e) => `<li>😤 ${esc(p[e].corto)} está resentido contigo</li>`).join('')}
     </ul>
+    ${f.decisivo ? '<p class="aviso-mini">Final de temporada: hay mucho en juego y la tensión será mayor.</p>' : ''}
+    ${(f.resentido || []).length ? '<p class="aviso-mini">Hace poco les perjudicaste con un error grave: protestarán más y empezarás con menos autoridad.</p>' : ''}
     ${f.clima === 'calor' ? '<p class="aviso-mini">Con calor te cansarás antes: tu posición en el campo empeorará al final.</p>' : ''}
     ${f.clima === 'lluvia' ? '<p class="aviso-mini">La lluvia dificulta la visión de las jugadas.</p>' : ''}
   </section>
@@ -511,7 +520,7 @@ function pPartido() {
     </div>
   </div>`, {
     vel: (b) => { vel = vel === 1 ? 2 : vel === 2 ? 3 : 1; b.textContent = `⏩ Velocidad ×${vel}`; },
-    decidir: (b) => { partido.decidir(b.dataset.op); mostrarEspera(); },
+    decidir: (b) => { partido.decidir(b.dataset.op); if (partido.estado !== 'decision') mostrarEspera(); },
     repe: () => (visor && usar3D ? visor.repetir(0.5) : partido.verRepeticion()),
     modo3d: (b) => { usar3D = !usar3D; guardar3D(usar3D); b.textContent = `🎥 Jugadas en 3D: ${usar3D ? 'sí' : 'no'}`; },
   });
@@ -541,10 +550,41 @@ function pPartido() {
     local: p.L, visitante: p.V, factores, textos: D.momentos,
     trato: p.respuesta === 'aceptar' ? p.oferta.peticion : null,
     mods: K.modsPartido(perfil, D.carrera),
+    var: liga().tieneVAR ? { nivel: perfil.habilidades.var } : null,
   }, {
     aviso,
+    var: (m) => {
+      panel.classList.add('activo');
+      const et = (id) => (OPCIONES[m.tipo].find((o) => o[0] === id) || [id, id])[1];
+      const tratoTxt = m.trato ? `<div class="trato">💰 Te pidieron: ${esc(p.oferta.peticionTexto)}</div>` : '';
+      panel.innerHTML = `
+        <div class="dec-cab var"><span class="dec-tipo">📺 Revisión en el monitor VAR</span><span class="dec-min">${m.minuto}'</span></div>
+        <div class="temporizador"><i id="tbar"></i></div>
+        ${tratoTxt}
+        <div class="var-caja">
+          <div><span class="sutil">Tu decisión en el campo</span><b>${et(m.var.inicial)}</b></div>
+          <div><span class="sutil">La sala VAR propone</span><b>${et(m.var.propuesta)}</b></div>
+        </div>
+        <ul class="pistas">${m.textosVar.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="sutil peq">La sala VAR también puede equivocarse. Mira la jugada con calma: cambia de cámara y usa «Ir al contacto». La decisión final es tuya.</p>
+        <div class="opciones">${m.opciones.map(([id, txt]) => `<button class="btn opcion ${id === m.var.inicial ? 'actual' : ''}" data-a="decidir" data-op="${id}">${txt}${id === m.var.inicial ? ' <small>(mantener)</small>' : ''}</button>`).join('')}</div>
+        <button class="btn sec ancho" data-a="repe">🔁 Ver repetición (×0,5)</button>`;
+      if (visor && usar3D) { visor.usarCamara('tv'); visor.repetir(0.5); }
+      if (window.innerWidth < 1000) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    },
     decision: (m) => {
       panel.classList.add('activo');
+      if (m.tipo === 'anadido') {
+        panel.innerHTML = `
+        <div class="dec-cab"><span class="dec-tipo">⏱️ Tiempo añadido · ${m.mitad === 1 ? '1.ª' : '2.ª'} parte</span><span class="dec-min">${m.minuto}'</span></div>
+        <div class="temporizador"><i id="tbar"></i></div>
+        <p>El cuarto árbitro espera tu señal. Esto es lo que ha parado el partido en esta parte:</p>
+        <ul class="pistas">${m.textos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="opciones minutos">${m.opciones.map(([id, txt]) => `<button class="btn opcion" data-a="decidir" data-op="${id}">+${txt}</button>`).join('')}</div>
+        <details class="criterios" open><summary>❓ Cuánto vale cada parón</summary><ul>${D.momentos.anadido.criterios.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details>`;
+        if (window.innerWidth < 1000) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
       const tratoTxt = m.trato ? `<div class="trato">💰 Te pidieron: ${esc(p.oferta.peticionTexto)}</div>` : '';
       panel.innerHTML = `
         <div class="dec-cab"><span class="dec-tipo">⚑ ${esc(D.momentos[m.tipo].titulo)}</span><span class="dec-min">${m.minuto}'</span></div>
@@ -571,7 +611,7 @@ function pPartido() {
     try {
       visor = new Visor3D(document.getElementById('v3'), {
         partido, factores,
-        desenfoque: () => (partido.ind.fisico < 0.45 ? (0.45 - partido.ind.fisico) * 6 : 0),
+        desenfoque: () => (!partido.enVar && partido.ind.fisico < 0.45 ? (0.45 - partido.ind.fisico) * 6 : 0),
       });
       visor.mostrar(false);
     } catch (err) { console.warn('No se pudo crear la vista 3D:', err); visor = null; }
@@ -585,7 +625,7 @@ function pPartido() {
     const dt = (ahora - ultimo) / 1000; ultimo = ahora;
     const pasos = partido.estado === 'juego' ? vel : 1;
     for (let k = 0; k < pasos; k++) partido.update(dt);
-    const en3D = visor && usar3D && EN_JUGADA.has(partido.estado);
+    const en3D = visor && usar3D && EN_JUGADA.has(partido.estado) && !!partido.actual?.guion;
     if (en3D) {
       const m = partido.actual, directo = partido.estado === 'intro' || partido.estado === 'jugada';
       if (visor.m !== m) { visor.usarCamara('arbitro'); visor.cargar(m, directo ? 'vivo' : 'analisis'); }
@@ -593,8 +633,7 @@ function pPartido() {
     }
     if (visor && visor.visible !== !!en3D) { visor.mostrar(!!en3D); lz2d.style.display = en3D ? 'none' : ''; }
     if (!en3D) campo.dibujar(partido.vista());
-    const mm = Math.floor(partido.min);
-    elMin.textContent = mm >= 90 ? `90+${Math.min(partido.anadido, mm - 89)}'` : `${mm + 1}'`;
+    elMin.textContent = `${partido.etiquetaMin()}'`;
     elGL.textContent = partido.marcador.L; elGV.textContent = partido.marcador.V;
     bars[0].style.width = partido.ind.autoridad + '%';
     bars[1].style.width = partido.ind.fisico * 100 + '%';
@@ -623,15 +662,24 @@ function pInforme() {
   const r = resumen, p = prox;
   const items = r.historial.map((m, k) => {
     const ic = m.puntos >= 0.9 ? ['✔', 'ok'] : m.puntos >= 0.4 ? ['≈', 'medio'] : ['✘', 'ko'];
+    if (m.tipo === 'anadido') {
+      const lista = m.perdido.map((x) => `${x.motivo} (${String(x.minutos).replace('.', ',')})`).join(' · ') || 'sin parones';
+      return `<li class="momento ${ic[1]}">
+      <div class="m-cab"><span class="m-icono">${ic[0]}</span><b>${m.minuto}' · Tiempo añadido de la ${m.mitad === 1 ? '1.ª' : '2.ª'} parte</b>${m.tarde ? '<span class="chip-tarde">⏱️ tarde</span>' : ''}</div>
+      <div class="m-dec">Tu decisión: <b>+${m.decision} min</b>${m.puntos < 0.9 ? ` · Lo correcto: <b>+${m.correcto} min</b>` : ''}</div>
+      <div class="m-real">Minutos perdidos: ${esc(lista)}.</div>
+    </li>`;
+    }
     const T = D.momentos[m.tipo];
     const real = rellenar(pick(T.claro[m.verdad]), m.textosVars);
     const extra = m.tipo === 'fuera' ? ` Margen real: ${String(m.margen).replace('.', ',')} m. El asistente ${m.bandera === (m.verdad === 'fuera') ? 'acertó' : 'se equivocó'}.` : '';
     return `<li class="momento ${ic[1]}">
       <div class="m-cab"><span class="m-icono">${ic[0]}</span><b>${m.minuto}' · ${NOMBRE_TIPO[m.tipo]}</b>${m.trato ? '<span class="chip-trato">💰 trato</span>' : ''}${m.tarde ? '<span class="chip-tarde">⏱️ tarde</span>' : ''}</div>
       <div class="m-dec">Tu decisión: <b>${etiquetaOp(m.tipo, m.decision)}</b>${m.puntos < 0.9 ? ` · Lo correcto: <b>${etiquetaOp(m.tipo, m.correcta)}</b>` : ''}</div>
+      ${m.var ? `<div class="m-var">📺 VAR: en el campo pitaste «${etiquetaOp(m.tipo, m.var.inicial)}», la sala propuso «${etiquetaOp(m.tipo, m.var.propuesta)}» (${m.var.acertada ? 'tenía razón' : 'se equivocaba'}) y ${m.var.cambio ? 'cambiaste' : 'mantuviste'} tu decisión.${m.var.ignorado ? ' <b class="mala">Ignoraste al VAR cuando tenía razón.</b>' : m.var.resistio ? ' <b class="buena">Bien hecho: no te dejaste llevar.</b>' : ''}</div>` : ''}
       <div class="m-real">${esc(real)}${extra}</div>
       ${m.guion.contacto?.texto ? `<div class="m-clave">🎯 ${esc(m.guion.contacto.texto)}</div>` : ''}
-      <button class="btn sec peq" data-a="repe" data-i="${k}">🔁 Repetición</button>
+      ${m.guion ? `<button class="btn sec peq" data-a="repe" data-i="${k}">🔁 Repetición</button>` : ''}
     </li>`;
   }).join('');
   const goles = r.goles.map((g) => `${g.min}' ${esc(g.nombre)} (${esc((g.eq === 'L' ? p.L : p.V).corto)})`).join(' · ') || 'Sin goles';

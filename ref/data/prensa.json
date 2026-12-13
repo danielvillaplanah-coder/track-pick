@@ -1,17 +1,71 @@
 {
-  "_nota": "Medios y titulares ficticios. Variables: {arbitro}, {local}, {visitante}, {nota}, {marcador}.",
-  "medios": ["Diario Balón", "La Grada", "Tribuna Deportiva", "El Silbato Digital", "Marcador Total"],
-  "titulares": {
-    "buen_arbitraje": ["{arbitro}, impecable en el {local}-{visitante}", "Un arbitraje de sobresaliente: {arbitro} pasa desapercibido", "La federación aplaude la actuación de {arbitro}"],
-    "arbitraje_normal": ["{local} {marcador} {visitante}: arbitraje correcto con alguna duda", "{arbitro} cumple sin brillar"],
-    "mal_arbitraje": ["Noche negra para {arbitro} en el {local}-{visitante}", "Los errores de {arbitro} marcan el partido", "Lluvia de críticas a {arbitro} tras su actuación"],
-    "polemica_penalti": ["El penalti que incendia la Liga Ibérica", "¿Era penalti? La jugada de la que todos hablan"],
-    "polemica_gol": ["El gol de la discordia en el {local}-{visitante}", "Un gol polémico decide el partido"],
-    "sospecha": ["Dudas sobre el arbitraje de {arbitro}: «Hay decisiones inexplicables»", "Las casas de apuestas detectan movimientos raros en el {local}-{visitante}"],
-    "investigacion": ["La federación abre una investigación a {arbitro}", "Competición estudia el expediente de {arbitro}"],
-    "suspension": ["{arbitro}, suspendido de forma cautelar", "Golpe a {arbitro}: apartado del arbitraje"],
-    "denuncia": ["{arbitro} denuncia un intento de soborno", "Valentía arbitral: {arbitro} rechaza dinero y lo denuncia"],
-    "amenaza": ["{arbitro} recibe amenazas tras su último partido", "Pintadas contra {arbitro} junto a su casa"],
-    "escandalo": ["ESCÁNDALO NACIONAL: {arbitro}, en el centro de una trama de amaños", "El caso {arbitro} sacude el fútbol ibérico"]
-  }
+ "_nota": "Medios y titulares ficticios. Variables: {arbitro}, {local}, {visitante}, {nota}, {marcador}.",
+ "medios": [
+  "Diario Balón",
+  "La Grada",
+  "Tribuna Deportiva",
+  "El Silbato Digital",
+  "Marcador Total"
+ ],
+ "titulares": {
+  "buen_arbitraje": [
+   "{arbitro}, impecable en el {local}-{visitante}",
+   "Un arbitraje de sobresaliente: {arbitro} pasa desapercibido",
+   "La federación aplaude la actuación de {arbitro}"
+  ],
+  "arbitraje_normal": [
+   "{local} {marcador} {visitante}: arbitraje correcto con alguna duda",
+   "{arbitro} cumple sin brillar"
+  ],
+  "mal_arbitraje": [
+   "Noche negra para {arbitro} en el {local}-{visitante}",
+   "Los errores de {arbitro} marcan el partido",
+   "Lluvia de críticas a {arbitro} tras su actuación"
+  ],
+  "polemica_penalti": [
+   "El penalti que incendia la Liga Ibérica",
+   "¿Era penalti? La jugada de la que todos hablan"
+  ],
+  "polemica_gol": [
+   "El gol de la discordia en el {local}-{visitante}",
+   "Un gol polémico decide el partido"
+  ],
+  "sospecha": [
+   "Dudas sobre el arbitraje de {arbitro}: «Hay decisiones inexplicables»",
+   "Las casas de apuestas detectan movimientos raros en el {local}-{visitante}"
+  ],
+  "investigacion": [
+   "La federación abre una investigación a {arbitro}",
+   "Competición estudia el expediente de {arbitro}"
+  ],
+  "suspension": [
+   "{arbitro}, suspendido de forma cautelar",
+   "Golpe a {arbitro}: apartado del arbitraje"
+  ],
+  "denuncia": [
+   "{arbitro} denuncia un intento de soborno",
+   "Valentía arbitral: {arbitro} rechaza dinero y lo denuncia"
+  ],
+  "amenaza": [
+   "{arbitro} recibe amenazas tras su último partido",
+   "Pintadas contra {arbitro} junto a su casa"
+  ],
+  "escandalo": [
+   "ESCÁNDALO NACIONAL: {arbitro}, en el centro de una trama de amaños",
+   "El caso {arbitro} sacude el fútbol ibérico"
+  ],
+  "ignora_var": [
+   "{arbitro} desoye al VAR y la lía en el {local}-{visitante}",
+   "Escándalo: {arbitro} ignora el monitor y mantiene su error",
+   "«Ni con el VAR»: {arbitro}, señalado tras el {local}-{visitante}"
+  ],
+  "corrige_var": [
+   "El VAR salva a {arbitro} en el {local}-{visitante}",
+   "{arbitro} rectifica en el monitor y acierta"
+  ],
+  "lesion_cabeza": [
+   "Polémica: {arbitro} no paró el juego con un jugador inconsciente",
+   "Indignación por la gestión de {arbitro} tras el choque de cabezas"
+  ]
+ }
 }

@@ -165,5 +165,52 @@
       "Las quejas sin insultos se pueden dejar pasar.",
       "🟨 por protestar: insultos, gestos de burla o faltas de respeto al árbitro."
     ]
+  },
+  "lesion": {
+    "titulo": "Jugador en el suelo",
+    "claro": {
+      "cabeza": [
+        "{victima} y {atk} chocan cabeza con cabeza. {victima} cae y no se mueve.",
+        "Golpe fortísimo en la cabeza: {victima} queda tendido, inmóvil, con los brazos sueltos."
+      ],
+      "grave": [
+        "Nadie toca a {victima}: apoya mal, se le dobla la rodilla y se retuerce de dolor agarrándose la pierna.",
+        "{victima} se cae solo y se agarra la rodilla gritando. Pinta mal."
+      ],
+      "leve": [
+        "{victima} recibe un golpe leve en el tobillo. Se sienta y se toca la pierna, pero se mueve con normalidad.",
+        "{victima} se queja del tobillo tras un roce con {atk}. Está sentado y consciente."
+      ],
+      "teatro": [
+        "Nadie ha tocado a {victima}: se deja caer despacio y se tapa la cara. Su equipo va ganando y queda poco.",
+        "{victima} se tira al suelo sin contacto y mira de reojo al banquillo. Su equipo gana."
+      ]
+    },
+    "dudoso": [
+      "Ves a {victima} en el suelo, pero no sabes si le han golpeado ni dónde.",
+      "Hay un jugador tendido y los demás siguen jugando. No has visto bien qué ha pasado."
+    ],
+    "criterios": [
+      "Golpe en la cabeza o jugador inmóvil: para el juego al instante y llama a las asistencias. Siempre.",
+      "Lesión seria (se retuerce, no puede apoyar): para y llama a las asistencias.",
+      "Golpe leve (está sentado, consciente y se mueve): basta con parar un momento para que le atiendan.",
+      "Teatro para perder tiempo (sin contacto, equipo que gana, final del partido): deja seguir o muestra 🟨 por perder tiempo.",
+      "Todo lo que pares suma tiempo añadido."
+    ]
+  },
+  "anadido": {
+    "titulo": "Tiempo añadido",
+    "claro": {},
+    "dudoso": [],
+    "criterios": [
+      "Suma lo que se ha parado el partido en esta parte:",
+      "⚽ Cada gol y su celebración: unos 30 segundos.",
+      "⚽ Cada penalti: unos 30 segundos más.",
+      "📺 Cada revisión del VAR: minuto y medio.",
+      "🚑 Asistencias en el campo: 2 minutos. Parar un momento por un golpe: 1 minuto.",
+      "😠 Cada tangana: 1 minuto. 🟨 por perder tiempo: 30 segundos.",
+      "💧 Pausa de hidratación: 1 minuto. 🔁 Cambios: minuto y medio. ⏳ Pérdidas de tiempo: 1 minuto.",
+      "Redondea al minuto más cercano. Si te quedas corto protestará quien pierde; si te pasas, quien gana."
+    ]
   }
 }

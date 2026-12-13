@@ -4,7 +4,7 @@
  "nombre": "Segunda Ibérica",
  "division": "2.ª División",
  "pais": "Iberia",
- "tieneVAR": false,
+ "tieneVAR": true,
  "aforo": "mediano",
  "derbis": [
   {

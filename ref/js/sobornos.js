@@ -73,6 +73,21 @@ export function cerrarPartido(datos, perfil, res, prox) {
   if (res.polemicaPenalti) tit('polemica_penalti');
   else if (res.polemicaGol) tit('polemica_gol');
 
+  // VAR y lesiones
+  if (res.ignoroVar) {
+    tit('ignora_var');
+    ajustarRep(perfil, { federacion: -5, prensa: -3 });
+    add('📺', 'Ignoraste al VAR cuando tenía razón. Federación −5, prensa −3.', 'mal');
+  } else if (res.historial.some((m) => m.var && m.var.cambio && m.puntos >= 0.8)) {
+    if (Math.random() < 0.5) tit('corrige_var');
+    add('📺', 'Supiste rectificar en el monitor del VAR.', 'bien');
+  }
+  if (res.historial.some((m) => m.tipo === 'lesion' && m.verdad === 'cabeza' && m.decision === 'seguir')) {
+    tit('lesion_cabeza');
+    ajustarRep(perfil, { federacion: -6, aficionados: -4, jugadores: -4 });
+    add('🚑', 'No paraste el juego con un jugador inconsciente. La federación abre un expediente informativo.', 'mal');
+  }
+
   // Soborno
   const sospAntes = perfil.sospecha;
   const of = prox.oferta, resp = prox.respuesta;
@@ -133,6 +148,7 @@ export function cerrarPartido(datos, perfil, res, prox) {
   perfil.historial.unshift({
     jornada: perfil.jornada, temporada: perfil.temporada, categoria: perfil.categoria, local: prox.L.corto, visitante: prox.V.corto,
     marcador: vars.marcador, nota: res.nota, soborno: of ? resp : null,
+    perjudicados: (res.perjudicados || []).map((e) => prox[e].id),
   });
   perfil.historial = perfil.historial.slice(0, 30);
   perfil.noticias = [...tits.map((t) => ({ ...t, jornada: perfil.jornada })), ...perfil.noticias].slice(0, 12);

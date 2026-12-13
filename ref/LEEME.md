@@ -1,4 +1,4 @@
-# REF: Simulador de Árbitro (Fase 2: modo carrera)
+# REF: Simulador de Árbitro (Fase 3: VAR, tiempo añadido y lesiones)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -24,6 +24,13 @@ En cada jugada clave la acción se ve en 3D. Cada tipo de entrada tiene su propi
 - **Dinero**: sueldo por partido y gastos semanales. Puedes contratar un preparador físico. El dinero negro se puede usar, pero sube la sospecha.
 - Las partidas guardadas de la fase 1 se convierten solas y siguen en Primera.
 
+## VAR, tiempo añadido y lesiones
+
+- **VAR** (en Segunda y Primera; se activa con `tieneVAR` en el archivo de cada liga): en goles, penaltis, fueras de juego y rojas, si te equivocas claramente la sala VAR puede llamarte al monitor. Te dice qué propone, pero también puede equivocarse. Con más nivel de la habilidad VAR, acierta más y tienes más tiempo frente al monitor. Corregir un error salva gran parte de la nota; ignorar al VAR cuando tenía razón penaliza mucho.
+- **Tiempo añadido**: al llegar al 45 y al 90 eliges cuántos minutos añadir. Lo correcto depende de lo que se ha parado el partido (goles, penaltis, VAR, lesiones, tanganas, hidratación, cambios y pérdidas de tiempo). Si te quedas corto protesta quien pierde; si te pasas, quien gana.
+- **Lesiones**: un jugador en el suelo. Golpe en la cabeza (queda inmóvil) o lesión seria (se retuerce): para y llama a las asistencias. Golpe leve (está sentado): para un momento. Teatro del equipo que gana al final: deja seguir o saca amarilla.
+- **Factores del partido**: en las dos últimas jornadas el partido es decisivo (más tensión); los equipos a los que perjudicaste hace poco llegan resentidos (protestan más); con calor hay pausas de hidratación y con lluvia hay más resbalones.
+
 ## Cambiar nombres y textos (sin tocar código)
 
 Todo está en la carpeta `data/`:
@@ -33,7 +40,7 @@ Todo está en la carpeta `data/`:
 | `carrera.json` | Ajustes del modo carrera: categorías, sueldos, gastos, notas de ascenso y descenso, cansancio, entrenamiento y preguntas de la rueda de prensa |
 | `liga-iberica.json` | Primera División: clubes, colores, estadios, jugadores (dorsal, nombre, posición, temperamento) y derbis |
 | `segunda-iberica.json`, `tercera-iberica.json`, `regional-meseta.json` | Las ligas de las categorías inferiores, con el mismo formato |
-| `momentos.json` | Lo que "ve" el árbitro en cada jugada (frases claras y dudosas) |
+| `momentos.json` | Lo que "ve" el árbitro en cada jugada (frases claras y dudosas), incluidas las lesiones, y los criterios del reglamento y del tiempo añadido |
 | `sobornos.json` | Ofertas de soborno: quién las hace, el mensaje, lo que piden, el dinero y el riesgo |
 | `prensa.json` | Medios ficticios y titulares |
 
