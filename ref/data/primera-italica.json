@@ -1,0 +1,1137 @@
+{
+ "_nota": "Archivo editable. Puedes cambiar nombres, colores (formato #rrggbb), estadios y jugadores. Mantén los 'id' sin espacios. pos: POR, DEF, MED o DEL. temperamento: calmado, normal o caliente.",
+ "id": "primera-italica",
+ "nombre": "Liga Itálica",
+ "division": "1.ª División",
+ "pais": "Itálica",
+ "tieneVAR": true,
+ "aforo": "grande",
+ "derbis": [
+  {
+   "equipos": [
+    "itbelvedere",
+    "itbelvedere2"
+   ],
+   "nombre": "Derbi de Belvedere"
+  },
+  {
+   "equipos": [
+    "itserravall",
+    "itportofino"
+   ],
+   "nombre": "Clásico de Itálica"
+  }
+ ],
+ "equipos": [
+  {
+   "id": "itbelvedere",
+   "nombre": "Virtus Belvedere",
+   "corto": "Belvedere",
+   "abrev": "BEL",
+   "ciudad": "Belvedere",
+   "estadio": "Stadio Comunale di Belvedere",
+   "colores": [
+    "#151515",
+    "#1d3a8a"
+   ],
+   "nivel": 81,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Salvatore Orsini",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Mattia Zanetti",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Federico Lombardo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Francesco Rinaldi",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Mattia Leone",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Federico Mancini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Lorenzo Rinaldi",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Davide Marchetti",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Matteo Leone",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Lorenzo Vitale",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Salvatore Fontana",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Lorenzo Colombo",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Tommaso Leone",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Salvatore Tedeschi",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Pietro Castaldi",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Pietro Vitale",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "itbelvedere2",
+   "nombre": "Sporting Belvedere",
+   "corto": "Sporting Belvedere",
+   "abrev": "BEA",
+   "ciudad": "Belvedere",
+   "estadio": "Estadio Municipal de Belvedere",
+   "colores": [
+    "#f4f4f2",
+    "#0f6e6e"
+   ],
+   "nivel": 78,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Emanuele Valentini",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Francesco Serra",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Alessandro Bruno",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Mattia Ferretti",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Alessandro Monti",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Riccardo Mancini",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Marco Caruso",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Claudio Bellandi",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Pietro Caruso",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Davide Zanetti",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Andrea Marchetti",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Riccardo Colombo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Tommaso Monti",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Nicolò Bellandi",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Simone Bellandi",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Andrea Ferretti",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "itserravall",
+   "nombre": "Calcio Serravalle",
+   "corto": "Serravalle",
+   "abrev": "SER",
+   "ciudad": "Serravalle",
+   "estadio": "Stadio Comunale di Serravalle",
+   "colores": [
+    "#151515",
+    "#1f8a4c"
+   ],
+   "nivel": 70,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Lorenzo Valentini",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Fabio Neri",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Riccardo Fontana",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Emanuele Mancini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Francesco Zanetti",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Riccardo Vitale",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Lorenzo Fontana",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Alessandro Tedeschi",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Alessandro Fontana",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Simone Palumbo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Francesco Galbiati",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Marco Tedeschi",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Pietro Mancini",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Salvatore Ferretti",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Nicolò Serra",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Francesco Esposito",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "itportofino",
+   "nombre": "FC Portofino Alto",
+   "corto": "Portofino Alto",
+   "abrev": "POR",
+   "ciudad": "Portofino Alto",
+   "estadio": "Stadio Comunale di Portofino Alto",
+   "colores": [
+    "#2b2b6e",
+    "#8ec9ee"
+   ],
+   "nivel": 80,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Daniele Colombo",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Lorenzo Castaldi",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Andrea Rinaldi",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Salvatore Gentile",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Edoardo Neri",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Fabio Santoro",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Federico Serra",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Federico Esposito",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Lorenzo Santoro",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Salvatore Leone",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Nicolò Barone",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Francesco Orsini",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Riccardo Palumbo",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Matteo Galbiati",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Daniele Barone",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Riccardo Zanetti",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "itsanlucido",
+   "nombre": "Atletico San Lucido",
+   "corto": "San Lucido",
+   "abrev": "SAN",
+   "ciudad": "San Lucido",
+   "estadio": "Stadio San Lucido",
+   "colores": [
+    "#1f8a4c",
+    "#1d3a8a"
+   ],
+   "nivel": 76,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Marco Pellegrini",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Emanuele Monti",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Gabriele Barone",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Stefano Monti",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Federico Neri",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Matteo Lombardo",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Francesco Testa",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Nicolò Santoro",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Marco Fontana",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Edoardo Zanetti",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Stefano Esposito",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Francesco Barone",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Emanuele Castaldi",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Edoardo Bruno",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Giacomo Zanetti",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Riccardo Neri",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "itmonteverd",
+   "nombre": "SS Monteverde",
+   "corto": "Monteverde",
+   "abrev": "MON",
+   "ciudad": "Monteverde",
+   "estadio": "Arena di Monteverde",
+   "colores": [
+    "#5b2a86",
+    "#f2d21b"
+   ],
+   "nivel": 76,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Davide Rossetti",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Riccardo Barone",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Daniele Fontana",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Salvatore Castaldi",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Tommaso Pellegrini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Tommaso Rinaldi",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Simone Valentini",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Andrea Palumbo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Federico Monti",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Alessandro Santoro",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Simone Barone",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Giacomo Palumbo",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Matteo Palumbo",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Claudio Esposito",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Pietro Serra",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Giacomo Galbiati",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "itmontalto",
+   "nombre": "AC Montalto",
+   "corto": "Montalto",
+   "abrev": "MOA",
+   "ciudad": "Montalto",
+   "estadio": "Stadio Montalto",
+   "colores": [
+    "#5b2a86",
+    "#f28c28"
+   ],
+   "nivel": 70,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Claudio Rossetti",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Daniele Marchetti",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Emanuele Gentile",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Pietro Gentile",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Andrea Rossetti",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Edoardo Pellegrini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Nicolò Rossetti",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Mattia Valentini",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Stefano Marchetti",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Giacomo Santoro",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Marco Neri",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Gabriele Palumbo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Simone Marchetti",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Mattia Palumbo",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Gabriele Pellegrini",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Fabio De Santis",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "itcastellar",
+   "nombre": "Calcio Castellaro",
+   "corto": "Castellaro",
+   "abrev": "CAS",
+   "ciudad": "Castellaro",
+   "estadio": "Stadio Comunale di Castellaro",
+   "colores": [
+    "#7a1a3d",
+    "#f28c28"
+   ],
+   "nivel": 70,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Gabriele Mancini",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Emanuele Zanetti",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Alessandro Galbiati",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Riccardo Lombardo",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Marco Barone",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Gabriele Ferretti",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Pietro Pellegrini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Daniele Leone",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Tommaso Caruso",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Giacomo Monti",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Pietro Rossetti",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Matteo Colombo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Andrea Colombo",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Emanuele Barone",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Mattia Marchetti",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Luca Castaldi",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "itvaldorno",
+   "nombre": "Calcio Valdorno",
+   "corto": "Valdorno",
+   "abrev": "VAL",
+   "ciudad": "Valdorno",
+   "estadio": "Arena di Valdorno",
+   "colores": [
+    "#151515",
+    "#b5651d"
+   ],
+   "nivel": 81,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Andrea Leone",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Giacomo Bruno",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Marco Ferretti",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Giacomo Castaldi",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Emanuele Vitale",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Luca Vitale",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Alessandro Pellegrini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Lorenzo Caruso",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Giacomo Tedeschi",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Daniele Gentile",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Simone Colombo",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Stefano Bellandi",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Mattia Vitale",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Claudio Neri",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Matteo Bellandi",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Daniele Esposito",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "itpietraros",
+   "nombre": "FC Pietrarossa",
+   "corto": "Pietrarossa",
+   "abrev": "PIE",
+   "ciudad": "Pietrarossa",
+   "estadio": "Arena di Pietrarossa",
+   "colores": [
+    "#7a1a3d",
+    "#f4f4f2"
+   ],
+   "nivel": 82,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Nicolò Vitale",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Emanuele Rossetti",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Emanuele Palumbo",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Salvatore De Santis",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Stefano Vitale",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Emanuele Orsini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Matteo Serra",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Lorenzo Barone",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Francesco Neri",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Nicolò Gentile",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Pietro Fontana",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Emanuele Esposito",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Gabriele Fontana",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Edoardo Marchetti",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Edoardo Palumbo",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Luca Monti",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  }
+ ]
+}

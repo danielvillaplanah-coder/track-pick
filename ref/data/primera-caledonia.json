@@ -1,0 +1,1137 @@
+{
+ "_nota": "Archivo editable. Puedes cambiar nombres, colores (formato #rrggbb), estadios y jugadores. Mantén los 'id' sin espacios. pos: POR, DEF, MED o DEL. temperamento: calmado, normal o caliente.",
+ "id": "primera-caledonia",
+ "nombre": "Liga de Caledonia",
+ "division": "1.ª División",
+ "pais": "Caledonia",
+ "tieneVAR": true,
+ "aforo": "grande",
+ "derbis": [
+  {
+   "equipos": [
+    "cabalmedie",
+    "cabalmedie2"
+   ],
+   "nombre": "Derbi de Balmedie"
+  },
+  {
+   "equipos": [
+    "cabraemuir",
+    "cainverloch"
+   ],
+   "nombre": "Clásico de Caledonia"
+  }
+ ],
+ "equipos": [
+  {
+   "id": "cabalmedie",
+   "nombre": "Balmedie Academicals",
+   "corto": "Balmedie",
+   "abrev": "BAL",
+   "ciudad": "Balmedie",
+   "estadio": "Balmedie Road",
+   "colores": [
+    "#b5651d",
+    "#1d3a8a"
+   ],
+   "nivel": 80,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Ross Lennox",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Gavin Lindsay",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Blair MacLeod",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Blair Buchanan",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Callum Hamilton",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Greg Buchanan",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Duncan McAllister",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Robbie Fraser",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Gavin Reid",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Craig Wallace",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Robbie Ramsay",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Murray Kerr",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Lewis Grant",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Angus Grant",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Finlay Ferguson",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Stuart Morrison",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "cabalmedie2",
+   "nombre": "Balmedie Thistle",
+   "corto": "Balmedie Thistle",
+   "abrev": "BAA",
+   "ciudad": "Balmedie",
+   "estadio": "Estadio Municipal de Balmedie",
+   "colores": [
+    "#f28c28",
+    "#f2d21b"
+   ],
+   "nivel": 81,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Greg Stewart",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Iain McAllister",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Ross McAllister",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Greg Fraser",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Alistair Buchanan",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Logan Munro",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Finlay Sinclair",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Gavin Wallace",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Alistair Wallace",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Robbie Ferguson",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Murray Munro",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Greg Morrison",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Euan Lindsay",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Euan Morrison",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Greg Kinnear",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Finlay Munro",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "cabraemuir",
+   "nombre": "Braemuir FC",
+   "corto": "Braemuir",
+   "abrev": "BRA",
+   "ciudad": "Braemuir",
+   "estadio": "Braemuir Road",
+   "colores": [
+    "#f2d21b",
+    "#151515"
+   ],
+   "nivel": 81,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Dougie Ferguson",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Logan McKenna",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Alistair Reid",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Euan Lennox",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Callum Lennox",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Stuart Grant",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Euan Sutherland",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Calum Sutherland",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Blair Morrison",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Finlay McKenna",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Dougie MacLeod",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Angus Lennox",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Kieran Lindsay",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Blair Sutherland",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Logan Cameron",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Scott Cameron",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "cainverloch",
+   "nombre": "Inverloch Athletic",
+   "corto": "Inverloch",
+   "abrev": "INV",
+   "ciudad": "Inverloch",
+   "estadio": "Inverloch Park",
+   "colores": [
+    "#2b2b6e",
+    "#5b2a86"
+   ],
+   "nivel": 74,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Ross Lindsay",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Lewis Sinclair",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Euan Kinnear",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Lewis Cameron",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Ross McBride",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Lewis Kerr",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Fraser Cameron",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Finlay McAllister",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Robbie McAllister",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Greg Hamilton",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Fraser McBride",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Logan Ramsay",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Robbie Cameron",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Craig Drummond",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Gavin Munro",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Ewan Reid",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "carothmay",
+   "nombre": "Rothmay United",
+   "corto": "Rothmay",
+   "abrev": "ROT",
+   "ciudad": "Rothmay",
+   "estadio": "Rothmay Park",
+   "colores": [
+    "#1f8a4c",
+    "#f4f4f2"
+   ],
+   "nivel": 80,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Logan Kinnear",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Hamish Stewart",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Stuart Henderson",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Iain Munro",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Logan Henderson",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Ross MacLeod",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Duncan Docherty",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Blair McBride",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Calum Wallace",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Fraser Ramsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Iain Grant",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Dougie Baird",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Callum Henderson",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Gavin McBride",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Murray Sinclair",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Ewan Cameron",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "caportmorra",
+   "nombre": "Portmorran Rovers",
+   "corto": "Portmorran",
+   "abrev": "POR",
+   "ciudad": "Portmorran",
+   "estadio": "Portmorran Road",
+   "colores": [
+    "#0f6e6e",
+    "#8ec9ee"
+   ],
+   "nivel": 77,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Alistair Ferguson",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Scott Wallace",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Fraser Stewart",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Euan Hamilton",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Stuart MacLeod",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Craig Ramsay",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Stuart Buchanan",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Hamish Ramsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Alistair Lindsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Blair Kinnear",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Gavin Drummond",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Logan McAllister",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Kieran Docherty",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Euan McAllister",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Alistair Drummond",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Fraser Sinclair",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "cacraigston",
+   "nombre": "Craigston FC",
+   "corto": "Craigston",
+   "abrev": "CRA",
+   "ciudad": "Craigston",
+   "estadio": "Craigston Road",
+   "colores": [
+    "#f4f4f2",
+    "#1d3a8a"
+   ],
+   "nivel": 71,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Murray Paterson",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Stuart Gallacher",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Ross Docherty",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Logan Lindsay",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Ross Henderson",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Iain Stewart",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Alistair Docherty",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Murray McKenna",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Duncan Munro",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Angus Lindsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Alistair Ramsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Robbie Sinclair",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Lewis Buchanan",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Callum Sinclair",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Logan Docherty",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Fraser MacLeod",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "caglenmore",
+   "nombre": "Glenmore FC",
+   "corto": "Glenmore",
+   "abrev": "GLE",
+   "ciudad": "Glenmore",
+   "estadio": "Fir Park Glenmore",
+   "colores": [
+    "#151515",
+    "#b5651d"
+   ],
+   "nivel": 76,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Dougie Munro",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Calum Docherty",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Gavin Docherty",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Finlay Cameron",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Angus Morrison",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Logan Buchanan",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Euan Munro",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Finlay Ramsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Stuart Ramsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Ross Kinnear",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Gavin Robertson",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Scott Ramsay",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Murray Cameron",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Dougie Forsyth",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Gavin Ramsay",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Lewis Morrison",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "castirlingf",
+   "nombre": "Stirlingford Academicals",
+   "corto": "Stirlingford",
+   "abrev": "STI",
+   "ciudad": "Stirlingford",
+   "estadio": "Stirlingford Road",
+   "colores": [
+    "#e0457b",
+    "#8ec9ee"
+   ],
+   "nivel": 82,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Fraser Robertson",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Scott Docherty",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Callum McBride",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Murray Baird",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Hamish Ferguson",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Ewan Ramsay",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Lewis Munro",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Scott Grant",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Scott Paterson",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Murray Grant",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Ross McKenna",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Dougie Fraser",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Calum McBride",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Angus Wallace",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Blair Baird",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Kieran Baird",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "caglencairn",
+   "nombre": "Glencairn Academicals",
+   "corto": "Glencairn",
+   "abrev": "GLA",
+   "ciudad": "Glencairn",
+   "estadio": "Fir Park Glencairn",
+   "colores": [
+    "#1d3a8a",
+    "#0f6e6e"
+   ],
+   "nivel": 72,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Hamish McKenna",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Dougie McBride",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Iain Kinnear",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Angus Fraser",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Angus Robertson",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Callum Grant",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Greg Lindsay",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Murray Drummond",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Ross Ferguson",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Ewan Kinnear",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Iain Fraser",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Finlay MacLeod",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Stuart McBride",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Ross Stewart",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Greg Gallacher",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Robbie Wallace",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  }
+ ]
+}

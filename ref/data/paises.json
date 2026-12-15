@@ -1,0 +1,343 @@
+{
+ "_nota": "Países del juego. 'estilo' cambia cómo se juega en cada país: tension (más o menos tensión en la grada), tanganas (probabilidad de una tangana extra), ventaja (probabilidad de jugadas con ventaja) y pesos (probabilidad de cada tipo de jugada real). Cada país enlaza sus categorías con un archivo de liga.",
+ "paises": [
+  {
+   "id": "iberica",
+   "nombre": "Ibérica",
+   "desc": "Fútbol de toque, aficiones exigentes y derbis legendarios. Aquí puedes empezar desde Regional.",
+   "colores": [
+    "#c8202f",
+    "#f2d21b"
+   ],
+   "categoriaInicial": "regional",
+   "copa": {
+    "nombre": "Copa Ibérica"
+   },
+   "estilo": {
+    "tension": 0
+   },
+   "categorias": [
+    {
+     "id": "regional",
+     "liga": "regional-meseta"
+    },
+    {
+     "id": "tercera",
+     "liga": "tercera-iberica"
+    },
+    {
+     "id": "segunda",
+     "liga": "segunda-iberica"
+    },
+    {
+     "id": "primera",
+     "liga": "liga-iberica"
+    }
+   ]
+  },
+  {
+   "id": "albion",
+   "nombre": "Albión",
+   "desc": "Juego muy físico: se pita poco y hay que saber dejar seguir. Pocas simulaciones.",
+   "colores": [
+    "#1f8a4c",
+    "#5b2a86"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa de la Corona"
+   },
+   "estilo": {
+    "tension": 5,
+    "ventaja": 0.7,
+    "pesos": {
+     "falta": {
+      "nada": 40,
+      "falta": 30
+     },
+     "penalti": {
+      "simulacion": 8
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-albion"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-albion"
+    }
+   ]
+  },
+  {
+   "id": "galia",
+   "nombre": "Galia",
+   "desc": "Fútbol técnico y rápido. Alguna simulación más de la cuenta en el área.",
+   "colores": [
+    "#1f8a4c",
+    "#c8202f"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa de Galia"
+   },
+   "estilo": {
+    "tension": 0,
+    "pesos": {
+     "penalti": {
+      "simulacion": 24
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-galia"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-galia"
+    }
+   ]
+  },
+  {
+   "id": "germania",
+   "nombre": "Germania",
+   "desc": "Partidos intensos pero disciplinados. Los jugadores protestan poco.",
+   "colores": [
+    "#1d3a8a",
+    "#b5651d"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa de Germania"
+   },
+   "estilo": {
+    "tension": -5,
+    "pesos": {
+     "protesta": {
+      "insulto": 30
+     },
+     "falta": {
+      "roja": 9
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-germania"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-germania"
+    }
+   ]
+  },
+  {
+   "id": "italica",
+   "nombre": "Itálica",
+   "desc": "Mucha táctica, muchas simulaciones y protestas constantes. La prensa no perdona.",
+   "colores": [
+    "#e0457b",
+    "#f4f4f2"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa Itálica"
+   },
+   "estilo": {
+    "tension": 6,
+    "pesos": {
+     "penalti": {
+      "simulacion": 35
+     },
+     "protesta": {
+      "insulto": 60
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-italica"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-italica"
+    }
+   ]
+  },
+  {
+   "id": "lusitania",
+   "nombre": "Lusitania",
+   "desc": "Juego técnico y aficiones muy pasionales. Protestas frecuentes.",
+   "colores": [
+    "#f2d21b",
+    "#e0457b"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Taça de Lusitania"
+   },
+   "estilo": {
+    "tension": 3,
+    "pesos": {
+     "penalti": {
+      "simulacion": 28
+     },
+     "protesta": {
+      "insulto": 55
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-lusitania"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-lusitania"
+    }
+   ]
+  },
+  {
+   "id": "batavia",
+   "nombre": "Batavia",
+   "desc": "Partidos tranquilos y ofensivos. Poca tensión en la grada.",
+   "colores": [
+    "#1f8a4c",
+    "#1f8a4c"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa de Batavia"
+   },
+   "estilo": {
+    "tension": -10,
+    "pesos": {
+     "tangana": {
+      "agresion": 8,
+      "leve": 60
+     },
+     "protesta": {
+      "insulto": 30
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-batavia"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-batavia"
+    }
+   ]
+  },
+  {
+   "id": "flandria",
+   "nombre": "Flandria",
+   "desc": "Mezcla de técnica y fuerza. Muchas entradas para amarilla.",
+   "colores": [
+    "#2b2b6e",
+    "#8ec9ee"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa de Flandria"
+   },
+   "estilo": {
+    "tension": 0,
+    "pesos": {
+     "falta": {
+      "amarilla": 34
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-flandria"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-flandria"
+    }
+   ]
+  },
+  {
+   "id": "caledonia",
+   "nombre": "Caledonia",
+   "desc": "Juego durísimo y derbis muy calientes. Más tanganas de lo normal.",
+   "colores": [
+    "#2b2b6e",
+    "#f4f4f2"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa de Caledonia"
+   },
+   "estilo": {
+    "tension": 8,
+    "tanganas": 0.4,
+    "ventaja": 0.6,
+    "pesos": {
+     "falta": {
+      "nada": 36,
+      "roja": 16
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-caledonia"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-caledonia"
+    }
+   ]
+  },
+  {
+   "id": "anatolia",
+   "nombre": "Anatolia",
+   "desc": "El ambiente más caliente de todos: bengalas, presión enorme y muchas tanganas.",
+   "colores": [
+    "#f4f4f2",
+    "#5b2a86"
+   ],
+   "categoriaInicial": "segunda",
+   "copa": {
+    "nombre": "Copa de Anatolia"
+   },
+   "estilo": {
+    "tension": 15,
+    "tanganas": 0.6,
+    "pesos": {
+     "tangana": {
+      "agresion": 30
+     },
+     "protesta": {
+      "insulto": 65
+     }
+    }
+   },
+   "categorias": [
+    {
+     "id": "segunda",
+     "liga": "segunda-anatolia"
+    },
+    {
+     "id": "primera",
+     "liga": "primera-anatolia"
+    }
+   ]
+  }
+ ]
+}

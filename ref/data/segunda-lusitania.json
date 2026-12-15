@@ -1,0 +1,1130 @@
+{
+ "_nota": "Archivo editable. Puedes cambiar nombres, colores (formato #rrggbb), estadios y jugadores. Mantén los 'id' sin espacios. pos: POR, DEF, MED o DEL. temperamento: calmado, normal o caliente.",
+ "id": "segunda-lusitania",
+ "nombre": "Segunda de Lusitania",
+ "division": "2.ª División",
+ "pais": "Lusitania",
+ "tieneVAR": false,
+ "aforo": "mediano",
+ "derbis": [
+  {
+   "equipos": [
+    "luesposende",
+    "lualcobacan"
+   ],
+   "nombre": "Derbi regional"
+  }
+ ],
+ "equipos": [
+  {
+   "id": "luesposende",
+   "nombre": "Académico Esposende Velho",
+   "corto": "Esposende Velho",
+   "abrev": "ESP",
+   "ciudad": "Esposende Velho",
+   "estadio": "Estádio de Esposende Velho",
+   "colores": [
+    "#f4f4f2",
+    "#151515"
+   ],
+   "nivel": 68,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Rafael Esteves",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Rodrigo Valente",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Nuno Pires",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Ricardo Moura",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Hélder Couto",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Tomás Ramos",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Fábio Barros",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Pedro Brandão",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Diogo Neves",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Hélder Domingues",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Filipe Quaresma",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Nuno Gaspar",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Filipe Neves",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Pedro Valente",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Rodrigo Magalhães",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Rafael Magalhães",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "lualcobacan",
+   "nombre": "Académico Alcobaça Nova",
+   "corto": "Alcobaça Nova",
+   "abrev": "ALC",
+   "ciudad": "Alcobaça Nova",
+   "estadio": "Estádio de Alcobaça Nova",
+   "colores": [
+    "#e0457b",
+    "#2b2b6e"
+   ],
+   "nivel": 62,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Tomás Amaral",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Miguel Pires",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Sérgio Esteves",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Rafael Gaspar",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Sérgio Quaresma",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Rui Valente",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Hélder Figueiredo",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Martim Gaspar",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Tomás Moura",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Miguel Esteves",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Miguel Amaral",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Gonçalo Ramos",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Sérgio Marques",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "João Cardoso",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Tiago Cardoso",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Fábio Valente",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "lufontelas",
+   "nombre": "SC Fontelas",
+   "corto": "Fontelas",
+   "abrev": "FON",
+   "ciudad": "Fontelas",
+   "estadio": "Estádio do Fontelas",
+   "colores": [
+    "#f2d21b",
+    "#151515"
+   ],
+   "nivel": 61,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Hélder Cardoso",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Diogo Couto",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Gonçalo Domingues",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Diogo Magalhães",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Bruno Pacheco",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Martim Amaral",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Miguel Barros",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Pedro Pires",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Diogo Pires",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Tomás Antunes",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Miguel Faria",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "André Moura",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Hélder Barros",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Martim Teixeira",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Rafael Carvalho",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Nuno Couto",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "lualvorada",
+   "nombre": "União Alvorada",
+   "corto": "Alvorada",
+   "abrev": "ALV",
+   "ciudad": "Alvorada",
+   "estadio": "Estádio Municipal de Alvorada",
+   "colores": [
+    "#0f6e6e",
+    "#8ec9ee"
+   ],
+   "nivel": 69,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Miguel Vieira",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Pedro Sequeira",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Hugo Cardoso",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Diogo Sequeira",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Pedro Marques",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "André Faria",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Rodrigo Simões",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Hugo Barros",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Vítor Pires",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Duarte Antunes",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Miguel Cardoso",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Martim Barros",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Rodrigo Domingues",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Sérgio Sequeira",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "André Teixeira",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Pedro Lacerda",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "luportonovo",
+   "nombre": "SC Porto Novo",
+   "corto": "Porto Novo",
+   "abrev": "POR",
+   "ciudad": "Porto Novo",
+   "estadio": "Estádio de Porto Novo",
+   "colores": [
+    "#8ec9ee",
+    "#e0457b"
+   ],
+   "nivel": 61,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Bernardo Ramos",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Sérgio Ramos",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Rodrigo Ramos",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Diogo Simões",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Bruno Antunes",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Afonso Pacheco",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Nuno Teixeira",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Diogo Sampaio",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Martim Antunes",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Sérgio Figueiredo",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Pedro Barros",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Tomás Couto",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Sérgio Simões",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Martim Ramos",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Rafael Cardoso",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Afonso Brandão",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "lucastelobr",
+   "nombre": "FC Castelobranco",
+   "corto": "Castelobranco",
+   "abrev": "CAS",
+   "ciudad": "Castelobranco",
+   "estadio": "Estádio do Castelobranco",
+   "colores": [
+    "#f28c28",
+    "#e0457b"
+   ],
+   "nivel": 65,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Tomás Carvalho",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Afonso Pires",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Tomás Vieira",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "João Simões",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Vítor Lacerda",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Afonso Carvalho",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Hugo Valente",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Afonso Faria",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Afonso Teixeira",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Diogo Marques",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Martim Quaresma",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Nuno Amaral",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Nuno Antunes",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Bruno Lacerda",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Filipe Marques",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Sérgio Pacheco",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "luvilarinho",
+   "nombre": "Académico Vilarinho",
+   "corto": "Vilarinho",
+   "abrev": "VIA",
+   "ciudad": "Vilarinho",
+   "estadio": "Estádio do Vilarinho",
+   "colores": [
+    "#2b2b6e",
+    "#f4f4f2"
+   ],
+   "nivel": 62,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Ricardo Magalhães",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Tiago Carvalho",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Rafael Valente",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Bernardo Faria",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Diogo Rebelo",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Rafael Rebelo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Pedro Antunes",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Tiago Valente",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Hélder Brandão",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Nuno Marques",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Nuno Tavares",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Hugo Tavares",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Vítor Teixeira",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Sérgio Pires",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Nuno Magalhães",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Martim Brandão",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "lusantaluzi",
+   "nombre": "CD Santa Luzia",
+   "corto": "Santa Luzia",
+   "abrev": "SAN",
+   "ciudad": "Santa Luzia",
+   "estadio": "Estádio de Santa Luzia",
+   "colores": [
+    "#b5651d",
+    "#151515"
+   ],
+   "nivel": 61,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Martim Neves",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Rui Loureiro",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Nuno Cardoso",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Diogo Quaresma",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Fábio Esteves",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Tomás Gaspar",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Rui Quaresma",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Bruno Quaresma",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Rodrigo Pires",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Hugo Domingues",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Afonso Loureiro",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Duarte Teixeira",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Rodrigo Cardoso",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Hugo Pacheco",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Martim Magalhães",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Rodrigo Rebelo",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "lumontemar",
+   "nombre": "SC Montemar",
+   "corto": "Montemar",
+   "abrev": "MON",
+   "ciudad": "Montemar",
+   "estadio": "Estádio de Montemar",
+   "colores": [
+    "#c8202f",
+    "#f4f4f2"
+   ],
+   "nivel": 64,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Fábio Marques",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Afonso Cardoso",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Nuno Ramos",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "André Carvalho",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Bruno Carvalho",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Martim Sampaio",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Sérgio Vieira",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Duarte Simões",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Duarte Lacerda",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Martim Couto",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Fábio Couto",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Rafael Amaral",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Rodrigo Tavares",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "João Valente",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Rui Carvalho",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "André Pacheco",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "lumarvaoalt",
+   "nombre": "União Marvão Alto",
+   "corto": "Marvão Alto",
+   "abrev": "MAR",
+   "ciudad": "Marvão Alto",
+   "estadio": "Estádio de Marvão Alto",
+   "colores": [
+    "#1d3a8a",
+    "#1f8a4c"
+   ],
+   "nivel": 67,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Rafael Loureiro",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Fábio Pacheco",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Bruno Gaspar",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Bernardo Loureiro",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "André Ramos",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "João Loureiro",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Fábio Loureiro",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Rui Amaral",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Rafael Pacheco",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Diogo Lacerda",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Bruno Tavares",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Diogo Amaral",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Miguel Domingues",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Pedro Figueiredo",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Gonçalo Quaresma",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Fábio Moura",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  }
+ ]
+}

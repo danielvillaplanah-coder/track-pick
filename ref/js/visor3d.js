@@ -203,7 +203,7 @@ export class Visor3D {
     let etq;
     if (this.modo === 'vivo') etq = '● EN DIRECTO';
     else if (this.jugando) etq = 'REPETICIÓN ×' + String(VELOCIDADES[this.velIdx]).replace('.', ',');
-    else if (fT != null && Math.abs(this.t - fT) < 0.03) etq = 'INSTANTE DEL PASE';
+    else if (fT != null && Math.abs(this.t - fT) < 0.03) etq = this.m.guion.etiqueta || 'INSTANTE DEL PASE';
     else etq = 'PAUSA · ' + this.t.toFixed(1).replace('.', ',') + ' s';
     if (this.etq.textContent !== etq) this.etq.textContent = etq;
   }

@@ -1,0 +1,1130 @@
+{
+ "_nota": "Archivo editable. Puedes cambiar nombres, colores (formato #rrggbb), estadios y jugadores. Mantén los 'id' sin espacios. pos: POR, DEF, MED o DEL. temperamento: calmado, normal o caliente.",
+ "id": "segunda-batavia",
+ "nombre": "Segunda de Batavia",
+ "division": "2.ª División",
+ "pais": "Batavia",
+ "tieneVAR": true,
+ "aforo": "mediano",
+ "derbis": [
+  {
+   "equipos": [
+    "baduinwijk",
+    "banoordzijl"
+   ],
+   "nombre": "Derbi regional"
+  }
+ ],
+ "equipos": [
+  {
+   "id": "baduinwijk",
+   "nombre": "FC Duinwijk",
+   "corto": "Duinwijk",
+   "abrev": "DUI",
+   "ciudad": "Duinwijk",
+   "estadio": "De Duinwijk Arena",
+   "colores": [
+    "#0f6e6e",
+    "#1f8a4c"
+   ],
+   "nivel": 64,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Thijs Dijkman",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Pim Dijkman",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Jasper de Vries",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Gijs Zwart",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Lars Zwart",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Milan Prins",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Lars Prins",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Stijn Mulder",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Daan de Wit",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Teun Prins",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Daan Smit",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Niels de Vries",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Lucas Vos",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Niels Jansma",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Tim Dijkman",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Max Peters",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "banoordzijl",
+   "nombre": "Sparta Noordzijl",
+   "corto": "Noordzijl",
+   "abrev": "NOO",
+   "ciudad": "Noordzijl",
+   "estadio": "Sportpark Noordzijl",
+   "colores": [
+    "#f4f4f2",
+    "#0f6e6e"
+   ],
+   "nivel": 69,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Max de Boer",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Bas Bos",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Levi van der Berg",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Levi Smit",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Wouter de Vries",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Teun van Dijkhuis",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Gijs van Leeuwen",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Bram Meijer",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Ruben Dijkman",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Levi van Dijkhuis",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Max Huisman",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Gijs Willems",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Rick de Wit",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Max Bakker",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Wouter Verhoeven",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Stijn Jansma",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "baoosterbee",
+   "nombre": "FC Oosterbeek",
+   "corto": "Oosterbeek",
+   "abrev": "OOS",
+   "ciudad": "Oosterbeek",
+   "estadio": "Sportpark Oosterbeek",
+   "colores": [
+    "#e0457b",
+    "#0f6e6e"
+   ],
+   "nivel": 64,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Thijs Visser",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Lars Kuipers",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Gijs Bakker",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Niels Vos",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Lars Schouten",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Sven Smit",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Tim Schouten",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Jesse Huisman",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Lucas Dijkman",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Levi Dekker",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Max Dekker",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Lucas Dekker",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Niels Kuipers",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Niels Visser",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Rick van der Berg",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Tim Meijer",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "barietveld",
+   "nombre": "Quick Rietveld",
+   "corto": "Rietveld",
+   "abrev": "RIE",
+   "ciudad": "Rietveld",
+   "estadio": "Sportpark Rietveld",
+   "colores": [
+    "#f2d21b",
+    "#7a1a3d"
+   ],
+   "nivel": 63,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Stijn Postma",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Max de Vries",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Sven Willems",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Teun Bos",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Tim Postma",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Daan Postma",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Pim van Leeuwen",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Milan Dekker",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Joost de Wit",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Bas van Leeuwen",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Jasper de Boer",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Koen Brouwer",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Lars Kok",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Sem Visser",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Levi Visser",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Stijn van Dijkhuis",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "bagrachtum",
+   "nombre": "SV Grachtum",
+   "corto": "Grachtum",
+   "abrev": "GRA",
+   "ciudad": "Grachtum",
+   "estadio": "Sportpark Grachtum",
+   "colores": [
+    "#1d3a8a",
+    "#1f8a4c"
+   ],
+   "nivel": 70,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Stijn de Vries",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Tim de Vries",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Niels Willems",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Rick Postma",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Bram de Boer",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Jasper Groen",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Sem van Dijkhuis",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Niels Prins",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Stijn Dijkman",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Gijs Peters",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Lucas Hendriks",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Koen Vos",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Sem Brouwer",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Ruben Brouwer",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Wouter Schouten",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Jasper Schouten",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "balindendam",
+   "nombre": "Sparta Lindendam",
+   "corto": "Lindendam",
+   "abrev": "LIN",
+   "ciudad": "Lindendam",
+   "estadio": "Sportpark Lindendam",
+   "colores": [
+    "#7a1a3d",
+    "#1f8a4c"
+   ],
+   "nivel": 62,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Jasper Willems",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Sven van Leeuwen",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Pim Kok",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Bram Postma",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Joost van Leeuwen",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Lucas Bakker",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Daan Kok",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Milan Schouten",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Jesse Vos",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Stijn Kuipers",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Joost Vos",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Lars van Dijkhuis",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Niels de Wit",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Pim Hendriks",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Tim Kok",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Jesse Bos",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "bamolenwijk",
+   "nombre": "VV Molenwijk",
+   "corto": "Molenwijk",
+   "abrev": "MOL",
+   "ciudad": "Molenwijk",
+   "estadio": "Sportpark Molenwijk",
+   "colores": [
+    "#0f6e6e",
+    "#2b2b6e"
+   ],
+   "nivel": 66,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Milan Groen",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Koen Smit",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Daan van der Berg",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Bas Brouwer",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Koen Bakker",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Wouter Dijkman",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Wouter Postma",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Ruben Bos",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Lucas de Boer",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Tim van der Berg",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Daan Meijer",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Bas Meijer",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Teun Smit",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Pim Prins",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Wouter van der Berg",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Daan Zwart",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "bazandvoord",
+   "nombre": "Quick Zandvoorde",
+   "corto": "Zandvoorde",
+   "abrev": "ZAN",
+   "ciudad": "Zandvoorde",
+   "estadio": "Zandvoorde Stadion",
+   "colores": [
+    "#1d3a8a",
+    "#f28c28"
+   ],
+   "nivel": 61,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Max Veenstra",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Jesse de Vries",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Thijs Prins",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Sven Kuipers",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Milan Hendriks",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Lars van Leeuwen",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Koen Groen",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Joost Verhoeven",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Jasper Bakker",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Niels Postma",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Lucas Groen",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Jesse de Wit",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Jesse Dijkman",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Teun Jansma",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Milan Veenstra",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Niels Huisman",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "bakanaalsta",
+   "nombre": "SV Kanaalstad",
+   "corto": "Kanaalstad",
+   "abrev": "KAN",
+   "ciudad": "Kanaalstad",
+   "estadio": "Kanaalstad Stadion",
+   "colores": [
+    "#b5651d",
+    "#e0457b"
+   ],
+   "nivel": 60,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Bram Vos",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Jesse Dekker",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Pim Huisman",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Bas Kok",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Lucas Kok",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Ruben van der Berg",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Max Prins",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Jesse Willems",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Stijn de Boer",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Wouter Vos",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Koen Visser",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Koen Huisman",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Lars van der Berg",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Sven Visser",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Ruben Verhoeven",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Pim de Vries",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "babrugdorp",
+   "nombre": "SV Brugdorp",
+   "corto": "Brugdorp",
+   "abrev": "BRU",
+   "ciudad": "Brugdorp",
+   "estadio": "De Brugdorp Arena",
+   "colores": [
+    "#0f6e6e",
+    "#7a1a3d"
+   ],
+   "nivel": 58,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Niels Peters",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Lucas de Vries",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Rick Groen",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Teun Verhoeven",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Sem Hendriks",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Sven Huisman",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Thijs Groen",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Wouter Bakker",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Tim Willems",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Niels Smit",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Pim Kuipers",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Bram Peters",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Daan Groen",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Levi Hendriks",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Teun Mulder",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Gijs van der Berg",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  }
+ ]
+}

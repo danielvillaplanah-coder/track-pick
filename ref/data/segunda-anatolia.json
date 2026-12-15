@@ -1,0 +1,1130 @@
+{
+ "_nota": "Archivo editable. Puedes cambiar nombres, colores (formato #rrggbb), estadios y jugadores. Mantén los 'id' sin espacios. pos: POR, DEF, MED o DEL. temperamento: calmado, normal o caliente.",
+ "id": "segunda-anatolia",
+ "nombre": "Segunda de Anatolia",
+ "division": "2.ª División",
+ "pais": "Anatolia",
+ "tieneVAR": true,
+ "aforo": "mediano",
+ "derbis": [
+  {
+   "equipos": [
+    "antuzkale",
+    "ankayalar"
+   ],
+   "nombre": "Derbi regional"
+  }
+ ],
+ "equipos": [
+  {
+   "id": "antuzkale",
+   "nombre": "Tuzkale SK",
+   "corto": "Tuzkale",
+   "abrev": "TUZ",
+   "ciudad": "Tuzkale",
+   "estadio": "Tuzkale Arena",
+   "colores": [
+    "#e0457b",
+    "#b5651d"
+   ],
+   "nivel": 63,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Efe Kurt",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Onur Ünal",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Hakan Demirtaş",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Deniz Özdemir",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Yusuf Çelik",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Kaan Sarı",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Volkan Kara",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Efe Gündoğ",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Gökhan Kara",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Can Çelik",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Gökhan Coşkun",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Cenk Uysal",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Cenk Akın",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Volkan Kurt",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Cenk Kara",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Serkan Kurt",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "ankayalar",
+   "nombre": "Kayalar İdman Yurdu",
+   "corto": "Kayalar",
+   "abrev": "KAY",
+   "ciudad": "Kayalar",
+   "estadio": "Kayalar Arena",
+   "colores": [
+    "#b5651d",
+    "#f2d21b"
+   ],
+   "nivel": 63,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Arda Güler",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Arda Keskin",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Serkan Özdemir",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Cenk Özdemir",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Ufuk Polat",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Efe Uysal",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Ufuk Gündoğ",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Mert Doğan",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Yusuf Demirtaş",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Kerem Özdemir",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Ozan Doğan",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Efe Kaplan",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Furkan Akın",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Ozan Korkmaz",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Ozan Keskin",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Onur Keskin",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "anbozdag",
+   "nombre": "Bozdağ FK",
+   "corto": "Bozdağ",
+   "abrev": "BOZ",
+   "ciudad": "Bozdağ",
+   "estadio": "Bozdağ Şehir Stadı",
+   "colores": [
+    "#e0457b",
+    "#f4f4f2"
+   ],
+   "nivel": 70,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Ufuk Keskin",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Serkan Kara",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Efe Toprak",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Okan Ünal",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Ozan Kurt",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Okan Şahin",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Ozan Sarı",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Okan Demirtaş",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Mert Yavuz",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Hakan Çelik",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Kaan Güler",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Kaan Coşkun",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Barış Demirtaş",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Barış Akın",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Burak Polat",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Volkan Özdemir",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "anayvalkyen",
+   "nombre": "Ayvalık Yeni Belediyespor",
+   "corto": "Ayvalık Yeni",
+   "abrev": "AYV",
+   "ciudad": "Ayvalık Yeni",
+   "estadio": "Ayvalık Yeni Arena",
+   "colores": [
+    "#e0457b",
+    "#151515"
+   ],
+   "nivel": 63,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Gökhan Yalçın",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Ozan Aydın",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Furkan Aydın",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Kaan Polat",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Serkan Doğan",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Ufuk Toprak",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Efe Yıldırım",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Burak Oral",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Kerem Yalçın",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Murat Zorlu",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Ozan Yıldırım",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Gökhan Kurt",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Serkan Toprak",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Kaan Akın",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Can Özdemir",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Emre Özdemir",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "ankzlrmak",
+   "nombre": "Kızılırmak Belediyespor",
+   "corto": "Kızılırmak",
+   "abrev": "KZL",
+   "ciudad": "Kızılırmak",
+   "estadio": "Kızılırmak Arena",
+   "colores": [
+    "#f4f4f2",
+    "#2b2b6e"
+   ],
+   "nivel": 63,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Furkan Yalçın",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Tolga Kurt",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Selim Toprak",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Deniz Yalçın",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Emre Aydın",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Selim Yalçın",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Efe Keskin",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Burak Şahin",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Volkan Yavuz",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Selim Şahin",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Hakan Tekin",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Emre Işık",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Ufuk Kara",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Emre Kaplan",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Okan Sarı",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Efe Sarı",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "anyalkavak",
+   "nombre": "Yalıkavak İdman Yurdu",
+   "corto": "Yalıkavak",
+   "abrev": "YAL",
+   "ciudad": "Yalıkavak",
+   "estadio": "Yalıkavak Stadı",
+   "colores": [
+    "#f28c28",
+    "#5b2a86"
+   ],
+   "nivel": 59,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Emre Sarı",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Ufuk Zorlu",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Burak Toprak",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Arda Şahin",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Efe Polat",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Murat Yavuz",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Efe Işık",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Ufuk Korkmaz",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Emre Bulut",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Murat Tekin",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Onur Uysal",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Onur Coşkun",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Murat Demirtaş",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Burak Kurt",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Serkan Bulut",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Serkan Korkmaz",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "analtnova",
+   "nombre": "Altınova Gençlik",
+   "corto": "Altınova",
+   "abrev": "ALT",
+   "ciudad": "Altınova",
+   "estadio": "Altınova Arena",
+   "colores": [
+    "#f4f4f2",
+    "#2b2b6e"
+   ],
+   "nivel": 70,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Ozan Erdem",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Hakan Uysal",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Arda Kurt",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Kaan Erdem",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Hakan Erdem",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Gökhan Doğan",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Volkan Kaplan",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Deniz Tekin",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Gökhan Özdemir",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Gökhan Demirtaş",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Hakan Sarı",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Onur Kara",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Yusuf Sarı",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Efe Çelik",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Furkan Özdemir",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Volkan Tekin",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "andenizliye",
+   "nombre": "Denizli Yeni SK",
+   "corto": "Denizli Yeni",
+   "abrev": "DEN",
+   "ciudad": "Denizli Yeni",
+   "estadio": "Denizli Yeni Stadı",
+   "colores": [
+    "#f2d21b",
+    "#f28c28"
+   ],
+   "nivel": 67,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Volkan Bulut",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Okan Güler",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Barış Sarı",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Emre Kurt",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Furkan Ekinci",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Volkan Toprak",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Burak Coşkun",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Yusuf Doğan",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Tolga Akın",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Volkan Zorlu",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Emre Yavuz",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Onur Sarı",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Selim Ekinci",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Deniz Sarı",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Yusuf Zorlu",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Burak Ekinci",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "anyesilkoy",
+   "nombre": "Yeşilköy Gençlik",
+   "corto": "Yeşilköy",
+   "abrev": "YES",
+   "ciudad": "Yeşilköy",
+   "estadio": "Yeşilköy Arena",
+   "colores": [
+    "#e0457b",
+    "#7a1a3d"
+   ],
+   "nivel": 65,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Deniz Zorlu",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Can Bulut",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Efe Coşkun",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Furkan Zorlu",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Furkan Doğan",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Serkan Ekinci",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Yusuf Akın",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Barış Doğan",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Burak Uysal",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Mert Işık",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Arda Kaplan",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Tolga Oral",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Murat Oral",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Emre Kara",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Yusuf Özdemir",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Barış Güler",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "anakdag",
+   "nombre": "Akdağ Gençlik",
+   "corto": "Akdağ",
+   "abrev": "AKD",
+   "ciudad": "Akdağ",
+   "estadio": "Akdağ Şehir Stadı",
+   "colores": [
+    "#1f8a4c",
+    "#5b2a86"
+   ],
+   "nivel": 61,
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Volkan Yalçın",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Kaan Oral",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Yusuf Güler",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Deniz Şahin",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Arda Uysal",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Ozan Kara",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Kaan Ünal",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Murat Doğan",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Cenk Kurt",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Hakan Güler",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Arda Özdemir",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Volkan Doğan",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Kerem Korkmaz",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Kaan Yalçın",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Furkan Demirtaş",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Hakan Kara",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  }
+ ]
+}

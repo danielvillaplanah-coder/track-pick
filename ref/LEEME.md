@@ -1,4 +1,4 @@
-# REF: Simulador de Árbitro (Fase 4: prensa, redes, presiones y sobornos)
+# REF: Simulador de Árbitro (Fase 5: 10 países y copas nacionales)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -13,9 +13,30 @@ El juego lee sus datos de archivos JSON, y los navegadores no permiten leerlos s
 
 En cada jugada clave la acción se ve en 3D. Cada tipo de entrada tiene su propio gesto (de pie, lanzada con una pierna, plancha a dos piernas con los tacos por delante, piscinazo…). El botón «Ir al contacto» salta al instante del choque y «❓ Criterios del reglamento» recuerda cuándo sacar tarjeta (textos editables en `data/momentos.json`). Cámaras: Árbitro (lo que ve tu árbitro), TV, Primer plano (a ras de césped, junto al choque), Asistente (a ras de la línea del fuera de juego), Portería y Libre (arrastra para girar, rueda para acercar). Se puede desactivar durante el partido con el botón «Jugadas en 3D». Si el navegador no admite 3D, el juego sigue en 2D.
 
+## Modos de juego
+
+- **Modo temporada**: la carrera de siempre, ahora con 10 países y copas.
+- **Modo historia**: aparece en la portada como «Próximamente» (llegará en la fase 7).
+
+## Países
+
+Hay 10 países ficticios: **Ibérica, Albión, Galia, Germania, Itálica, Lusitania, Batavia, Flandria, Caledonia y Anatolia**. Cada uno tiene su Primera y su Segunda División (10 clubes con estadio, colores, derbis y 16 jugadores con nombres al estilo del país) y su propia copa.
+
+- **Dónde empiezas**: en Ibérica, desde Regional (el camino largo). En los demás, directamente en Segunda.
+- **Estilo de cada país**: cambia lo que pasa en el campo. Albión es muy físico y deja jugar (mucha ley de la ventaja, pocas simulaciones); Itálica y Lusitania tienen muchas simulaciones y protestas; Anatolia y Caledonia tienen un ambiente caliente con más tanganas; Batavia y Germania son tranquilos.
+- **Fichar por otro país**: si acabas una temporada en Primera con media de 7 o más, federación de 70 o más y buena reputación general, otras dos federaciones te ofrecen arbitrar en su Primera. Conservas habilidades, dinero y experiencia, pero afición, prensa y clubes empiezan de cero.
+
+## Copas nacionales
+
+- 16 equipos (los 10 de Primera y 6 de Segunda). Octavos en la jornada 3, cuartos en la 5, semifinales en la 7 y la final en la 9. Se ve el cuadro en la pestaña 🏆 Temporada.
+- **Designaciones**: si la federación confía en ti, el Comité de Árbitros te escribe al 📱 Móvil para pitar un partido de copa. Si aceptas, sustituye a tu partido de liga de esa semana; si rechazas, la federación lo apunta. Octavos y cuartos: Segunda o Primera. Semifinales y final: solo Primera, con más reputación (y para la final, buena media).
+- **Prórroga**: si hay empate, 30 minutos más con más cansancio, nuevas jugadas y otra decisión de tiempo añadido.
+- **Tanda de penaltis**: dos lanzamientos traen una decisión: ¿se adelantó el portero antes del disparo (repetir o parada válida)? y ¿entró el balón tras botar junto a la línea? En la repetición, la línea azul marca la línea de gol.
+- **Final**: estadio nacional, tensión máxima, prima de tres sueldos y portadas para bien o para mal.
+
 ## Modo carrera
 
-- Empiezas en **Regional** y puedes subir a Tercera, Segunda y Primera. Cada categoría tiene su liga ficticia, su sueldo, estadios más grandes, más presión y menos tiempo para decidir.
+- En Ibérica empiezas en **Regional** y puedes subir a Tercera, Segunda y Primera. Cada categoría tiene su liga ficticia, su sueldo, estadios más grandes, más presión y menos tiempo para decidir.
 - Cada **temporada** tiene 10 jornadas. Al final, si tu nota media y tu reputación en la federación llegan al mínimo, asciendes; si tu media es muy baja, desciendes.
 - Cada **semana** tienes 3 acciones: entrenar una habilidad, descansar, estudiar el vídeo del próximo partido o dar una rueda de prensa.
 - **Cansancio**: pitar y entrenar cansa. Si no descansas, empiezas los partidos con menos físico.
@@ -48,6 +69,8 @@ Todo está en la carpeta `data/`:
 | Archivo | Qué contiene |
 |---|---|
 | `carrera.json` | Ajustes del modo carrera: categorías, sueldos, gastos, notas de ascenso y descenso, cansancio, entrenamiento y preguntas de la rueda de prensa |
+| `paises.json` | Los 10 países: nombre, descripción, colores, dónde se empieza, nombre de la copa, estilo de juego y qué archivo de liga usa cada categoría |
+| `primera-{país}.json`, `segunda-{país}.json` | Primera y Segunda de cada país (por ejemplo `primera-albion.json`) |
 | `liga-iberica.json` | Primera División: clubes, colores, estadios, jugadores (dorsal, nombre, posición, temperamento) y derbis |
 | `segunda-iberica.json`, `tercera-iberica.json`, `regional-meseta.json` | Las ligas de las categorías inferiores, con el mismo formato |
 | `momentos.json` | Lo que "ve" el árbitro en cada jugada (frases claras y dudosas), incluidas las lesiones, y los criterios del reglamento y del tiempo añadido |
@@ -60,12 +83,13 @@ Consejos: respeta las comillas y las comas del formato JSON y no cambies los cam
 
 ## Estructura del código
 
-- `js/motor.js`: simulación del partido, momentos clave, puntuación y nota.
+- `js/motor.js`: simulación del partido, momentos clave, prórroga, tanda de penaltis, puntuación y nota.
 - `js/escena3d.js`: estadio, jugadores, balón y cámaras en 3D de las jugadas clave.
 - `js/visor3d.js`: reproductor 3D (cámaras, pausa, cámara lenta, imagen a imagen, minimapa).
 - `lib/three.min.js`: Three.js 0.187.0 (licencia MIT, ver `lib/three-LICENSE.txt`), la librería del 3D.
 - `js/campo.js`: dibujo del campo 2D.
 - `js/sobornos.js`: ofertas y consecuencias de cada partido (sueldo, reputación, sospecha, prensa e investigación).
+- `js/copa.js`: copas nacionales (cuadro, designaciones, resultados y final).
 - `js/carrera.js`: modo carrera (semana, habilidades, cansancio, dinero, reputación, temporadas y ascensos).
 - `js/mundo.js`: lo de fuera del campo (móvil, presiones, redes, clubes, amenazas, chantajes, investigación y rueda de prensa).
 - `js/app.js`: pantallas e interfaz.

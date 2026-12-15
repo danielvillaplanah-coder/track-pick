@@ -40,9 +40,11 @@ export const OPCIONES = {
   protesta: [['ignorar', 'Dejarlo pasar'], ['amarilla', '🟨 por protestar']],
   lesion: [['seguir', 'Que siga el juego'], ['parar', 'Parar el juego un momento'], ['asistencias', 'Parar y llamar a las asistencias'], ['amarilla', '🟨 por perder tiempo']],
   anadido: Array.from({ length: 10 }, (_, n) => [String(n), `${n} min`]),
+  tandaRep: [['valido', 'Parada válida'], ['repetir', 'Repetir el penalti']],
+  tandaLinea: [['gol', '¡Gol! Ha entrado'], ['nogol', 'No ha entrado']],
 };
-const POR_DEFECTO = { falta: 'nada', penalti: 'nada', fuera: 'legal', gol: 'valido', tangana: 'calmar', protesta: 'ignorar', lesion: 'parar', anadido: '3' };
-export const NOMBRE_TIPO = { falta: 'Entrada', penalti: 'Jugada en el área', fuera: 'Fuera de juego', gol: 'Gol', tangana: 'Tangana', protesta: 'Protestas', lesion: 'Lesión', anadido: 'Tiempo añadido' };
+const POR_DEFECTO = { falta: 'nada', penalti: 'nada', fuera: 'legal', gol: 'valido', tangana: 'calmar', protesta: 'ignorar', lesion: 'parar', anadido: '3', tandaRep: 'valido', tandaLinea: 'nogol' };
+export const NOMBRE_TIPO = { falta: 'Entrada', penalti: 'Jugada en el área', fuera: 'Fuera de juego', gol: 'Gol', tangana: 'Tangana', protesta: 'Protestas', lesion: 'Lesión', anadido: 'Tiempo añadido', tandaRep: 'Penalti de la tanda', tandaLinea: 'Balón en la línea' };
 // Minutos que se pierden según lo que pasa (sirven para calcular el tiempo añadido correcto)
 export const PERDIDA = { gol: 0.5, penalti: 0.5, tangana: 1, var: 1.5, parar: 1, asistencias: 2, amarilla: 0.5, hidratacion: 1, cambios: 1.5, perdidaTiempo: 1 };
 
@@ -53,6 +55,7 @@ const FAVORECE = {
   fuera: { fuera: 'D', legal: 'A' },
   gol: { valido: 'A', anular: 'D' },
   tangana: {}, protesta: {}, lesion: {}, anadido: {},
+  tandaRep: { repetir: 'A', valido: 'D' }, tandaLinea: { gol: 'A', nogol: 'D' },
 };
 
 // Puntuación de cada decisión (0 a 1) según lo que pasó de verdad.
@@ -88,6 +91,8 @@ function tablaPuntos(m) {
       leve: { parar: 1, asistencias: 0.6, seguir: 0.4, amarilla: 0 },
       teatro: { amarilla: 1, seguir: 0.8, parar: 0.2, asistencias: 0.1 },
     }[v];
+    case 'tandaRep': return v === 'repetir' ? { repetir: 1, valido: 0 } : { valido: 1, repetir: 0 };
+    case 'tandaLinea': return v === 'gol' ? { gol: 1, nogol: 0 } : { nogol: 1, gol: 0 };
     case 'anadido': {
       const T = {};
       for (const [id] of OPCIONES.anadido) { const d = Math.abs(+id - m.correcto); T[id] = d === 0 ? 1 : d === 1 ? 0.6 : d === 2 ? 0.25 : 0; }
@@ -117,8 +122,13 @@ export class Partido {
     this.velMin = 90 / 80; // 90 minutos en ~80 segundos de juego
     this.anadido = null;   // tiempo añadido de la 2.ª parte (lo decide el árbitro)
     this.anadido1 = null;  // tiempo añadido de la 1.ª parte
-    this.parte = 1;
-    this.perdido = { 1: [], 2: [] };
+    this.anadido3 = null;  // tiempo añadido de la prórroga (solo en copa)
+    this.parte = 1;        // 1 y 2 = partes; 3 = prórroga
+    this.perdido = { 1: [], 2: [], 3: [] };
+    this.copa = cfg.copa || null;        // { ronda, final }: con empate hay prórroga y penaltis
+    this.estilo = cfg.estilo || {};      // forma de jugar del país
+    this.enTanda = false;
+    this.tanda = null;
     this.hitos = {};
     this.enVar = false;
     this.var = cfg.var ? { nivel: cfg.var.nivel ?? 30 } : null;
@@ -130,7 +140,8 @@ export class Partido {
     this.mods = { autoridad: 70, fisico: 1, drenaje: 1, claridad: 0, tiempo: 0, perdida: 1, tensionMult: 1, tension: 0, menosTanganas: 0, ...(cfg.mods || {}) };
     const M = this.mods;
     this.resentido = cf.resentido || []; // equipos que creen que les perjudicaste
-    this.tensionBase = clamp((cf.importancia === 'derbi' ? 55 : 35) + M.tension + (cf.decisivo ? 10 : 0) + this.resentido.length * 6, 10, 90);
+    const extraCopa = this.copa ? (this.copa.final ? 20 : 6) : 0;
+    this.tensionBase = clamp((cf.importancia === 'derbi' ? 55 : 35) + M.tension + (cf.decisivo ? 10 : 0) + this.resentido.length * 6 + (this.estilo.tension || 0) + extraCopa, 10, 92);
     if (this.resentido.length) M.autoridad -= 5 * this.resentido.length;
     this.ind = { autoridad: clamp(M.autoridad, 20, 100), fisico: clamp(M.fisico, 0.3, 1), tension: clamp(this.tensionBase + (cf.tensionExtra || 0), 0, 100) };
     this.estado = 'juego';
@@ -182,11 +193,15 @@ export class Partido {
 
   _planificar() {
     const lluvia = this.cfg.factores?.clima === 'lluvia';
-    const tipos = shuffle(['falta', 'falta', 'falta', 'penalti', 'fuera', 'fuera', 'gol', 'lesion', Math.random() < this.mods.menosTanganas ? 'falta' : 'tangana', lluvia ? 'falta' : pick(['falta', 'penalti', 'gol', 'fuera'])]);
+    const base = ['falta', 'falta', 'falta', 'penalti', 'fuera', 'fuera', 'gol', 'lesion', Math.random() < this.mods.menosTanganas ? 'falta' : 'tangana', lluvia ? 'falta' : pick(['falta', 'penalti', 'gol', 'fuera'])];
+    // en países de ambiente caliente hay alguna tangana más
+    if (this.estilo.tanganas && Math.random() < this.estilo.tanganas * (1 - this.mods.menosTanganas * 0.6)) base.push('tangana');
+    const tipos = shuffle(base);
     if (this.trato && !tipos.includes(this.trato.tipo)) tipos[0] = this.trato.tipo;
     const n = tipos.length, w = (86 - 4) / n;
     const nivL = this.equipos.L.nivel || 75, nivV = this.equipos.V.nivel || 75;
     const pL = clamp(0.55 + (nivL - nivV) / 100, 0.3, 0.8);
+    this.pL = pL;
     this.cola = tipos.map((tipo, k) => {
       const A = Math.random() < pL ? 'L' : 'V';
       return this._nuevoMomento(tipo, A, 4 + k * w + rnd(0, w - 3));
@@ -210,16 +225,22 @@ export class Partido {
 
   _nuevoMomento(tipo, A, min) {
     const m = { id: Math.random().toString(36).slice(2, 8), tipo, A, D: A === 'L' ? 'V' : 'L', min, trato: false };
-    m.verdad = {
-      falta: () => pickW({ nada: this.cfg.factores?.clima === 'lluvia' ? 35 : 25, falta: 35, amarilla: 28, roja: 12 }), // con lluvia, más resbalones sin falta
-      penalti: () => pickW({ penalti: 45, nada: 35, simulacion: 20 }),
-      fuera: () => pickW({ fuera: 1, legal: 1 }),
-      gol: () => pickW({ valido: 50, mano: 15, falta_ataque: 15, fuera_previo: 20 }),
-      tangana: () => pickW({ leve: 40, amarillas: 40, agresion: 20 }),
-      protesta: () => pickW({ queja: 50, insulto: 50 }),
-      lesion: () => pickW({ cabeza: 20, grave: 20, leve: 30, teatro: 30 }),
-    }[tipo]();
-    m.ventajaPosible = tipo === 'falta' && (m.verdad === 'falta' || m.verdad === 'amarilla') && Math.random() < 0.45;
+    const PESOS = {
+      falta: { nada: 25, falta: 35, amarilla: 28, roja: 12 },
+      penalti: { penalti: 45, nada: 35, simulacion: 20 },
+      fuera: { fuera: 1, legal: 1 },
+      gol: { valido: 50, mano: 15, falta_ataque: 15, fuera_previo: 20 },
+      tangana: { leve: 40, amarillas: 40, agresion: 20 },
+      protesta: { queja: 50, insulto: 50 },
+      lesion: { cabeza: 20, grave: 20, leve: 30, teatro: 30 },
+      tandaRep: { valido: 55, repetir: 45 },
+      tandaLinea: { gol: 50, nogol: 50 },
+    };
+    // cada país cambia la frecuencia de lo que pasa de verdad (más simulaciones, más protestas…)
+    const pesos = { ...PESOS[tipo], ...(this.estilo.pesos?.[tipo] || {}) };
+    if (tipo === 'falta' && this.cfg.factores?.clima === 'lluvia') pesos.nada += 10; // con lluvia, más resbalones sin falta
+    m.verdad = pickW(pesos);
+    m.ventajaPosible = tipo === 'falta' && (m.verdad === 'falta' || m.verdad === 'amarilla') && Math.random() < (this.estilo.ventaja ?? 0.45);
     return m;
   }
 
@@ -280,7 +301,7 @@ export class Partido {
     const antes = this.min;
     this.min += dt * this.velMin;
     const dm = this.min - antes;
-    this.ind.fisico = clamp(this.ind.fisico - dm * 0.0055 * this.climaF * this.mods.drenaje, 0, 1);
+    this.ind.fisico = clamp(this.ind.fisico - dm * 0.0055 * this.climaF * this.mods.drenaje * (this.parte === 3 ? 1.5 : 1), 0, 1);
     // la tensión tiende a su nivel base; sube si hay poca autoridad
     const objetivo = this.tensionBase + (this.ind.autoridad < 35 ? 20 : 0) + this.min * 0.1;
     this.ind.tension = clamp(this.ind.tension + (objetivo - this.ind.tension) * dm * 0.03, 0, 100);
@@ -310,9 +331,86 @@ export class Partido {
       return;
     }
     if (this.parte === 2 && this.anadido != null && this.min >= 90 + this.anadido && !this.cola.length) {
-      this.estado = 'fin';
-      this.on.fin(this.resumen());
+      if (this.copa && this.marcador.L === this.marcador.V) return this._empezarProrroga();
+      return this._terminar();
     }
+    if (this.parte === 3) {
+      if (this.min >= 120 && this.anadido3 == null) { this._abrirAnadido(3); return; }
+      if (this.anadido3 != null && this.min >= 120 + this.anadido3 && !this.cola.length) {
+        if (this.marcador.L === this.marcador.V) return this._empezarTanda();
+        return this._terminar();
+      }
+    }
+  }
+
+  _terminar() {
+    this.estado = 'fin';
+    this.on.fin(this.resumen());
+  }
+
+  // ---------- Copa: prórroga y tanda de penaltis ----------
+  _empezarProrroga() {
+    this.parte = 3; this.min = 90; this.prorroga = true;
+    this.ind.fisico = clamp(this.ind.fisico + 0.05, 0, 1);
+    this.ind.tension = clamp(this.ind.tension + 8, 0, 100);
+    const tipos = ['falta', pick(['falta', 'penalti', 'tangana', 'gol', 'fuera'])];
+    tipos.forEach((t, k) => this.cola.push(this._nuevoMomento(t, Math.random() < this.pL ? 'L' : 'V', 93 + k * 13 + rnd(0, 9))));
+    if (Math.random() < 0.35) this.golesLibres.push({ min: rnd(95, 117), eq: Math.random() < this.pL ? 'L' : 'V' });
+    this.on.aviso('⏱️ ¡Empate! Hay prórroga: 30 minutos más con las piernas cansadas.', 'info');
+    this.tPausa = 1.8; this.estado = 'pausa';
+  }
+
+  _empezarTanda() {
+    this.enTanda = true;
+    const primero = Math.random() < 0.5 ? 'L' : 'V';
+    // dos de los primeros lanzamientos traerán una decisión polémica
+    this.tanda = { primero, tiros: [], marc: { L: 0, V: 0 }, dec: new Set(shuffle([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 2)) };
+    // los jugadores esperan en el círculo central; los porteros, en la portería
+    for (const e of this.ents) {
+      if (e.eq !== 'L' && e.eq !== 'V' || e.fuera) continue;
+      if (e.pos === 'POR') { e.x = e.eq === 'L' ? 96 : 100; e.y = e.eq === 'L' ? 20 : 48; continue; }
+      const a = (e.i / 22) * Math.PI * 2;
+      e.x = 52.5 + Math.cos(a) * 7; e.y = 34 + Math.sin(a) * 7;
+    }
+    this.balon.dueno = null; this.balon.vuelo = null; this.balon.x = 94; this.balon.y = 34;
+    this.on.aviso(`🥅 ¡Tanda de penaltis! Empieza tirando ${this.equipos[primero].corto}.`, 'info');
+    this.tPausa = 2; this.estado = 'pausa';
+  }
+
+  _tandaDecidida() {
+    const T = this.tanda, n = (eq) => T.tiros.filter((t) => t.eq === eq).length;
+    const kL = n('L'), kV = n('V');
+    if (kL <= 5 && kV <= 5 && T.tiros.length <= 10) {
+      if (T.marc.L + (5 - kL) < T.marc.V || T.marc.V + (5 - kV) < T.marc.L) return true;
+      if (T.tiros.length < 10) return false;
+    }
+    return kL === kV && T.marc.L !== T.marc.V;
+  }
+
+  _siguienteTiro() {
+    const T = this.tanda;
+    if (this._tandaDecidida()) {
+      const g = T.marc.L > T.marc.V ? 'L' : 'V';
+      this.on.aviso(`🏆 ¡${this.equipos[g].corto} gana en los penaltis (${T.marc.L}-${T.marc.V})!`, 'gol');
+      return this._terminar();
+    }
+    const k = T.tiros.length, eq = k % 2 === 0 ? T.primero : (T.primero === 'L' ? 'V' : 'L');
+    if (T.dec.has(k)) {
+      const m = this._nuevoMomento(Math.random() < 0.5 ? 'tandaRep' : 'tandaLinea', eq, this.min);
+      this._iniciarJugada(m);
+      return;
+    }
+    const tirador = pick(this.jugadores(eq).filter((e) => e.pos !== 'POR')) || this.ents[eq === 'L' ? 10 : 21];
+    this._tiro(eq, Math.random() < 0.75, tirador.i);
+    this.tPausa = 1.1; this.estado = 'pausa';
+  }
+
+  _tiro(eq, gol, autor, nota = '') {
+    const T = this.tanda;
+    T.tiros.push({ eq, gol });
+    if (gol) T.marc[eq]++;
+    const nom = autor != null ? this.ents[autor].jug.nombre.split(' ').slice(-1)[0] : this.equipos[eq].corto;
+    this.on.aviso(`🥅 ${nom} (${this.equipos[eq].corto}): ${gol ? '¡gol!' : '¡falla!'}${nota} · Penaltis ${T.marc.L}-${T.marc.V}`, gol ? 'gol' : 'info');
   }
 
   // Minuto que marca el reloj (con el añadido: 45+2, 90+3…)
@@ -321,6 +419,7 @@ export class Partido {
     const extra = (base, a) => { const k = Math.min(a ?? 0, mm - base + 1); return k > 0 ? `${base}+${k}` : String(base); };
     if (this.parte === 1 && mm >= 45) return extra(45, this.anadido1);
     if (this.parte === 2 && mm >= 90) return extra(90, this.anadido);
+    if (this.parte === 3 && mm >= 120) return extra(120, this.anadido3);
     return String(mm + 1);
   }
 
@@ -423,6 +522,7 @@ export class Partido {
     for (const e of this.ents) {
       if (e.fuera || e.eq === 'R' || e.eq === 'A') continue;
       if (actores && actores.has(e.i)) continue;
+      if (actores && this.actual?.guion?.quietos) continue;
       if (!actores && (e.i === b.dueno)) continue;
       if (!actores && b.vuelo && e.i === b.vuelo.receptor) { this._mover(e, b.vuelo.x, b.vuelo.y, 6, dt); continue; }
       if (presion && e.i === presion.i) { this._mover(e, b.x, b.y, 5, dt); continue; }
@@ -451,7 +551,7 @@ export class Partido {
     const g = this['_g_' + m.tipo](m);
     m.guion = g;
     m.frames = [];
-    m.minuto = this.etiquetaMin();
+    m.minuto = this.enTanda ? 'Penaltis' : this.etiquetaMin();
     // Recolocar la escena
     for (const e of this.ents) { e.caido = 0; e.bandera = 0; e.pose = null; e.poseT = 0; }
     this.balon.vuelo = null; this.balon.dueno = null;
@@ -460,6 +560,7 @@ export class Partido {
     for (const e of this.ents) {
       if (e.fuera || e.eq === 'R' || e.eq === 'A') continue;
       if (g.actores.has(e.i)) { const k = g.actores.get(e.i)[0]; e.x = k.x; e.y = k.y; }
+      else if (g.quietos) { /* se quedan donde están (tanda de penaltis) */ }
       else { const [tx, ty] = this._objetivo(e); e.x = tx; e.y = ty; }
     }
     this._restringir(g, 0);
@@ -570,7 +671,7 @@ export class Partido {
 
   _revisable(m, op) {
     if (m.tipo === 'falta') return op === 'roja' || m.verdad === 'roja';
-    return m.tipo === 'penalti' || m.tipo === 'gol' || m.tipo === 'fuera';
+    return ['penalti', 'gol', 'fuera', 'tandaRep', 'tandaLinea'].includes(m.tipo);
   }
 
   _abrirVar(m, op, acertada) {
@@ -646,14 +747,14 @@ export class Partido {
   _abrirAnadido(mitad) {
     const items = this.perdido[mitad];
     const total = items.reduce((s, x) => s + x.minutos, 0);
-    const [lo, hi] = mitad === 1 ? [0, 5] : [1, 9];
+    const [lo, hi] = mitad === 1 ? [0, 5] : mitad === 3 ? [0, 4] : [1, 9];
     const correcto = clamp(Math.round(total), lo, hi);
     const agrup = {};
     for (const x of items) agrup[x.motivo] = (agrup[x.motivo] || 0) + 1;
     const m = {
       id: Math.random().toString(36).slice(2, 8), tipo: 'anadido', mitad, A: 'L', D: 'V', trato: false,
       verdad: String(correcto), correcto, perdido: items, guion: null, frames: [],
-      minuto: mitad === 1 ? '45' : '90', vistoClaro: true, distancia: 0,
+      minuto: { 1: '45', 2: '90', 3: '120' }[mitad], vistoClaro: true, distancia: 0,
     };
     m.textos = Object.keys(agrup).length
       ? Object.entries(agrup).map(([k, n]) => `${k}${n > 1 ? ` ×${n}` : ''}`)
@@ -682,7 +783,7 @@ export class Partido {
     }
     if (m.tarde) I.autoridad -= 4;
     I.autoridad = clamp(I.autoridad, 0, 100); I.tension = clamp(I.tension, 0, 100);
-    if (m.mitad === 1) this.anadido1 = n; else this.anadido = n;
+    if (m.mitad === 1) this.anadido1 = n; else if (m.mitad === 3) this.anadido3 = n; else this.anadido = n;
     this.historial.push(m);
     for (const t of msgs) this.on.aviso(t, 'jugada');
     this.tPausa = 1.2;
@@ -765,6 +866,16 @@ export class Partido {
         if (op === 'amarilla') out.push(this._tarjeta(inv.atk, 'amarilla', ' por protestar'));
         else out.push('Dejas pasar las protestas.');
         break;
+      case 'tandaRep':
+        if (op === 'repetir') {
+          out.push('Ordenas repetir: el portero se había adelantado.');
+          this._tiro(m.A, Math.random() < 0.75, inv.atk, ' (repetido)');
+        } else { out.push('Das por buena la parada.'); this._tiro(m.A, false, inv.atk); }
+        break;
+      case 'tandaLinea':
+        if (op === 'gol') { out.push('Señalas el centro del campo: el balón entró.'); this._tiro(m.A, true, inv.atk); }
+        else { out.push('Indicas que el balón no llegó a entrar.'); this._tiro(m.A, false, inv.atk); }
+        break;
     }
     return out.filter(Boolean);
   }
@@ -772,6 +883,7 @@ export class Partido {
   _reanudar() {
     for (const e of this.ents) { e.caido = 0; e.bandera = 0; e.pose = null; }
     this.efectos = [];
+    if (this.enTanda) return this._siguienteTiro();
     const eq = this.siguientePosesion || this.posesion;
     this.siguientePosesion = null;
     const b = this.balon;
@@ -812,7 +924,7 @@ export class Partido {
     if (this.estado === 'decision') {
       const congelado = m.guion.freezeT != null;
       const f = congelado ? this.frameEn(m, m.guion.freezeT) : m.frames[m.frames.length - 1];
-      return this.frameAVista(f, { ...base, desenfoque: desenf, etiqueta: congelado ? 'INSTANTE DEL PASE' : 'IMAGEN CONGELADA', resaltar: m.guion.resaltar });
+      return this.frameAVista(f, { ...base, desenfoque: desenf, etiqueta: congelado ? (m.guion.etiqueta || 'INSTANTE DEL PASE') : 'IMAGEN CONGELADA', resaltar: m.guion.resaltar });
     }
     return {
       ents: this.ents, balon: this.balon, efectos: this.efectos, ...base,
@@ -857,6 +969,9 @@ export class Partido {
       revisionesVar: h.filter((m) => m.var).length,
       ignoroVar: h.some((m) => m.var?.ignorado),
       anadidos: h.filter((m) => m.tipo === 'anadido'),
+      prorroga: !!this.prorroga,
+      penaltis: this.tanda ? { ...this.tanda.marc } : null,
+      ganador: this.marcador.L !== this.marcador.V ? (this.marcador.L > this.marcador.V ? 'L' : 'V') : this.tanda ? (this.tanda.marc.L > this.tanda.marc.V ? 'L' : 'V') : null,
       trato: this.trato ? { ...this.trato, momento: h.find((m) => m.trato) || null } : null,
     };
   }
@@ -1004,6 +1119,57 @@ export class Partido {
       contacto, clave: { t: 0.8, nombre: 'Instante del centro' },
       restringir: { hasta: 0.8, uMaxD: uLinea - 1, uMaxA: 91 },
       punto: { x: X(97), y: yS }, inv: { atk: st, def: dm }, resaltar: [st, dm],
+    };
+  }
+
+  // Tanda de penaltis: ¿se adelantó el portero antes del disparo?
+  _g_tandaRep(m) {
+    const A = m.A, D = m.D, X = (u) => this.X(A, u);
+    const atk = this._elegir(A, ['DEL', 'MED']), gk = this.portero(D).i;
+    const tk = 1.15, lado = Math.random() < 0.5 ? 1 : -1, yT = 34 + lado * rnd(1.6, 2.6);
+    const adelanto = m.verdad === 'repetir' ? rnd(0.9, 1.5) : rnd(0.05, 0.25); // metros por delante de la línea al disparar
+    const act = new Map(), ev = [];
+    act.set(atk, [kf(0, X(89.5), 30.5), kf(tk - 0.05, X(93.4), 33.6), kf(tk + 0.6, X(94.6), 34), kf(2.6, X(95), 34)]);
+    const uG = 105 - adelanto;
+    act.set(gk, [kf(0, X(104.8), 34), kf(tk - 0.45, X(104.8), 34 + lado * 0.2), kf(tk - 0.02, X(uG), 34 + lado * 0.5), kf(tk + 0.1, X(uG - 0.1), 34 + lado * 0.9, 0, 'vuelo'), kf(tk + 0.4, X(uG - 0.2), yT, 1), kf(2.6, X(uG - 0.2), yT, 1)]);
+    const kB = [bk(0, X(94), 34), bk(tk, X(94), 34), ...arco(tk, tk + 0.4, X(94), 34, X(uG - 0.3), yT, 0, 0.5, 0.3, 5), ...arco(tk + 0.4, tk + 1.1, X(uG - 0.3), yT, X(98), yT + lado * 6, 0.5, 0, 1.2, 5)];
+    ev.push({ t: tk + 0.4, tipo: 'texto', texto: '¡PARADA!', x: X(99), y: 24, dur: 1.1, color: '#ffe14d', tam: 3 });
+    const am = String(Math.round(adelanto * 100) / 100).replace('.', ',');
+    const contacto = m.verdad === 'repetir'
+      ? { t: tk, x: X(uG), y: 34, parte: 'Pies del portero', texto: `En el instante del disparo el portero ya está a ${am} m por delante de la línea, sin ningún pie sobre ella: hay que repetir.` }
+      : { t: tk, x: X(uG), y: 34, parte: 'Pies del portero', texto: `En el instante del disparo el portero mantiene un pie sobre la línea (apenas ${am} m de despegue): la parada es válida.` };
+    return {
+      dur: 2.6, actores: act, balon: kB, eventos: ev, freezeT: tk, quietos: true, lineaFuera: X(105), etiqueta: 'INSTANTE DEL DISPARO',
+      contacto, clave: { t: tk, nombre: 'Instante del disparo' },
+      punto: { x: X(101), y: 34 }, inv: { atk, def: gk }, resaltar: [atk, gk],
+    };
+  }
+
+  // Tanda de penaltis: el balón da en el larguero y bota junto a la línea
+  _g_tandaLinea(m) {
+    const A = m.A, D = m.D, X = (u) => this.X(A, u);
+    const atk = this._elegir(A, ['DEL', 'MED']), gk = this.portero(D).i;
+    const tk = 1.15, lado = Math.random() < 0.5 ? 1 : -1, yT = 34 + lado * rnd(0.5, 1.8);
+    const dentro = m.verdad === 'gol';
+    const uBote = dentro ? 105 + rnd(0.18, 0.4) : 105 - rnd(-0.05, 0.08); // gol solo si el balón entero pasa la línea
+    const act = new Map(), ev = [];
+    act.set(atk, [kf(0, X(89.5), 30.5), kf(tk - 0.05, X(93.4), 33.6), kf(tk + 0.6, X(94.6), 34), kf(2.8, X(95), 34)]);
+    act.set(gk, [kf(0, X(104.8), 34), kf(tk, X(104.8), 34), kf(tk + 0.12, X(104.7), 34 - lado * 0.8, 0, 'vuelo'), kf(tk + 0.45, X(104.6), 34 - lado * 2.6, 1), kf(2.8, X(104.6), 34 - lado * 2.6, 1)]);
+    const kB = [bk(0, X(94), 34), bk(tk, X(94), 34),
+      ...arco(tk, tk + 0.38, X(94), 34, X(105.1), yT, 0, 2.38, 0.4, 6),
+      ...arco(tk + 0.38, tk + 0.62, X(105.1), yT, X(uBote), yT + lado * 0.2, 2.38, 0.11, 0, 4),
+      ...arco(tk + 0.62, tk + 1.3, X(uBote), yT + lado * 0.2, X(99.5), yT + lado * 1.5, 0.11, 0.2, 1.6, 6),
+      bk(2.8, X(98.8), yT + lado * 1.8, 0)];
+    ev.push({ t: tk + 0.38, tipo: 'contacto', x: X(105), y: yT, int: 1 });
+    ev.push({ t: tk + 0.62, tipo: 'texto', texto: '¿DENTRO?', x: X(100), y: 25, dur: 1.2, color: '#ffe14d', tam: 3 });
+    const cm = Math.round(Math.abs(uBote - 105) * 100);
+    const contacto = dentro
+      ? { t: tk + 0.62, x: X(uBote), y: yT, parte: 'Bote', texto: `El balón bota ${cm} cm por detrás de la línea: lo ha pasado entero. Es gol.` }
+      : { t: tk + 0.62, x: X(uBote), y: yT, parte: 'Bote', texto: `El balón bota ${uBote > 105 ? 'pisando' : 'sobre'} la línea: una parte sigue encima. No es gol.` };
+    return {
+      dur: 2.8, actores: act, balon: kB, eventos: ev, freezeT: tk + 0.62, quietos: true, lineaFuera: X(105), etiqueta: 'INSTANTE DEL BOTE',
+      contacto, clave: { t: tk + 0.62, nombre: 'Ir al bote' },
+      punto: { x: X(103), y: yT }, inv: { atk, def: gk }, resaltar: [atk, gk],
     };
   }
 

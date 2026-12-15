@@ -26,7 +26,7 @@ export function asegurarMundo(p) {
 }
 
 let contador = 0;
-function mensaje(p, m) {
+export function mensaje(p, m) {
   const msg = { id: `${Date.now().toString(36)}${(contador++).toString(36)}`, temporada: p.temporada, jornada: p.jornada, ...m };
   p.movil.unshift(msg);
   p.movil = p.movil.slice(0, 30);

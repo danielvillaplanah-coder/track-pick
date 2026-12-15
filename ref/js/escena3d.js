@@ -269,7 +269,7 @@ export class Escena3D {
 
   _estadio() {
     const publi = texturaCanvas(1024, 64, (g, w, h) => {
-      const bloques = [['#f5d90a', '#111', 'LIGA IBÉRICA'], ['#1d3a8a', '#fff', 'REF'], ['#c8202f', '#fff', 'JUEGO LIMPIO'], ['#111', '#f5d90a', 'DIARIO BALÓN']];
+      const bloques = [['#f5d90a', '#111', 'AGUA SIERRA'], ['#1d3a8a', '#fff', 'REF'], ['#c8202f', '#fff', 'JUEGO LIMPIO'], ['#111', '#f5d90a', 'DIARIO BALÓN']];
       bloques.forEach(([f, t, txt], i) => {
         g.fillStyle = f; g.fillRect(i * w / 4, 0, w / 4, h);
         g.fillStyle = t; g.font = '900 30px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';

@@ -212,5 +212,49 @@
       "💧 Pausa de hidratación: 1 minuto. 🔁 Cambios: minuto y medio. ⏳ Pérdidas de tiempo: 1 minuto.",
       "Redondea al minuto más cercano. Si te quedas corto protestará quien pierde; si te pasas, quien gana."
     ]
+  },
+  "tandaRep": {
+    "titulo": "Penalti de la tanda: ¿se adelantó el portero?",
+    "claro": {
+      "repetir": [
+        "{def} sale disparado hacia delante antes de que {atk} golpee el balón: ningún pie sobre la línea.",
+        "Ves claramente a {def} adelantarse un metro antes del disparo de {atk}."
+      ],
+      "valido": [
+        "{def} mantiene un pie sobre la línea hasta que {atk} golpea el balón. Parada limpia.",
+        "{def} solo se despega de la línea en el momento del disparo de {atk}: es legal."
+      ]
+    },
+    "dudoso": [
+      "Todo pasa muy rápido. {def} para el disparo de {atk}, pero no ves bien dónde tenía los pies.",
+      "Los jugadores de {atk} piden repetir: dicen que {def} se adelantó. Desde tu posición no está claro."
+    ],
+    "criterios": [
+      "Hasta que se golpea el balón, el portero debe tener al menos parte de un pie tocando la línea de gol (o a la altura de ella).",
+      "Si se adelanta antes del disparo y para el penalti, se repite.",
+      "Si se adelanta pero el balón entra, el gol vale. Moverse sobre la línea está permitido."
+    ]
+  },
+  "tandaLinea": {
+    "titulo": "Tanda de penaltis: balón en la línea",
+    "claro": {
+      "gol": [
+        "El disparo de {atk} da en el larguero y bota claramente detrás de la línea. El balón entró entero.",
+        "Tras tocar el larguero, el balón bota dentro de la portería antes de salir."
+      ],
+      "nogol": [
+        "El disparo de {atk} da en el larguero y bota sobre la línea: una parte del balón sigue encima.",
+        "El balón golpea el larguero y cae pisando la línea. No ha entrado entero."
+      ]
+    },
+    "dudoso": [
+      "El disparo de {atk} pega en el larguero y bota junto a la línea. Desde tu sitio es imposible saber si entró.",
+      "Larguero, bote y fuera. {atk} celebra el gol; {def} dice que no entró."
+    ],
+    "criterios": [
+      "Solo es gol si el balón entero ha pasado la línea de gol, entre los postes y por debajo del larguero.",
+      "Si cualquier parte del balón está sobre la línea (o encima de ella), no es gol.",
+      "En esta copa no hay tecnología de gol: lo decides tú."
+    ]
   }
 }

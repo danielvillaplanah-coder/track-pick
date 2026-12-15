@@ -23,7 +23,7 @@
    "Lluvia de críticas a {arbitro} tras su actuación"
   ],
   "polemica_penalti": [
-   "El penalti que incendia la Liga Ibérica",
+   "El penalti que incendia la jornada",
    "¿Era penalti? La jugada de la que todos hablan"
   ],
   "polemica_gol": [
@@ -111,6 +111,8 @@
   "tangana": "La tangana del minuto {minuto} se le fue de las manos. ¿Cree que la gestionó bien?",
   "lesion": "En el minuto {minuto} un jugador se quedó en el suelo y usted decidió «{decision}». ¿Fue lo correcto?",
   "protesta": "Los jugadores le protestaron mucho en el minuto {minuto}. ¿Perdió el control del partido?",
-  "var": "Fue al monitor del VAR y aun así mantuvo su decisión. ¿Por qué?"
+  "var": "Fue al monitor del VAR y aun así mantuvo su decisión. ¿Por qué?",
+  "tandaRep": "En la tanda de penaltis decidió «{decision}» con el portero. ¿Estaba seguro de lo que vio?",
+  "tandaLinea": "El balón botó junto a la línea en la tanda y usted decidió «{decision}». ¿Cómo lo vio desde su posición?"
  }
 }

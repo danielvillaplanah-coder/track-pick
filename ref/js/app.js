@@ -5,6 +5,7 @@ import * as G from './guardado.js';
 import { generarOferta, cerrarPartido, ICONO_EMISOR, NOMBRE_EMISOR } from './sobornos.js';
 import * as K from './carrera.js';
 import * as M from './mundo.js';
+import * as Copa from './copa.js';
 import { pick, pickW, shuffle, esc, euros, rellenar } from './util.js';
 
 const app = document.getElementById('app');
@@ -45,7 +46,7 @@ const escudo = (eq) => `<span class="escudo" style="--c1:${eq.colores[0]};--c2:$
 // ---------------- Arranque ----------------
 async function iniciar() {
   try {
-    const rutas = { carrera: 'data/carrera.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json', redes: 'data/redes.json', presiones: 'data/presiones.json' };
+    const rutas = { carrera: 'data/carrera.json', paises: 'data/paises.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json', redes: 'data/redes.json', presiones: 'data/presiones.json' };
     D = {};
     const leer = async (r) => {
       const res = await fetch(r, { cache: 'no-cache' });
@@ -53,8 +54,11 @@ async function iniciar() {
       return res.json();
     };
     for (const [k, r] of Object.entries(rutas)) D[k] = await leer(r);
+    D.paises = D.paises.paises;
     D.ligas = {};
-    for (const c of D.carrera.categorias) D.ligas[c.liga] = await leer(`data/${c.liga}.json`);
+    const ids = [...new Set(D.paises.flatMap((pa) => pa.categorias.map((c) => c.liga)))];
+    const ligas = await Promise.all(ids.map((id) => leer(`data/${id}.json`)));
+    ids.forEach((id, k) => { D.ligas[id] = ligas[k]; });
   } catch (err) {
     pantalla(`<section class="tarjeta error"><h2>No se han podido cargar los datos</h2>
       <p>El juego necesita abrirse desde una dirección web (por ejemplo, GitHub Pages o un servidor local), no con doble clic sobre el archivo.</p>
@@ -68,22 +72,48 @@ async function iniciar() {
   pInicio();
 }
 
-// Categoría y liga en las que está el árbitro ahora mismo
-const cat = () => K.categoria(D.carrera, perfil.categoria);
+// País, categoría y liga en las que está el árbitro ahora mismo.
+// Cada país tiene sus propias categorías (Ibérica empieza en Regional; el resto, en Segunda).
+const paisDe = (id) => D.paises.find((x) => x.id === id) || D.paises[0];
+const crCache = {};
+function CRde(id) {
+  const pa = paisDe(id);
+  return (crCache[pa.id] ??= {
+    ...D.carrera, categoriaInicial: pa.categoriaInicial,
+    // la categoría más baja del país no tiene descenso
+    categorias: pa.categorias.map((pc, k) => ({ ...K.categoria(D.carrera, pc.id), liga: pc.liga, ...(k === 0 ? { descenso: null } : {}) })),
+  });
+}
+const pais = () => paisDe(perfil.pais);
+const CR = () => CRde(perfil.pais);
+const cat = () => K.categoria(CR(), perfil.categoria);
 const liga = () => D.ligas[cat().liga];
+const minTxt = (x) => (/^\d/.test(String(x)) ? `${x}'` : String(x));
+const NOMBRE_MITAD = { 1: '1.ª parte', 2: '2.ª parte', 3: 'prórroga' };
+// Cierra la temporada y apunta el país en el historial
+function cerrarTemp() {
+  const r = K.cerrarTemporada(perfil, CR());
+  if (perfil.temporadas[0]) perfil.temporadas[0].pais = perfil.pais;
+  return r;
+}
 
 // El próximo partido se guarda en la partida (solo los identificadores de los equipos)
 function guardarProx() {
-  perfil.prox = prox ? { liga: prox.liga, L: prox.L.id, V: prox.V.id, derbi: prox.derbi, factores: prox.factores, oferta: prox.oferta, respuesta: prox.respuesta } : null;
+  perfil.prox = prox ? { liga: prox.liga, ligaV: prox.ligaV, L: prox.L.id, V: prox.V.id, derbi: prox.derbi, factores: prox.factores, oferta: prox.oferta, respuesta: prox.respuesta, copa: prox.copa || null, sede: prox.sede || null, tieneVAR: prox.tieneVAR } : null;
   G.guardar(perfil);
 }
 function cargarProx() {
   const s = perfil.prox, lg = s && D.ligas[s.liga];
-  if (!lg || s.liga !== cat().liga) return null;
-  const L = lg.equipos.find((e) => e.id === s.L), V = lg.equipos.find((e) => e.id === s.V);
+  if (!lg) return null;
+  if (s.copa ? !Copa.cruceDesignado(perfil) : s.liga !== cat().liga || Copa.cruceDesignado(perfil)) return null;
+  const lv = D.ligas[s.ligaV || s.liga];
+  const L = lg.equipos.find((e) => e.id === s.L), V = lv?.equipos.find((e) => e.id === s.V);
   return L && V ? { ...s, L, V } : null;
 }
 function asegurarProx() {
+  Copa.ponerAlDia(D, perfil, pais());
+  Copa.ofrecerDesignacion(D, perfil);
+  if (prox && !!prox.copa !== !!Copa.cruceDesignado(perfil)) prox = null;
   if (!prox) prox = cargarProx();
   if (!prox) { prox = generarProximo(); M.generarPresion(D, perfil, prox); }
   guardarProx();
@@ -111,6 +141,7 @@ function pInicio() {
   perfil = G.cargar();
   if (perfil && (perfil.version || 1) < 2) K.migrar(perfil, D.carrera);
   if (perfil && (perfil.version || 1) < 3) { M.asegurarMundo(perfil); G.guardar(perfil); }
+  if (perfil && !perfil.pais) { perfil.pais = 'iberica'; G.guardar(perfil); }
   prox = null;
   pantalla(`
   <section class="portada">
@@ -118,13 +149,24 @@ function pInicio() {
     <h1>REF<span>.</span></h1>
     <p class="lema">Simulador de Árbitro</p>
     <p class="intro">Empieza pitando en campos de tierra y sube hasta la élite. Decide en segundos, entrena, cuida tu imagen y aguanta la presión… o acaba en los titulares por un escándalo.</p>
-    <div class="acciones">
-      ${perfil ? `<button class="btn primario" data-a="continuar">Continuar · ${esc(perfil.nombre)}</button>
-                  <button class="btn" data-a="nueva">Nueva carrera</button>`
-               : `<button class="btn primario" data-a="nueva">Empezar carrera</button>`}
+    <div class="modos">
+      <article class="modo">
+        <h3>🏟️ Modo temporada</h3>
+        <p class="sutil peq">Elige país y haz carrera temporada a temporada: ligas, copas, presiones y sobornos.</p>
+        <div class="acciones">
+          ${perfil ? `<button class="btn primario" data-a="continuar">Continuar · ${esc(perfil.nombre)}</button>
+                      <button class="btn" data-a="nueva">Nueva carrera</button>`
+                   : `<button class="btn primario" data-a="nueva">Empezar carrera</button>`}
+        </div>
+        ${perfil ? `<p class="sutil peq">${esc(pais().nombre)} · ${esc(cat().nombre)} · Temporada ${perfil.temporada} · Jornada ${perfil.jornada}</p>` : ''}
+      </article>
+      <article class="modo bloqueado">
+        <h3>📖 Modo historia <span class="pronto">Próximamente</span></h3>
+        <p class="sutil peq">Desde la academia de árbitros hasta la final de un Mundial: tu historia, tus decisiones y tu vida fuera del campo.</p>
+        <button class="btn" disabled>Disponible en una próxima fase</button>
+      </article>
     </div>
-    ${perfil ? `<p class="sutil peq">${esc(cat().nombre)} · Temporada ${perfil.temporada} · Jornada ${perfil.jornada}</p>` : ''}
-    <p class="version">Fase 4 · prensa, redes, presiones y sobornos · versión de prueba</p>
+    <p class="version">Fase 5 · 10 países y copas nacionales · versión de prueba</p>
   </section>`, {
     continuar: () => (perfil.estado === 'expulsado' ? pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion') : pDespacho()),
     nueva: () => {
@@ -136,32 +178,61 @@ function pInicio() {
   });
 }
 
+const ESTILO_TXT = (e) => {
+  const t = [];
+  if ((e.tension || 0) >= 8) t.push('🔥 Ambiente muy caliente');
+  else if ((e.tension || 0) <= -5) t.push('🧊 Ambiente tranquilo');
+  if (e.tanganas) t.push('🥊 Tanganas frecuentes');
+  if (e.ventaja) t.push('▶️ Mucha ley de la ventaja');
+  if ((e.pesos?.penalti?.simulacion || 0) >= 24) t.push('🎭 Muchas simulaciones');
+  if ((e.pesos?.penalti?.simulacion || 99) <= 10) t.push('💪 Pocas simulaciones');
+  if ((e.pesos?.protesta?.insulto || 0) >= 55) t.push('🗣️ Protestas constantes');
+  if ((e.pesos?.protesta?.insulto || 99) <= 30) t.push('🤐 Protestan poco');
+  return t;
+};
+let paisElegido = 'iberica';
 function pNuevo() {
-  const c0 = K.categoria(D.carrera, D.carrera.categoriaInicial);
+  const tarjetas = D.paises.map((pa) => {
+    const c0 = K.categoria(CRde(pa.id), pa.categoriaInicial);
+    return `<button class="pais ${pa.id === paisElegido ? 'elegido' : ''}" data-a="pais" data-p="${pa.id}" style="--c1:${pa.colores[0]};--c2:${pa.colores[1]}">
+      <span class="bandera"></span>
+      <b>${esc(pa.nombre)}</b>
+      <span class="peq">${esc(pa.desc)}</span>
+      <span class="chips">${ESTILO_TXT(pa.estilo).map((t) => `<i>${t}</i>`).join('')}</span>
+      <span class="sutil peq">Empiezas en ${esc(c0.nombre)} · ${esc(pa.copa.nombre)}</span>
+    </button>`;
+  }).join('');
+  const pa = paisDe(paisElegido), c0 = K.categoria(CRde(pa.id), pa.categoriaInicial);
   pantalla(`
-  <section class="tarjeta estrecha">
+  <section class="tarjeta">
     <h2>Tu ficha de árbitro</h2>
-    <p class="sutil">Empiezas desde abajo: ${esc(c0.nombre)} (${esc(D.ligas[c0.liga].nombre)}). Si lo haces bien, la federación te irá subiendo de categoría hasta Primera.</p>
     <label class="campo-texto">Nombre o apellido arbitral
-      <input id="nombre" maxlength="24" placeholder="Ej.: Martínez Ruiz" autocomplete="off">
+      <input id="nombre" maxlength="24" placeholder="Ej.: Martínez Ruiz" autocomplete="off" value="${esc(nombreTmp)}">
     </label>
-    <button class="btn primario ancho" data-a="crear">Firmar con la federación</button>
+    <h3>¿En qué país quieres empezar?</h3>
+    <div class="paises">${tarjetas}</div>
+    <p class="sutil">Con ${esc(pa.nombre)} empiezas en ${esc(c0.nombre)} (${esc(D.ligas[c0.liga].nombre)}). ${pa.categoriaInicial === 'regional' ? 'Es el camino más largo, pero el más tranquilo para aprender.' : 'Empiezas más arriba y cobras más, pero con más presión desde el primer día.'}</p>
+    <button class="btn primario ancho" data-a="crear">Firmar con la federación de ${esc(pa.nombre)}</button>
     <button class="btn sec ancho" data-a="volver">Volver</button>
   </section>`, {
     crear: () => {
       const n = document.getElementById('nombre').value.trim() || 'Árbitro';
       G.borrar();
-      perfil = M.asegurarMundo(K.prepararNuevo(G.perfilNuevo(n), D.carrera));
+      perfil = M.asegurarMundo(K.prepararNuevo(G.perfilNuevo(n), CRde(paisElegido)));
+      perfil.pais = paisElegido;
+      nombreTmp = '';
       G.guardar(perfil);
       prox = null;
       pestana = 'semana';
       mensaje = null;
       pDespacho();
     },
+    pais: (b) => { nombreTmp = document.getElementById('nombre').value; paisElegido = b.dataset.p; const y = window.scrollY; pNuevo(); window.scrollTo(0, y); },
     volver: pInicio,
   });
-  document.getElementById('nombre').focus();
+  if (!nombreTmp) document.getElementById('nombre').focus();
 }
+let nombreTmp = '';
 
 // ---------------- Despacho (centro de la carrera) ----------------
 let pestana = 'semana';
@@ -171,7 +242,7 @@ const NOMBRE_ACCION = { entrenar: '🏋️ Entrenar', descansar: '🛌 Descansar
 const fisicoInicial = (p) => Math.round(100 - p.fatiga / 2);
 
 function pDespacho() {
-  const p = perfil, C = D.carrera, c = cat();
+  const p = perfil, C = CR(), c = cat();
   const suspendido = p.suspension > 0;
   if (!suspendido) asegurarProx();
   const nPend = M.pendientes(p).length;
@@ -180,7 +251,7 @@ function pDespacho() {
   const bloqueo = M.bloqueante(p);
   pantalla(`
   <header class="cabecera">
-    <div><div class="cab-nombre">${esc(p.nombre)}</div><div class="sutil">${esc(c.nombre)} · Temporada ${p.temporada} · Jornada ${p.jornada}/${C.jornadasPorTemporada}</div></div>
+    <div><div class="cab-nombre">${esc(p.nombre)}</div><div class="sutil">${esc(pais().nombre)} · ${esc(c.nombre)} · Temporada ${p.temporada} · Jornada ${p.jornada}/${C.jornadasPorTemporada}</div></div>
     <button class="btn sec peq" data-a="inicio">Salir</button>
   </header>
   <nav class="pestanas">${tabs}</nav>
@@ -189,7 +260,7 @@ function pDespacho() {
     ${bloqueo ? '<button class="btn peligro ancho" data-a="irMovil">⚖️ Responde a la citación de la federación</button>'
       : suspendido
       ? `<button class="btn primario ancho" data-a="sancion">Cumplir jornada de sanción (quedan ${p.suspension})</button>`
-      : `<button class="btn primario ancho" data-a="siguiente">Ir al partido · Jornada ${p.jornada}${K.accionesRestantes(p, C) > 0 ? ` <span class="sutil">(te quedan ${K.accionesRestantes(p, C)} acciones)</span>` : ''}</button>`}
+      : `<button class="btn primario ancho" data-a="siguiente">${prox?.copa ? `🏆 Ir al partido de copa · ${esc(prox.copa.nombreRonda)}` : `Ir al partido · Jornada ${p.jornada}`}${K.accionesRestantes(p, C) > 0 ? ` <span class="sutil">(te quedan ${K.accionesRestantes(p, C)} acciones)</span>` : ''}</button>`}
   </div>`, {
     inicio: pInicio,
     pest: (b) => { pestana = b.dataset.p; mensaje = null; pDespacho(); },
@@ -210,12 +281,20 @@ function pDespacho() {
       p.jornada++;
       prox = null; p.prox = null;
       G.guardar(p);
-      if (K.temporadaTerminada(p, C)) return pTemporada(K.cerrarTemporada(p, C));
+      if (K.temporadaTerminada(p, C)) return pTemporada(cerrarTemp());
       pDespacho();
     },
     accion: (b) => hacerAccion(b.dataset.x),
     irMovil: () => { pestana = 'movil'; mensaje = null; pDespacho(); },
     msg: (b) => {
+      const mm = p.movil.find((x) => x.id === b.dataset.id);
+      if (mm?.tipo === 'designacion') {
+        const r = Copa.responderDesignacion(p, mm, b.dataset.op);
+        if (r.aceptada) { prox = null; p.prox = null; }
+        mensaje = { texto: r.texto, tono: r.tono };
+        G.guardar(p);
+        return pDespacho();
+      }
       const r = M.responder(D, p, b.dataset.id, b.dataset.op, prox);
       G.guardar(p);
       if (r?.final) return pFinal(r.final);
@@ -233,12 +312,12 @@ function pDespacho() {
 }
 
 function tabSemana() {
-  const p = perfil, C = D.carrera, pr = prox;
+  const p = perfil, C = CR(), pr = prox;
   const quedan = K.accionesRestantes(p, C);
   const hechas = p.semana.hechas.map((h) => `<span class="chip-accion">${NOMBRE_ACCION[h]}</span>`).join('') || '<span class="sutil peq">Aún no has hecho nada esta semana.</span>';
   const btn = (x, txt, desc, extra = '') => `<button class="btn accion-semana" data-a="accion" data-x="${x}" ${quedan <= 0 || extra === 'off' ? 'disabled' : ''}><b>${txt}</b><span>${desc}</span></button>`;
   const noticias = p.noticias.slice(0, 4).map((n) => `<li><span class="medio">${esc(n.medio)}</span>${esc(n.texto)}</li>`).join('') || '<li class="sutil">Aún no has salido en la prensa.</li>';
-  const hist = p.historial.slice(0, 4).map((h) => `<li><span>T${h.temporada || 1} J${h.jornada} · ${esc(h.local)} ${h.marcador} ${esc(h.visitante)}</span><b class="nota-mini ${claseNota(h.nota)}">${fmtNota(h.nota)}</b></li>`).join('') || '<li class="sutil">Todavía no has pitado ningún partido.</li>';
+  const hist = p.historial.slice(0, 4).map((h) => `<li><span>${h.copa ? '🏆 ' : ''}T${h.temporada || 1} J${h.jornada} · ${esc(h.local)} ${h.marcador} ${esc(h.visitante)}</span><b class="nota-mini ${claseNota(h.nota)}">${fmtNota(h.nota)}</b></li>`).join('') || '<li class="sutil">Todavía no has pitado ningún partido.</li>';
   const fis = fisicoInicial(p);
   return `
   ${mensaje ? `<div class="mensaje-accion ${mensaje.tono || ''}">${esc(mensaje.texto)}</div>` : ''}
@@ -256,9 +335,9 @@ function tabSemana() {
       <p class="sutil peq">Si jugaras hoy empezarías el partido con un ${fis}% de físico.${p.fatiga >= 50 ? ' <b class="mala">Te conviene descansar.</b>' : ''}</p>
     </section>
     ${pr ? `<section class="tarjeta">
-      <h3>Próximo partido</h3>
+      <h3>Próximo partido${pr.copa ? ` <span class="chip-copa">🏆 ${esc(pr.copa.nombreRonda)}</span>` : ''}</h3>
       <div class="prox-mini">${escudo(pr.L)}<b>${esc(pr.L.corto)}</b><span class="sutil">vs</span><b>${esc(pr.V.corto)}</b>${escudo(pr.V)}</div>
-      <p class="sutil peq centro">${esc(pr.L.estadio)}${pr.derbi ? ` · <b class="derbi">${esc(pr.derbi)}</b>` : ''}</p>
+      <p class="sutil peq centro">${pr.copa ? `${esc(pr.copa.nombre)} · ` : ''}${esc(pr.sede || pr.L.estadio)}${pr.derbi ? ` · <b class="derbi">${esc(pr.derbi)}</b>` : ''}</p>
       ${p.semana.estudio ? `<div class="informe-video">${informeVideo(pr)}</div>` : '<p class="sutil peq">Estudia el vídeo de los equipos para llegar mejor preparado.</p>'}
     </section>` : ''}
     <section class="tarjeta"><h3>Prensa</h3><ul class="noticias">${noticias}</ul></section>
@@ -286,7 +365,7 @@ function tabMovil() {
     <article class="msg ${m.bloquea ? 'urgente' : ''} ${m.respuesta ? 'hecho' : ''}">
       <div class="msg-cab"><span class="msg-ico">${m.icono}</span><b>${esc(m.remitente)}</b><span class="sutil peq">T${m.temporada} · J${m.jornada}</span></div>
       <p>${esc(m.texto)}</p>
-      ${m.opciones && !m.respuesta ? `<div class="fila-botones">${m.opciones.map(([op, t]) => `<button class="btn ${op === 'colaborar' || op === 'declarar' || op === 'policia' ? 'bien' : op === 'negar' || op === 'aceptar' ? 'peligro' : 'sec'}" data-a="msg" data-id="${m.id}" data-op="${op}">${esc(t)}</button>`).join('')}</div>${m.aviso ? `<p class="sutil peq">${esc(m.aviso)}</p>` : ''}` : ''}
+      ${m.opciones && !m.respuesta ? `<div class="fila-botones">${m.opciones.map(([op, t]) => `<button class="btn ${m.tipo === 'designacion' ? (op === 'aceptar' ? 'primario' : 'sec') : op === 'colaborar' || op === 'declarar' || op === 'policia' ? 'bien' : op === 'negar' || op === 'aceptar' ? 'peligro' : 'sec'}" data-a="msg" data-id="${m.id}" data-op="${op}">${esc(t)}</button>`).join('')}</div>${m.aviso ? `<p class="sutil peq">${esc(m.aviso)}</p>` : ''}` : ''}
       ${m.resultado ? `<p class="msg-res">↳ ${esc(m.resultado)}</p>` : ''}
     </article>`;
   const resto = p.movil.filter((m) => !pend.includes(m)).slice(0, 8);
@@ -317,7 +396,7 @@ function tabMovil() {
 }
 
 function tabFicha() {
-  const p = perfil, C = D.carrera, H = C.habilidades;
+  const p = perfil, C = CR(), H = C.habilidades;
   const habs = Object.entries(H).map(([k, h]) => `
     <div class="habilidad">
       <div class="hab-cab"><span>${h.icono} ${esc(h.nombre)}</span><b>${p.habilidades[k]}</b></div>
@@ -380,7 +459,7 @@ function tabDinero() {
 }
 
 function tabTemporada() {
-  const p = perfil, C = D.carrera, c = cat(), i = K.indiceCat(D.carrera, c.id);
+  const p = perfil, C = CR(), c = cat(), i = K.indiceCat(C, c.id);
   const med = K.mediaDe(p.notasTemporada);
   const escalera = [...C.categorias].reverse().map((x) => `<li class="${x.id === c.id ? 'actual' : K.indiceCat(C, x.id) < i ? 'pasada' : ''}">${x.id === c.id ? '➤ ' : ''}${esc(x.nombre)} <span class="sutil">· ${esc(D.ligas[x.liga].nombre)}</span></li>`).join('');
   const req = c.ascenso
@@ -388,7 +467,7 @@ function tabTemporada() {
        <p class="sutil peq">Para ascender: media de ${fmtNota(c.ascenso.media)} o más y reputación en la federación de ${c.ascenso.federacion} o más (tienes ${p.rep.federacion}).</p>`
     : `<div class="medidor"><span>Nota media</span>${barra(med * 10, 'verde')}<b>${p.notasTemporada.length ? fmtNota(med) : '–'}</b></div><p class="sutil peq">Estás en la máxima categoría nacional. Las competiciones internacionales llegarán en próximas fases.</p>`;
   const desc = c.descenso != null ? `<p class="sutil peq">Si tu media baja de ${fmtNota(c.descenso)}, descenderás de categoría.</p>` : '';
-  const temps = p.temporadas.map((t) => `<li><span>Temporada ${t.temporada} · ${esc(K.categoria(C, t.categoria).nombre)}</span><b>${t.partidos ? fmtNota(t.media) : '–'} · ${{ ascenso: '⬆️ Ascenso', descenso: '⬇️ Descenso', permanencia: '➖ Permanencia' }[t.resultado]}</b></li>`).join('') || '<li class="sutil">Esta es tu primera temporada.</li>';
+  const temps = p.temporadas.map((t) => `<li><span>Temporada ${t.temporada} · ${t.pais && t.pais !== p.pais ? `${esc(paisDe(t.pais).nombre)} · ` : ''}${esc(K.categoria(D.carrera, t.categoria).nombre)}</span><b>${t.partidos ? fmtNota(t.media) : '–'} · ${{ ascenso: '⬆️ Ascenso', descenso: '⬇️ Descenso', permanencia: '➖ Permanencia' }[t.resultado]}</b></li>`).join('') || '<li class="sutil">Esta es tu primera temporada.</li>';
   return `
   <div class="rejilla">
     <section class="tarjeta">
@@ -400,13 +479,36 @@ function tabTemporada() {
       </div>
       ${req}${desc}
     </section>
-    <section class="tarjeta"><h3>Tu camino</h3><ol class="escalera">${escalera}</ol></section>
-    <section class="tarjeta"><h3>Temporadas anteriores</h3><ul class="historial">${temps}</ul></section>
+    ${tarjetaCopa()}
+    <section class="tarjeta"><h3>Tu camino en ${esc(pais().nombre)}</h3><ol class="escalera">${escalera}</ol></section>
+    <section class="tarjeta"><h3>Temporadas anteriores</h3><ul class="historial">${temps}</ul>
+      ${(p.finales || []).length ? `<h3>🏆 Finales que has dirigido</h3><ul class="historial">${p.finales.map((x) => `<li><span>T${x.temporada} · ${esc(x.copa)} · ${esc(x.partido)}</span><b class="nota-mini ${claseNota(x.nota)}">${fmtNota(x.nota)}</b></li>`).join('')}</ul>` : ''}
+    </section>
   </div>`;
 }
 
+// Cuadro de la copa nacional de esta temporada
+function tarjetaCopa() {
+  const cp = perfil.copa;
+  if (!cp) return '';
+  const eq = (ref) => D.ligas[ref.liga]?.equipos.find((e) => e.id === ref.id);
+  const rondas = cp.rondas.map((r) => `
+    <div class="ronda-copa"><h4>${esc(r.nombre)} <span class="sutil peq">· jornada ${r.jornada}</span></h4>
+      <ul>${r.cruces.map((c) => {
+        const L = eq(c.L), V = eq(c.V);
+        const cls = (e) => (c.ganador === e ? 'gana' : c.ganador ? 'pierde' : '');
+        return `<li class="${c.arbitro ? 'tuyo' : ''}"><span class="${cls('L')}">${esc(L.corto)}</span><b>${c.marcador ? esc(c.marcador) : 'vs'}</b><span class="${cls('V')}">${esc(V.corto)}</span>${c.arbitro ? ' <i title="Lo pitaste tú">🟨</i>' : ''}</li>`;
+      }).join('')}</ul></div>`).join('');
+  const sig = Copa.RONDAS.find((r) => r.jornada >= perfil.jornada && !cp.rondas.some((x) => x.id === r.id && x.cruces.every((c) => c.ganador)));
+  const campeon = cp.campeon ? eq(cp.campeon) : null;
+  return `<section class="tarjeta copa"><h3>🏆 ${esc(cp.nombre)}</h3>
+    ${campeon ? `<p class="campeon">${escudo(campeon)} <b>${esc(campeon.nombre)}</b>, campeón</p>` : ''}
+    ${!campeon && sig ? `<p class="sutil peq">Próxima ronda: ${esc(sig.nombre)} (jornada ${sig.jornada}). ${Copa.puedeDesignar(perfil, sig) ? 'La federación confía en ti: puede que te designe.' : `Para que te designen necesitas ${sig.soloPrimera ? 'estar en Primera y ' : 'estar en Segunda o Primera y '}una reputación en la federación de ${sig.fed} o más${sig.media ? ` y una media de ${fmtNota(sig.media)}` : ''}.`}</p>` : ''}
+    <div class="cuadro">${rondas}</div></section>`;
+}
+
 function hacerAccion(x) {
-  const p = perfil, C = D.carrera;
+  const p = perfil, C = CR();
   if (K.accionesRestantes(p, C) <= 0) return;
   const fin = (texto, tono = 'bien') => { mensaje = { texto, tono }; G.guardar(p); pDespacho(); };
   if (x === 'descansar') { K.descansar(p, C); return fin(`Has descansado. Cansancio: ${Math.round(p.fatiga)}.`); }
@@ -440,9 +542,15 @@ function hacerAccion(x) {
 }
 
 function generarProximo() {
-  const lg = liga(), eqs = lg.equipos;
+  const cup = Copa.datosPartido(D, perfil, pais());
+  let lg = liga(), eqs = lg.equipos;
   let L, V, derbi = null;
-  if (Math.random() < 0.25 && lg.derbis.length) {
+  if (cup) {
+    ({ L, V } = cup);
+    lg = D.ligas[cup.ligaL];
+    const d = [...lg.derbis, ...(D.ligas[cup.ligaV]?.derbis || [])].find((x) => x.equipos.includes(L.id) && x.equipos.includes(V.id));
+    if (d) derbi = d.nombre;
+  } else if (Math.random() < 0.25 && lg.derbis.length) {
     const d = pick(lg.derbis);
     const [a, b] = shuffle(d.equipos);
     L = eqs.find((e) => e.id === a); V = eqs.find((e) => e.id === b); derbi = d.nombre;
@@ -458,8 +566,14 @@ function generarProximo() {
   // equipos a los que perjudicaste en tus últimos partidos
   const quejas = new Set(perfil.historial.slice(0, 5).flatMap((h) => h.perjudicados || []));
   const resentido = ['L', 'V'].filter((e) => { const c = e === 'L' ? L : V; return quejas.has(c.id) || M.relacion(perfil, c.id) < -25; });
-  const decisivo = perfil.jornada >= D.carrera.jornadasPorTemporada - 1;
-  const p = { liga: lg.id, L, V, derbi, factores: { clima, horario, cesped, importancia: derbi ? 'derbi' : 'normal', aforo: lg.aforo || 'grande', decisivo, resentido }, oferta: null, respuesta: null };
+  const decisivo = !cup && perfil.jornada >= CR().jornadasPorTemporada - 1;
+  const aforo = cup?.copa.final ? 'grande' : lg.aforo || 'grande';
+  const tieneVAR = cup ? !!(D.ligas[cup.ligaL].tieneVAR && (cup.copa.final || D.ligas[cup.ligaV].tieneVAR)) : !!lg.tieneVAR;
+  const p = {
+    liga: lg.id, ligaV: cup?.ligaV || lg.id, L, V, derbi, copa: cup?.copa || null, sede: cup?.sede || null, tieneVAR,
+    factores: { clima, horario: cup?.copa.final ? '21:00' : horario, cesped: cup?.copa.final ? 'bueno' : cesped, importancia: derbi ? 'derbi' : 'normal', aforo, decisivo, resentido, copa: cup?.copa || null },
+    oferta: null, respuesta: null,
+  };
   p.oferta = generarOferta(D, perfil, p);
   return p;
 }
@@ -481,9 +595,10 @@ function pPrevia() {
   const fis = fisicoInicial(perfil);
   pantalla(`
   <header class="cabecera">
-    <div><div class="cab-nombre">Jornada ${perfil.jornada}</div><div class="sutil">${esc(cat().nombre)} · ${esc(liga().nombre)}${p.derbi ? ` · <b class="derbi">${esc(p.derbi)}</b>` : ''}</div></div>
+    <div><div class="cab-nombre">${p.copa ? `🏆 ${esc(p.copa.nombre)} · ${esc(p.copa.nombreRonda)}` : `Jornada ${perfil.jornada}`}</div><div class="sutil">${p.copa ? `${esc(pais().nombre)} · partido de copa` : `${esc(cat().nombre)} · ${esc(liga().nombre)}`}${p.derbi ? ` · <b class="derbi">${esc(p.derbi)}</b>` : ''}</div></div>
     <button class="btn sec peq" data-a="volver">Volver</button>
   </header>
+  ${p.copa?.final ? `<section class="tarjeta final-copa"><div class="trofeo">🏆</div><h2>FINAL DE LA ${esc(p.copa.nombre.toUpperCase())}</h2><p>${esc(p.sede)} · Lleno absoluto · Todo el país mirando. Prima especial si sale bien… y portadas si sale mal.</p></section>` : ''}
   <section class="tarjeta enfrentamiento">
     <div class="equipo">${escudo(p.L)}<b>${esc(p.L.nombre)}</b><span class="sutil">Local</span></div>
     <div class="vs">VS</div>
@@ -491,12 +606,14 @@ function pPrevia() {
   </section>
   <section class="tarjeta">
     <ul class="factores">
-      <li>🏟️ ${esc(p.L.estadio)}</li><li>${AFORO[f.aforo] || AFORO.grande}</li><li>🕘 ${f.horario}</li><li>${CLIMA[f.clima]}</li><li>🌱 ${CESPED[f.cesped]}</li>
-      <li>${p.derbi ? '🔥 Derbi: máxima presión' : '⚖️ Partido de liga'}</li>
-      ${liga().tieneVAR ? '<li>📺 Con VAR</li>' : '<li>🚫 Sin VAR</li>'}
+      <li>🏟️ ${esc(p.sede || p.L.estadio)}</li><li>${AFORO[f.aforo] || AFORO.grande}</li><li>🕘 ${f.horario}</li><li>${CLIMA[f.clima]}</li><li>🌱 ${CESPED[f.cesped]}</li>
+      <li>${p.copa ? (p.copa.final ? '🏆 Final: presión máxima' : '🏆 Eliminatoria de copa') : p.derbi ? '🔥 Derbi: máxima presión' : '⚖️ Partido de liga'}</li>
+      ${p.copa && p.derbi ? '<li>🔥 Además, es un derbi</li>' : ''}
+      ${(p.tieneVAR ?? liga().tieneVAR) ? '<li>📺 Con VAR</li>' : '<li>🚫 Sin VAR</li>'}
       ${f.decisivo ? '<li>🏁 Partido decisivo</li>' : ''}
       ${(f.resentido || []).map((e) => `<li>😤 ${esc(p[e].corto)} está resentido contigo</li>`).join('')}
     </ul>
+    ${p.copa ? '<p class="aviso-mini">En copa no hay empate: si el partido acaba igualado habrá prórroga (te cansarás más) y, si sigue igual, tanda de penaltis.</p>' : ''}
     ${f.decisivo ? '<p class="aviso-mini">Final de temporada: hay mucho en juego y la tensión será mayor.</p>' : ''}
     ${(f.resentido || []).length ? '<p class="aviso-mini">Hace poco les perjudicaste con un error grave: protestarán más y empezarás con menos autoridad.</p>' : ''}
     ${f.clima === 'calor' ? '<p class="aviso-mini">Con calor te cansarás antes: tu posición en el campo empeorará al final.</p>' : ''}
@@ -518,7 +635,11 @@ function pPrevia() {
   ${pendiente ? modalOferta(p.oferta) : ''}`, {
     volver: pDespacho,
     responder: (b) => { p.respuesta = b.dataset.r; guardarProx(); pPrevia(); },
-    jugar: () => { M.responderPendientes(D, perfil, p); G.guardar(perfil); pPartido(); },
+    jugar: () => {
+      M.responderPendientes(D, perfil, p);
+      for (const m of M.pendientes(perfil)) if (m.tipo === 'designacion') Copa.responderDesignacion(perfil, m, 'rechazar');
+      G.guardar(perfil); pPartido();
+    },
   });
 }
 function modalOferta(o) {
@@ -618,8 +739,10 @@ function pPartido() {
   partido = new Partido({
     local: p.L, visitante: p.V, factores, textos: D.momentos,
     trato: p.respuesta === 'aceptar' ? p.oferta.peticion : null,
-    mods: K.modsPartido(perfil, D.carrera),
-    var: liga().tieneVAR ? { nivel: perfil.habilidades.var } : null,
+    mods: K.modsPartido(perfil, CR()),
+    var: (p.tieneVAR ?? liga().tieneVAR) ? { nivel: perfil.habilidades.var } : null,
+    copa: p.copa ? { ronda: p.copa.ronda, final: p.copa.final } : null,
+    estilo: pais().estilo,
   }, {
     aviso,
     var: (m) => {
@@ -627,7 +750,7 @@ function pPartido() {
       const et = (id) => (OPCIONES[m.tipo].find((o) => o[0] === id) || [id, id])[1];
       const tratoTxt = m.trato ? `<div class="trato">💰 Te pidieron: ${esc(p.oferta.peticionTexto)}</div>` : '';
       panel.innerHTML = `
-        <div class="dec-cab var"><span class="dec-tipo">📺 Revisión en el monitor VAR</span><span class="dec-min">${m.minuto}'</span></div>
+        <div class="dec-cab var"><span class="dec-tipo">📺 Revisión en el monitor VAR</span><span class="dec-min">${minTxt(m.minuto)}</span></div>
         <div class="temporizador"><i id="tbar"></i></div>
         ${tratoTxt}
         <div class="var-caja">
@@ -645,7 +768,7 @@ function pPartido() {
       panel.classList.add('activo');
       if (m.tipo === 'anadido') {
         panel.innerHTML = `
-        <div class="dec-cab"><span class="dec-tipo">⏱️ Tiempo añadido · ${m.mitad === 1 ? '1.ª' : '2.ª'} parte</span><span class="dec-min">${m.minuto}'</span></div>
+        <div class="dec-cab"><span class="dec-tipo">⏱️ Tiempo añadido · ${NOMBRE_MITAD[m.mitad]}</span><span class="dec-min">${minTxt(m.minuto)}</span></div>
         <div class="temporizador"><i id="tbar"></i></div>
         <p>El cuarto árbitro espera tu señal. Esto es lo que ha parado el partido en esta parte:</p>
         <ul class="pistas">${m.textos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -656,7 +779,7 @@ function pPartido() {
       }
       const tratoTxt = m.trato ? `<div class="trato">💰 Te pidieron: ${esc(p.oferta.peticionTexto)}</div>` : '';
       panel.innerHTML = `
-        <div class="dec-cab"><span class="dec-tipo">⚑ ${esc(D.momentos[m.tipo].titulo)}</span><span class="dec-min">${m.minuto}'</span></div>
+        <div class="dec-cab"><span class="dec-tipo">⚑ ${esc(D.momentos[m.tipo].titulo)}</span><span class="dec-min">${minTxt(m.minuto)}</span></div>
         <div class="temporizador"><i id="tbar"></i></div>
         ${tratoTxt}
         <ul class="pistas">${m.textos.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -702,7 +825,7 @@ function pPartido() {
     }
     if (visor && visor.visible !== !!en3D) { visor.mostrar(!!en3D); lz2d.style.display = en3D ? 'none' : ''; }
     if (!en3D) campo.dibujar(partido.vista());
-    elMin.textContent = `${partido.etiquetaMin()}'`;
+    elMin.textContent = partido.enTanda ? `PEN ${partido.tanda.marc.L}-${partido.tanda.marc.V}` : `${partido.etiquetaMin()}'`;
     elGL.textContent = partido.marcador.L; elGV.textContent = partido.marcador.V;
     bars[0].style.width = partido.ind.autoridad + '%';
     bars[1].style.width = partido.ind.fisico * 100 + '%';
@@ -734,7 +857,7 @@ function pInforme() {
     if (m.tipo === 'anadido') {
       const lista = m.perdido.map((x) => `${x.motivo} (${String(x.minutos).replace('.', ',')})`).join(' · ') || 'sin parones';
       return `<li class="momento ${ic[1]}">
-      <div class="m-cab"><span class="m-icono">${ic[0]}</span><b>${m.minuto}' · Tiempo añadido de la ${m.mitad === 1 ? '1.ª' : '2.ª'} parte</b>${m.tarde ? '<span class="chip-tarde">⏱️ tarde</span>' : ''}</div>
+      <div class="m-cab"><span class="m-icono">${ic[0]}</span><b>${minTxt(m.minuto)} · Tiempo añadido de la ${NOMBRE_MITAD[m.mitad]}</b>${m.tarde ? '<span class="chip-tarde">⏱️ tarde</span>' : ''}</div>
       <div class="m-dec">Tu decisión: <b>+${m.decision} min</b>${m.puntos < 0.9 ? ` · Lo correcto: <b>+${m.correcto} min</b>` : ''}</div>
       <div class="m-real">Minutos perdidos: ${esc(lista)}.</div>
     </li>`;
@@ -743,7 +866,7 @@ function pInforme() {
     const real = rellenar(pick(T.claro[m.verdad]), m.textosVars);
     const extra = m.tipo === 'fuera' ? ` Margen real: ${String(m.margen).replace('.', ',')} m. El asistente ${m.bandera === (m.verdad === 'fuera') ? 'acertó' : 'se equivocó'}.` : '';
     return `<li class="momento ${ic[1]}">
-      <div class="m-cab"><span class="m-icono">${ic[0]}</span><b>${m.minuto}' · ${NOMBRE_TIPO[m.tipo]}</b>${m.trato ? '<span class="chip-trato">💰 trato</span>' : ''}${m.tarde ? '<span class="chip-tarde">⏱️ tarde</span>' : ''}</div>
+      <div class="m-cab"><span class="m-icono">${ic[0]}</span><b>${minTxt(m.minuto)} · ${NOMBRE_TIPO[m.tipo]}</b>${m.trato ? '<span class="chip-trato">💰 trato</span>' : ''}${m.tarde ? '<span class="chip-tarde">⏱️ tarde</span>' : ''}</div>
       <div class="m-dec">Tu decisión: <b>${etiquetaOp(m.tipo, m.decision)}</b>${m.puntos < 0.9 ? ` · Lo correcto: <b>${etiquetaOp(m.tipo, m.correcta)}</b>` : ''}</div>
       ${m.var ? `<div class="m-var">📺 VAR: en el campo pitaste «${etiquetaOp(m.tipo, m.var.inicial)}», la sala propuso «${etiquetaOp(m.tipo, m.var.propuesta)}» (${m.var.acertada ? 'tenía razón' : 'se equivocaba'}) y ${m.var.cambio ? 'cambiaste' : 'mantuviste'} tu decisión.${m.var.ignorado ? ' <b class="mala">Ignoraste al VAR cuando tenía razón.</b>' : m.var.resistio ? ' <b class="buena">Bien hecho: no te dejaste llevar.</b>' : ''}</div>` : ''}
       <div class="m-real">${esc(real)}${extra}</div>
@@ -754,8 +877,9 @@ function pInforme() {
   const goles = r.goles.map((g) => `${g.min}' ${esc(g.nombre)} (${esc((g.eq === 'L' ? p.L : p.V).corto)})`).join(' · ') || 'Sin goles';
   pantalla(`
   <section class="tarjeta informe">
-    <div class="sutil">Informe del evaluador · Jornada ${perfil.jornada}</div>
+    <div class="sutil">Informe del evaluador · ${p.copa ? `${esc(p.copa.nombre)} · ${esc(p.copa.nombreRonda)}` : `Jornada ${perfil.jornada}`}</div>
     <div class="final-marcador">${escudo(p.L)} <b>${esc(p.L.corto)} ${r.marcador.L} - ${r.marcador.V} ${esc(p.V.corto)}</b> ${escudo(p.V)}</div>
+    ${r.penaltis ? `<div class="centro"><b>Penaltis: ${r.penaltis.L}-${r.penaltis.V}</b> · pasa ${esc(p[r.ganador].corto)}</div>` : r.prorroga ? `<div class="centro sutil">Tras la prórroga · pasa ${esc(p[r.ganador].corto)}</div>` : ''}
     <div class="sutil peq centro">${goles}</div>
     <div class="nota-grande ${claseNota(r.nota)}">${fmtNota(r.nota)}</div>
     <p class="centro">${comentario(r.nota)}</p>
@@ -801,10 +925,10 @@ function abrirRepeticion(m) {
   const cont = document.createElement('div');
   cont.className = 'modal';
   cont.innerHTML = `<div class="caja repe">
-    <div class="dec-cab"><span class="dec-tipo">${m.minuto}' · ${NOMBRE_TIPO[m.tipo]}</span></div>
+    <div class="dec-cab"><span class="dec-tipo">${minTxt(m.minuto)} · ${NOMBRE_TIPO[m.tipo]}</span></div>
     <div class="lienzo"><canvas></canvas></div>
     <p class="peq">Tu decisión: <b>${etiquetaOp(m.tipo, m.decision)}</b> · Lo correcto: <b>${etiquetaOp(m.tipo, m.correcta)}</b>
-    ${m.guion.lineaFuera != null ? '<br><span class="sutil">La línea discontinua marca la posición del penúltimo defensor.</span>' : ''}</p>
+    ${m.tipo.startsWith('tanda') ? '<br><span class="sutil">La línea discontinua marca la línea de gol.</span>' : m.guion.lineaFuera != null ? '<br><span class="sutil">La línea discontinua marca la posición del penúltimo defensor.</span>' : ''}</p>
     <div class="fila"><button class="btn sec" data-r="otra">Ver otra vez</button><button class="btn primario" data-r="cerrar">Cerrar</button></div>
   </div>`;
   document.body.appendChild(cont);
@@ -831,10 +955,10 @@ function abrirRepeticion3D(m) {
   const cont = document.createElement('div');
   cont.className = 'modal';
   cont.innerHTML = `<div class="caja repe">
-    <div class="dec-cab"><span class="dec-tipo">${m.minuto}' · ${NOMBRE_TIPO[m.tipo]}</span><button class="btn sec peq" data-r="cerrar">Cerrar ✕</button></div>
+    <div class="dec-cab"><span class="dec-tipo">${minTxt(m.minuto)} · ${NOMBRE_TIPO[m.tipo]}</span><button class="btn sec peq" data-r="cerrar">Cerrar ✕</button></div>
     <div class="repe-visor"></div>
     <p class="peq">Tu decisión: <b>${etiquetaOp(m.tipo, m.decision)}</b> · Lo correcto: <b>${etiquetaOp(m.tipo, m.correcta)}</b>
-    ${m.guion.lineaFuera != null ? '<br><span class="sutil">La línea azul marca la posición del penúltimo defensor. Prueba la cámara «Asistente».</span>' : ''}</p>
+    ${m.tipo.startsWith('tanda') ? '<br><span class="sutil">La línea azul marca la línea de gol. Prueba la cámara «Portería».</span>' : m.guion.lineaFuera != null ? '<br><span class="sutil">La línea azul marca la posición del penúltimo defensor. Prueba la cámara «Asistente».</span>' : ''}</p>
     <div class="fila"><button class="btn sec" data-r="otra">Ver otra vez</button><button class="btn primario" data-r="cerrar">Cerrar</button></div>
   </div>`;
   document.body.appendChild(cont);
@@ -842,7 +966,7 @@ function abrirRepeticion3D(m) {
   try {
     visor = new Visor3D(cont.querySelector('.repe-visor'), {
       partido, factores: prox?.factores, conLinea: true,
-      camara: m.tipo === 'fuera' ? 'asistente' : m.tipo === 'gol' ? 'porteria' : 'tv',
+      camara: m.tipo === 'fuera' ? 'asistente' : m.tipo === 'gol' || m.tipo.startsWith('tanda') ? 'porteria' : 'tv',
     });
   } catch (err) { cont.remove(); usar3D = false; return abrirRepeticion(m); }
   visor.cargar(m, 'analisis', 0);
@@ -857,9 +981,16 @@ function abrirRepeticion3D(m) {
 
 // ---------------- Consecuencias ----------------
 function pConsecuencias() {
-  const C = D.carrera;
-  const res = cerrarPartido(D, perfil, resumen, prox);
+  const C = CR();
   const p = prox;
+  const cupRes = p.copa ? Copa.cerrarCopa(D, perfil, resumen, p) : null;
+  const res = cerrarPartido(D, perfil, resumen, prox);
+  if (cupRes) {
+    res.lineas.unshift(...cupRes.lineas);
+    res.titulares.unshift(...cupRes.titulares);
+    perfil.noticias = [...cupRes.titulares.map((t) => ({ ...t, jornada: perfil.jornada })), ...perfil.noticias].slice(0, 12);
+    if (perfil.historial[0]) perfil.historial[0].copa = p.copa.nombreRonda;
+  }
   prox = null;
   perfil.prox = null;
   const semana = res.final ? [] : [...K.cerrarSemana(perfil, C, true), ...M.semana(D, perfil)];
@@ -871,7 +1002,7 @@ function pConsecuencias() {
   const R = perfil.redes;
   const redes = R ? R.posts.slice(0, 3).map((x) => `<article class="post ${x.tono} ${x.viral ? 'viral' : ''}"><div class="post-cab"><b>${esc(x.usuario)}</b>${x.viral ? '<span class="tendencia">🔥 Tendencia</span>' : ''}</div><p>${esc(x.texto)}</p></article>`).join('') : '';
   pantalla(`
-  <header class="cabecera"><div><div class="cab-nombre">Después del partido</div><div class="sutil">${esc(p.L.corto)} ${resumen.marcador.L}-${resumen.marcador.V} ${esc(p.V.corto)}</div></div></header>
+  <header class="cabecera"><div><div class="cab-nombre">Después del partido</div><div class="sutil">${p.copa ? `🏆 ${esc(p.copa.nombreRonda)} · ` : ''}${esc(p.L.corto)} ${resumen.marcador.L}-${resumen.marcador.V} ${esc(p.V.corto)}${resumen.penaltis ? ` (${resumen.penaltis.L}-${resumen.penaltis.V} pen.)` : ''}</div></div></header>
   <section class="tarjeta"><h3>Lo que ha pasado</h3><ul class="lineas">${lineas}</ul></section>
   <section class="tarjeta"><h3>La prensa</h3><div class="titulares">${tits}</div></section>
   ${redes ? `<section class="tarjeta"><h3>En redes</h3><div class="feed">${redes}</div><p class="sutil peq">Más en la pestaña 📱 Móvil del despacho.</p></section>` : ''}
@@ -885,7 +1016,7 @@ function pConsecuencias() {
       : '<button class="btn primario ancho" data-a="despacho">Volver al despacho</button>'}
   </div>`, {
     despacho: () => { pestana = 'semana'; mensaje = null; pDespacho(); },
-    temporada: () => pTemporada(K.cerrarTemporada(perfil, C)),
+    temporada: () => pTemporada(cerrarTemp()),
     final: () => pFinal(res.final),
   });
 }
@@ -903,6 +1034,9 @@ function pTemporada(r) {
   const titular = { ascenso: `${p.nombre}, ascendido a ${r.a.nombre}`, descenso: `${p.nombre} baja a ${r.a.nombre} tras una temporada para olvidar`, permanencia: `${p.nombre} seguirá en ${r.a.nombre}` }[r.resultado];
   p.noticias = [{ medio, texto: titular, jornada: 0 }, ...p.noticias].slice(0, 12);
   pestana = 'temporada'; mensaje = null;
+  // Si eres de la élite y te respetan, otras federaciones quieren ficharte
+  const ofertas = r.de.id === 'primera' && r.a.id === 'primera' && r.jugados > 0 && r.media >= 7 && p.rep.federacion >= 70 && K.repMedia(p) >= 55
+    ? shuffle(D.paises.filter((x) => x.id !== p.pais)).slice(0, 2) : [];
   G.guardar(p);
   pantalla(`
   <section class="tarjeta fin-temporada ${r.resultado}">
@@ -916,9 +1050,31 @@ function pTemporada(r) {
     <p>${esc(r.motivo)}</p>
     <p>${texto}</p>
     <article class="titular"><span class="medio">${esc(medio)}</span><h4>${esc(titular)}</h4></article>
-    <button class="btn primario ancho" data-a="seguir">Empezar la temporada ${p.temporada}</button>
+    ${ofertas.length ? `<div class="ofertas-pais"><h3>✈️ Te quieren en el extranjero</h3>
+      <p>Tu temporada no ha pasado desapercibida: ${ofertas.length > 1 ? 'dos federaciones te ofrecen' : 'una federación te ofrece'} arbitrar en su Primera División. Conservas tu experiencia, tus habilidades y tu dinero, pero allí nadie te conoce: la afición, la prensa y los clubes empiezan de cero.</p>
+      <div class="paises">${ofertas.map((x) => `<button class="pais" data-a="fichar" data-p="${x.id}" style="--c1:${x.colores[0]};--c2:${x.colores[1]}"><span class="bandera"></span><b>Fichar por ${esc(x.nombre)}</b><span class="peq">${esc(x.desc)}</span><span class="chips">${ESTILO_TXT(x.estilo).map((t) => `<i>${t}</i>`).join('')}</span></button>`).join('')}</div>
+    </div>` : ''}
+    <button class="btn primario ancho" data-a="seguir">${ofertas.length ? `Quedarme en ${esc(pais().nombre)} y empezar` : 'Empezar'} la temporada ${p.temporada}</button>
   </section>`, {
     seguir: () => { pestana = 'semana'; pDespacho(); },
+    fichar: (b) => {
+      const nuevo = paisDe(b.dataset.p);
+      abrirModal(`<h3>✈️ ¿Fichar por ${esc(nuevo.nombre)}?</h3><p>Arbitrarás en ${esc(D.ligas[nuevo.categorias.find((c) => c.id === 'primera').liga].nombre)}. Empiezas de cero con su afición, su prensa y sus clubes.</p>
+        <div class="fila"><button class="btn sec" data-c="no">Pensarlo mejor</button><button class="btn primario" data-c="si">Firmar</button></div>`,
+      (c) => {
+        if (c !== 'si') return;
+        const antes = pais();
+        p.paisesAnteriores = [...(p.paisesAnteriores || []), p.pais];
+        p.pais = nuevo.id; p.categoria = 'primera';
+        p.clubes = {}; p.copa = null; p.prox = null; prox = null;
+        p.rep.aficionados = 50; p.rep.prensa = 50; p.rep.federacion = 60;
+        p.noticias = [{ medio: pick(D.prensa.medios), texto: `${p.nombre} deja ${antes.nombre} y ficha por la federación de ${nuevo.nombre}`, jornada: 0 }, ...p.noticias].slice(0, 12);
+        G.guardar(p);
+        pestana = 'semana';
+        mensaje = { texto: `Bienvenido a ${nuevo.nombre}. Aquí nadie te conoce todavía: toca ganarse el respeto.`, tono: 'bien' };
+        pDespacho();
+      });
+    },
   });
 }
 
