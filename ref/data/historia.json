@@ -1,0 +1,377 @@
+{
+  "_nota": "Modo historia. Puedes cambiar textos, personajes, capítulos y efectos. Variables en los textos: {nombre} (tu árbitro), {pais}, {rival}, {paisRival}, {mentor}, {agente}, {periodista}, {categoria}. Efectos de las opciones: rel (relación con mentor, rival, agente, periodista), rep (federacion, aficionados, prensa, jugadores), dinero, fatiga, hab (habilidades), sospecha, firmaAgente.",
+  "personajes": {
+    "narrador": { "nombre": "", "rol": "", "icono": "📖", "color": "#5b6472" },
+    "tu": { "nombre": "{nombre}", "rol": "Tú", "icono": "🧑‍⚖️", "color": "#f2d21b" },
+    "mentor": { "nombre": "Ernesto Valdivia", "rol": "Tu mentor · exárbitro internacional", "icono": "🧓", "color": "#3b82c4" },
+    "rival": { "nombre": "Bruno Esparza", "rol": "Tu rival de promoción", "icono": "😏", "color": "#d1495b" },
+    "agente": { "nombre": "Claudia Ferrán", "rol": "Agente de árbitros", "icono": "💼", "color": "#8e6bd1" },
+    "periodista": { "nombre": "Lucía Montes", "rol": "Periodista de Tribuna Deportiva", "icono": "🎙️", "color": "#e08a2c" },
+    "directora": { "nombre": "Pilar Robles", "rol": "Directora de la Academia", "icono": "🎓", "color": "#2f9e6e" },
+    "comite": { "nombre": "Dolores Arnáiz", "rol": "Presidenta del Comité de Árbitros", "icono": "🏛️", "color": "#6b7a8f" },
+    "delegado": { "nombre": "Henrik Valen", "rol": "Delegado del Comité Continental", "icono": "🌐", "color": "#2a7fbf" }
+  },
+  "relaciones": {
+    "mentor": "Si confía en ti (70 o más), te defiende ante el Comité cuando tienes un mal día.",
+    "rival": "Una buena relación no te da nada… salvo un amigo en un mundo muy solitario.",
+    "agente": "Si has firmado con ella, negocia un plus del 10 % sobre tu sueldo en cada partido.",
+    "periodista": "Con buena relación (70 o más) la prensa te trata mejor; con mala (30 o menos), peor."
+  },
+  "academia": {
+    "rival": { "notaExtra": 0.4 },
+    "ofertas": {
+      "alta": ["albion", "germania", "italica", "galia", "iberica"],
+      "media": ["lusitania", "batavia", "flandria"],
+      "baja": ["anatolia", "caledonia"]
+    },
+    "examen": [
+      { "texto": "Un defensa entra por detrás, con los tacos por delante y sin ninguna opción de jugar el balón. ¿Qué decides?", "opciones": ["Falta y amarilla", "Falta y roja directa", "Solo falta"], "correcta": 1, "explicacion": "Poner en peligro la integridad del rival es juego brusco grave: roja directa." },
+      { "texto": "El delantero cae en el área sin que el defensa llegue a tocarle. ¿Qué es?", "opciones": ["Penalti", "Nada, que siga el juego", "Simulación: amarilla al delantero"], "correcta": 2, "explicacion": "Fingir una falta para engañar al árbitro se castiga con amarilla." },
+      { "texto": "¿En qué instante se juzga si un jugador está en fuera de juego?", "opciones": ["Cuando recibe el balón", "Cuando su compañero da el pase", "Cuando el balón bota"], "correcta": 1, "explicacion": "Cuenta la posición en el momento exacto del pase, no la de la recepción." },
+      { "texto": "Para que el atacante esté en posición correcta, debe estar…", "opciones": ["En línea o por detrás del penúltimo defensor", "Por detrás del último defensor", "A más de un metro del portero"], "correcta": 0, "explicacion": "La referencia es el penúltimo defensor (normalmente, el portero es el último). En línea es posición correcta." },
+      { "texto": "El equipo que recibe una falta conserva un ataque prometedor. ¿Qué haces?", "opciones": ["Pitar la falta enseguida", "Dejar seguir (ventaja) y amonestar después si hace falta", "Parar el juego y hablar con los capitanes"], "correcta": 1, "explicacion": "La ley de la ventaja premia al equipo perjudicado. La tarjeta puede mostrarse en la siguiente interrupción." },
+      { "texto": "Un balón bota justo sobre la línea de gol y sale. ¿Es gol?", "opciones": ["Sí, ha tocado la línea", "Solo si la mitad del balón ha entrado", "No: tiene que cruzar la línea por completo"], "correcta": 2, "explicacion": "Es gol solo cuando todo el balón ha cruzado toda la línea." },
+      { "texto": "En la tanda de penaltis, el portero se adelanta antes del disparo y para el lanzamiento. ¿Qué decides?", "opciones": ["Penalti parado, siguiente tirador", "Se repite el lanzamiento", "Gol automático"], "correcta": 1, "explicacion": "Si el portero abandona la línea antes del golpeo y para el tiro, se repite." },
+      { "texto": "¿Qué parones debes sumar al tiempo añadido?", "opciones": ["Solo los goles", "Cambios, lesiones, revisiones del VAR y pérdidas de tiempo", "Ninguno: el añadido siempre son 3 minutos"], "correcta": 1, "explicacion": "El añadido compensa todo el tiempo perdido: cambios, atenciones médicas, VAR y pérdidas deliberadas." },
+      { "texto": "Un jugador te insulta tras una decisión. ¿Qué corresponde?", "opciones": ["Amarilla", "Roja directa", "Ignorarlo para no calentar el partido"], "correcta": 1, "explicacion": "El lenguaje ofensivo o insultante hacia el árbitro es expulsión directa." },
+      { "texto": "El VAR te propone revisar una jugada y, tras verla en el monitor, sigues convencido de tu decisión. ¿Qué haces?", "opciones": ["Cambiarla igualmente: el VAR siempre manda", "Mantenerla: la decisión final es tuya", "Pedir una segunda revisión"], "correcta": 1, "explicacion": "El VAR recomienda; quien decide es el árbitro. Eso sí: ignorarlo cuando tiene razón sale caro." },
+      { "texto": "Un defensa corta con la mano, con el brazo extendido, un balón que iba a puerta. ¿Qué decides si es dentro del área?", "opciones": ["Penalti", "Saque de esquina", "Nada: ha sido sin querer"], "correcta": 0, "explicacion": "Ampliar el volumen del cuerpo con el brazo y cortar el balón es mano sancionable: penalti." },
+      { "texto": "Dos jugadores se encaran y empiezan a llegar compañeros de ambos equipos. ¿Qué es lo primero?", "opciones": ["Sacar tarjetas a todos", "Separar, calmar y señalar a los que empezaron", "Esperar a que se calmen solos"], "correcta": 1, "explicacion": "Primero se apaga el fuego; después se sanciona a quien lo provocó." }
+    ],
+    "fisica": { "rondas": 6 }
+  },
+  "capitulos": [
+    { "n": 1, "titulo": "Primeros pitidos", "objetivo": "Arbitra tus 4 primeros partidos como profesional.", "cond": { "partidos": 4 } },
+    { "n": 2, "titulo": "Camino a la élite", "objetivo": "Llega a Primera División.", "cond": { "primera": true } },
+    { "n": 3, "titulo": "El gran derbi", "objetivo": "Arbitra un derbi de Primera con un 7 o más.", "cond": { "derbiPrimera": true } },
+    { "n": 4, "titulo": "Noches de copa", "objetivo": "Arbitra la final de la copa de tu país.", "cond": { "finalCopa": true } },
+    { "n": 5, "titulo": "Cruzar fronteras", "objetivo": "Consigue la insignia internacional.", "cond": { "insignia": true } },
+    { "n": 6, "titulo": "Noches continentales", "objetivo": "Arbitra una final de la Copa Continental o una semifinal de un torneo de selecciones.", "cond": { "granInternacional": true } },
+    { "n": 7, "titulo": "El sueño", "objetivo": "Arbitra la final de la Copa del Mundo.", "cond": { "finalMundial": true } }
+  ],
+  "escenas": {
+    "acad_llegada": {
+      "titulo": "Prólogo · La Academia",
+      "lineas": [
+        ["narrador", "Septiembre. Academia Nacional de Árbitros. Cuarenta aspirantes para doce licencias. Huele a césped recién cortado y a nervios."],
+        ["directora", "Bienvenidos. Durante estas semanas os vamos a exigir tres cosas: piernas, cabeza y carácter. Al final, solo los mejores saldrán de aquí con un silbato y una oferta de trabajo."],
+        ["rival", "Así que tú eres {nombre}. Me han dicho que eres de los buenos. Yo soy {rival}. Te aviso: he venido a ser el número uno."]
+      ],
+      "opciones": [
+        { "texto": "«Que gane el mejor. Pero aquí todos somos compañeros.»", "respuesta": ["rival", "Compañeros… vale. Pero en el ranking, no te voy a regalar nada."], "efectos": { "rel": { "rival": 10 } } },
+        { "texto": "«No he venido a hacer amigos.»", "respuesta": ["rival", "Perfecto. Así no me sentiré mal cuando te gane."], "efectos": { "rel": { "rival": -10 } } },
+        { "texto": "«¿Siempre eres tan intenso a las nueve de la mañana?»", "respuesta": ["rival", "Ja. Siempre. Ya te acostumbrarás."], "efectos": { "rel": { "rival": 5 } } }
+      ],
+      "cierre": [
+        ["mentor", "Os veo mucho entusiasmo. El entusiasmo no pita penaltis: la cabeza, sí. Soy {mentor}. Arbitré veinte años y voy a ser vuestro instructor. Primera prueba: el test físico. A la pista."]
+      ]
+    },
+    "acad_reglas": {
+      "titulo": "Prólogo · La Academia",
+      "lineas": [
+        ["mentor", "Las piernas ya las hemos visto. Ahora quiero ver la cabeza. Examen de reglas: seis jugadas, una respuesta. Sin VAR y sin chuletas."],
+        ["rival", "Yo me he leído el reglamento tres veces este verano. ¿Y tú?"]
+      ],
+      "opciones": [
+        { "texto": "«Yo lo he visto en el campo, que es donde se aprende.»", "respuesta": ["mentor", "Bien dicho. Aunque el reglamento tampoco muerde."], "efectos": { "rel": { "mentor": 5 } } },
+        { "texto": "«Cuatro veces. Pero no lo voy por ahí contando.»", "respuesta": ["rival", "…Vale. Touché."], "efectos": { "rel": { "rival": -5 } } },
+        { "texto": "«¿Me dejas tus apuntes?»", "respuesta": ["rival", "Ni lo sueñes. Bueno… igual luego."], "efectos": { "rel": { "rival": 5 } } }
+      ]
+    },
+    "acad_practica": {
+      "titulo": "Prólogo · La Academia",
+      "lineas": [
+        ["mentor", "Última prueba, y la que más cuenta: un partido de juveniles. Noventa minutos, sin VAR y con chavales que se creen estrellas."],
+        ["mentor", "Un consejo gratis: no busques el aplauso. Busca que, al final, nadie se acuerde de ti."]
+      ],
+      "opciones": [
+        { "texto": "«Entendido. Que se hable del partido, no de mí.»", "respuesta": ["mentor", "Eso es. Ahora sal y demuéstralo."], "efectos": { "rel": { "mentor": 5 } } },
+        { "texto": "«Tranquilo, profe. Esto lo tengo dominado.»", "respuesta": ["mentor", "Eso decía yo antes de mi primer partido. Me tuvieron que escoltar hasta el vestuario."], "efectos": { "rel": { "mentor": -5 } } }
+      ]
+    },
+    "acad_graduacion": {
+      "titulo": "Prólogo · Graduación",
+      "lineas": [
+        ["directora", "Ha llegado el día. {nombre}: tu nota final en la Academia es un {notaAcademia}."],
+        ["rival", "Un {notaRival} para mí. {comparaRival}"],
+        ["mentor", "Las notas son para los informes. Lo importante es esto: varias federaciones han preguntado por ti. Elige bien. El primer destino no te define… pero te marca."]
+      ]
+    },
+    "acad_despedida": {
+      "titulo": "Prólogo · Despedida",
+      "lineas": [
+        ["rival", "Así que {pais}. Yo me voy a {paisRival}: me han ofrecido empezar allí. Supongo que nos veremos en alguna final… si llegas."],
+        ["mentor", "Llámame cuando quieras. Y cuando no quieras, también: esos son los días en los que más falta hace."]
+      ],
+      "opciones": [
+        { "texto": "Abrazar a {mentor}: «Gracias por todo, profe.»", "respuesta": ["mentor", "Venga, venga, que me vas a arrugar la chaqueta. Haz que me sienta orgulloso."], "efectos": { "rel": { "mentor": 10 } } },
+        { "texto": "A {rival}: «Nos vemos en la final. Te estaré esperando.»", "respuesta": ["rival", "Eso ya me gusta más. Trato hecho."], "efectos": { "rel": { "rival": 10 } } },
+        { "texto": "Irte sin mirar atrás. Hay trabajo que hacer.", "respuesta": ["narrador", "Coges la maleta. Detrás, la Academia. Delante, {pais}."], "efectos": { "rel": { "mentor": -5, "rival": -5 } } }
+      ]
+    },
+
+    "cap1_inicio": {
+      "titulo": "Capítulo 1 · Primeros pitidos",
+      "lineas": [
+        ["comite", "Bienvenido a {pais}, {nombre}. Empezarás en {categoria}. Aquí no hay focos, pero sí informes: cada partido cuenta."],
+        ["periodista", "Hola, soy {periodista}, de Tribuna Deportiva. Sigo a los árbitros jóvenes desde hace años. ¿Una frase para tu primera entrevista?"]
+      ],
+      "opciones": [
+        { "texto": "«Vengo a aprender y a no ser noticia.»", "respuesta": ["periodista", "Humilde. Me gusta. Aunque te aviso: tarde o temprano, todos los árbitros acaban siendo noticia."], "efectos": { "rel": { "periodista": 10 }, "rep": { "prensa": 2 } } },
+        { "texto": "«En dos años estaré en Primera.»", "respuesta": ["periodista", "Me lo apunto. Y te lo recordaré, para bien o para mal."], "efectos": { "rel": { "periodista": 5 }, "rep": { "prensa": -1, "federacion": -2 } } },
+        { "texto": "«Sin comentarios.»", "respuesta": ["periodista", "Como quieras. Pero la próxima vez quizá no pregunte: escribiré igual."], "efectos": { "rel": { "periodista": -10 } } }
+      ]
+    },
+    "cap1_fin": {
+      "titulo": "Capítulo 1 · Completado",
+      "lineas": [
+        ["mentor", "Cuatro partidos y sigues entero. He visto los vídeos, ¿eh? Algunas decisiones, de diez. Otras… mejor no hablar."],
+        ["mentor", "Ahora viene lo difícil: dejar de ser «el nuevo» y empezar a subir."]
+      ],
+      "opciones": [
+        { "texto": "«¿Qué hice mal? Quiero mejorar.»", "respuesta": ["mentor", "Esa es la pregunta buena. Revisa tu colocación en las segundas partes: te cansas y llegas tarde."], "efectos": { "rel": { "mentor": 5 }, "hab": { "fisico": 2 } } },
+        { "texto": "«Lo importante es que la federación esté contenta.»", "respuesta": ["mentor", "La federación cambia de opinión cada semana. El reglamento, no."], "efectos": { "rel": { "mentor": -3 } } }
+      ]
+    },
+    "cap2_inicio": {
+      "titulo": "Capítulo 2 · Camino a la élite",
+      "lineas": [
+        ["agente", "{nombre}, ¿verdad? Claudia Ferrán. Represento a árbitros: contratos, patrocinios, imagen. Me fijo en los que van a llegar lejos… y creo que tú eres uno."],
+        ["agente", "Te propongo un trato: yo negocio por ti y tú te preocupas solo de pitar. Me llevo una comisión justa, pero ganarás más que ahora."]
+      ],
+      "opciones": [
+        { "texto": "Firmar con ella.", "respuesta": ["agente", "Gran decisión. Desde hoy, nadie te paga menos de lo que vales."], "efectos": { "rel": { "agente": 15 }, "firmaAgente": true } },
+        { "texto": "«Prefiero ir por libre, de momento.»", "respuesta": ["agente", "Respetable. Mi número no caduca."], "efectos": { "rel": { "agente": -10 } } },
+        { "texto": "Consultarlo antes con {mentor}.", "respuesta": ["mentor", "¿Ferrán? Es lista y honrada, que no es poco. Pero recuerda: tu carrera la decides tú, no tu agente."], "efectos": { "rel": { "mentor": 5, "agente": 5 }, "firmaAgente": true } }
+      ]
+    },
+    "cap2_fin": {
+      "titulo": "Capítulo 2 · Completado",
+      "lineas": [
+        ["comite", "Enhorabuena, {nombre}. Desde esta temporada arbitrarás en Primera División. Estadios llenos, televisión, VAR… y ningún margen de error."],
+        ["mentor", "Te lo dije el primer día: la cabeza. Ahora más que nunca."],
+        ["rival", "(Mensaje) Primera, ¿eh? Bienvenido al barrio. Aquí ya no vale con no equivocarse: hay que aguantar la presión."]
+      ],
+      "opciones": [
+        { "texto": "Responder a {rival}: «Gracias. Nos vemos arriba.»", "respuesta": ["rival", "(Mensaje) 👊"], "efectos": { "rel": { "rival": 5 } } },
+        { "texto": "Dejarle en visto.", "respuesta": ["narrador", "El mensaje se queda ahí, con el doble tic azul."], "efectos": { "rel": { "rival": -5 } } }
+      ]
+    },
+    "cap3_inicio": {
+      "titulo": "Capítulo 3 · El gran derbi",
+      "lineas": [
+        ["periodista", "Primera División. Ahora te toca lo que separa a los buenos árbitros de los grandes: los derbis. Ciudades enteras paradas, amigos que no se hablan… y tú en medio."],
+        ["periodista", "Cuando te toque uno, todos los ojos estarán puestos en ti. ¿Estás preparado?"]
+      ],
+      "opciones": [
+        { "texto": "«Un derbi es un partido más. Las reglas son las mismas.»", "respuesta": ["periodista", "Eso dicen todos… hasta el minuto 80 con empate."], "efectos": { "rel": { "periodista": 5 } } },
+        { "texto": "«Estoy deseándolo.»", "respuesta": ["periodista", "Pues lo escribiré así: «{nombre} quiere derbis». Ojo con lo que deseas."], "efectos": { "rel": { "periodista": 5 }, "rep": { "aficionados": 2 } } }
+      ]
+    },
+    "cap3_fin": {
+      "titulo": "Capítulo 3 · Completado",
+      "lineas": [
+        ["mentor", "Te he visto en el derbi. Cuando la grada rugía, tú hablabas bajito con los capitanes. Eso no se enseña en ninguna academia."],
+        ["periodista", "Mañana abrimos la sección de árbitros con tu partido. Para bien, por una vez."]
+      ]
+    },
+    "cap4_inicio": {
+      "titulo": "Capítulo 4 · Noches de copa",
+      "lineas": [
+        ["comite", "La copa es otra cosa, {nombre}. Eliminatorias, prórrogas, penaltis. Y una final que ve todo el país."],
+        ["comite", "Las designaciones de copa llegan por el móvil y se deciden por méritos. Si quieres la final, gánatela ronda a ronda."]
+      ]
+    },
+    "cap4_fin": {
+      "titulo": "Capítulo 4 · Completado",
+      "lineas": [
+        ["narrador", "El trofeo pasa a dos metros de ti camino del palco. Nadie te mira, y eso es exactamente lo que querías."],
+        ["mentor", "Una final. Yo tardé once años en pitar la mía. Tú… bueno, no te lo voy a decir, que luego te lo crees."],
+        ["agente", "Los teléfonos no paran de sonar. Una final abre muchas puertas, {nombre}."]
+      ]
+    },
+    "cap5_inicio": {
+      "titulo": "Capítulo 5 · Cruzar fronteras",
+      "lineas": [
+        ["mentor", "Hay un escalón más: la insignia internacional. Se da al final de la temporada a los árbitros de Primera con media de 7 o más y una federación que confíe en ellos (70 o más)."],
+        ["rival", "(Mensaje) Me han dicho que este año me la dan a mí. ¿Y a ti? 😏"]
+      ],
+      "opciones": [
+        { "texto": "«Hay sitio para los dos. Suerte.»", "respuesta": ["rival", "(Mensaje) Suerte. Bueno… un poco menos que a mí."], "efectos": { "rel": { "rival": 5 } } },
+        { "texto": "«Ya veremos quién la luce primero.»", "respuesta": ["rival", "(Mensaje) Apostado."], "efectos": { "rel": { "rival": -3 } } }
+      ]
+    },
+    "cap5_fin": {
+      "titulo": "Capítulo 5 · Completado",
+      "lineas": [
+        ["delegado", "Bienvenido a la lista internacional, {nombre}. A partir de ahora representas a {pais} ante todo el continente. Lo que hagas fuera, se recordará dentro."],
+        ["mentor", "Cósela con cuidado a la camiseta. Esa insignia pesa más de lo que parece."]
+      ]
+    },
+    "cap6_inicio": {
+      "titulo": "Capítulo 6 · Noches continentales",
+      "lineas": [
+        ["delegado", "En la Copa Continental de Clubes y en los torneos de selecciones nadie te conoce. Las aficiones son distintas, los estilos también. Solo cuentan tus notas."],
+        ["agente", "Y los premios son otra liga. Literalmente."]
+      ]
+    },
+    "cap6_fin": {
+      "titulo": "Capítulo 6 · Completado",
+      "lineas": [
+        ["delegado", "El Comité Continental está muy satisfecho. Se habla de ti para lo más grande."],
+        ["periodista", "«El árbitro de {pais} que conquista el continente». ¿Te gusta el titular?"]
+      ],
+      "opciones": [
+        { "texto": "«Prefiero que no haya titulares sobre mí.»", "respuesta": ["periodista", "Lo sé. Por eso eres buen árbitro. Pero este te lo has ganado."], "efectos": { "rel": { "periodista": 5 } } },
+        { "texto": "«Me encanta. Ponlo en grande.»", "respuesta": ["periodista", "Ja. ¡Hecho!"], "efectos": { "rel": { "periodista": 5 }, "rep": { "prensa": 2 } } }
+      ]
+    },
+    "cap7_inicio": {
+      "titulo": "Capítulo 7 · El sueño",
+      "lineas": [
+        ["mentor", "Te voy a contar algo que nunca te he contado. En mi último año me dijeron que pitaría la final del Mundial. Dos días antes, un error en semifinales… y la vi desde la grada."],
+        ["mentor", "No te lo cuento para asustarte. Te lo cuento porque tú puedes llegar donde yo no llegué. Pero hasta el último minuto, nada es seguro."]
+      ],
+      "opciones": [
+        { "texto": "«Esa final también será tuya, profe.»", "respuesta": ["mentor", "…Venga, no me pongas sentimental, que ya tengo una edad."], "efectos": { "rel": { "mentor": 10 } } },
+        { "texto": "«Gracias por contármelo. No lo olvidaré.»", "respuesta": ["mentor", "Eso espero. Partido a partido."], "efectos": { "rel": { "mentor": 5 } } }
+      ]
+    },
+    "cap7_fin": {
+      "titulo": "Capítulo 7 · El sueño cumplido",
+      "lineas": [
+        ["narrador", "Pitido final. Cien mil personas en pie. Tus asistentes te abrazan. Has arbitrado la final de la Copa del Mundo."],
+        ["mentor", "(Mensaje) He llorado como un crío. No se lo digas a nadie. Estoy muy orgulloso de ti."],
+        ["rival", "(Mensaje) Vale. Tú ganas. Enhorabuena, de verdad."],
+        ["periodista", "Mañana no hay otra portada. Y por una vez, es para un árbitro."]
+      ],
+      "cierre": [
+        ["narrador", "Tu historia no acaba aquí: puedes seguir arbitrando y construyendo tu leyenda."]
+      ]
+    },
+
+    "ev_malPartido": {
+      "titulo": "Llamada de tu mentor",
+      "lineas": [
+        ["mentor", "He visto el partido. No ha sido tu día, ¿verdad?"],
+        ["mentor", "Lo importante no es caerse. Es lo que haces el lunes."]
+      ],
+      "opciones": [
+        { "texto": "«Tienes razón. Esta semana repaso todas las jugadas.»", "respuesta": ["mentor", "Así me gusta. Fíjate en dónde estabas colocado en cada error."], "efectos": { "rel": { "mentor": 5 }, "hab": { "lectura": 1 } } },
+        { "texto": "«La culpa fue de los jugadores, que no pararon de protestar.»", "respuesta": ["mentor", "Los jugadores siempre protestan. La pregunta es por qué te afectó a ti."], "efectos": { "rel": { "mentor": -5 } } },
+        { "texto": "«Necesito desconectar unos días.»", "respuesta": ["mentor", "También es sabio. Descansa y vuelve con la cabeza limpia."], "efectos": { "rel": { "mentor": 2 }, "fatiga": -10 } }
+      ]
+    },
+    "ev_granPartido": {
+      "titulo": "Una entrevista",
+      "lineas": [
+        ["periodista", "¡Partidazo! En la redacción no hablamos de otra cosa. ¿Me concedes cinco minutos para una entrevista?"]
+      ],
+      "opciones": [
+        { "texto": "Aceptar y repartir el mérito con tus asistentes.", "respuesta": ["periodista", "Generoso. Eso va en el titular."], "efectos": { "rel": { "periodista": 8 }, "rep": { "prensa": 3, "jugadores": 1 } } },
+        { "texto": "Aceptar y presumir un poco: te lo has ganado.", "respuesta": ["periodista", "Directo y sin complejos. Habrá a quien le guste… y a quien no."], "efectos": { "rel": { "periodista": 5 }, "rep": { "prensa": 1, "federacion": -1 } } },
+        { "texto": "Declinar con educación.", "respuesta": ["periodista", "Entendido. Otra vez será."], "efectos": { "rel": { "periodista": -3 } } }
+      ]
+    },
+    "ev_soborno": {
+      "titulo": "Una llamada incómoda",
+      "lineas": [
+        ["mentor", "Me han llegado rumores, {nombre}. Gente con la que no deberías hablar. Dime que no es verdad."]
+      ],
+      "opciones": [
+        { "texto": "«Son solo rumores, profe.»", "respuesta": ["mentor", "Ojalá. Porque si es mentira, no podré ayudarte."], "efectos": { "rel": { "mentor": -10 } } },
+        { "texto": "«No te metas en mi vida.»", "respuesta": ["mentor", "…Entendido. Que tengas suerte."], "efectos": { "rel": { "mentor": -20 } } },
+        { "texto": "«Me he equivocado. No volverá a pasar.»", "respuesta": ["mentor", "Gracias por decirme la verdad. Sal de ahí mientras puedas."], "efectos": { "rel": { "mentor": 5 } } }
+      ]
+    },
+    "ev_denuncia": {
+      "titulo": "Una exclusiva",
+      "lineas": [
+        ["periodista", "Me he enterado de que denunciaste un intento de soborno. Eso es valiente. ¿Puedo contarlo con tu nombre?"]
+      ],
+      "opciones": [
+        { "texto": "«Sí. Que se sepa que no todos estamos en venta.»", "respuesta": ["periodista", "Va a ser portada. Ten cuidado: a algunos no les va a gustar."], "efectos": { "rel": { "periodista": 10 }, "rep": { "prensa": 4, "aficionados": 2 } } },
+        { "texto": "«Mejor sin mi nombre.»", "respuesta": ["periodista", "Lo protegeré. Mi palabra."], "efectos": { "rel": { "periodista": 5 } } }
+      ]
+    },
+    "ev_patrocinio": {
+      "titulo": "Una propuesta de tu agente",
+      "lineas": [
+        ["agente", "Tengo una oferta: una marca de relojes quiere que salgas en un anuncio. Buen dinero. Eso sí, a la federación no le hacen gracia los árbitros en la tele."]
+      ],
+      "opciones": [
+        { "texto": "Aceptar el anuncio (+3.000 €).", "respuesta": ["agente", "¡Perfecto! Firmo hoy mismo."], "efectos": { "rel": { "agente": 10 }, "dinero": 3000, "rep": { "federacion": -3, "aficionados": 1 } } },
+        { "texto": "Rechazarlo: «Mi trabajo es pitar.»", "respuesta": ["agente", "Como quieras. Aunque me duele el bolsillo… y a ti también debería."], "efectos": { "rel": { "agente": -8 }, "rep": { "federacion": 2 } } }
+      ]
+    },
+    "ev_rival": {
+      "titulo": "Noticias de {rival}",
+      "lineas": [
+        ["narrador", "{noticiaRival}"],
+        ["rival", "{mensajeRival}"]
+      ],
+      "opciones": [
+        { "texto": "Darle la enhorabuena.", "respuesta": ["rival", "(Mensaje) Gracias. Nos vemos pronto, espero."], "efectos": { "rel": { "rival": 5 } } },
+        { "texto": "Picarle un poco: «Disfrútalo mientras dure.»", "respuesta": ["rival", "(Mensaje) Ja. Eso ya lo veremos."], "efectos": { "rel": { "rival": -3 } } },
+        { "texto": "No contestar.", "respuesta": ["narrador", "Guardas el móvil. Tienes tu propia carrera."], "efectos": { "rel": { "rival": -5 } } }
+      ]
+    }
+  },
+  "eventos": [
+    { "escena": "ev_malPartido", "cuando": "malPartido", "espera": 5 },
+    { "escena": "ev_granPartido", "cuando": "granPartido", "espera": 6 },
+    { "escena": "ev_soborno", "cuando": "sobornoAceptado", "espera": 15 },
+    { "escena": "ev_denuncia", "cuando": "sobornoDenunciado", "espera": 10 },
+    { "escena": "ev_patrocinio", "cuando": "partido", "capituloMin": 3, "agente": true, "unaVez": true }
+  ],
+  "llamadas": {
+    "debutPrimera": {
+      "quien": "comite",
+      "lineas": ["Mañana es tu debut en Primera, {nombre}. Te vamos a observar con lupa. No hace falta que brilles: hace falta que no te equivoques."],
+      "opciones": [
+        { "texto": "«Partido limpio, sin errores graves. Cuente con ello.»", "objetivo": "sinErrores", "rel": {} },
+        { "texto": "«Haré mi partido y daré la talla.»", "objetivo": "nota7", "rel": {} }
+      ]
+    },
+    "derbi": {
+      "quien": "mentor",
+      "lineas": ["Me he enterado: te toca el derbi. Escúchame bien: en un derbi, la primera tarjeta marca el partido. Si pierdes el control al principio, no lo recuperas."],
+      "opciones": [
+        { "texto": "«Mano firme desde el minuto uno.»", "objetivo": "autoridad", "rel": { "mentor": 2 } },
+        { "texto": "«Sin errores graves. Es lo único que importa.»", "objetivo": "sinErrores", "rel": { "mentor": 2 } },
+        { "texto": "«Lo tengo controlado, profe.»", "objetivo": null, "rel": { "mentor": -3 } }
+      ]
+    },
+    "final": {
+      "quien": "comite",
+      "lineas": ["{nombre}, le habla Dolores Arnáiz. Quería decírselo en persona: la final es suya. El país entero estará mirando. No me haga arrepentirme."],
+      "opciones": [
+        { "texto": "«Será una final de notable alto.»", "objetivo": "nota8", "rel": {} },
+        { "texto": "«Haré que nadie hable del árbitro.»", "objetivo": "sinErrores", "rel": {} }
+      ]
+    },
+    "internacional": {
+      "quien": "delegado",
+      "lineas": ["Señor {nombre}, Henrik Valen, del Comité Continental. Mañana dirige un partido internacional. Le recuerdo que en nuestras competiciones el VAR es obligatorio: confiamos en que sepa trabajar con él."],
+      "opciones": [
+        { "texto": "«Trabajaré en equipo con la sala VAR.»", "objetivo": "varBien", "rel": {} },
+        { "texto": "«Mi objetivo es una nota de 7 o más.»", "objetivo": "nota7", "rel": {} }
+      ]
+    },
+    "torneo": {
+      "quien": "mentor",
+      "lineas": ["¡Un torneo de selecciones! Medio planeta te va a ver. Sé que estás nervioso: yo también lo estaría. Respira, colócate bien y confía en lo que has entrenado."],
+      "opciones": [
+        { "texto": "«Partido sin errores graves. Por ti, profe.»", "objetivo": "sinErrores", "rel": { "mentor": 3 } },
+        { "texto": "«Voy a disfrutarlo y a hacer mi partido.»", "objetivo": "nota7", "rel": { "mentor": 2 } }
+      ]
+    }
+  },
+  "objetivos": {
+    "sinErrores": { "texto": "Ningún error grave en el partido", "exito": { "rep": { "federacion": 4 } }, "fallo": { "rep": { "federacion": -3 } } },
+    "nota7": { "texto": "Nota de 7 o más", "exito": { "rep": { "federacion": 3 } }, "fallo": { "rep": { "federacion": -2 } } },
+    "nota8": { "texto": "Nota de 8 o más", "exito": { "rep": { "federacion": 6, "prensa": 2 } }, "fallo": { "rep": { "federacion": -3 } } },
+    "autoridad": { "texto": "Terminar con autoridad de 60 o más", "exito": { "rep": { "jugadores": 4 } }, "fallo": { "rep": { "jugadores": -2 } } },
+    "varBien": { "texto": "No ignorar al VAR cuando tiene razón y nota de 6 o más", "exito": { "rep": { "federacion": 2 }, "repInt": 4 }, "fallo": { "repInt": -3 } }
+  }
+}

@@ -356,3 +356,50 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
 .tarjeta.cc { border-color: #1d4f8a; }
 .tarjeta.internacional h4, .tarjeta.cc h4 { margin: 12px 0 6px; font-size: 13px; }
 .final-copa .prox-mini { justify-content: center; }
+
+/* ---------- Fase 7: Modo historia ---------- */
+.modo.historia { border-color: #3a4a6b; background: linear-gradient(160deg, #18202e, var(--sup)); }
+.nuevo { font-size: 11px; background: var(--acento); color: #111; padding: 2px 8px; border-radius: 99px; letter-spacing: .04em; }
+.historia-intro h2 { font-size: 22px; }
+.escena-tit { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; margin-bottom: 10px; }
+.conversacion { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.dialogo { display: flex; gap: 10px; align-items: flex-start; background: var(--sup2); border: 1px solid var(--linea); border-left: 3px solid var(--pc, var(--linea)); border-radius: 12px; padding: 10px 12px; }
+.dialogo p { margin: 4px 0 0; }
+.dialogo .rol { color: var(--sutil); font-size: 12px; }
+.dialogo.yo { border-left-color: var(--acento); background: #22261a; margin-left: 24px; }
+.avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: color-mix(in srgb, var(--pc, #555) 30%, var(--sup)); border: 2px solid var(--pc, var(--linea)); }
+.avatar.grande { width: 72px; height: 72px; font-size: 38px; }
+.narra { font-style: italic; color: #c9d4cd; margin: 2px 4px; }
+#escena-ops > .dialogo { margin-bottom: 10px; }
+.lineas.efectos { margin: 8px 0 12px; }
+.pasos-acad { display: flex; gap: 6px; margin: 0 0 12px; }
+.pasos-acad span { flex: 1; text-align: center; font-size: 13px; padding: 6px; border-radius: 99px; background: var(--sup); border: 1px solid var(--linea); color: var(--sutil); }
+.pasos-acad .actual { border-color: var(--acento); color: var(--texto); }
+.pasos-acad .hecho { color: var(--verde); }
+.test-fisico { position: relative; height: 46px; border-radius: 12px; background: var(--sup2); border: 1px solid var(--linea); margin: 16px 0 8px; overflow: hidden; }
+.test-fisico .zona { position: absolute; top: 0; bottom: 0; background: rgba(62, 207, 122, .35); border-left: 2px solid var(--verde); border-right: 2px solid var(--verde); }
+.test-fisico .marca { position: absolute; top: 4px; bottom: 4px; width: 6px; margin-left: -3px; background: var(--acento); border-radius: 3px; box-shadow: 0 0 10px var(--acento); }
+.series { display: flex; justify-content: center; gap: 8px; margin: 6px 0 14px; }
+.series i { width: 16px; height: 16px; border-radius: 50%; background: var(--sup2); border: 1px solid var(--linea); }
+.series i.ok { background: var(--verde); }
+.series i.ko { background: var(--rojo); }
+.btn.opcion.correcta { border: 2px solid var(--verde); background: #17462c; color: #c9f7dc; opacity: 1; }
+.btn.opcion.incorrecta { border: 2px solid var(--rojo); background: #4a1a17; color: #ffc9c4; opacity: 1; }
+.pasos-acad { max-width: 580px; margin-left: auto; margin-right: auto; }
+.llamada { border-color: var(--pc); }
+.sonando { text-align: center; color: var(--verde); font-weight: 700; letter-spacing: .06em; animation: latido 1.2s infinite; }
+@keyframes latido { 50% { opacity: .45; } }
+.llamante { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 12px 0 16px; }
+.lista-hab .opcion .obj { display: block; font-size: 12px; font-weight: 500; color: var(--acento); margin-top: 3px; }
+.cap-mini { color: #a9c1ff; }
+.capitulo-actual { border-color: #3a4a6b; background: linear-gradient(160deg, #18202e, var(--sup)); }
+.capitulos { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.capitulos li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: var(--sup2); }
+.capitulos li.hecho > span { color: var(--verde); }
+.capitulos li.actual { outline: 1px solid var(--acento); }
+.capitulos li.bloq { opacity: .55; }
+.relacion { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+.relacion > div { flex: 1; }
+.objetivo-h { border-color: var(--acento); }
+.tarjeta.estrecha.escena, .tarjeta.estrecha.llamada { max-width: 580px; margin: 3vh auto; }
+.pasos-acad + .tarjeta.estrecha, .cabecera + .pasos-acad + .tarjeta.estrecha { margin-top: 12px; }

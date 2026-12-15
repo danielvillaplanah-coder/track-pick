@@ -7,6 +7,7 @@ import * as K from './carrera.js';
 import * as M from './mundo.js';
 import * as Copa from './copa.js';
 import * as Int from './internacional.js';
+import * as H from './historia.js';
 import { pick, pickW, shuffle, esc, euros, rellenar } from './util.js';
 
 const app = document.getElementById('app');
@@ -48,7 +49,7 @@ const escudo = (eq) => `<span class="escudo" style="--c1:${eq.colores[0]};--c2:$
 // ---------------- Arranque ----------------
 async function iniciar() {
   try {
-    const rutas = { carrera: 'data/carrera.json', paises: 'data/paises.json', selecciones: 'data/selecciones.json', competiciones: 'data/competiciones.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json', redes: 'data/redes.json', presiones: 'data/presiones.json' };
+    const rutas = { carrera: 'data/carrera.json', paises: 'data/paises.json', selecciones: 'data/selecciones.json', competiciones: 'data/competiciones.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json', redes: 'data/redes.json', presiones: 'data/presiones.json', historia: 'data/historia.json' };
     D = {};
     const leer = async (r) => {
       const res = await fetch(r, { cache: 'no-cache' });
@@ -102,7 +103,7 @@ function cerrarTemp() {
 
 // El próximo partido se guarda en la partida (solo los identificadores de los equipos)
 function guardarProx() {
-  perfil.prox = prox ? { liga: prox.liga, ligaV: prox.ligaV, L: prox.L.id, V: prox.V.id, derbi: prox.derbi, factores: prox.factores, oferta: prox.oferta, respuesta: prox.respuesta, copa: prox.copa || null, sede: prox.sede || null, tieneVAR: prox.tieneVAR, internacional: !!prox.internacional, torneo: !!prox.torneo, estilo: prox.estilo || null } : null;
+  perfil.prox = prox ? { liga: prox.liga, ligaV: prox.ligaV, L: prox.L.id, V: prox.V.id, derbi: prox.derbi, factores: prox.factores, oferta: prox.oferta, respuesta: prox.respuesta, copa: prox.copa || null, sede: prox.sede || null, tieneVAR: prox.tieneVAR, internacional: !!prox.internacional, torneo: !!prox.torneo, estilo: prox.estilo || null, llamada: prox.llamada ?? null } : null;
   G.guardar(perfil);
 }
 // Partido especial designado esta semana: copa nacional, Copa Continental o torneo de selecciones
@@ -149,13 +150,22 @@ function abrirModal(html, alPulsar, clase = '') {
 }
 
 // ---------------- Portada ----------------
+function prepararPerfil(p) {
+  if (!p) return null;
+  if ((p.version || 1) < 2) K.migrar(p, D.carrera);
+  if ((p.version || 1) < 3) M.asegurarMundo(p);
+  if (!p.pais) p.pais = 'iberica';
+  Int.asegurar(p);
+  return p;
+}
+const lineaPerfil = (p) => `${esc(paisDe(p.pais).nombre)} · ${esc(K.categoria(CRde(p.pais), p.categoria).nombre)} · Temporada ${p.temporada} · Jornada ${p.jornada}`;
 function pInicio() {
-  perfil = G.cargar();
-  if (perfil && (perfil.version || 1) < 2) K.migrar(perfil, D.carrera);
-  if (perfil && (perfil.version || 1) < 3) { M.asegurarMundo(perfil); G.guardar(perfil); }
-  if (perfil && !perfil.pais) { perfil.pais = 'iberica'; G.guardar(perfil); }
-  if (perfil) Int.asegurar(perfil);
+  const pt = prepararPerfil(G.cargarDe('temporada'));
+  const ph = prepararPerfil(G.cargarDe('historia'));
+  if (ph && !H.esHistoria(ph)) { ph.modo = 'historia'; ph.historia = H.crear(); }
+  perfil = null;
   prox = null;
+  const capH = ph && ph.historia.fase === 'carrera' ? D.historia.capitulos.find((c) => c.n === ph.historia.capitulo) : null;
   pantalla(`
   <section class="portada">
     <div class="tarjetas-deco"><span class="t-am"></span><span class="t-ro"></span></div>
@@ -167,26 +177,43 @@ function pInicio() {
         <h3>🏟️ Modo temporada</h3>
         <p class="sutil peq">Elige país y haz carrera temporada a temporada: ligas, copas, presiones y sobornos.</p>
         <div class="acciones">
-          ${perfil ? `<button class="btn primario" data-a="continuar">Continuar · ${esc(perfil.nombre)}</button>
-                      <button class="btn" data-a="nueva">Nueva carrera</button>`
-                   : `<button class="btn primario" data-a="nueva">Empezar carrera</button>`}
+          ${pt ? `<button class="btn primario" data-a="continuar">Continuar · ${esc(pt.nombre)}</button>
+                  <button class="btn" data-a="nueva">Nueva carrera</button>`
+               : '<button class="btn primario" data-a="nueva">Empezar carrera</button>'}
         </div>
-        ${perfil ? `<p class="sutil peq">${esc(pais().nombre)} · ${esc(cat().nombre)} · Temporada ${perfil.temporada} · Jornada ${perfil.jornada}</p>` : ''}
+        ${pt ? `<p class="sutil peq">${lineaPerfil(pt)}</p>` : ''}
       </article>
-      <article class="modo bloqueado">
-        <h3>📖 Modo historia <span class="pronto">Próximamente</span></h3>
-        <p class="sutil peq">Desde la academia de árbitros hasta la final de un Mundial: tu historia, tus decisiones y tu vida fuera del campo.</p>
-        <button class="btn" disabled>Disponible en una próxima fase</button>
+      <article class="modo historia">
+        <h3>📖 Modo historia <span class="nuevo">Nuevo</span></h3>
+        <p class="sutil peq">Desde la academia de árbitros hasta la final de un Mundial: un mentor, un rival, decisiones que cuentan y llamadas antes de los grandes partidos.</p>
+        <div class="acciones">
+          ${ph ? `<button class="btn primario" data-a="continuarH">Continuar · ${esc(ph.nombre)}</button>
+                  <button class="btn" data-a="nuevaH">Nueva historia</button>`
+               : '<button class="btn primario" data-a="nuevaH">Empezar historia</button>'}
+        </div>
+        ${ph ? `<p class="sutil peq">${ph.historia.fase === 'academia' ? '🎓 En la Academia de Árbitros' : `${capH ? `Capítulo ${capH.n}: ${esc(capH.titulo)}` : 'Historia completada'} · ${lineaPerfil(ph)}`}</p>` : ''}
       </article>
     </div>
-    <p class="version">Fase 5 · 10 países y copas nacionales · versión de prueba</p>
+    <p class="version">Fase 7 · Modo historia · versión de prueba</p>
   </section>`, {
-    continuar: () => (perfil.estado === 'expulsado' ? pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion') : pDespacho()),
+    continuar: () => {
+      G.usarRanura('temporada'); perfil = pt; G.guardar(perfil);
+      perfil.estado === 'expulsado' ? pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion') : pDespacho();
+    },
     nueva: () => {
-      if (!perfil) return pNuevo();
-      abrirModal(`<h3>¿Empezar de cero?</h3><p>Se borrará la carrera de ${esc(perfil.nombre)}.</p>
+      G.usarRanura('temporada');
+      if (!pt) return pNuevo();
+      abrirModal(`<h3>¿Empezar de cero?</h3><p>Se borrará la carrera de ${esc(pt.nombre)} del Modo temporada. Tu historia no se toca.</p>
         <div class="fila"><button class="btn sec" data-c="no">Cancelar</button><button class="btn peligro" data-c="si">Borrar y empezar</button></div>`,
       (c) => { if (c === 'si') pNuevo(); });
+    },
+    continuarH: () => { G.usarRanura('historia'); perfil = ph; G.guardar(perfil); irHistoria(); },
+    nuevaH: () => {
+      G.usarRanura('historia');
+      if (!ph) return pNuevaHistoria();
+      abrirModal(`<h3>¿Empezar otra historia?</h3><p>Se borrará la historia de ${esc(ph.nombre)}. Tu carrera del Modo temporada no se toca.</p>
+        <div class="fila"><button class="btn sec" data-c="no">Cancelar</button><button class="btn peligro" data-c="si">Borrar y empezar</button></div>`,
+      (c) => { if (c === 'si') pNuevaHistoria(); });
     },
   });
 }
@@ -248,6 +275,326 @@ function pNuevo() {
 }
 let nombreTmp = '';
 
+// ================= Modo historia =================
+function irHistoria() {
+  if (perfil.estado === 'expulsado') return pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion');
+  if (perfil.historia.fase === 'academia') return pAcademia();
+  pestana = 'semana'; mensaje = null;
+  pDespacho();
+}
+let nombreH = '';
+function pNuevaHistoria() {
+  const P = D.historia.personajes;
+  pantalla(`
+  <section class="tarjeta estrecha historia-intro">
+    <div class="sutil">Modo historia</div>
+    <h2>📖 Tu historia empieza aquí</h2>
+    <p>Tienes veinte años, un silbato prestado y una plaza en la <b>Academia Nacional de Árbitros</b>. Allí conocerás a ${esc(P.mentor.nombre)}, el instructor que puede cambiarte la vida, y a ${esc(P.rival.nombre)}, el compañero que querrá ganarte en todo.</p>
+    <p class="sutil">Supera las pruebas, elige el país donde empezar y llega, capítulo a capítulo, hasta la final de la Copa del Mundo. Lo que digas y lo que hagas tendrá consecuencias.</p>
+    <label class="campo-texto">Nombre o apellido arbitral
+      <input id="nombre" maxlength="24" placeholder="Ej.: Martínez Ruiz" autocomplete="off" value="${esc(nombreH)}">
+    </label>
+    <button class="btn primario ancho" data-a="crear">🎓 Entrar en la Academia</button>
+    <button class="btn sec ancho" data-a="volver">Volver</button>
+  </section>`, {
+    crear: () => {
+      const n = document.getElementById('nombre').value.trim() || 'Árbitro';
+      G.usarRanura('historia');
+      G.borrar();
+      perfil = M.asegurarMundo(K.prepararNuevo(G.perfilNuevo(n), CRde('iberica')));
+      perfil.pais = 'iberica';
+      perfil.modo = 'historia';
+      perfil.historia = H.crear();
+      Int.asegurar(perfil);
+      nombreH = '';
+      G.guardar(perfil);
+      prox = null; pestana = 'semana'; mensaje = null;
+      pAcademia();
+    },
+    volver: pInicio,
+  });
+  document.getElementById('nombre').focus();
+}
+
+// Burbuja de diálogo
+function burbuja(quien, txt, extra) {
+  const pj = H.personaje(D, perfil, quien);
+  const t = esc(H.texto(D, perfil, txt, extra));
+  if (quien === 'narrador') return `<p class="narra">${t}</p>`;
+  return `<div class="dialogo ${quien === 'tu' ? 'yo' : ''}" style="--pc:${pj.color}">
+    <span class="avatar">${pj.icono}</span>
+    <div><b>${esc(pj.nombre)}</b>${pj.rol ? ` <span class="rol">${esc(pj.rol)}</span>` : ''}<p>${t}</p></div>
+  </div>`;
+}
+/** Escena con diálogo y, si las hay, opciones. Al terminar llama a alFin. */
+function pEscena(id, extra, alFin) {
+  const E = H.escena(D, id);
+  if (!E) { H.terminar(perfil, id); G.guardar(perfil); return alFin(); }
+  const lineas = E.lineas.map(([q, t]) => burbuja(q, t, extra)).join('');
+  const ops = E.opciones || [];
+  const fin = (elegida) => {
+    const efectos = elegida ? H.aplicar(D, perfil, elegida.efectos) : [];
+    H.terminar(perfil, id);
+    G.guardar(perfil);
+    const resp = elegida ? `${burbuja('tu', elegida.texto, extra)}${burbuja(elegida.respuesta[0], elegida.respuesta[1], extra)}` : '';
+    const cierre = (E.cierre || []).map(([q, t]) => burbuja(q, t, extra)).join('');
+    if (!resp && !cierre) return alFin();
+    document.getElementById('escena-ops').innerHTML = `${resp}${cierre}
+      ${efectos.length ? `<ul class="lineas efectos">${efectos.map((l) => `<li class="${l.tono}"><span>${l.icono}</span>${esc(l.texto)}</li>`).join('')}</ul>` : ''}
+      <button class="btn primario ancho" data-a="seguir">Continuar</button>`;
+  };
+  pantalla(`
+  <section class="tarjeta estrecha escena">
+    <div class="sutil escena-tit">${esc(H.texto(D, perfil, E.titulo || '', extra))}</div>
+    <div class="conversacion">${lineas}</div>
+    <div id="escena-ops">
+      ${ops.length ? `<div class="lista-hab">${ops.map((o, k) => `<button class="btn opcion" data-a="op" data-k="${k}">${esc(H.texto(D, perfil, o.texto, extra))}</button>`).join('')}</div>`
+        : '<button class="btn primario ancho" data-a="nada">Continuar</button>'}
+    </div>
+  </section>`, {
+    op: (b) => fin(ops[+b.dataset.k]),
+    nada: () => fin(null),
+    seguir: alFin,
+  });
+  window.scrollTo(0, 0);
+}
+// Escenas pendientes de la historia (capítulos y eventos)
+function siguienteEscena(alFin) {
+  const x = H.pendiente(perfil);
+  if (!x) return alFin();
+  pEscena(x.id, x.extra, () => siguienteEscena(alFin));
+}
+
+// ---------- Academia ----------
+function pAcademia() {
+  const a = perfil.historia.acad;
+  const ir = (paso) => { a.paso = paso; G.guardar(perfil); pAcademia(); };
+  switch (a.paso) {
+    case 'llegada': return pEscena('acad_llegada', null, () => ir('fisica'));
+    case 'fisica': return pPruebaFisica();
+    case 'reglas': return pEscena('acad_reglas', null, () => ir('examen'));
+    case 'examen': return pExamen();
+    case 'practica': return pEscena('acad_practica', null, () => ir('partido'));
+    case 'partido': return pPartidoPractica();
+    case 'graduacion': {
+      const ex = { notaAcademia: fmtNota(a.nota), notaRival: fmtNota(a.notaRival), comparaRival: H.compararRival(a) };
+      return pEscena('acad_graduacion', ex, () => ir('pais'));
+    }
+    case 'pais': return pOfertasAcademia();
+    case 'despedida': return pEscena('acad_despedida', null, () => {
+      H.empezarCarrera(D, perfil);
+      G.guardar(perfil);
+      pestana = 'historia'; mensaje = null;
+      pDespacho();
+    });
+    default: return pDespacho();
+  }
+}
+function cabAcademia(paso, titulo) {
+  const pasos = [['fisica', '🏃 Físico'], ['examen', '📘 Reglas'], ['partido', '🟨 Práctica']];
+  const i = pasos.findIndex((x) => x[0] === paso);
+  return `<header class="cabecera"><div><div class="cab-nombre">🎓 Academia de Árbitros</div><div class="sutil">${esc(titulo)}</div></div><button class="btn sec peq" data-a="inicio">Salir</button></header>
+  <div class="pasos-acad">${pasos.map(([, t], k) => `<span class="${k < i ? 'hecho' : k === i ? 'actual' : ''}">${t}</span>`).join('')}</div>`;
+}
+function pPruebaFisica() {
+  const a = perfil.historia.acad, R = D.historia.academia.fisica.rondas;
+  let ronda = 0, aciertos = 0, zona = 0, ancho = 0, vel = 0, t0 = 0, raf = 0, vivo = true, esperando = false;
+  pantalla(`${cabAcademia('fisica', 'Prueba 1 de 3 · Test de recuperación')}
+  <section class="tarjeta estrecha">
+    <h3>🏃 Test de recuperación</h3>
+    <p>${esc(D.historia.personajes.mentor.nombre)} mide tu ritmo con el cronómetro. Pulsa <b>¡Ahora!</b> justo cuando el marcador esté dentro de la <b class="buena">zona verde</b>. Cada serie es más rápida y la zona, más estrecha.</p>
+    <div class="test-fisico"><div class="zona" id="zona"></div><div class="marca" id="marca"></div></div>
+    <p class="centro" id="fis-estado">Serie 1 de ${R}</p>
+    <div class="series" id="series">${Array.from({ length: R }, () => '<i></i>').join('')}</div>
+    <button class="btn primario ancho" data-a="ya" id="btnYa">¡Ahora!</button>
+  </section>`, {
+    inicio: pInicio,
+    ya: () => {
+      if (esperando) return;
+      const pos = posicion(performance.now());
+      const ok = Math.abs(pos - zona) <= ancho / 2;
+      if (ok) aciertos++;
+      document.querySelectorAll('#series i')[ronda].className = ok ? 'ok' : 'ko';
+      document.getElementById('fis-estado').textContent = ok ? '✔ ¡Bien!' : '✘ Fuera de la zona';
+      ronda++;
+      esperando = true;
+      if (ronda >= R) return setTimeout(terminar, 700);
+      setTimeout(() => { esperando = false; nueva(); }, 700);
+    },
+  });
+  const elZ = document.getElementById('zona'), elM = document.getElementById('marca');
+  const posicion = (ahora) => (Math.sin((ahora - t0) / 1000 * vel) + 1) * 50;
+  function nueva() {
+    ancho = 30 - ronda * 3;
+    zona = ancho / 2 + Math.random() * (100 - ancho);
+    vel = 1.7 + ronda * 0.35;
+    t0 = performance.now() - Math.random() * 3000;
+    elZ.style.left = `${zona - ancho / 2}%`; elZ.style.width = `${ancho}%`;
+    document.getElementById('fis-estado').textContent = `Serie ${ronda + 1} de ${R}`;
+  }
+  const bucle = (ahora) => { if (!vivo) return; elM.style.left = `${posicion(ahora)}%`; raf = requestAnimationFrame(bucle); };
+  function terminar() {
+    vivo = false; cancelAnimationFrame(raf);
+    a.fisica = Math.round(Math.max(3, aciertos / R * 10) * 10) / 10;
+    a.paso = 'reglas';
+    G.guardar(perfil);
+    const com = a.fisica >= 8 ? '«Pulmones de atleta. Así da gusto.»' : a.fisica >= 5.5 ? '«Correcto. Hay margen, pero llegas.»' : '«Te ha faltado aire. Habrá que trabajarlo.»';
+    pantalla(`${cabAcademia('fisica', 'Prueba 1 de 3 · Resultado')}
+    <section class="tarjeta estrecha centro">
+      <h3>🏃 Test de recuperación</h3>
+      <div class="nota-grande ${claseNota(a.fisica)}">${fmtNota(a.fisica)}</div>
+      <p>${aciertos} de ${R} series dentro de la zona.</p>
+      ${burbuja('mentor', com)}
+      <button class="btn primario ancho" data-a="seguir">Continuar</button>
+    </section>`, { inicio: pInicio, seguir: pAcademia });
+  }
+  nueva();
+  raf = requestAnimationFrame(bucle);
+  limpiar.push(() => { vivo = false; cancelAnimationFrame(raf); });
+}
+function pExamen() {
+  const a = perfil.historia.acad;
+  const preguntas = shuffle(D.historia.academia.examen).slice(0, 6);
+  let k = 0, bien = 0;
+  const mostrar = () => {
+    const q = preguntas[k];
+    pantalla(`${cabAcademia('examen', `Prueba 2 de 3 · Pregunta ${k + 1} de ${preguntas.length}`)}
+    <section class="tarjeta estrecha examen">
+      <h3>📘 Examen de reglas</h3>
+      <p class="pregunta-prensa">${esc(q.texto)}</p>
+      <div class="lista-hab" id="ops">${q.opciones.map((o, i) => `<button class="btn opcion" data-a="resp" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+      <div id="fb"></div>
+    </section>`, {
+      inicio: pInicio,
+      resp: (b) => {
+        const i = +b.dataset.i, ok = i === q.correcta;
+        if (ok) bien++;
+        document.querySelectorAll('#ops button').forEach((x, j) => { x.disabled = true; if (j === q.correcta) x.classList.add('correcta'); else if (j === i) x.classList.add('incorrecta'); });
+        document.getElementById('fb').innerHTML = `<p class="${ok ? 'buena' : 'mala'}"><b>${ok ? '✔ Correcto.' : '✘ Incorrecto.'}</b> ${esc(q.explicacion)}</p>
+          <button class="btn primario ancho" data-a="sig">${k + 1 < preguntas.length ? 'Siguiente pregunta' : 'Ver nota'}</button>`;
+      },
+      sig: () => { k++; if (k < preguntas.length) return mostrar(); fin(); },
+    });
+  };
+  const fin = () => {
+    a.reglas = Math.round(bien / preguntas.length * 100) / 10;
+    a.paso = 'practica';
+    G.guardar(perfil);
+    const com = a.reglas >= 8 ? '«Te sabes el reglamento mejor que yo. Casi.»' : a.reglas >= 5 ? '«Aprobado. Repasa los fallos esta noche.»' : '«Así no se sale al campo. Tendrás que estudiar más.»';
+    pantalla(`${cabAcademia('examen', 'Prueba 2 de 3 · Resultado')}
+    <section class="tarjeta estrecha centro">
+      <h3>📘 Examen de reglas</h3>
+      <div class="nota-grande ${claseNota(a.reglas)}">${fmtNota(a.reglas)}</div>
+      <p>${bien} de ${preguntas.length} respuestas correctas.</p>
+      ${burbuja('mentor', com)}
+      <button class="btn primario ancho" data-a="seguir">Continuar</button>
+    </section>`, { inicio: pInicio, seguir: pAcademia });
+  };
+  mostrar();
+}
+function pPartidoPractica() {
+  const lg = D.ligas[D.paises[0].categorias[0].liga];
+  const [a, b] = shuffle(lg.equipos).slice(0, 2);
+  const juvenil = (e) => ({ ...e, nombre: `Juvenil ${e.corto}`, corto: `Juv. ${e.corto}`.slice(0, 14) });
+  prox = {
+    practica: true, liga: lg.id, ligaV: lg.id, L: juvenil(a), V: juvenil(b), derbi: null, copa: null, sede: 'Campo de la Academia', tieneVAR: false,
+    factores: { clima: 'soleado', horario: '11:00', cesped: 'regular', importancia: 'normal', aforo: 'pequeno', decisivo: false, resentido: [], copa: null },
+    oferta: null, respuesta: null,
+  };
+  pantalla(`${cabAcademia('partido', 'Prueba 3 de 3 · Partido de prácticas')}
+  <section class="tarjeta enfrentamiento">
+    <div class="equipo">${escudo(prox.L)}<b>${esc(prox.L.nombre)}</b><span class="sutil">Local</span></div>
+    <div class="vs">VS</div>
+    <div class="equipo">${escudo(prox.V)}<b>${esc(prox.V.nombre)}</b><span class="sutil">Visitante</span></div>
+  </section>
+  <section class="tarjeta estrecha">
+    <p>🏟️ Campo de la Academia · 🕚 11:00 · ☀️ Soleado · 🚫 Sin VAR</p>
+    <p class="sutil">Es la prueba que más cuenta. Decide como en un partido de verdad: el evaluador es ${esc(D.historia.personajes.mentor.nombre)}.</p>
+    <button class="btn primario ancho" data-a="jugar">Saltar al campo</button>
+  </section>`, { inicio: pInicio, jugar: pPartido });
+}
+function terminarPractica() {
+  const a = perfil.historia.acad;
+  a.practica = resumen.nota;
+  H.cerrarAcademia(D, perfil);
+  prox = null;
+  G.guardar(perfil);
+  pAcademia();
+}
+function pOfertasAcademia() {
+  const a = perfil.historia.acad;
+  const tarjetas = a.ofertas.map((id) => {
+    const pa = paisDe(id), c0 = K.categoria(CRde(id), pa.categoriaInicial);
+    return `<button class="pais" data-a="elegir" data-p="${id}" style="--c1:${pa.colores[0]};--c2:${pa.colores[1]}">
+      <span class="bandera"></span><b>${esc(pa.nombre)}</b><span class="peq">${esc(pa.desc)}</span>
+      <span class="chips">${ESTILO_TXT(pa.estilo).map((t) => `<i>${t}</i>`).join('')}</span>
+      <span class="sutil peq">Empiezas en ${esc(c0.nombre)}</span></button>`;
+  }).join('');
+  pantalla(`
+  <header class="cabecera"><div><div class="cab-nombre">🎓 Graduación</div><div class="sutil">Nota final de la Academia: ${fmtNota(a.nota)}</div></div></header>
+  <section class="tarjeta">
+    <h3>✉️ Ofertas de trabajo</h3>
+    <p>${a.ofertas.length} federaciones quieren contar contigo. ${a.nota >= 7.5 ? 'Con tu nota, te buscan algunas de las ligas más potentes.' : a.nota >= 6 ? 'Una buena nota abre buenas puertas.' : 'Tu nota ha sido justa: toca empezar donde te den una oportunidad.'}</p>
+    <div class="paises">${tarjetas}</div>
+    <p class="sutil peq">Lo que hiciste en la Academia te acompaña: el test físico mejora tu forma, el examen tu lectura del juego y el partido tu gestión. Tu nota decide cuánto confía en ti la federación al llegar.</p>
+  </section>`, {
+    elegir: (b) => {
+      const pa = paisDe(b.dataset.p);
+      abrirModal(`<h3>¿Empezar en ${esc(pa.nombre)}?</h3><p>${esc(pa.desc)}</p>
+        <div class="fila"><button class="btn sec" data-c="no">Pensarlo</button><button class="btn primario" data-c="si">Firmar</button></div>`,
+      (c) => {
+        if (c !== 'si') return;
+        H.aplicarAcademia(D, perfil, pa.id);
+        perfil.categoria = pa.categoriaInicial;
+        perfil.prox = null; prox = null;
+        G.guardar(perfil);
+        pAcademia();
+      });
+    },
+  });
+}
+
+// ---------- Llamada antes de un gran partido ----------
+function pLlamada(k) {
+  const L = D.historia.llamadas[k], pj = H.personaje(D, perfil, L.quien);
+  pantalla(`
+  <section class="tarjeta estrecha llamada" style="--pc:${pj.color}">
+    <div class="sonando">📞 Llamada entrante</div>
+    <div class="llamante"><span class="avatar grande">${pj.icono}</span><b>${esc(pj.nombre)}</b><span class="sutil">${esc(pj.rol)}</span></div>
+    <div class="conversacion">${L.lineas.map((t) => burbuja(L.quien, t)).join('')}</div>
+    <div class="lista-hab">${L.opciones.map((o, i) => `<button class="btn opcion" data-a="op" data-i="${i}">${esc(H.texto(D, perfil, o.texto))}${o.objetivo ? `<span class="obj">🎯 ${esc(D.historia.objetivos[o.objetivo].texto)}</span>` : ''}</button>`).join('')}</div>
+  </section>`, {
+    op: (b) => { H.aceptarLlamada(D, perfil, prox, k, +b.dataset.i); guardarProx(); pPrevia(); },
+  });
+}
+
+// ---------- Pestaña Historia ----------
+function tabHistoria() {
+  const p = perfil, h = p.historia, P = D.historia.personajes;
+  const cap = H.capitulo(D, p);
+  const caps = D.historia.capitulos.map((c) => {
+    const est = h.completados.includes(c.n) ? 'hecho' : c.n === h.capitulo ? 'actual' : 'bloq';
+    return `<li class="${est}"><span>${est === 'hecho' ? '✔' : est === 'actual' ? '▶' : '🔒'}</span><div><b>Capítulo ${c.n}: ${esc(c.titulo)}</b>${est !== 'bloq' ? `<div class="sutil peq">${esc(c.objetivo)}</div>` : ''}</div></li>`;
+  }).join('');
+  const rels = Object.keys(h.rel).map((k) => `<div class="relacion"><span class="avatar" style="--pc:${P[k].color}">${P[k].icono}</span>
+    <div><div class="medidor"><span>${esc(P[k].nombre)}</span>${barra(h.rel[k], h.rel[k] >= 70 ? 'verde' : h.rel[k] <= 30 ? 'roja' : 'azul')}<b>${h.rel[k]}</b></div>
+    <div class="sutil peq">${esc(P[k].rol)}. ${esc(D.historia.relaciones[k])}${k === 'agente' ? (h.agenteFirmado ? ' <b class="buena">Has firmado con ella.</b>' : ' Aún no has firmado con ella.') : ''}</div></div></div>`).join('');
+  const obj = p.prox ? H.objetivoDe(D, p, prox) : null;
+  return `
+  <section class="tarjeta capitulo-actual">
+    ${cap ? `<div class="sutil">Capítulo ${cap.n} de ${D.historia.capitulos.length}</div><h3>📖 ${esc(cap.titulo)}</h3><p>🎯 <b>Objetivo:</b> ${esc(cap.objetivo)}</p>`
+      : '<h3>🏆 Historia completada</h3><p>Has cumplido el sueño. Puedes seguir arbitrando y agrandando tu leyenda.</p>'}
+    ${obj ? `<p class="aviso-mini">📞 Objetivo pactado con ${esc(obj.quien)} para el próximo partido: <b>${esc(obj.texto)}</b>.</p>` : ''}
+  </section>
+  <section class="tarjeta"><h3>Capítulos</h3><ol class="capitulos">${caps}</ol></section>
+  <section class="tarjeta"><h3>Relaciones</h3>${rels}</section>
+  <section class="tarjeta rival-card">
+    <h3>${P.rival.icono} ${esc(P.rival.nombre)}, tu rival</h3>
+    <p>${h.rival ? esc(H.estadoRival(D, p)) : '—'}</p>
+    ${h.rivalNoticias.length ? `<ul class="lineas">${h.rivalNoticias.map((n) => `<li><span>📰</span>Temporada ${n.temporada}: ${esc(n.texto)}</li>`).join('')}</ul>` : '<p class="sutil peq">Al final de cada temporada sabrás cómo le va.</p>'}
+  </section>`;
+}
+
 // ---------------- Despacho (centro de la carrera) ----------------
 let pestana = 'semana';
 let mensaje = null; // resultado de la última acción de la semana
@@ -256,17 +603,22 @@ const NOMBRE_ACCION = { entrenar: '🏋️ Entrenar', descansar: '🛌 Descansar
 const fisicoInicial = (p) => Math.round(100 - p.fatiga / 2);
 
 function pDespacho() {
+  if (H.revisar(D, perfil).length) G.guardar(perfil);
+  if (H.pendiente(perfil)) return siguienteEscena(pDespacho);
   if (Int.torneoActivo(perfil)) return pTorneo();
   const p = perfil, C = CR(), c = cat();
+  const hist = H.esHistoria(p);
+  if (pestana === 'historia' && !hist) pestana = 'semana';
   const suspendido = p.suspension > 0;
   if (!suspendido) asegurarProx();
   const nPend = M.pendientes(p).length;
-  const tabs = PESTANAS.map(([id, t]) => `<button class="pest ${pestana === id ? 'activa' : ''}" data-a="pest" data-p="${id}">${t}${id === 'movil' && nPend ? ` <span class="globo">${nPend}</span>` : ''}</button>`).join('');
-  const contenido = { semana: tabSemana, movil: tabMovil, ficha: tabFicha, dinero: tabDinero, temporada: tabTemporada }[pestana]();
+  const tabs = (hist ? [...PESTANAS.slice(0, 1), ['historia', '📖 Historia'], ...PESTANAS.slice(1)] : PESTANAS).map(([id, t]) => `<button class="pest ${pestana === id ? 'activa' : ''}" data-a="pest" data-p="${id}">${t}${id === 'movil' && nPend ? ` <span class="globo">${nPend}</span>` : ''}</button>`).join('');
+  const contenido = { semana: tabSemana, historia: tabHistoria, movil: tabMovil, ficha: tabFicha, dinero: tabDinero, temporada: tabTemporada }[pestana]();
+  const capH = hist ? H.capitulo(D, p) : null;
   const bloqueo = M.bloqueante(p);
   pantalla(`
   <header class="cabecera">
-    <div><div class="cab-nombre">${esc(p.nombre)}</div><div class="sutil">${esc(pais().nombre)} · ${esc(c.nombre)} · Temporada ${p.temporada} · Jornada ${p.jornada}/${C.jornadasPorTemporada}</div></div>
+    <div><div class="cab-nombre">${esc(p.nombre)}</div><div class="sutil">${esc(pais().nombre)} · ${esc(c.nombre)} · Temporada ${p.temporada} · Jornada ${p.jornada}/${C.jornadasPorTemporada}</div>${capH ? `<div class="sutil peq cap-mini">📖 Capítulo ${capH.n}: ${esc(capH.titulo)}</div>` : ''}</div>
     <button class="btn sec peq" data-a="inicio">Salir</button>
   </header>
   <nav class="pestanas">${tabs}</nav>
@@ -710,6 +1062,10 @@ const AFORO = { pequeno: '🪑 Campo pequeño', mediano: '🏟️ Estadio median
 
 function pPrevia() {
   const p = asegurarProx(), f = p.factores;
+  const llam = H.llamada(D, perfil, p);
+  if (llam) { guardarProx(); return pLlamada(llam); }
+  if (H.esHistoria(perfil)) guardarProx();
+  const objH = H.objetivoDe(D, perfil, p);
   const amenaza = M.amenazaActiva(perfil) ? perfil.amenazaNivel : 0;
   const pendiente = p.oferta && !p.respuesta;
   const RESP = {
@@ -755,6 +1111,7 @@ function pPrevia() {
   ${amenaza ? `<section class="tarjeta alerta"><h3>⚠️ Amenazas (nivel ${amenaza} de 3)</h3><p>Sigues recibiendo amenazas. Saltas al campo con los nervios a flor de piel: la tensión será mayor. Puedes denunciarlas a la policía desde el móvil.</p></section>` : ''}
   ${f.presion ? `<section class="tarjeta"><p>🎙️ ${esc(p[f.presion].corto)} ha metido presión esta semana. Su afición llega caliente.</p></section>` : ''}
   ${M.pendientes(perfil).filter((m) => !m.bloquea).length ? '<p class="aviso-mini centro">📱 Tienes mensajes sin responder. Si saltas al campo, los regalos se quedan aceptados y las invitaciones rechazadas.</p>' : ''}
+  ${objH ? `<section class="tarjeta objetivo-h"><p>📞 Has prometido a ${esc(objH.quien)}: <b>🎯 ${esc(objH.texto)}</b>. Si lo cumples, ganarás su confianza.</p></section>` : ''}
   ${p.respuesta ? `<section class="tarjeta respuesta ${p.respuesta}"><p>${RESP[p.respuesta]}</p></section>` : ''}
   <div class="barra-accion">
     <button class="btn primario ancho" data-a="jugar" ${pendiente ? 'disabled' : ''}>Saltar al campo</button>
@@ -1007,7 +1364,7 @@ function pInforme() {
   const goles = r.goles.map((g) => `${g.min}' ${esc(g.nombre)} (${esc((g.eq === 'L' ? p.L : p.V).corto)})`).join(' · ') || 'Sin goles';
   pantalla(`
   <section class="tarjeta informe">
-    <div class="sutil">Informe del evaluador · ${p.copa ? `${esc(p.copa.nombre)} · ${esc(p.copa.nombreRonda)}` : `Jornada ${perfil.jornada}`}</div>
+    <div class="sutil">Informe del evaluador · ${p.practica ? 'Academia · partido de prácticas' : p.copa ? `${esc(p.copa.nombre)} · ${esc(p.copa.nombreRonda)}` : `Jornada ${perfil.jornada}`}</div>
     <div class="final-marcador">${escudo(p.L)} <b>${esc(p.L.corto)} ${r.marcador.L} - ${r.marcador.V} ${esc(p.V.corto)}</b> ${escudo(p.V)}</div>
     ${r.penaltis ? `<div class="centro"><b>Penaltis: ${r.penaltis.L}-${r.penaltis.V}</b> · pasa ${esc(p[r.ganador].corto)}</div>` : r.prorroga ? `<div class="centro sutil">Tras la prórroga · pasa ${esc(p[r.ganador].corto)}</div>` : ''}
     <div class="sutil peq centro">${goles}</div>
@@ -1026,9 +1383,10 @@ function pInforme() {
     <h3>Jugada a jugada</h3>
     <ol class="momentos">${items}</ol>
   </section>
-  <div class="barra-accion"><button class="btn primario ancho" data-a="seguir">Ver consecuencias</button></div>`, {
+  <div class="barra-accion"><button class="btn primario ancho" data-a="seguir">${p.practica ? 'Volver a la Academia' : 'Ver consecuencias'}</button></div>`, {
     repe: (b) => abrirRepeticion(r.historial[+b.dataset.i]),
     seguir: () => {
+      if (p.practica) return terminarPractica();
       const q = M.preguntaRueda(D, resumen, etiquetaOp);
       if (!q) return pConsecuencias();
       pRueda(q);
@@ -1118,6 +1476,8 @@ function pConsecuencias() {
     : tipo === 'cc' ? Int.cerrarPartidoCC(D, perfil, resumen, p)
     : tipo === 'torneo' ? Int.cerrarPartidoTorneo(D, perfil, resumen, p) : null;
   const res = cerrarPartido(D, perfil, resumen, prox);
+  const lineasH = res.final ? [] : H.trasPartido(D, perfil, p, resumen, K.categoria(D.carrera, perfil.categoria).sueldo);
+  res.lineas.push(...lineasH);
   if (tipo === 'torneo') { perfil.notasTemporada.pop(); perfil.jornada--; } // el torneo es en verano: no cuenta para la liga
   if (cupRes) {
     res.lineas.unshift(...cupRes.lineas);
@@ -1176,6 +1536,7 @@ function pTemporada(r) {
   // Insignia internacional y torneo de verano
   const lineasInt = Int.revisarInsignia(D, p, r);
   const torneo = Int.prepararTorneo(D, p);
+  H.finTemporada(D, p);
   G.guardar(p);
   pantalla(`
   <section class="tarjeta fin-temporada ${r.resultado}">
@@ -1258,9 +1619,9 @@ function pFinal(tipo) {
       <div><b class="mala">${p.sobornosAceptados}</b><span>sobornos aceptados</span></div>
       <div><b class="negro">${euros(total)}</b><span>dinero negro</span></div>
     </div>
-    <button class="btn primario ancho" data-a="nueva">Empezar una nueva carrera</button>
+    <button class="btn primario ancho" data-a="nueva">${H.esHistoria(p) ? 'Empezar una nueva historia' : 'Empezar una nueva carrera'}</button>
   </section>`, {
-    nueva: () => { G.borrar(); perfil = null; pNuevo(); },
+    nueva: () => { const hist = H.esHistoria(p); G.borrar(); perfil = null; hist ? pNuevaHistoria() : pNuevo(); },
   });
 }
 

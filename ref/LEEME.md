@@ -1,4 +1,4 @@
-# REF: Simulador de Árbitro (Fase 6: competiciones internacionales)
+# REF: Simulador de Árbitro (Fase 7: Modo historia, 1.ª entrega)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -16,7 +16,19 @@ En cada jugada clave la acción se ve en 3D. Cada tipo de entrada tiene su propi
 ## Modos de juego
 
 - **Modo temporada**: la carrera de siempre, ahora con 10 países y copas.
-- **Modo historia**: aparece en la portada como «Próximamente» (llegará en la fase 7).
+- **Modo historia**: tu carrera contada como una historia, desde la academia hasta la final del Mundial (ver abajo).
+
+Cada modo tiene su propia partida guardada: empezar o borrar una historia no toca tu carrera del Modo temporada, ni al revés.
+
+## Modo historia
+
+- **Prólogo en la Academia**: conoces a tu mentor (Ernesto Valdivia) y a tu rival (Bruno Esparza) y pasas tres pruebas: un test físico (pulsa cuando el marcador esté en la zona verde), un examen de reglas de 6 preguntas y un partido de prácticas de juveniles. La media de las tres es tu nota de la Academia.
+- **Elegir país**: según tu nota te llegan 2 o 3 ofertas de federaciones. Las pruebas mejoran tus habilidades de partida (físico, lectura y gestión) y la nota decide cuánto confía en ti la federación al llegar. El rival se va a otro país.
+- **7 capítulos**, cada uno con un objetivo: 4 primeros partidos, llegar a Primera, un derbi de Primera con 7 o más, la final de la copa, la insignia internacional, una gran noche internacional y la final de la Copa del Mundo. Se ven en la nueva pestaña **📖 Historia** del despacho.
+- **Escenas con diálogo** al empezar y terminar cada capítulo y tras ciertos partidos (un mal partido, un partidazo, un soborno aceptado o denunciado, una propuesta de patrocinio). Lo que respondes cambia tu relación con el mentor, el rival, la agente y la periodista, y a veces tu reputación, tu dinero o tus habilidades.
+- **Relaciones con efecto**: con el mentor a 70 o más te defiende ante el Comité tras un mal partido; con la periodista a 70 o más la prensa te trata mejor y a 30 o menos, peor; si firmas con la agente cobras un 10 % más por partido.
+- **Llamadas antes de los grandes partidos** (debut en Primera, derbis, final de copa, partidos internacionales y torneos): quien llama te propone un objetivo (sin errores graves, nota mínima, autoridad, trabajar bien con el VAR). Si lo cumples, ganas su confianza y reputación; si no, la pierdes.
+- **El rival también avanza**: al final de cada temporada sabrás cómo le va (ascensos, insignia, finales) y podrás contestarle.
 
 ## Países
 
@@ -80,6 +92,7 @@ Todo está en la carpeta `data/`:
 | `paises.json` | Los 10 países: nombre, descripción, colores, dónde se empieza, nombre de la copa, estilo de juego y qué archivo de liga usa cada categoría |
 | `primera-{país}.json`, `segunda-{país}.json` | Primera y Segunda de cada país (por ejemplo `primera-albion.json`) |
 | `selecciones.json` | Las 16 selecciones ficticias: nombre, colores, nivel, estadios (si organizan un torneo), jugadores y estilo (las de otros continentes) |
+| `historia.json` | Modo historia: personajes, capítulos y objetivos, escenas y diálogos (con sus opciones y efectos), eventos, llamadas, objetivos de las llamadas, preguntas del examen de la academia y ofertas según la nota |
 | `competiciones.json` | Nombres, rondas, primas y requisitos de la insignia, la Copa Continental de Clubes y los torneos de selecciones, y medios extranjeros |
 | `liga-iberica.json` | Primera División: clubes, colores, estadios, jugadores (dorsal, nombre, posición, temperamento) y derbis |
 | `segunda-iberica.json`, `tercera-iberica.json`, `regional-meseta.json` | Las ligas de las categorías inferiores, con el mismo formato |
@@ -99,9 +112,10 @@ Consejos: respeta las comillas y las comas del formato JSON y no cambies los cam
 - `lib/three.min.js`: Three.js 0.187.0 (licencia MIT, ver `lib/three-LICENSE.txt`), la librería del 3D.
 - `js/campo.js`: dibujo del campo 2D.
 - `js/sobornos.js`: ofertas y consecuencias de cada partido (sueldo, reputación, sospecha, prensa e investigación).
+- `js/historia.js`: Modo historia (academia, capítulos, escenas, relaciones, llamadas y rival).
 - `js/internacional.js`: insignia, Copa Continental de Clubes y torneos de selecciones.
 - `js/copa.js`: copas nacionales (cuadro, designaciones, resultados y final).
 - `js/carrera.js`: modo carrera (semana, habilidades, cansancio, dinero, reputación, temporadas y ascensos).
 - `js/mundo.js`: lo de fuera del campo (móvil, presiones, redes, clubes, amenazas, chantajes, investigación y rueda de prensa).
 - `js/app.js`: pantallas e interfaz.
-- `js/guardado.js`: partida guardada en el navegador (localStorage).
+- `js/guardado.js`: partidas guardadas en el navegador (localStorage), una para cada modo.
