@@ -1,0 +1,117 @@
+{
+ "_nota": "Competiciones internacionales. 'rep' = reputación mínima ante el Comité Continental para que te designen; 'prima' = prima en sueldos de tu categoría; 'media' = nota media mínima. Los torneos de selecciones se juegan en verano, al acabar las temporadas pares, alternando Copa de Naciones y Mundial.",
+ "insignia": {
+  "media": 7,
+  "federacion": 70,
+  "retirarPorDebajoDe": 25,
+  "repInicial": 50
+ },
+ "clubes": {
+  "nombre": "Copa Continental de Clubes",
+  "corto": "Copa Continental",
+  "rondas": [
+   {
+    "id": "octavos",
+    "nombre": "Octavos de final",
+    "jornada": 2,
+    "prima": 1.5,
+    "rep": 40
+   },
+   {
+    "id": "cuartos",
+    "nombre": "Cuartos de final",
+    "jornada": 4,
+    "prima": 2,
+    "rep": 50
+   },
+   {
+    "id": "semis",
+    "nombre": "Semifinales",
+    "jornada": 6,
+    "prima": 3,
+    "rep": 58
+   },
+   {
+    "id": "final",
+    "nombre": "Final",
+    "jornada": 11,
+    "prima": 6,
+    "rep": 65,
+    "media": 7
+   }
+  ]
+ },
+ "naciones": {
+  "nombre": "Copa Continental de Naciones",
+  "corto": "Copa de Naciones",
+  "equipos": 8,
+  "convocatoria": 45,
+  "rondas": [
+   {
+    "id": "cuartos",
+    "nombre": "Cuartos de final",
+    "prima": 2,
+    "rep": 0
+   },
+   {
+    "id": "semis",
+    "nombre": "Semifinales",
+    "prima": 3,
+    "rep": 55,
+    "nota": 6.5
+   },
+   {
+    "id": "final",
+    "nombre": "Final",
+    "prima": 8,
+    "rep": 62,
+    "nota": 7,
+    "media": 7.5
+   }
+  ]
+ },
+ "mundial": {
+  "nombre": "Copa del Mundo",
+  "corto": "Mundial",
+  "equipos": 16,
+  "convocatoria": 50,
+  "rondas": [
+   {
+    "id": "octavos",
+    "nombre": "Octavos de final",
+    "prima": 2,
+    "rep": 0
+   },
+   {
+    "id": "cuartos",
+    "nombre": "Cuartos de final",
+    "prima": 3,
+    "rep": 52,
+    "nota": 6.5
+   },
+   {
+    "id": "semis",
+    "nombre": "Semifinales",
+    "prima": 4,
+    "rep": 58,
+    "nota": 7
+   },
+   {
+    "id": "final",
+    "nombre": "Final",
+    "prima": 10,
+    "rep": 65,
+    "nota": 7,
+    "media": 7.5
+   }
+  ]
+ },
+ "mediosExtranjeros": [
+  "The Final Whistle",
+  "L'Écho du Stade",
+  "Mundo Balón Internacional",
+  "Die Pfeife",
+  "Il Fischietto",
+  "Continental Sports"
+ ]
+}

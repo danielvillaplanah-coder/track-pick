@@ -1,4 +1,4 @@
-# REF: Simulador de Árbitro (Fase 5: 10 países y copas nacionales)
+# REF: Simulador de Árbitro (Fase 6: competiciones internacionales)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -33,6 +33,14 @@ Hay 10 países ficticios: **Ibérica, Albión, Galia, Germania, Itálica, Lusita
 - **Prórroga**: si hay empate, 30 minutos más con más cansancio, nuevas jugadas y otra decisión de tiempo añadido.
 - **Tanda de penaltis**: dos lanzamientos traen una decisión: ¿se adelantó el portero antes del disparo (repetir o parada válida)? y ¿entró el balón tras botar junto a la línea? En la repetición, la línea azul marca la línea de gol.
 - **Final**: estadio nacional, tensión máxima, prima de tres sueldos y portadas para bien o para mal.
+
+## Competiciones internacionales
+
+- **Insignia internacional**: se gana al acabar una temporada en Primera con media de 7 o más y 70 o más de reputación en la federación. Da acceso a los partidos internacionales y añade la barra 🌐 **Comité Continental**, que sube o baja con tus actuaciones fuera. Si baja de 25 o bajas de Primera, la pierdes.
+- **Copa Continental de Clubes**: 16 clubes (el mejor de cada país y los 6 siguientes más fuertes). Octavos en la jornada 2, cuartos en la 4, semifinales en la 6 y la **final al acabar la liga**. Las designaciones llegan al 📱 Móvil; la final se ofrece en una pantalla especial. Nunca pitas a clubes de tu país.
+- **Torneos de selecciones** (en verano): al acabar las temporadas pares se juega la **Copa Continental de Naciones** (temporadas 2, 6, 10…, 8 selecciones) o la **Copa del Mundo** (temporadas 4, 8, 12…, 16 selecciones, con 6 de otros continentes). Si tienes la insignia y buena reputación, te convocan: pitas un partido y, según tu nota, te llaman para la siguiente ronda, hasta la final. No puedes pitar a tu propia selección.
+- **Partidos internacionales**: VAR siempre, la tensión y el estilo de juego mezclan los de los dos equipos, primas mucho más altas y solo redes de apuestas internacionales en los sobornos (más dinero y más riesgo). Si amañas un partido internacional y te pillan: **escándalo internacional**.
+- En la pestaña 🏆 Temporada verás el cuadro de la Copa Continental y tu **trayectoria internacional** (insignia, partidos, torneos y finales).
 
 ## Modo carrera
 
@@ -71,6 +79,8 @@ Todo está en la carpeta `data/`:
 | `carrera.json` | Ajustes del modo carrera: categorías, sueldos, gastos, notas de ascenso y descenso, cansancio, entrenamiento y preguntas de la rueda de prensa |
 | `paises.json` | Los 10 países: nombre, descripción, colores, dónde se empieza, nombre de la copa, estilo de juego y qué archivo de liga usa cada categoría |
 | `primera-{país}.json`, `segunda-{país}.json` | Primera y Segunda de cada país (por ejemplo `primera-albion.json`) |
+| `selecciones.json` | Las 16 selecciones ficticias: nombre, colores, nivel, estadios (si organizan un torneo), jugadores y estilo (las de otros continentes) |
+| `competiciones.json` | Nombres, rondas, primas y requisitos de la insignia, la Copa Continental de Clubes y los torneos de selecciones, y medios extranjeros |
 | `liga-iberica.json` | Primera División: clubes, colores, estadios, jugadores (dorsal, nombre, posición, temperamento) y derbis |
 | `segunda-iberica.json`, `tercera-iberica.json`, `regional-meseta.json` | Las ligas de las categorías inferiores, con el mismo formato |
 | `momentos.json` | Lo que "ve" el árbitro en cada jugada (frases claras y dudosas), incluidas las lesiones, y los criterios del reglamento y del tiempo añadido |
@@ -89,6 +99,7 @@ Consejos: respeta las comillas y las comas del formato JSON y no cambies los cam
 - `lib/three.min.js`: Three.js 0.187.0 (licencia MIT, ver `lib/three-LICENSE.txt`), la librería del 3D.
 - `js/campo.js`: dibujo del campo 2D.
 - `js/sobornos.js`: ofertas y consecuencias de cada partido (sueldo, reputación, sospecha, prensa e investigación).
+- `js/internacional.js`: insignia, Copa Continental de Clubes y torneos de selecciones.
 - `js/copa.js`: copas nacionales (cuadro, designaciones, resultados y final).
 - `js/carrera.js`: modo carrera (semana, habilidades, cansancio, dinero, reputación, temporadas y ascensos).
 - `js/mundo.js`: lo de fuera del campo (móvil, presiones, redes, clubes, amenazas, chantajes, investigación y rueda de prensa).

@@ -1,0 +1,1911 @@
+{
+ "_nota": "Selecciones ficticias. 'pais' enlaza con paises.json (de ahí sale su estilo de juego); las de otros continentes llevan su propio 'estilo'. 'estadios' se usan cuando el país organiza un torneo. Puedes cambiar nombres, colores y jugadores (pos: POR, DEF, MED o DEL; temperamento: calmado, normal o caliente).",
+ "selecciones": [
+  {
+   "id": "sel-iberica",
+   "pais": "iberica",
+   "continente": "continental",
+   "nombre": "Selección de Ibérica",
+   "corto": "Ibérica",
+   "abrev": "IBE",
+   "colores": [
+    "#c8202f",
+    "#f2d21b"
+   ],
+   "nivel": 85,
+   "estadios": [
+    "Estadio del Paseo Real",
+    "Camp de les Corts Noves",
+    "Estadio de la Ribera"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Sergio Requena",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Álvaro Hidalgo",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Héctor Ochoa",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Asier Mancebo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Fran Rivas",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Oier Espinar",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Gonzalo Funes",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Bruno Gil",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Héctor Cifuentes",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Rodrigo Yáñez",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Hugo Valverde",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Brais Solano",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Nico Villalba",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Nico Duarte",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Diego Hidalgo",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Joel Zamora",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "sel-albion",
+   "pais": "albion",
+   "continente": "continental",
+   "nombre": "Selección de Albión",
+   "corto": "Albión",
+   "abrev": "ALB",
+   "colores": [
+    "#1f8a4c",
+    "#5b2a86"
+   ],
+   "nivel": 85,
+   "estadios": [
+    "The Redcliffe Ground",
+    "The Blackwell Ground",
+    "Ashford Road"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Liam Kettering",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Reece Mercer",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Sam Haldane",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Lewis Cotterill",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Mason Dunmore",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Harry Radley",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Sam Hollis",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Lewis Wexley",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Mason Oakes",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Archie Selby",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Ryan Dunmore",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Mason Whitmore",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Danny Oakes",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Oliver Ashby",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Jack Whitmore",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Jamie Carver",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "sel-galia",
+   "pais": "galia",
+   "continente": "continental",
+   "nombre": "Selección de Galia",
+   "corto": "Galia",
+   "abrev": "GAL",
+   "colores": [
+    "#1f8a4c",
+    "#c8202f"
+   ],
+   "nivel": 83,
+   "estadios": [
+    "Parc des Sports de Montclair",
+    "Stade de Mirande",
+    "Estadio Municipal de Montclair"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Clément Sauvage",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Romain Vidal",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Bastien Aubry",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Florian Thibault",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Lucas Rouvier",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Théo Leclerc",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Florian Vidal",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Lucas Hamon",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Yanis Lemaire",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Théo Thibault",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Bastien Fabre",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Kévin Masson",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Maxime Vasseur",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Romain Rouvier",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Maxime Moreau",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Mehdi Garnier",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "sel-germania",
+   "pais": "germania",
+   "continente": "continental",
+   "nombre": "Selección de Germania",
+   "corto": "Germania",
+   "abrev": "GER",
+   "colores": [
+    "#1d3a8a",
+    "#b5651d"
+   ],
+   "nivel": 82,
+   "estadios": [
+    "Waldstadion Waldeck",
+    "Neustein-Arena",
+    "Lindenau Stadion"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Dennis Haas",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Kai Engel",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Kai Möller",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Lars Möller",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Florian Roth",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Robin Dietrich",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Florian Fuchs",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Tobias Schuster",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Jan Jäger",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Kai Jäger",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Stefan Lindemann",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Dennis Bauer",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Jannik Vogt",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Maximilian Lorenz",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Florian Hoffner",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Matthias Albrecht",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "sel-italica",
+   "pais": "italica",
+   "continente": "continental",
+   "nombre": "Selección de Itálica",
+   "corto": "Itálica",
+   "abrev": "ITA",
+   "colores": [
+    "#e0457b",
+    "#f4f4f2"
+   ],
+   "nivel": 82,
+   "estadios": [
+    "Arena di Pietrarossa",
+    "Stadio Comunale di Belvedere",
+    "Arena di Valdorno"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Lorenzo Castaldi",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Emanuele Valentini",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Edoardo Neri",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Matteo Serra",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Alessandro Pellegrini",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Alessandro Monti",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Federico Lombardo",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Lorenzo Santoro",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Nicolò Barone",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Claudio Bellandi",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Stefano Bellandi",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Davide Marchetti",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Riccardo Palumbo",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Nicolò Bellandi",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Tommaso Leone",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Simone Bellandi",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "sel-lusitania",
+   "pais": "lusitania",
+   "continente": "continental",
+   "nombre": "Selección de Lusitania",
+   "corto": "Lusitania",
+   "abrev": "LUS",
+   "colores": [
+    "#f2d21b",
+    "#e0457b"
+   ],
+   "nivel": 83,
+   "estadios": [
+    "Estádio de Rio Doce",
+    "Estádio Municipal de Serrana",
+    "Estádio Municipal de Vale Verde"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Martim Pacheco",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Hugo Faria",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Hélder Rebelo",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Pedro Quaresma",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Hélder Loureiro",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "João Sequeira",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Hugo Pires",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Miguel Simões",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Sérgio Teixeira",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Sérgio Rebelo",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Rafael Quaresma",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Bruno Domingues",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Martim Cardoso",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Afonso Marques",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Gonçalo Teixeira",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Rafael Lacerda",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "sel-batavia",
+   "pais": "batavia",
+   "continente": "continental",
+   "nombre": "Selección de Batavia",
+   "corto": "Batavia",
+   "abrev": "BAT",
+   "colores": [
+    "#1f8a4c",
+    "#1f8a4c"
+   ],
+   "nivel": 82,
+   "estadios": [
+    "De Havenhorst Arena",
+    "Heidebroek Stadion",
+    "Sportpark Waterland"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Milan de Vries",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Levi Peters",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Sven Zwart",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Wouter Veenstra",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Milan Willems",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Tim de Wit",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Lars Bos",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Milan Zwart",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Tim Dekker",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Levi Bakker",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Pim van Dijkhuis",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Thijs Schouten",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Sven Verhoeven",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Stijn Brouwer",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Jesse van der Berg",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Jesse de Boer",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "sel-flandria",
+   "pais": "flandria",
+   "continente": "continental",
+   "nombre": "Selección de Flandria",
+   "corto": "Flandria",
+   "abrev": "FLA",
+   "colores": [
+    "#2b2b6e",
+    "#8ec9ee"
+   ],
+   "nivel": 82,
+   "estadios": [
+    "Stade de Lierdal",
+    "Beaufays Arena",
+    "Jan Hoogstratestadion"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Bart Moens",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Bart De Smedt",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Yannick Goossens",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Wout Lemmens",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Cédric Lemmens",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Wout Geerts",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Jens Wouters",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Cédric Michiels",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Brecht De Smedt",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Seppe Claes",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Axel Desmet",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Yannick Dubois",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Dries Michiels",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Maxime Cools",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Toby Wouters",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Brecht Michiels",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "sel-caledonia",
+   "pais": "caledonia",
+   "continente": "continental",
+   "nombre": "Selección de Caledonia",
+   "corto": "Caledonia",
+   "abrev": "CAL",
+   "colores": [
+    "#2b2b6e",
+    "#f4f4f2"
+   ],
+   "nivel": 82,
+   "estadios": [
+    "Stirlingford Road",
+    "Estadio Municipal de Balmedie",
+    "Braemuir Road"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Fraser Robertson",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Greg Stewart",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Callum McBride",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Duncan McAllister",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Greg Fraser",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Euan Sutherland",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Stuart Henderson",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Murray Grant",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Greg Morrison",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Iain Grant",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Dougie MacLeod",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Alistair Wallace",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Euan Lindsay",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Finlay Ferguson",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Euan Morrison",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Scott Cameron",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "sel-anatolia",
+   "pais": "anatolia",
+   "continente": "continental",
+   "nombre": "Selección de Anatolia",
+   "corto": "Anatolia",
+   "abrev": "ANA",
+   "colores": [
+    "#f4f4f2",
+    "#5b2a86"
+   ],
+   "nivel": 83,
+   "estadios": [
+    "Erenköy Arena",
+    "Güneşli Stadı",
+    "Kartalkaya Arena"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Onur Çelik",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Burak Erdem",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Kerem Uysal",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Ufuk Doğan",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Arda Tekin",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 23,
+     "nombre": "Gökhan Korkmaz",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Tolga Ünal",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Burak Keskin",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Hakan Gündoğ",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Can Yalçın",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Tolga Coşkun",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Burak Korkmaz",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Volkan Yıldırım",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Tolga Gündoğ",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Deniz Çelik",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Gökhan Oral",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "sel-pampania",
+   "pais": null,
+   "continente": "otro",
+   "nombre": "Selección de Pampania",
+   "corto": "Pampania",
+   "abrev": "PAM",
+   "colores": [
+    "#6cb4e4",
+    "#f4f4f2"
+   ],
+   "nivel": 87,
+   "estilo": {
+    "tension": 10,
+    "pesos": {
+     "penalti": {
+      "simulacion": 30
+     },
+     "protesta": {
+      "insulto": 60
+     }
+    }
+   },
+   "estadios": [
+    "Estadio del Río Ancho",
+    "Estadio La Pampa Grande",
+    "Coliseo del Sur"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Nicolás Toledo",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Tomás Godoy",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Matías Arce",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Agustín Lucero",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Valentín Iturbe",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Ignacio Quiroga",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Gonzalo Funes",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Joaquín Sosa",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Santiago Benavídez",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Emiliano Ojeda",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Ezequiel Medina",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Leandro Villalba",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Bruno Ferraro",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Facundo Ledesma",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Rodrigo Aguirre",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Franco Cabral",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  },
+  {
+   "id": "sel-verdemar",
+   "pais": null,
+   "continente": "otro",
+   "nombre": "Selección de Verdemar",
+   "corto": "Verdemar",
+   "abrev": "VDM",
+   "colores": [
+    "#f2d21b",
+    "#1f8a4c"
+   ],
+   "nivel": 88,
+   "estilo": {
+    "tension": 4,
+    "pesos": {
+     "penalti": {
+      "simulacion": 28
+     }
+    }
+   },
+   "estadios": [
+    "Estádio Maravilha Verde",
+    "Arena do Litoral",
+    "Estádio da Serra"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Thiago Cardoso",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Diogo Pinheiro",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Otávio Valadares",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Anderson Pacheco",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Igor Tavares",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Rafael Barbosa",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Danilo Teixeira",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Lucas Monteiro",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Mateus Azevedo",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Vinício Brandão",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Caio Quintela",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Wesley Siqueira",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Murilo Freitas",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Gustavo Moraes",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Felipe Nogueira",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Renan Campos",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "sel-sahelia",
+   "pais": null,
+   "continente": "otro",
+   "nombre": "Selección de Sahelia",
+   "corto": "Sahelia",
+   "abrev": "SAH",
+   "colores": [
+    "#e86a1c",
+    "#1f8a4c"
+   ],
+   "nivel": 80,
+   "estilo": {
+    "tension": 3,
+    "pesos": {
+     "falta": {
+      "amarilla": 32
+     }
+    }
+   },
+   "estadios": [
+    "Stade de l'Unité",
+    "Stade du Fleuve",
+    "Stade des Baobabs"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Amadou Kanouté",
+     "pos": "POR",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Kalidou Koné",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Alassane Ndour",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Moussa Badji",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Souleymane Samassa",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Idrissa Djiré",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Ousmane Doumbia",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Cheikh Sangaré",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 11,
+     "nombre": "Seydou Sacko",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Abdoulaye Kouyaté",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Modibo Fofana",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Mamadou Niakaté",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Ibrahima Gueye",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Youssouf Tounkara",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Bakary Sidibé",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Boubacar Diakhaby",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "sel-sakuria",
+   "pais": null,
+   "continente": "otro",
+   "nombre": "Selección de Sakuria",
+   "corto": "Sakuria",
+   "abrev": "SAK",
+   "colores": [
+    "#1d3a8a",
+    "#f4f4f2"
+   ],
+   "nivel": 81,
+   "estilo": {
+    "tension": -10,
+    "pesos": {
+     "protesta": {
+      "insulto": 20
+     },
+     "penalti": {
+      "simulacion": 8
+     }
+    }
+   },
+   "estadios": [
+    "Sakura Bay Stadium",
+    "Kitanomori Stadium",
+    "Minato Arena"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Naoki Arakawa",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Daiki Kinoshita",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Riku Nakanishi",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 8,
+     "nombre": "Hiroki Kawano",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Tsubasa Ueda",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Yuki Noguchi",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Ryota Shimizu",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Sota Fujimura",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Yuto Morikawa",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Takumi Takeuchi",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Shota Sakurai",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Kazuki Ishida",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Kaito Hoshino",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Kenta Hayashida",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Ren Ogura",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Haruto Matsuda",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    }
+   ]
+  },
+  {
+   "id": "sel-aztlania",
+   "pais": null,
+   "continente": "otro",
+   "nombre": "Selección de Aztlania",
+   "corto": "Aztlania",
+   "abrev": "AZT",
+   "colores": [
+    "#0f6e3c",
+    "#f4f4f2"
+   ],
+   "nivel": 80,
+   "estilo": {
+    "tension": 6,
+    "pesos": {
+     "protesta": {
+      "insulto": 55
+     }
+    }
+   },
+   "estadios": [
+    "Estadio Coloso del Valle",
+    "Estadio Jaguar",
+    "Estadio de la Meseta"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Jesús Montes",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Érick Zamora",
+     "pos": "POR",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Iván Bautista",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Saúl Orozco",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Héctor Macías",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 14,
+     "nombre": "Gerardo Arellano",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Óscar Tapia",
+     "pos": "DEF",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Andrés Quezada",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 5,
+     "nombre": "Uriel Cervantes",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Ulises Rentería",
+     "pos": "MED",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Édgar Valdivia",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 19,
+     "nombre": "Alejandro Castañeda",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 15,
+     "nombre": "Diego Esquivel",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Jorge Ibarra",
+     "pos": "DEL",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Luis Salcedo",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Raúl Villaseñor",
+     "pos": "DEL",
+     "temperamento": "normal"
+    }
+   ]
+  },
+  {
+   "id": "sel-ncolumbia",
+   "pais": null,
+   "continente": "otro",
+   "nombre": "Selección de Nueva Columbia",
+   "corto": "N. Columbia",
+   "abrev": "NCO",
+   "colores": [
+    "#f4f4f2",
+    "#1d3a8a"
+   ],
+   "nivel": 79,
+   "estilo": {
+    "tension": -4,
+    "ventaja": 0.6
+   },
+   "estadios": [
+    "Liberty Field",
+    "Lakeshore Stadium",
+    "Golden Coast Arena"
+   ],
+   "jugadores": [
+    {
+     "dorsal": 1,
+     "nombre": "Chase Carver",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 13,
+     "nombre": "Kyle Holloway",
+     "pos": "POR",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 18,
+     "nombre": "Jordan Fletcher",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 12,
+     "nombre": "Logan Brennan",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 4,
+     "nombre": "Tyler Kowalski",
+     "pos": "DEF",
+     "temperamento": "calmado"
+    },
+    {
+     "dorsal": 20,
+     "nombre": "Cody Whitaker",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 21,
+     "nombre": "Trevor Lockhart",
+     "pos": "DEF",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 2,
+     "nombre": "Austin Garrison",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 17,
+     "nombre": "Mason Prescott",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 7,
+     "nombre": "Derek Thornton",
+     "pos": "MED",
+     "temperamento": "caliente"
+    },
+    {
+     "dorsal": 9,
+     "nombre": "Hunter Sawyer",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 10,
+     "nombre": "Ryan McAllister",
+     "pos": "MED",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 16,
+     "nombre": "Nathan Bellamy",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 22,
+     "nombre": "Caleb Wexler",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 6,
+     "nombre": "Brandon Dawson",
+     "pos": "DEL",
+     "temperamento": "normal"
+    },
+    {
+     "dorsal": 3,
+     "nombre": "Dylan Hendricks",
+     "pos": "DEL",
+     "temperamento": "caliente"
+    }
+   ]
+  }
+ ]
+}

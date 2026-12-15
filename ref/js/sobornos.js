@@ -10,11 +10,13 @@ export const NOMBRE_EMISOR = EMISOR;
 export function generarOferta(datos, perfil, prox) {
   if (perfil.chantaje) return M.ofertaChantaje(datos, perfil, prox);
   // el primer partido siempre trae una oferta; las deudas te hacen un blanco más fácil
-  const prob = perfil.partidos === 0 ? 1 : 0.35 + (perfil.dinero < 0 ? 0.2 : 0);
+  // en partidos internacionales solo llaman las redes de apuestas, con mucho más dinero
+  const inter = !!prox.internacional;
+  const prob = inter ? 0.3 : perfil.partidos === 0 ? 1 : 0.35 + (perfil.dinero < 0 ? 0.2 : 0);
   if (Math.random() > prob) return null;
   const cat = categoria(datos.carrera, perfil.categoria);
-  const o = pick(datos.sobornos.ofertas);
-  const [a, b] = o.dinero.map((v) => v * cat.multSoborno);
+  const o = pick(inter ? datos.sobornos.ofertas.filter((x) => x.emisor === 'mafia') : datos.sobornos.ofertas);
+  const [a, b] = o.dinero.map((v) => v * cat.multSoborno * (inter ? 2.5 : 1));
   const paso = b < 10000 ? 100 : 500;
   const dinero = Math.round((a + Math.random() * (b - a)) / paso) * paso;
   const vars = { local: prox.L.corto, visitante: prox.V.corto, dinero: euros(dinero), arbitro: perfil.nombre };
@@ -26,7 +28,8 @@ export function generarOferta(datos, perfil, prox) {
     peticionTexto: rellenar(datos.sobornos.peticiones[o.peticion], vars),
     dinero,
     riesgo: o.riesgo,
-    riesgoValor: datos.sobornos.riesgos[o.riesgo] ?? 25,
+    riesgoValor: (datos.sobornos.riesgos[o.riesgo] ?? 25) + (inter ? 10 : 0),
+    internacional: inter,
   };
 }
 
@@ -108,6 +111,7 @@ export function cerrarPartido(datos, perfil, res, prox) {
     M.subirAmenaza(perfil, of.emisor);
   } else if (of && resp === 'aceptar') {
     perfil.sobornosAceptados++;
+    if (prox.internacional) perfil.sobornosInt = (perfil.sobornosInt || 0) + 1;
     perfil.ultimoEmisor = of.emisor;
     const m = res.trato?.momento;
     if (m && m.tratoCumplido) {

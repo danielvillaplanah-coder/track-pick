@@ -348,3 +348,11 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
   .pais b { font-size: 15px; }
   .pais .peq { font-size: 12px; }
 }
+
+/* ---------- Fase 6: competiciones internacionales ---------- */
+.convocatoria { text-align: center; border: 1px solid #1d4f8a; background: linear-gradient(160deg, #0d2340, #161d1a 75%); border-radius: 12px; padding: 14px; margin: 12px 0; }
+.convocatoria .trofeo { font-size: 40px; line-height: 1; }
+.convocatoria h3 { color: #9fd0ff; }
+.tarjeta.cc { border-color: #1d4f8a; }
+.tarjeta.internacional h4, .tarjeta.cc h4 { margin: 12px 0 6px; font-size: 13px; }
+.final-copa .prox-mini { justify-content: center; }
