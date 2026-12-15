@@ -1,0 +1,80 @@
+{
+  "_nota": "Publicaciones de redes sociales tras cada partido. Variables: {arbitro}, {local}, {visitante}, {equipo} (el equipo del aficionado), {rival}, {marcador}, {minuto}, {jugada}. Los nombres de usuario usan {abrev} y {corto} del equipo.",
+  "usuarios": {
+    "aficionado": [
+      "@{abrev}DeCorazon",
+      "@Grada{abrev}",
+      "@SoyDel{abrev}",
+      "@{abrev}Hasta_La_Muerte",
+      "@PeñaFiel{abrev}",
+      "@Ultra_{abrev}"
+    ],
+    "neutral": [
+      "@FutbolSinFiltros",
+      "@ElVARdeBar",
+      "@TacticaPizarra",
+      "@AnalistaDeSofa",
+      "@ArbitrajeAlDia",
+      "@LaJugadaClave"
+    ],
+    "periodista": [
+      "@JuanjoMicrofono",
+      "@LaPlumaDeportiva",
+      "@ElChiringuitoIbérico",
+      "@RadioCarrusel_IB"
+    ]
+  },
+  "publicaciones": {
+    "elogio": [
+      "Hay que decirlo: arbitraje impecable de {arbitro} en el {local}-{visitante}. Así da gusto. 👏",
+      "{arbitro} ha estado de 10 hoy. Ni nos hemos acordado de él, que es lo mejor que se puede decir.",
+      "Por fin un árbitro que deja jugar y no se equivoca. Bravo, {arbitro}."
+    ],
+    "normal": [
+      "Partido correcto de {arbitro}. Algún fallo, pero nada que cambie el resultado.",
+      "{local} {marcador} {visitante}. Arbitraje normalito, sin grandes polémicas.",
+      "Ni fu ni fa el arbitraje de hoy. Ya veremos qué dice el comité."
+    ],
+    "critica_fan": [
+      "¡¡VERGÜENZA!! {arbitro} nos ha robado el partido. Lo del minuto {minuto} es de juzgado de guardia. #{abrev}Robado",
+      "Que alguien le explique a {arbitro} el reglamento. Lo de hoy contra {equipo} no tiene nombre. 😡",
+      "Siempre igual contra {equipo}. Siempre. {arbitro}, no vuelvas a pisar nuestro estadio."
+    ],
+    "defensa_fan": [
+      "Lloran porque han perdido. {arbitro} ha pitado lo que había. Aprended a perder. 😂",
+      "Los del {rival} buscando excusas en el árbitro, como siempre."
+    ],
+    "critica_neutral": [
+      "La jugada del minuto {minuto} ({jugada}): error claro de {arbitro}. Repetición en hilo 🧵👇",
+      "Mal partido de {arbitro}. Varios errores que han condicionado el {local}-{visitante}.",
+      "Una cosa es equivocarse y otra lo de {arbitro} hoy. Preocupante."
+    ],
+    "viral_error": [
+      "🔥 ESTO ES LO QUE HA PITADO {arbitro} 🔥 El minuto {minuto} del {local}-{visitante} ya es el error del año. RT si no das crédito.",
+      "El vídeo de {arbitro} en el minuto {minuto} lleva un millón de reproducciones. Y no por buenas razones."
+    ],
+    "viral_bien": [
+      "Atención a cómo lee {arbitro} la jugada del minuto {minuto}. Clase magistral de colocación 📹",
+      "El gesto de {arbitro} hoy se ha hecho viral: así se gestiona un partido caliente."
+    ],
+    "var_ignorado": [
+      "¿Para qué está el VAR si {arbitro} no le hace caso? Increíble lo de hoy.",
+      "{arbitro} se ha ido al monitor… y ha mantenido el error. Hilo con todos los ángulos 🧵"
+    ],
+    "dinero": [
+      "¿Alguien sabe cómo se paga un árbitro de su categoría el cochazo con el que llegó {arbitro} hoy al estadio? 🤔",
+      "Curioso el nivel de vida de {arbitro} últimamente. Solo digo eso.",
+      "Me cuentan que {arbitro} se ha comprado una casa nueva. Con el sueldo de árbitro… 🧐"
+    ],
+    "sospecha": [
+      "Ya van varios partidos raros de {arbitro}. Que alguien investigue. #ArbitrajeLimpio",
+      "No es la primera vez que {arbitro} pita así cuando hay mucho dinero en juego. Ojo."
+    ],
+    "cena": [
+      "📸 ¿Es {arbitro} cenando con un directivo del {equipo}? Esta foto da que hablar…"
+    ],
+    "denuncia": [
+      "Respeto total para {arbitro}, que ha denunciado un intento de soborno. Así se hace. 👏 #ArbitrajeLimpio"
+    ]
+  }
+}

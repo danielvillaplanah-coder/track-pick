@@ -1,0 +1,45 @@
+{
+  "_nota": "Presiones que no son sobornos pero empujan. tipo: regalo (aceptar/devolver/declarar), cena (aceptar/rechazar), declaracion y llamada (solo informan, suben la tensión). Variables: {club}, {rival}, {arbitro}. 'valor' sube la sospecha si aceptas.",
+  "probabilidadSemanal": 0.5,
+  "regalos": [
+    {
+      "remitente": "El presidente de {club}",
+      "texto": "Te llega a casa una caja con un jamón ibérico y una tarjeta: «Para que disfrute del fin de semana. Un saludo cordial de {club}».",
+      "valor": 3
+    },
+    {
+      "remitente": "Un patrocinador de {club}",
+      "texto": "Un mensajero te entrega un reloj de lujo «como agradecimiento por su labor en el fútbol». La tarjeta lleva el escudo de {club}.",
+      "valor": 8
+    },
+    {
+      "remitente": "El jefe de prensa de {club}",
+      "texto": "Te mandan dos entradas VIP para el concierto del sábado. «Cortesía de {club}, sin compromiso».",
+      "valor": 4
+    },
+    {
+      "remitente": "Un directivo de {club}",
+      "texto": "Te ofrecen un fin de semana en un hotel de cinco estrellas «para que descanses antes del partido».",
+      "valor": 6
+    }
+  ],
+  "cenas": [
+    {
+      "remitente": "El director general de {club}",
+      "texto": "Te invita a cenar en un restaurante caro la víspera del partido: «Solo para conocernos. Hablar de fútbol, nada más»."
+    },
+    {
+      "remitente": "Un antiguo árbitro que ahora asesora a {club}",
+      "texto": "«Hace mucho que no nos vemos. Te invito a cenar el jueves y nos ponemos al día»."
+    }
+  ],
+  "declaraciones": [
+    "El presidente de {club} en la radio: «Esperamos que esta vez no nos roben. Estaremos muy atentos a {arbitro}».",
+    "El entrenador de {club}: «Ya sabemos cómo nos pitan siempre. Ojalá {arbitro} nos sorprenda».",
+    "Comunicado oficial de {club}: «Pedimos a la federación un arbitraje justo y sin errores como los de otras temporadas»."
+  ],
+  "llamadas": [
+    "Un miembro del comité arbitral te llama: «Mucho cuidado este fin de semana, que {club} está muy nervioso. No queremos polémicas».",
+    "Te llama tu tutor del comité: «Hay ojos encima de este partido. Si te equivocas a favor de {club}, se va a notar»."
+  ]
+}

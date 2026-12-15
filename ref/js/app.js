@@ -4,6 +4,7 @@ import { Campo } from './campo.js';
 import * as G from './guardado.js';
 import { generarOferta, cerrarPartido, ICONO_EMISOR, NOMBRE_EMISOR } from './sobornos.js';
 import * as K from './carrera.js';
+import * as M from './mundo.js';
 import { pick, pickW, shuffle, esc, euros, rellenar } from './util.js';
 
 const app = document.getElementById('app');
@@ -44,7 +45,7 @@ const escudo = (eq) => `<span class="escudo" style="--c1:${eq.colores[0]};--c2:$
 // ---------------- Arranque ----------------
 async function iniciar() {
   try {
-    const rutas = { carrera: 'data/carrera.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json' };
+    const rutas = { carrera: 'data/carrera.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json', redes: 'data/redes.json', presiones: 'data/presiones.json' };
     D = {};
     const leer = async (r) => {
       const res = await fetch(r, { cache: 'no-cache' });
@@ -83,7 +84,8 @@ function cargarProx() {
   return L && V ? { ...s, L, V } : null;
 }
 function asegurarProx() {
-  if (!prox) prox = cargarProx() || generarProximo();
+  if (!prox) prox = cargarProx();
+  if (!prox) { prox = generarProximo(); M.generarPresion(D, perfil, prox); }
   guardarProx();
   return prox;
 }
@@ -107,7 +109,8 @@ function abrirModal(html, alPulsar, clase = '') {
 // ---------------- Portada ----------------
 function pInicio() {
   perfil = G.cargar();
-  if (perfil && (perfil.version || 1) < 2) { K.migrar(perfil, D.carrera); G.guardar(perfil); }
+  if (perfil && (perfil.version || 1) < 2) K.migrar(perfil, D.carrera);
+  if (perfil && (perfil.version || 1) < 3) { M.asegurarMundo(perfil); G.guardar(perfil); }
   prox = null;
   pantalla(`
   <section class="portada">
@@ -121,7 +124,7 @@ function pInicio() {
                : `<button class="btn primario" data-a="nueva">Empezar carrera</button>`}
     </div>
     ${perfil ? `<p class="sutil peq">${esc(cat().nombre)} · Temporada ${perfil.temporada} · Jornada ${perfil.jornada}</p>` : ''}
-    <p class="version">Fase 3 · VAR, tiempo añadido y lesiones · versión de prueba</p>
+    <p class="version">Fase 4 · prensa, redes, presiones y sobornos · versión de prueba</p>
   </section>`, {
     continuar: () => (perfil.estado === 'expulsado' ? pFinal(perfil.sobornosAceptados >= 3 ? 'escandalo' : 'expulsion') : pDespacho()),
     nueva: () => {
@@ -148,7 +151,7 @@ function pNuevo() {
     crear: () => {
       const n = document.getElementById('nombre').value.trim() || 'Árbitro';
       G.borrar();
-      perfil = K.prepararNuevo(G.perfilNuevo(n), D.carrera);
+      perfil = M.asegurarMundo(K.prepararNuevo(G.perfilNuevo(n), D.carrera));
       G.guardar(perfil);
       prox = null;
       pestana = 'semana';
@@ -163,7 +166,7 @@ function pNuevo() {
 // ---------------- Despacho (centro de la carrera) ----------------
 let pestana = 'semana';
 let mensaje = null; // resultado de la última acción de la semana
-const PESTANAS = [['semana', '📅 Semana'], ['ficha', '🧑‍⚖️ Ficha'], ['dinero', '💶 Dinero'], ['temporada', '🏆 Temporada']];
+const PESTANAS = [['semana', '📅 Semana'], ['movil', '📱 Móvil'], ['ficha', '🧑‍⚖️ Ficha'], ['dinero', '💶 Dinero'], ['temporada', '🏆 Temporada']];
 const NOMBRE_ACCION = { entrenar: '🏋️ Entrenar', descansar: '🛌 Descansar', estudiar: '🎞️ Estudiar vídeo', prensa: '🎙️ Rueda de prensa' };
 const fisicoInicial = (p) => Math.round(100 - p.fatiga / 2);
 
@@ -171,8 +174,10 @@ function pDespacho() {
   const p = perfil, C = D.carrera, c = cat();
   const suspendido = p.suspension > 0;
   if (!suspendido) asegurarProx();
-  const tabs = PESTANAS.map(([id, t]) => `<button class="pest ${pestana === id ? 'activa' : ''}" data-a="pest" data-p="${id}">${t}</button>`).join('');
-  const contenido = { semana: tabSemana, ficha: tabFicha, dinero: tabDinero, temporada: tabTemporada }[pestana]();
+  const nPend = M.pendientes(p).length;
+  const tabs = PESTANAS.map(([id, t]) => `<button class="pest ${pestana === id ? 'activa' : ''}" data-a="pest" data-p="${id}">${t}${id === 'movil' && nPend ? ` <span class="globo">${nPend}</span>` : ''}</button>`).join('');
+  const contenido = { semana: tabSemana, movil: tabMovil, ficha: tabFicha, dinero: tabDinero, temporada: tabTemporada }[pestana]();
+  const bloqueo = M.bloqueante(p);
   pantalla(`
   <header class="cabecera">
     <div><div class="cab-nombre">${esc(p.nombre)}</div><div class="sutil">${esc(c.nombre)} · Temporada ${p.temporada} · Jornada ${p.jornada}/${C.jornadasPorTemporada}</div></div>
@@ -181,7 +186,8 @@ function pDespacho() {
   <nav class="pestanas">${tabs}</nav>
   ${contenido}
   <div class="barra-accion">
-    ${suspendido
+    ${bloqueo ? '<button class="btn peligro ancho" data-a="irMovil">⚖️ Responde a la citación de la federación</button>'
+      : suspendido
       ? `<button class="btn primario ancho" data-a="sancion">Cumplir jornada de sanción (quedan ${p.suspension})</button>`
       : `<button class="btn primario ancho" data-a="siguiente">Ir al partido · Jornada ${p.jornada}${K.accionesRestantes(p, C) > 0 ? ` <span class="sutil">(te quedan ${K.accionesRestantes(p, C)} acciones)</span>` : ''}</button>`}
   </div>`, {
@@ -200,6 +206,7 @@ function pDespacho() {
       p.noticias.unshift({ medio: pick(D.prensa.medios), texto: `${p.nombre} sigue apartado del arbitraje por sanción`, jornada: p.jornada });
       p.noticias = p.noticias.slice(0, 12);
       K.cerrarSemana(p, C, false);
+      M.semana(D, p);
       p.jornada++;
       prox = null; p.prox = null;
       G.guardar(p);
@@ -207,6 +214,14 @@ function pDespacho() {
       pDespacho();
     },
     accion: (b) => hacerAccion(b.dataset.x),
+    irMovil: () => { pestana = 'movil'; mensaje = null; pDespacho(); },
+    msg: (b) => {
+      const r = M.responder(D, p, b.dataset.id, b.dataset.op, prox);
+      G.guardar(p);
+      if (r?.final) return pFinal(r.final);
+      if (r) mensaje = { texto: r.texto, tono: r.tono };
+      pDespacho();
+    },
     preparador: () => { p.preparador = !p.preparador; G.guardar(p); pDespacho(); },
     negro: (b) => {
       const cant = b.dataset.n === 'todo' ? p.dineroNegro : Math.min(p.dineroNegro, +b.dataset.n);
@@ -264,6 +279,43 @@ function informeVideo(pr) {
   return `<b>🎞️ Has estudiado el vídeo</b><ul>${lineas.join('')}</ul><span class="sutil peq">Verás las jugadas con más claridad y tendrás algo más de tiempo para decidir.</span>`;
 }
 
+function tabMovil() {
+  const p = perfil;
+  const pend = M.pendientes(p);
+  const tarjetaMsg = (m) => `
+    <article class="msg ${m.bloquea ? 'urgente' : ''} ${m.respuesta ? 'hecho' : ''}">
+      <div class="msg-cab"><span class="msg-ico">${m.icono}</span><b>${esc(m.remitente)}</b><span class="sutil peq">T${m.temporada} · J${m.jornada}</span></div>
+      <p>${esc(m.texto)}</p>
+      ${m.opciones && !m.respuesta ? `<div class="fila-botones">${m.opciones.map(([op, t]) => `<button class="btn ${op === 'colaborar' || op === 'declarar' || op === 'policia' ? 'bien' : op === 'negar' || op === 'aceptar' ? 'peligro' : 'sec'}" data-a="msg" data-id="${m.id}" data-op="${op}">${esc(t)}</button>`).join('')}</div>${m.aviso ? `<p class="sutil peq">${esc(m.aviso)}</p>` : ''}` : ''}
+      ${m.resultado ? `<p class="msg-res">↳ ${esc(m.resultado)}</p>` : ''}
+    </article>`;
+  const resto = p.movil.filter((m) => !pend.includes(m)).slice(0, 8);
+  const R = p.redes;
+  const fmt = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace('.', ',')} mil` : String(n));
+  const feed = R ? R.posts.map((x) => `
+    <article class="post ${x.tono} ${x.viral ? 'viral' : ''}">
+      <div class="post-cab"><b>${esc(x.usuario)}</b>${x.viral ? '<span class="tendencia">🔥 Tendencia</span>' : ''}</div>
+      <p>${esc(x.texto)}</p>
+      <div class="post-pie">❤️ ${fmt(x.likes)} · 🔁 ${fmt(x.rts)}</div>
+    </article>`).join('') : '<p class="sutil">Cuando pites tu primer partido, aquí verás lo que dicen de ti en redes.</p>';
+  return `
+  ${mensaje ? `<div class="mensaje-accion ${mensaje.tono || ''}">${esc(mensaje.texto)}</div>` : ''}
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h3>Mensajes ${pend.length ? `<span class="contador-acc">${pend.length} sin responder</span>` : ''}</h3>
+      ${M.amenazaActiva(p) ? `<p class="aviso-mini">⚠️ Nivel de amenazas: ${p.amenazaNivel} de 3. Te estresan y calientan tus partidos.</p>` : ''}
+      ${p.proteccion > 0 ? `<p class="sutil peq">👮 Protección policial: quedan ${p.proteccion} semanas.</p>` : ''}
+      ${pend.map(tarjetaMsg).join('') || '<p class="sutil">No tienes mensajes pendientes.</p>'}
+      ${resto.length ? `<details class="antiguos"><summary>Mensajes anteriores (${resto.length})</summary>${resto.map(tarjetaMsg).join('')}</details>` : ''}
+    </section>
+    <section class="tarjeta">
+      <h3>Redes sociales</h3>
+      ${R ? `<p class="sutil peq">Tras el ${esc(R.partido)}${R.viral ? ` · <b class="${R.viral === 'mal' ? 'mala' : 'buena'}">¡Eres tendencia!</b>` : ''}</p>` : ''}
+      <div class="feed">${feed}</div>
+    </section>
+  </div>`;
+}
+
 function tabFicha() {
   const p = perfil, C = D.carrera, H = C.habilidades;
   const habs = Object.entries(H).map(([k, h]) => `
@@ -279,7 +331,11 @@ function tabFicha() {
   <div class="rejilla">
     <section class="tarjeta"><h3>Habilidades</h3><div class="habilidades">${habs}</div>
       <p class="sutil peq">Mejoran entrenando en el despacho. Cuanto más alto el nivel, más cuesta subir.</p></section>
-    <section class="tarjeta"><h3>Reputación</h3>${reps}
+    <section class="tarjeta"><h3>Relación con los clubes</h3>
+      <ul class="clubes">${liga().equipos.map((e) => { const v = M.relacion(p, e.id); return `<li>${escudo(e)}<span>${esc(e.corto)}</span><div class="rel"><i class="${v >= 0 ? 'pos' : 'neg'}" style="${v >= 0 ? 'left:50%' : `left:${50 + v / 2}%`};width:${Math.abs(v) / 2}%"></i></div><b class="${v > 10 ? 'buena' : v < -10 ? 'mala' : ''}">${v > 0 ? '+' : ''}${v}</b></li>`; }).join('')}</ul>
+      <p class="sutil peq">Los clubes recuerdan tus errores, tus regalos y tus denuncias. Los que te tienen manía protestan más y hacen declaraciones contra ti.</p>
+    </section>
+    <section class="tarjeta"><h3>Reputación</h3>${p.testigo ? '<p class="aviso-mini">🕵️ Eres testigo protegido en el caso de amaños.</p>' : ''}${reps}
       <div class="medidor"><span>🔎 Sospecha</span>${barra(p.sospecha, 'roja')}<b>${p.sospecha}</b></div>
       <div class="medidor"><span>😮‍💨 Cansancio</span>${barra(p.fatiga, 'roja')}<b>${Math.round(p.fatiga)}</b></div>
     </section>
@@ -401,7 +457,7 @@ function generarProximo() {
   const cesped = lg.aforo === 'pequeno' ? pickW({ bueno: 1, regular: 3, malo: 2 }) : lg.aforo === 'mediano' ? pickW({ bueno: 3, regular: 3, malo: 1 }) : pickW({ bueno: 5, regular: 2, malo: 1 });
   // equipos a los que perjudicaste en tus últimos partidos
   const quejas = new Set(perfil.historial.slice(0, 5).flatMap((h) => h.perjudicados || []));
-  const resentido = ['L', 'V'].filter((e) => quejas.has((e === 'L' ? L : V).id));
+  const resentido = ['L', 'V'].filter((e) => { const c = e === 'L' ? L : V; return quejas.has(c.id) || M.relacion(perfil, c.id) < -25; });
   const decisivo = perfil.jornada >= D.carrera.jornadasPorTemporada - 1;
   const p = { liga: lg.id, L, V, derbi, factores: { clima, horario, cesped, importancia: derbi ? 'derbi' : 'normal', aforo: lg.aforo || 'grande', decisivo, resentido }, oferta: null, respuesta: null };
   p.oferta = generarOferta(D, perfil, p);
@@ -415,7 +471,7 @@ const AFORO = { pequeno: '🪑 Campo pequeño', mediano: '🏟️ Estadio median
 
 function pPrevia() {
   const p = asegurarProx(), f = p.factores;
-  const amenaza = perfil.amenaza;
+  const amenaza = M.amenazaActiva(perfil) ? perfil.amenazaNivel : 0;
   const pendiente = p.oferta && !p.respuesta;
   const RESP = {
     aceptar: `Has aceptado. Te pidieron: <b>${esc(p.oferta?.peticionTexto || '')}</b> Llegará una jugada en la que puedas cumplir… o no.`,
@@ -452,7 +508,9 @@ function pPrevia() {
     ${perfil.semana.estudio ? '<p class="sutil peq">🎞️ Has estudiado el vídeo: verás mejor las jugadas y tendrás algo más de tiempo.</p>' : ''}
     ${perfil.rep.aficionados < 40 ? '<p class="aviso-mini">📣 Los aficionados no te tienen aprecio: la grada estará más caliente.</p>' : ''}
   </section>
-  ${amenaza ? `<section class="tarjeta alerta"><h3>⚠️ Amenazas</h3><p>Tras tu último partido has recibido mensajes intimidatorios (${esc(NOMBRE_EMISOR[amenaza] || amenaza)}). El ambiente estará más tenso.</p></section>` : ''}
+  ${amenaza ? `<section class="tarjeta alerta"><h3>⚠️ Amenazas (nivel ${amenaza} de 3)</h3><p>Sigues recibiendo amenazas. Saltas al campo con los nervios a flor de piel: la tensión será mayor. Puedes denunciarlas a la policía desde el móvil.</p></section>` : ''}
+  ${f.presion ? `<section class="tarjeta"><p>🎙️ ${esc(p[f.presion].corto)} ha metido presión esta semana. Su afición llega caliente.</p></section>` : ''}
+  ${M.pendientes(perfil).filter((m) => !m.bloquea).length ? '<p class="aviso-mini centro">📱 Tienes mensajes sin responder. Si saltas al campo, los regalos se quedan aceptados y las invitaciones rechazadas.</p>' : ''}
   ${p.respuesta ? `<section class="tarjeta respuesta ${p.respuesta}"><p>${RESP[p.respuesta]}</p></section>` : ''}
   <div class="barra-accion">
     <button class="btn primario ancho" data-a="jugar" ${pendiente ? 'disabled' : ''}>Saltar al campo</button>
@@ -460,10 +518,22 @@ function pPrevia() {
   ${pendiente ? modalOferta(p.oferta) : ''}`, {
     volver: pDespacho,
     responder: (b) => { p.respuesta = b.dataset.r; guardarProx(); pPrevia(); },
-    jugar: () => pPartido(),
+    jugar: () => { M.responderPendientes(D, perfil, p); G.guardar(perfil); pPartido(); },
   });
 }
 function modalOferta(o) {
+  if (o.chantaje) return `
+  <div class="modal"><div class="caja oferta chantaje">
+    <div class="oferta-cab"><span class="icono">🕳️</span><div><div class="sutil">Chantaje</div><b>${esc(o.remitente)}</b></div></div>
+    <p class="mensaje">${esc(o.mensaje)}</p>
+    <div class="peticion"><span>Lo que te exigen</span><b>${esc(o.peticionTexto)}</b></div>
+    <p class="sutil peq">Si cedes, no cobras nada y seguirán volviendo. Si te niegas, pueden filtrar tus tratos a la prensa. Si confiesas, te sancionarán, pero se acabó el chantaje.</p>
+    <div class="botones-oferta">
+      <button class="btn peligro" data-a="responder" data-r="aceptar">Ceder</button>
+      <button class="btn" data-a="responder" data-r="rechazar">Negarte</button>
+      <button class="btn bien" data-a="responder" data-r="denunciar">Confesar</button>
+    </div>
+  </div></div>`;
   const riesgo = { bajo: 'Riesgo bajo', medio: 'Riesgo medio', alto: 'Riesgo alto' }[o.riesgo];
   return `
   <div class="modal"><div class="caja oferta">
@@ -544,8 +614,7 @@ function pPartido() {
     setTimeout(() => d.remove(), 3500);
   };
 
-  const factores = { ...p.factores, tensionExtra: perfil.amenaza ? 15 : 0 };
-  if (perfil.amenaza) { perfil.amenaza = null; G.guardar(perfil); }
+  const factores = { ...p.factores, tensionExtra: (M.amenazaActiva(perfil) ? 6 * perfil.amenazaNivel : 0) + (p.factores.presion ? 6 : 0) };
   partido = new Partido({
     local: p.L, visitante: p.V, factores, textos: D.momentos,
     trato: p.respuesta === 'aceptar' ? p.oferta.peticion : null,
@@ -705,7 +774,25 @@ function pInforme() {
   </section>
   <div class="barra-accion"><button class="btn primario ancho" data-a="seguir">Ver consecuencias</button></div>`, {
     repe: (b) => abrirRepeticion(r.historial[+b.dataset.i]),
-    seguir: pConsecuencias,
+    seguir: () => {
+      const q = M.preguntaRueda(D, resumen, etiquetaOp);
+      if (!q) return pConsecuencias();
+      pRueda(q);
+    },
+  });
+}
+
+// ---------------- Rueda de prensa tras un partido polémico ----------------
+function pRueda(q) {
+  pantalla(`
+  <section class="tarjeta estrecha rueda">
+    <div class="sutil">Sala de prensa · después del partido</div>
+    <h2>🎙️ Te esperan los periodistas</h2>
+    <p class="pregunta-prensa">«${esc(q.texto)}»</p>
+    <div class="lista-hab">${M.RESPUESTAS_RUEDA.map(([id, t]) => `<button class="btn opcion" data-a="resp" data-r="${id}">${t}</button>`).join('')}</div>
+    <p class="sutil peq">Piensa si de verdad acertaste: la prensa ya ha visto las repeticiones.</p>
+  </section>`, {
+    resp: (b) => { resumen.rueda = M.responderRueda(perfil, q, b.dataset.r); pConsecuencias(); },
   });
 }
 
@@ -775,16 +862,19 @@ function pConsecuencias() {
   const p = prox;
   prox = null;
   perfil.prox = null;
-  const semana = res.final ? [] : K.cerrarSemana(perfil, C, true);
+  const semana = res.final ? [] : [...K.cerrarSemana(perfil, C, true), ...M.semana(D, perfil)];
   const finTemp = !res.final && K.temporadaTerminada(perfil, C);
   G.guardar(perfil);
   const lineas = [...res.lineas, ...semana].map((l) => `<li class="${l.tono}"><span>${l.icono}</span>${esc(l.texto)}</li>`).join('');
   const tits = res.titulares.map((t) => `<article class="titular ${t.cat}"><span class="medio">${esc(t.medio)}</span><h4>${esc(t.texto)}</h4></article>`).join('');
   const reps = Object.entries(K.REPS).map(([k, r]) => `<div class="medidor"><span>${r.icono} ${r.nombre}</span>${barra(perfil.rep[k], 'verde')}<b>${perfil.rep[k]}</b></div>`).join('');
+  const R = perfil.redes;
+  const redes = R ? R.posts.slice(0, 3).map((x) => `<article class="post ${x.tono} ${x.viral ? 'viral' : ''}"><div class="post-cab"><b>${esc(x.usuario)}</b>${x.viral ? '<span class="tendencia">🔥 Tendencia</span>' : ''}</div><p>${esc(x.texto)}</p></article>`).join('') : '';
   pantalla(`
   <header class="cabecera"><div><div class="cab-nombre">Después del partido</div><div class="sutil">${esc(p.L.corto)} ${resumen.marcador.L}-${resumen.marcador.V} ${esc(p.V.corto)}</div></div></header>
   <section class="tarjeta"><h3>Lo que ha pasado</h3><ul class="lineas">${lineas}</ul></section>
   <section class="tarjeta"><h3>La prensa</h3><div class="titulares">${tits}</div></section>
+  ${redes ? `<section class="tarjeta"><h3>En redes</h3><div class="feed">${redes}</div><p class="sutil peq">Más en la pestaña 📱 Móvil del despacho.</p></section>` : ''}
   <section class="tarjeta">
     ${reps}
     <div class="medidor"><span>🔎 Sospecha</span>${barra(perfil.sospecha, 'roja')}<b>${perfil.sospecha}</b></div>
@@ -834,19 +924,36 @@ function pTemporada(r) {
 
 // ---------------- Final de carrera ----------------
 function pFinal(tipo) {
-  const p = perfil;
+  const p = perfil, C = D.carrera;
   const esc1 = tipo === 'escandalo';
+  const cats = [...p.temporadas.map((t) => t.categoria), p.categoria];
+  const maxCat = C.categorias[Math.max(...cats.map((c) => K.indiceCat(C, c)))];
+  const total = p.negroTotal || p.dineroNegro;
+  const vars = { arbitro: p.nombre };
+  const portadas = [
+    ...D.prensa.titulares[esc1 ? 'escandalo' : 'investigacion'].map((t) => rellenar(t, vars)),
+    esc1 ? `${p.sobornosAceptados} partidos amañados y ${euros(total)} en sobres: así operaba ${p.nombre}` : `${p.nombre} pierde la licencia de árbitro para siempre`,
+  ];
+  const medios = shuffle(D.prensa.medios);
+  const juicio = esc1
+    ? `El juez te condena por corrupción en el deporte: inhabilitación de por vida, una multa de ${euros(Math.max(total * 2, 6000))} y la devolución de todo lo cobrado. Los clubes implicados también serán juzgados.`
+    : `El Comité de Integridad te retira la licencia de por vida y te obliga a devolver ${euros(total)}. No podrás volver a dirigir ningún partido oficial.`;
   pantalla(`
   <section class="tarjeta final ${tipo}">
     <div class="sello">${esc1 ? 'ESCÁNDALO NACIONAL' : 'EXPULSADO DE POR VIDA'}</div>
     <h2>${esc1 ? `El caso ${esc(p.nombre)} sacude el fútbol` : 'Fin de tu carrera arbitral'}</h2>
-    <p>${esc1
-      ? 'Las investigaciones destapan una red de amaños con tu nombre en el centro. Abres todos los informativos y la federación te expulsa de por vida. Te esperan los tribunales.'
-      : 'La federación reúne pruebas suficientes de tus tratos. Te retira la licencia de árbitro para siempre.'}</p>
+    <div class="portadas">${portadas.map((t, k) => `<article class="titular portada-${k}"><span class="medio">${esc(medios[k % medios.length])}</span><h4>${esc(t)}</h4></article>`).join('')}</div>
+    <p>${esc(juicio)}</p>
+    <h3>Tu carrera</h3>
     <div class="cifras">
+      <div><b>${p.temporadas.length + 1}</b><span>temporadas</span></div>
       <div><b>${p.partidos}</b><span>partidos</span></div>
       <div><b>${p.notas.length ? fmtNota(media(p)) : '–'}</b><span>nota media</span></div>
-      <div><b class="negro">${euros(p.dineroNegro)}</b><span>dinero negro</span></div>
+    </div>
+    <div class="cifras">
+      <div><b>${esc(maxCat.nombre)}</b><span>máxima categoría</span></div>
+      <div><b class="mala">${p.sobornosAceptados}</b><span>sobornos aceptados</span></div>
+      <div><b class="negro">${euros(total)}</b><span>dinero negro</span></div>
     </div>
     <button class="btn primario ancho" data-a="nueva">Empezar una nueva carrera</button>
   </section>`, {

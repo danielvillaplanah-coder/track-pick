@@ -1,12 +1,14 @@
 // Ofertas de soborno y consecuencias de cada partido en la carrera.
 import { pick, rellenar, euros, clamp } from './util.js';
 import { categoria, ajustarRep, REPS } from './carrera.js';
+import * as M from './mundo.js';
 
 const EMISOR = { directivo: 'Directivo', intermediario: 'Intermediario', mafia: 'Mafia de apuestas' };
 export const ICONO_EMISOR = { directivo: '🎩', intermediario: '🕴️', mafia: '🎲' };
 export const NOMBRE_EMISOR = EMISOR;
 
 export function generarOferta(datos, perfil, prox) {
+  if (perfil.chantaje) return M.ofertaChantaje(datos, perfil, prox);
   // el primer partido siempre trae una oferta; las deudas te hacen un blanco más fácil
   const prob = perfil.partidos === 0 ? 1 : 0.35 + (perfil.dinero < 0 ? 0.2 : 0);
   if (Math.random() > prob) return null;
@@ -45,7 +47,7 @@ export function cerrarPartido(datos, perfil, res, prox) {
     nota: res.nota.toFixed(1).replace('.', ','), marcador: `${res.marcador.L}-${res.marcador.V}`,
   };
   const add = (icono, texto, tono = '') => lineas.push({ icono, texto, tono });
-  const tit = (cat) => { const t = titular(datos, cat, vars); if (t) tits.push(t); };
+  const tit = (cat, extra = {}) => { const t = titular(datos, cat, { ...vars, ...extra }); if (t) tits.push(t); };
 
   // Sueldo y reputación
   const cat = categoria(datos.carrera, perfil.categoria);
@@ -91,12 +93,27 @@ export function cerrarPartido(datos, perfil, res, prox) {
   // Soborno
   const sospAntes = perfil.sospecha;
   const of = prox.oferta, resp = prox.respuesta;
-  if (of && resp === 'aceptar') {
+  if (of && of.chantaje && resp === 'rechazar') {
+    // te niegas al chantaje: pueden cumplir su amenaza
+    if (Math.random() < 0.5) {
+      perfil.sospecha += 20;
+      tit('filtracion');
+      add('📰', 'Cumplen su amenaza: filtran a la prensa tus tratos anteriores. Sospecha +20.', 'mal');
+    } else add('😮‍💨', 'Te niegas al chantaje. De momento, no han cumplido su amenaza.', 'bien');
+    M.subirAmenaza(perfil, of.emisor);
+  } else if (of && of.chantaje && resp === 'denunciar') {
+    const { jornadas, perdido } = M.confesar(perfil);
+    tit('confiesa');
+    add('⚖️', `Confiesas tus tratos anteriores a la federación. Te suspenden ${jornadas} jornadas${perdido ? ` y te embargan ${euros(perdido)}` : ''}, pero te libras del chantaje.`, 'mal');
+    M.subirAmenaza(perfil, of.emisor);
+  } else if (of && resp === 'aceptar') {
     perfil.sobornosAceptados++;
+    perfil.ultimoEmisor = of.emisor;
     const m = res.trato?.momento;
     if (m && m.tratoCumplido) {
       perfil.dineroNegro += of.dinero;
-      add('💰', `Has cumplido el trato. Recibes ${euros(of.dinero)} en dinero negro.`, 'mal');
+      perfil.negroTotal = (perfil.negroTotal || 0) + of.dinero;
+      add('💰', of.chantaje ? 'Has cedido al chantaje. No cobras nada… y ahora saben que pueden volver.' : `Has cumplido el trato. Recibes ${euros(of.dinero)} en dinero negro.`, 'mal');
       let inc = of.riesgoValor * (m.puntos < 0.4 ? 1 : 0.35);
       if (m.puntos < 0.4) add('🧐', 'La decisión que te pidieron era claramente errónea. Las repeticiones no ayudan.', 'mal');
       else add('🍀', 'Por suerte, la decisión pactada era defendible en el campo.', '');
@@ -105,7 +122,7 @@ export function cerrarPartido(datos, perfil, res, prox) {
     } else {
       perfil.sospecha += 5;
       perfil.enemigos.push(of.emisor);
-      perfil.amenaza = of.emisor;
+      M.subirAmenaza(perfil, of.emisor);
       add('😠', `No cumpliste lo pactado. ${of.remitente} no te pagará… y no está contento.`, 'mal');
     }
   } else if (of && resp === 'denunciar') {
@@ -113,7 +130,8 @@ export function cerrarPartido(datos, perfil, res, prox) {
     ajustarRep(perfil, { federacion: 10, prensa: 5, aficionados: 3 });
     perfil.sospecha = Math.max(0, perfil.sospecha - 10);
     perfil.enemigos.push(of.emisor);
-    if (Math.random() < 0.6) perfil.amenaza = of.emisor;
+    if (Math.random() < 0.6) M.subirAmenaza(perfil, of.emisor);
+    if (of.emisor === 'directivo') M.ajustarClub(perfil, prox.L.id, -15);
     add('🛡️', 'Denunciaste el intento de soborno. Federación +10, prensa +5, pero te has ganado enemigos.', 'bien');
     tit('denuncia');
   } else {
@@ -130,20 +148,25 @@ export function cerrarPartido(datos, perfil, res, prox) {
     perfil.estado = 'expulsado';
     tit(final === 'escandalo' ? 'escandalo' : 'investigacion');
     add('⛔', 'La federación tiene pruebas suficientes. Tu carrera ha terminado.', 'mal');
-  } else if (perfil.sospecha >= 70) {
+  } else if (perfil.sospecha >= 70 && !perfil.investigacion) {
     tit('investigacion');
     ajustarRep(perfil, { federacion: -5, prensa: -3 });
-    if (Math.random() < (perfil.sospecha - 50) / 60) {
-      perfil.suspension = 3;
-      const confiscado = Math.round(perfil.dineroNegro / 2);
-      perfil.dineroNegro -= confiscado;
-      tit('suspension');
-      add('🚫', `La federación te suspende 3 jornadas${confiscado ? ` y te embargan ${euros(confiscado)}` : ''}.`, 'mal');
-    } else add('📁', 'La federación ha abierto una investigación. De momento, sigues pitando.', 'mal');
+    M.abrirInvestigacion(datos, perfil);
+    add('⚖️', 'La federación abre una investigación y te cita a declarar. Revisa tu móvil antes de volver a arbitrar.', 'mal');
   } else if (perfil.sospecha >= 40 && perfil.sospecha > sospAntes) {
     tit('sospecha');
     add('🗞️', 'La prensa empieza a hacer preguntas sobre tus decisiones.', 'mal');
   }
+
+  // Fuera del campo: clubes, regalos, rueda de prensa y redes
+  M.actualizarClubes(perfil, res, prox);
+  if (!final) {
+    const casero = M.comprobarCasero(perfil, res, prox);
+    if (casero) { tit('casero', { club: casero.corto }); add('🎁', `Aceptaste regalos de ${casero.corto} y tus errores le han favorecido. Sospecha +10.`, 'mal'); }
+  }
+  if (res.rueda) { lineas.push(res.rueda); if (res.rueda.cat) tit(res.rueda.cat); }
+  for (const l of M.generarRedes(datos, perfil, res, prox, { denuncia: of && resp === 'denunciar' && !of.chantaje })) lineas.push(l);
+  perfil.sospecha = clamp(perfil.sospecha, 0, 100);
 
   perfil.historial.unshift({
     jornada: perfil.jornada, temporada: perfil.temporada, categoria: perfil.categoria, local: prox.L.corto, visitante: prox.V.corto,

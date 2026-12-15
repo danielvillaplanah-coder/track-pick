@@ -128,6 +128,7 @@ export function gastarNegro(p, C, cantidad) {
   if (cantidad <= 0) return 0;
   const sosp = Math.min(C.dineroNegro.maxSospechaPorGasto, Math.max(1, Math.round(cantidad / cat.sueldo * C.dineroNegro.sospechaPorSueldo)));
   p.dineroNegro -= cantidad;
+  p.negroGastado = (p.negroGastado || 0) + cantidad;
   p.dinero += cantidad;
   p.sospecha = clamp(p.sospecha + sosp, 0, 100);
   return sosp;

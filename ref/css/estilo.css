@@ -274,3 +274,35 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
 .opciones.minutos { grid-template-columns: repeat(5, 1fr); }
 .opciones.minutos .btn:last-child:nth-child(odd) { grid-column: auto; }
 .m-var { font-size: 13px; background: #142233; border: 1px solid #2f5f8a; border-radius: 8px; padding: 6px 9px; margin: 6px 0; }
+
+/* ---------- Fase 4: móvil, redes, prensa y finales ---------- */
+.globo { background: var(--rojo); color: #fff; border-radius: 99px; padding: 0 7px; font-size: 12px; margin-left: 4px; }
+.msg { background: var(--sup2); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.msg.urgente { border-color: var(--rojo); box-shadow: 0 0 0 1px #7a2722 inset; }
+.msg.hecho { opacity: .75; }
+.msg p { margin: 6px 0; }
+.msg-cab { display: flex; align-items: center; gap: 8px; }
+.msg-cab .sutil { margin-left: auto; }
+.msg-ico { font-size: 20px; }
+.msg-res { color: var(--sutil); font-size: 13px; }
+.antiguos summary { cursor: pointer; color: var(--sutil); margin: 6px 0 10px; }
+.feed { display: grid; gap: 8px; }
+.post { background: #101716; border: 1px solid var(--linea); border-radius: 12px; padding: 9px 12px; font-size: 14px; }
+.post p { margin: 4px 0; }
+.post.mal { border-left: 3px solid var(--rojo); } .post.bien { border-left: 3px solid var(--verde); }
+.post.viral { border-color: #ff8a3d; background: #1d1510; }
+.post-cab { display: flex; justify-content: space-between; gap: 8px; color: #7cc4ff; font-size: 13px; }
+.post-pie { color: var(--sutil); font-size: 12px; }
+.tendencia { color: #ff8a3d; font-weight: 700; }
+.clubes { list-style: none; padding: 0; margin: 0 0 8px; }
+.clubes li { display: grid; grid-template-columns: 34px 1fr 1.2fr 36px; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; }
+.clubes .escudo { transform: scale(.8); }
+.rel { position: relative; height: 8px; background: #26302b; border-radius: 99px; }
+.rel::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #55625b; }
+.rel i { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
+.rel i.pos { background: var(--verde); } .rel i.neg { background: var(--rojo); }
+.clubes b { text-align: right; }
+.chantaje { border-color: #7a2722; }
+.rueda { margin-top: 6vh; }
+.portadas { display: grid; gap: 8px; margin: 14px 0; text-align: left; }
+.portadas .portada-0 h4 { font-size: 24px; text-transform: uppercase; }

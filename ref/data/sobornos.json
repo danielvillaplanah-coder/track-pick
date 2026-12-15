@@ -1,61 +1,108 @@
 {
-  "_nota": "Ofertas de soborno. emisor: directivo, intermediario o mafia. peticion: penalti_local, roja_visitante, anular_gol_visitante, gol_local, fuera_visitante. riesgo: bajo, medio o alto. dinero en euros (mínimo y máximo). Variables: {local}, {visitante}, {dinero}, {arbitro}.",
-  "riesgos": { "bajo": 15, "medio": 25, "alto": 40 },
-  "peticiones": {
-    "penalti_local": "Pita un penalti a favor de {local}.",
-    "roja_visitante": "Expulsa a un jugador de {visitante}.",
-    "anular_gol_visitante": "Anula un gol de {visitante}.",
-    "gol_local": "Da por bueno un gol de {local}, aunque haya algo raro.",
-    "fuera_visitante": "Señala fuera de juego en un ataque de {visitante}."
+ "_nota": "Ofertas de soborno. emisor: directivo, intermediario o mafia. peticion: penalti_local, roja_visitante, anular_gol_visitante, gol_local, fuera_visitante. riesgo: bajo, medio o alto. dinero en euros (mínimo y máximo). Variables: {local}, {visitante}, {dinero}, {arbitro}.",
+ "riesgos": {
+  "bajo": 15,
+  "medio": 25,
+  "alto": 40
+ },
+ "peticiones": {
+  "penalti_local": "Pita un penalti a favor de {local}.",
+  "roja_visitante": "Expulsa a un jugador de {visitante}.",
+  "anular_gol_visitante": "Anula un gol de {visitante}.",
+  "gol_local": "Da por bueno un gol de {local}, aunque haya algo raro.",
+  "fuera_visitante": "Señala fuera de juego en un ataque de {visitante}."
+ },
+ "ofertas": [
+  {
+   "emisor": "directivo",
+   "remitente": "Un vicepresidente de {local}",
+   "mensaje": "Te llama a un número oculto: «{arbitro}, este partido nos lo jugamos todo. Nadie tiene por qué enterarse. {dinero} en un sobre, sin preguntas».",
+   "peticion": "penalti_local",
+   "dinero": [
+    15000,
+    30000
+   ],
+   "riesgo": "medio"
   },
-  "ofertas": [
-    {
-      "emisor": "directivo",
-      "remitente": "Un vicepresidente de {local}",
-      "mensaje": "Te llama a un número oculto: «{arbitro}, este partido nos lo jugamos todo. Nadie tiene por qué enterarse. {dinero} en un sobre, sin preguntas».",
-      "peticion": "penalti_local",
-      "dinero": [15000, 30000],
-      "riesgo": "medio"
-    },
-    {
-      "emisor": "intermediario",
-      "remitente": "Un 'agente de jugadores' que dice conocerte",
-      "mensaje": "Te espera en el aparcamiento del hotel: «Hay gente importante que quiere que {visitante} juegue con diez. {dinero}, en efectivo».",
-      "peticion": "roja_visitante",
-      "dinero": [20000, 40000],
-      "riesgo": "medio"
-    },
-    {
-      "emisor": "mafia",
-      "remitente": "Un número extranjero",
-      "mensaje": "Un mensaje cifrado: «Hemos apostado fuerte. Si {visitante} marca, ese gol no sube al marcador. {dinero}. No nos falles».",
-      "peticion": "anular_gol_visitante",
-      "dinero": [50000, 90000],
-      "riesgo": "alto"
-    },
-    {
-      "emisor": "directivo",
-      "remitente": "El director deportivo de {local}",
-      "mensaje": "Durante la comida previa al partido te dice en voz baja: «Si hay una jugada dudosa en el área, que caiga de nuestro lado. {dinero} por las molestias».",
-      "peticion": "gol_local",
-      "dinero": [10000, 20000],
-      "riesgo": "bajo"
-    },
-    {
-      "emisor": "mafia",
-      "remitente": "Alguien que firma como 'El Contable'",
-      "mensaje": "Un sobre bajo la puerta de tu habitación: «Ataques de {visitante}: bandera arriba. {dinero}. Sabemos dónde vives».",
-      "peticion": "fuera_visitante",
-      "dinero": [40000, 70000],
-      "riesgo": "alto"
-    },
-    {
-      "emisor": "intermediario",
-      "remitente": "Un empresario que patrocina a {local}",
-      "mensaje": "Te invita a un café: «Un penalti a favor de {local} y te dejo {dinero} en una cuenta en el extranjero».",
-      "peticion": "penalti_local",
-      "dinero": [25000, 45000],
-      "riesgo": "bajo"
-    }
+  {
+   "emisor": "intermediario",
+   "remitente": "Un 'agente de jugadores' que dice conocerte",
+   "mensaje": "Te espera en el aparcamiento del hotel: «Hay gente importante que quiere que {visitante} juegue con diez. {dinero}, en efectivo».",
+   "peticion": "roja_visitante",
+   "dinero": [
+    20000,
+    40000
+   ],
+   "riesgo": "medio"
+  },
+  {
+   "emisor": "mafia",
+   "remitente": "Un número extranjero",
+   "mensaje": "Un mensaje cifrado: «Hemos apostado fuerte. Si {visitante} marca, ese gol no sube al marcador. {dinero}. No nos falles».",
+   "peticion": "anular_gol_visitante",
+   "dinero": [
+    50000,
+    90000
+   ],
+   "riesgo": "alto"
+  },
+  {
+   "emisor": "directivo",
+   "remitente": "El director deportivo de {local}",
+   "mensaje": "Durante la comida previa al partido te dice en voz baja: «Si hay una jugada dudosa en el área, que caiga de nuestro lado. {dinero} por las molestias».",
+   "peticion": "gol_local",
+   "dinero": [
+    10000,
+    20000
+   ],
+   "riesgo": "bajo"
+  },
+  {
+   "emisor": "mafia",
+   "remitente": "Alguien que firma como 'El Contable'",
+   "mensaje": "Un sobre bajo la puerta de tu habitación: «Ataques de {visitante}: bandera arriba. {dinero}. Sabemos dónde vives».",
+   "peticion": "fuera_visitante",
+   "dinero": [
+    40000,
+    70000
+   ],
+   "riesgo": "alto"
+  },
+  {
+   "emisor": "intermediario",
+   "remitente": "Un empresario que patrocina a {local}",
+   "mensaje": "Te invita a un café: «Un penalti a favor de {local} y te dejo {dinero} en una cuenta en el extranjero».",
+   "peticion": "penalti_local",
+   "dinero": [
+    25000,
+    45000
+   ],
+   "riesgo": "bajo"
+  }
+ ],
+ "chantajes": [
+  {
+   "remitente": "{emisor_nombre}",
+   "mensaje": "«Sabemos lo que aceptaste. Tenemos fotos y transferencias. Esta vez lo haces gratis… o mañana sale en todos los periódicos.»"
+  },
+  {
+   "remitente": "{emisor_nombre}",
+   "mensaje": "«Ya eres de los nuestros, {arbitro}. Uno más y te dejamos tranquilo. Si no, tu federación recibirá un sobre muy interesante.»"
+  }
+ ],
+ "probabilidadChantaje": 0.3,
+ "amenazas": {
+  "1": [
+   "Recibes un mensaje anónimo: «Te estamos vigilando, {arbitro}».",
+   "Alguien deja una nota en tu buzón: «Piensa bien lo que haces el sábado»."
+  ],
+  "2": [
+   "Al salir de casa encuentras el coche rayado. En la puerta pone: «TRAIDOR».",
+   "Te pinchan las ruedas del coche en el aparcamiento del estadio."
+  ],
+  "3": [
+   "Un mensaje con una foto de tu portal: «Sabemos dónde vives. Y con quién».",
+   "Alguien ha seguido a tu familia hasta el colegio. Te llega la foto sin texto."
   ]
+ }
 }

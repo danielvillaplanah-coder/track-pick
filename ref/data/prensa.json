@@ -66,6 +66,51 @@
   "lesion_cabeza": [
    "Polémica: {arbitro} no paró el juego con un jugador inconsciente",
    "Indignación por la gestión de {arbitro} tras el choque de cabezas"
+  ],
+  "casero": [
+   "¿Árbitro casero? {arbitro} y los regalos de {club}",
+   "Polémica: {arbitro} aceptó regalos de {club} y luego le favoreció"
+  ],
+  "filtracion": [
+   "EXCLUSIVA: {arbitro} habría cobrado por amañar un partido",
+   "Se filtran mensajes que comprometen a {arbitro}"
+  ],
+  "confiesa": [
+   "{arbitro} confiesa ante la federación y colabora con la investigación",
+   "Giro en el caso {arbitro}: el árbitro lo cuenta todo"
+  ],
+  "archivada": [
+   "La federación archiva la investigación sobre {arbitro}",
+   "{arbitro}, libre de sospechas: se cierra el caso"
+  ],
+  "testigo": [
+   "{arbitro} destapa una red de amaños y pasa a ser testigo protegido",
+   "El árbitro que se atrevió a hablar: {arbitro} delata a la trama"
+  ],
+  "cena_foto": [
+   "La foto que compromete a {arbitro}: cena con un directivo de {club}"
+  ],
+  "declara_regalo": [
+   "{arbitro} devuelve un regalo de {club} y lo comunica a la federación"
+  ],
+  "rueda_reconoce": [
+   "{arbitro} reconoce su error: «Me equivoqué y pido disculpas»"
+  ],
+  "rueda_defiende": [
+   "{arbitro}, desafiante: «Volvería a pitar lo mismo»"
+  ],
+  "rueda_culpa": [
+   "{arbitro} carga contra los jugadores: «Me engañaron»"
   ]
+ },
+ "preguntasJugada": {
+  "falta": "En el minuto {minuto} hubo una entrada muy discutida. ¿Cree que acertó con su decisión ({decision})?",
+  "penalti": "La jugada del minuto {minuto} en el área: usted decidió «{decision}». ¿Lo mantiene después de verlo en vídeo?",
+  "fuera": "El fuera de juego del minuto {minuto} está dando mucho que hablar. ¿Se equivocó?",
+  "gol": "El gol del minuto {minuto}: usted decidió «{decision}». Las imágenes no dejan indiferente a nadie. ¿Qué tiene que decir?",
+  "tangana": "La tangana del minuto {minuto} se le fue de las manos. ¿Cree que la gestionó bien?",
+  "lesion": "En el minuto {minuto} un jugador se quedó en el suelo y usted decidió «{decision}». ¿Fue lo correcto?",
+  "protesta": "Los jugadores le protestaron mucho en el minuto {minuto}. ¿Perdió el control del partido?",
+  "var": "Fue al monitor del VAR y aun así mantuvo su decisión. ¿Por qué?"
  }
 }
