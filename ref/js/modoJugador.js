@@ -476,7 +476,7 @@ function pSemana() {
     <div class="semana-grid">
       <article class="tarjeta">
         <h3>Tu estado</h3>
-        ${medidorC2('🧠 Confianza del míster', C.confianza, rol === 'titular' ? 'verde' : rol === 'fuera' ? 'roja' : '')}
+        ${medidorC2('🧠 Confianza', C.confianza, rol === 'titular' ? 'verde' : rol === 'fuera' ? 'roja' : '')}
         <p class="rol-txt">${ROL_TXT[rol]}</p>
         ${medidorC2('🔋 Forma', C.forma, 'azul')}
         ${medidorC2('🙂 Ánimo', C.animo)}

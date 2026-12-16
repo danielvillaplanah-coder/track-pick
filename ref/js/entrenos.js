@@ -39,7 +39,7 @@ export function entreno(cont, tipo, hab, alFin) {
       <button class="btn primario ancho" data-ent="1">${tipo === 'tiro' ? '¡Chutar!' : '¡Empujar!'}</button>`;
     const nueva = () => {
       const ancho = clamp(10 + 24 * s, 9, 32);
-      g = { t: 0, vel: 2 + n * 0.35, fase: rnd(0, 6), ancho, centro: rnd(ancho / 2 + 4, 96 - ancho / 2), listo: true };
+      g = { t: 0, vel: 46 + n * 8, fase: rnd(0, 200), ancho, centro: rnd(ancho / 2 + 4, 96 - ancho / 2), listo: true };
       const z = $('.zona'); z.style.left = `${g.centro - ancho / 2}%`; z.style.width = `${ancho}%`;
       if (tipo === 'tiro') {
         const d = $('.ent-diana'); g.dx = rnd(8, 82); g.dy = rnd(10, 60); d.style.left = `${g.dx}%`; d.style.top = `${g.dy}%`;
@@ -68,7 +68,7 @@ export function entreno(cont, tipo, hab, alFin) {
     const bucle = (t) => {
       if (!vivo) return;
       const dt = Math.min(0.05, (t - ult) / 1000); ult = t;
-      if (g?.listo) { g.t += dt; g.pos = (Math.sin(g.t * g.vel + g.fase) + 1) * 50; $('.aguja').style.left = `${g.pos}%`; if (g.t > 6) golpe(); }
+      if (g?.listo) { g.t += dt; const u = (g.t * g.vel + g.fase) % 200; g.pos = u <= 100 ? u : 200 - u; $('.aguja').style.left = `${g.pos}%`; if (g.t > 8) golpe(); }
       raf = requestAnimationFrame(bucle);
     };
     raf = requestAnimationFrame(bucle);

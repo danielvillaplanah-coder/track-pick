@@ -178,6 +178,10 @@ export class PartidoJugador {
     this.el.panel.addEventListener('click', (e) => {
       const b = e.target.closest('[data-op]');
       if (b) this._elegir(b.dataset.op);
+      const cel = e.target.closest('[data-celda]');
+      if (cel) { const [f, c] = cel.dataset.celda.split(',').map(Number); this._apuntado(f, c); }
+      const zn = e.target.closest('[data-zona]');
+      if (zn) this._zonaElegida(+zn.dataset.zona);
       if (e.target.closest('[data-ya]')) this._golpeo();
       if (e.target.closest('[data-fin]')) this._salir();
     });
@@ -250,7 +254,7 @@ export class PartidoJugador {
       this._aplicarClip(this.tc);
       if (this.fase === 'jugada' && this.tc >= this.clip.freeze) { this._aplicarClip(this.clip.freeze); this._decidir(); }
       else if (this.fase === 'resultado' && this.tc >= this.clip.dur) this._finResultado();
-    } else if (this.fase === 'decision' || this.fase === 'ejecucion') {
+    } else if (this.fase === 'decision' || this.fase === 'ejecucion' || this.fase === 'apuntar' || this.fase === 'zona') {
       this.orbita.yaw += dt * 0.12;
       this._tiempoDecision(dt);
     }
@@ -395,6 +399,7 @@ export class PartidoJugador {
   // ---------- Decisión ----------
   _decidir() {
     this.fase = 'decision';
+    this.apunte = null; this.zonaPase = null; this.desvio = null;
     this.cam = 'libre';
     const p = this.pos[this.yoI];
     this.orbita = { yaw: -Math.PI / 2 - 0.5, pitch: 0.28, dist: 8.5 };
@@ -412,32 +417,122 @@ export class PartidoJugador {
   }
   _hab(h) { const v = this.cfg.yo.hab[h] ?? 50; return `${({ tiro: 'Tiro', pase: 'Pase', regate: 'Regate', fisico: 'Físico', cabeza: 'Cabeza' })[h]} ${v}`; }
   _tiempoDecision(dt) {
-    if (this.fase === 'decision') {
+    if (this.fase === 'decision' || this.fase === 'apuntar' || this.fase === 'zona') {
       this.tRest -= dt;
       const t = this.el.panel.querySelector('#pjT'); if (t) t.style.width = `${clamp(this.tRest / this.tLimite, 0, 1) * 100}%`;
-      if (this.tRest <= 0) { this._sumar(-0.3, 'Dudaste demasiado'); this._elegir(OPCIONES[this.tipo].slice(-1)[0][0], true); }
+      if (this.tRest > 0) return;
+      if (this.fase === 'decision') { this._sumar(-0.3, 'Dudaste demasiado'); this._elegir(OPCIONES[this.tipo].slice(-1)[0][0], true); }
+      else if (this.fase === 'apuntar') this._apuntado(1, 1); // sin tiempo: al centro
+      else this._zonaElegida(this.zonas.findIndex((z) => z.estado === 'libre' || z.estado === 'hueco'));
     } else if (this.fase === 'ejecucion') {
       const g = this.golpe;
       g.t += dt;
-      g.pos = (Math.sin(g.t * g.vel + g.fase) + 1) * 50;
+      // la aguja va y viene a velocidad constante (más justo que antes)
+      const u = (g.t * g.vel + g.fase) % 200;
+      g.pos = u <= 100 ? u : 200 - u;
       const m = this.el.panel.querySelector('#pjAguja'); if (m) m.style.left = `${g.pos}%`;
-      if (g.t > 5) this._golpeo();
+      if (g.t > 8) this._golpeo();
     }
   }
   _elegir(op, tarde = false) {
     if (this.fase !== 'decision') return;
     this.op = op;
     const def = OPCIONES[this.tipo].find((o) => o[0] === op);
+    this.def = def;
+    if (tarde || op === 'seguro' || op === 'apoyo') { this._resolver(tarde ? 0.2 : 0.7); return; }
+    const t = this.tipo;
+    const esTiro = (t === 'disparo' && op !== 'pase') || t === 'falta' || (t === 'pase' && op === 'lejano') || (t === 'cabezazo' && op !== 'bajar');
+    const esPase = (t === 'pase' && (op === 'hueco' || op === 'banda')) || (t === 'disparo' && op === 'pase') || (t === 'cabezazo' && op === 'bajar');
+    if (esTiro) return this._apuntar();
+    if (esPase) return this._elegirZona();
+    this._barra();
+  }
+  // Paso 1 del tiro: elegir dónde, en la portería dividida en 9 cuadrados
+  _apuntar() {
+    this.fase = 'apuntar';
+    this.gkCol = [0, 1, 1, 2][Math.floor(Math.random() * 4)]; // hacia dónde está cerrado el portero
+    this.tLimite = this.tRest = 6;
+    const celdas = [];
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 3; c++) celdas.push(`<button class="pj-celda" data-celda="${f},${c}" aria-label="Fila ${f + 1}, columna ${c + 1}"></button>`);
+    this.el.panel.innerHTML = `
+      <div class="pj-dec">
+        <div class="pj-dec-cab"><b>${esc(this.def[1])} · ¿Dónde?</b><span class="sutil peq">Toca un cuadrado de la portería</span></div>
+        <div class="pj-tiempo"><i id="pjT"></i></div>
+        <div class="pj-porteria"><div class="pj-red"></div><div class="pj-gk" style="left:${16.7 + this.gkCol * 33.3}%"></div><div class="pj-celdas">${celdas.join('')}</div></div>
+        <p class="sutil peq centro">Las esquinas son difíciles de parar, pero es más fácil fallarlas. El portero está cerrado hacia ${['tu izquierda', 'el centro', 'tu derecha'][this.gkCol]}.</p>
+      </div>`;
+  }
+  _apuntado(f, c) {
+    if (this.fase !== 'apuntar') return;
+    this.apunte = { f, c };
+    this._barra(`${this.def[1]} · ¿Cómo?`);
+  }
+  // Paso 1 del pase: elegir la zona del campo
+  _elegirZona() {
+    this.fase = 'zona';
+    this.tLimite = this.tRest = 6;
+    const Y = this.yoI;
+    const comps = [5, 6, 7, 8, 9, 10].filter((k) => k !== Y);
+    const rivales = Array.from({ length: 10 }, (_, k) => RIVAL(k + 1));
+    const dRival = (x, y) => Math.min(...rivales.map((i) => Math.hypot(this.pos[i].x - x, this.pos[i].y - y)));
+    const yo = this.pos[Y];
+    const prof = [[66, 85], [85, 103]], carriles = [[2, 23], [23, 45], [45, 66]];
+    const zonas = [];
+    for (const [x0, x1] of prof) for (const [y0, y1] of carriles) {
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const dentro = comps.filter((k) => { const p = this.pos[k]; return p.x >= x0 - 2 && p.x < x1 && p.y >= y0 && p.y < y1; });
+      let comp = dentro.sort((a, b) => dRival(this.pos[b].x, this.pos[b].y) - dRival(this.pos[a].x, this.pos[a].y))[0];
+      let estado, x = cx, y = cy;
+      if (comp != null) {
+        const p = this.pos[comp]; x = p.x + 2; y = p.y;
+        estado = dRival(p.x, p.y) > 4.5 ? 'libre' : 'marcado';
+      } else {
+        comp = comps.sort((a, b) => Math.hypot(this.pos[a].x - cx, this.pos[a].y - cy) - Math.hypot(this.pos[b].x - cx, this.pos[b].y - cy))[0];
+        estado = x0 >= 85 && dRival(cx, cy) > 7 ? 'hueco' : 'vacio';
+      }
+      if (Math.hypot(x - yo.x, y - yo.y) < 6) estado = 'vacio'; // es donde ya estás tú
+      zonas.push({ x0, x1, y0, y1, x, y, comp, estado });
+    }
+    if (!zonas.some((z) => z.estado === 'libre' || z.estado === 'hueco')) {
+      const z = zonas.filter((z) => z.estado === 'marcado')[0] || zonas[4];
+      z.estado = 'libre';
+    }
+    this.zonas = zonas;
+    const X = (x) => ((x - 52.5) / 52.5) * 100, Yp = (y) => (y / 68) * 100;
+    const puntos = [
+      ...comps.map((k) => `<i class="pt comp" style="left:${X(this.pos[k].x)}%;top:${Yp(this.pos[k].y)}%;background:${this.kitYo[0]};border-color:${this.kitYo[1]}"></i>`),
+      ...rivales.map((k) => `<i class="pt rival" style="left:${X(this.pos[k].x)}%;top:${Yp(this.pos[k].y)}%;background:${this.kitEl[0]};border-color:${this.kitEl[1]}"></i>`),
+      `<i class="pt yo" style="left:${X(yo.x)}%;top:${Yp(yo.y)}%">${this.cfg.yo.dorsal}</i>`,
+    ];
+    const ETQ = { libre: 'Libre', marcado: 'Marcado', hueco: 'Espacio', vacio: 'Arriesgado' };
+    this.el.panel.innerHTML = `
+      <div class="pj-dec">
+        <div class="pj-dec-cab"><b>${esc(this.def[1])} · ¿Adónde?</b><span class="sutil peq">Toca una zona del campo</span></div>
+        <div class="pj-tiempo"><i id="pjT"></i></div>
+        <div class="pj-mapa">
+          <div class="pj-area"></div><div class="pj-medio"></div>
+          ${zonas.map((z, k) => `<button class="pj-zona ${z.estado}" data-zona="${k}" style="left:${X(z.x0)}%;width:${X(z.x1) - X(z.x0)}%;top:${Yp(z.y0)}%;height:${Yp(z.y1) - Yp(z.y0)}%"><span>${ETQ[z.estado]}</span></button>`).join('')}
+          ${puntos.join('')}
+        </div>
+        <p class="sutil peq centro"><span class="pt-ley" style="background:${this.kitYo[0]}"></span> tu equipo · <span class="pt-ley" style="background:${this.kitEl[0]}"></span> rival · 🟢 compañero libre · 🔵 espacio para correr · 🟠 compañero marcado · 🔴 arriesgado. Atacas hacia la derecha →</p>
+      </div>`;
+  }
+  _zonaElegida(k) {
+    if (this.fase !== 'zona' || !this.zonas[k]) return;
+    this.zonaPase = this.zonas[k];
+    this._barra(`${this.def[1]} · ¿Con qué fuerza?`);
+  }
+  // Paso 2: la barra (más lenta y con la zona verde más ancha que antes)
+  _barra(titulo) {
+    const def = this.def, op = this.op;
     const hab = this.cfg.yo.hab[def[3]] ?? 50;
     const s = hab / 100, r = (this.cfg.nivelRival ?? 70) / 100;
-    if (tarde || op === 'seguro' || op === 'apoyo') { this._resolver(tarde ? 0.2 : 0.7); return; }
-    // barra de precisión: cuanto mejor la habilidad, más ancha la zona buena
-    const ancho = clamp(12 + 26 * s - 10 * r, 9, 34);
-    this.golpe = { t: 0, vel: 1.9 + r * 1.2, fase: rnd(0, 6), ancho, centro: rnd(ancho / 2 + 5, 95 - ancho / 2), pos: 0 };
+    const ancho = clamp(14 + 28 * s - 8 * r, 12, 38);
+    this.golpe = { t: 0, vel: 48 + r * 26, fase: rnd(0, 200), ancho, centro: rnd(ancho / 2 + 4, 96 - ancho / 2), pos: 0 };
     this.fase = 'ejecucion';
     this.el.panel.innerHTML = `
       <div class="pj-dec">
-        <div class="pj-dec-cab"><b>${esc(def[1])}</b><span class="sutil peq">Pulsa cuando la aguja esté en la zona verde</span></div>
+        <div class="pj-dec-cab"><b>${esc(titulo || def[1])}</b><span class="sutil peq">Pulsa cuando la aguja esté en la zona verde</span></div>
         <div class="pj-barra"><div class="zona" style="left:${this.golpe.centro - ancho / 2}%;width:${ancho}%"><i></i></div><div class="aguja" id="pjAguja"></div></div>
         <button class="btn primario ancho" data-ya="1">${this.tipo === 'pase' || op === 'pase' || op === 'bajar' ? '¡Pasar!' : this.tipo === 'regate' ? '¡Ahora!' : this.tipo === 'desmarque' ? '¡Arrancar!' : '¡Golpear!'}</button>
       </div>`;
@@ -445,8 +540,46 @@ export class PartidoJugador {
   _golpeo() {
     if (this.fase !== 'ejecucion') return;
     const g = this.golpe;
-    const q = clamp(1 - Math.abs(g.pos - g.centro) / (g.ancho / 2), 0, 1);
+    this.desvio = Math.abs(g.pos - g.centro) / (g.ancho / 2); // 0 = centro del verde, 1 = borde del verde
+    let q = clamp(1 - this.desvio * 0.7, 0, 1); // dentro del verde siempre es un buen golpe
+    if (this.desvio > 1) q = clamp(0.3 - (this.desvio - 1) * 0.3, 0, 0.3);
+    // la zona elegida para el pase también cuenta
+    if (this.zonaPase) q *= { libre: 1, hueco: 0.85, marcado: 0.5, vacio: 0.3 }[this.zonaPase.estado];
     this._resolver(q);
+  }
+  // Dónde acaba un tiro apuntado según el cuadrado elegido y lo bien que golpeas
+  _tiroApuntado(q, h) {
+    const hab = (this.cfg.yo.hab[h] ?? 50) / 100, r = (this.cfg.nivelRival ?? 70) / 100, op = this.op, t = this.tipo;
+    let { f, c } = this.apunte;
+    const d = this.desvio ?? 3;
+    const cerca = d <= 2;
+    if (d > 1) {
+      if (cerca) { const [df, dc] = pick([[0, 1], [0, -1], [-1, 0], [1, 0]]); f += df; c += dc; } // cerca del verde: se va un cuadrado
+      else { c = c === 1 ? pick([-1, 3]) : c === 0 ? -1 : 3; f = pick([-1, f]); } // lejos del verde: fuera
+    }
+    f = Math.min(f, 2); // por debajo no se puede: va raso
+    const ty = (cc) => 34 + (cc - 1) * 2.55;
+    const tzF = [2.0, 1.2, 0.35];
+    if (f < 0 || c < 0 || c > 2) {
+      // solo da en el palo o el larguero si se desvía poco
+      if (cerca && Math.random() < 0.3) {
+        if (f < 0) return { fin: 'poste', ty: ty(clamp(c, 0, 2)), tz: 2.44 };
+        return { fin: 'poste', ty: 34 + (c < 0 ? -3.66 : 3.66), tz: tzF[Math.max(f, 0)] };
+      }
+      return { fin: 'fuera', ty: c < 0 ? 34 - rnd(4.4, 6.5) : c > 2 ? 34 + rnd(4.4, 6.5) : ty(c), tz: f < 0 ? rnd(2.8, 3.6) : tzF[f] };
+    }
+    const esquina = c !== 1 && f !== 1;
+    let para = c === 1 ? (f === 1 ? 0.85 : 0.62) : esquina ? 0.3 : 0.45;
+    if (this.gkCol === c) para += 0.3; else if (Math.abs(this.gkCol - c) === 2) para -= 0.12;
+    para += r * 0.25 - hab * 0.25 - (q >= 0.92 ? 0.08 : 0);
+    if (op === 'potente') para -= 0.08;
+    if (op === 'vaselina') para += f === 0 ? -0.15 : 0.15;
+    if (t === 'falta') para += 0.1;
+    if (t === 'cabezazo') para += 0.05;
+    if (op === 'lejano') para += 0.15;
+    para = clamp(para, 0.05, 0.95);
+    const y = ty(c) + rnd(-0.5, 0.5), z = tzF[f] + rnd(-0.2, 0.2);
+    return { fin: Math.random() < para ? 'parada' : 'gol', ty: y, tz: Math.max(0.15, z) };
   }
 
   // ---------- Resultado de la jugada ----------
@@ -466,7 +599,8 @@ export class PartidoJugador {
       const from = desdeYo ? yo : { ...this.pos[quien] };
       const lado = Math.random() < 0.5 ? -1 : 1;
       let ty, tz, fin;
-      if (gol) { ty = 34 + lado * rnd(1.8, 3.2); tz = rnd(0.2, 2.0); fin = 'gol'; }
+      if (desdeYo && this.apunte) ({ fin, ty, tz } = this._tiroApuntado(q, h));
+      else if (gol) { ty = 34 + lado * rnd(1.8, 3.2); tz = rnd(0.2, 2.0); fin = 'gol'; }
       else {
         const x = Math.random();
         if (q > 0.45 && x < 0.6) { ty = 34 + lado * rnd(0.6, 2.6); tz = rnd(0.3, 1.6); fin = 'parada'; }
@@ -501,11 +635,13 @@ export class PartidoJugador {
     };
     if (tipo === 'disparo' || tipo === 'falta' || (tipo === 'pase' && op === 'lejano')) {
       if (op === 'pase') {
-        const comp = this.compSegundo ?? 9, pc = this.pos[comp];
+        const z = this.zonaPase;
+        const comp = z ? z.comp : this.compSegundo ?? 9, p0 = this.pos[comp], pc = z ? { x: z.x, y: z.y } : p0;
         const ok = Math.random() < clamp(0.35 + 0.55 * q + 0.2 * s('pase') - 0.2 * r, 0.1, 0.95);
         c.mov(Y, 0, yo.x, yo.y, 'pase'); c.bal(0, yo.x + 0.5, yo.y).bal(0.5, pc.x, pc.y);
+        c.mov(comp, 0, p0.x, p0.y).mov(comp, 0.5, pc.x, pc.y);
+        this.pos[comp] = { ...this.pos[comp], x: pc.x, y: pc.y };
         if (ok) {
-          c.mov(comp, 0, pc.x, pc.y);
           const t2 = tiro(0.75, 'tiro', false, comp, 0.4, 0, 0.55); // el compañero remata al recibir
           res = t2.fin === 'gol' ? 'asistencia' : 'paseFallado';
           if (res === 'asistencia') celebracion(comp, t2.t);
@@ -519,7 +655,9 @@ export class PartidoJugador {
       }
     } else if (tipo === 'cabezazo') {
       if (op === 'bajar') {
-        const comp = Y === 9 ? 8 : 9, pc = this.pos[comp];
+        const z = this.zonaPase;
+        const comp = z ? z.comp : Y === 9 ? 8 : 9, p0 = this.pos[comp], pc = z ? { x: z.x, y: z.y } : p0;
+        c.mov(comp, 0, p0.x, p0.y).mov(comp, 0.4, pc.x, pc.y);
         c.mov(Y, 0, yo.x, yo.y, 'cabezazo'); c.bal(0, this.destCab.x, this.destCab.y, 2).bal(0.4, pc.x, pc.y, 0);
         const ok = Math.random() < clamp(0.3 + 0.5 * q + 0.2 * s('pase'), 0.1, 0.9);
         if (ok && Math.random() < 0.55) { c.mov(comp, 0.45, pc.x, pc.y, 'disparo'); c.bola.push({ t: 0.85, x: 105.5, y: 34 + rnd(-2.5, 2.5), z: 0.8 }); c.bal(1.6, 106.5, 34, 0); c.mov(GK_R, 0.6, gk.x, gk.y, 'estiradaDer'); res = 'asistencia'; celebracion(comp, 0.9); }
@@ -551,10 +689,11 @@ export class PartidoJugador {
     } else if (tipo === 'pase') {
       if (op === 'seguro') { c.mov(Y, 0, yo.x, yo.y, 'pase'); c.bal(0, yo.x + 0.5, yo.y).bal(0.6, yo.x - 12, yo.y + 6); res = 'seguro'; }
       else {
-        const dest = op === 'hueco' ? (Y === 9 ? 8 : 9) : (yo.y > 34 ? 10 : 8);
+        const z = this.zonaPase;
+        const dest = z ? z.comp : op === 'hueco' ? (Y === 9 ? 8 : 9) : (yo.y > 34 ? 10 : 8);
         const pd = this.pos[dest];
         const ok = Math.random() < clamp((op === 'hueco' ? 0.25 : 0.5) + 0.55 * q + 0.25 * s('pase') - 0.25 * r, 0.08, 0.95);
-        const llega = op === 'hueco' ? { x: 92, y: 34 + rnd(-4, 4) } : { x: pd.x + 8, y: pd.y };
+        const llega = z ? { x: Math.min(z.x, 100), y: z.y } : op === 'hueco' ? { x: 92, y: 34 + rnd(-4, 4) } : { x: pd.x + 8, y: pd.y };
         c.mov(Y, 0, yo.x, yo.y, 'pase'); c.mov(dest, 0, pd.x, pd.y).mov(dest, 0.9, llega.x - 0.5, llega.y);
         c.bal(0, yo.x + 0.5, yo.y); c.bola.push({ t: 0.9, x: llega.x, y: llega.y, z: 0, arco: op === 'banda' ? 2 : 0.3 });
         if (ok) {
@@ -584,6 +723,7 @@ export class PartidoJugador {
         else { res = 'fueraJuego'; }
       }
     }
+    if (this.apunte) this.cam = 'detras'; // se ve desde detrás, igual que la portería en la que apuntaste
     // valoración
     const valor = { gol: [1.1, `⚽ ¡Gol de ${this.cfg.yo.nombre}!`], asistencia: [0.75, '👟 Asistencia de gol'], parada: [0.15, 'Remate a puerta: parada del portero'], poste: [0.1, '¡Al poste!'], fuera: [-0.2, 'Remate fuera'],
       perdida: [-0.35, 'Balón perdido'], paseFallado: [0.05, 'Buen pase, pero sin gol'], pasebueno: [0.25, 'Gran pase: el portero lo evita'], regateOk: [0.35, 'Regate ganado'], desmarqueOk: [0.3, 'Desmarque perfecto'],
@@ -656,7 +796,7 @@ export class PartidoJugador {
     const foco = this.focoCelebra != null && this.fase === 'resultado' && this.tc > 1.2 ? this.pos[this.focoCelebra] : this.pos[this.yoI];
     let tipo = this.cam;
     if (this.fase === 'resultado' && this.focoCelebra != null && this.tc > 1.1) tipo = 'celebra';
-    else if (this.fase === 'resultado' && (this.cam === 'porteria') && this.tc > 1.6) tipo = 'tv';
+    else if (this.fase === 'resultado' && ((this.cam === 'porteria' && this.tc > 1.6) || (this.cam === 'detras' && this.tc > 2.4))) tipo = 'tv';
     this.escena.camara(tipo, { arb: this.pos[ARB], balon: this.bola, punto: tipo === 'libre' ? foco : this.bola, A: 'L', orbita: this.orbita, foco, resaltar: [this.yoI], porteria: 105 });
     this.escena.dibujar();
   }

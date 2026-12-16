@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega A)
+# Fut Simulator (Modo jugador, entrega B1)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -27,7 +27,19 @@ Una historia original con escenas «de película»: fondos pintados, retratos co
 - **Prólogo**: escena en el barrio → final del torneo del barrio → el ojeador → noche en casa → jornada de pruebas → veredicto → ofertas de clubes (según tu nota, incluso del extranjero) → despedida en la estación → llegada a la cantera.
 - **Partidos como jugador**: el partido avanza solo en 3D y se congela en tus jugadas. Eliges qué hacer (disparo, regate, pase, desmarque…) y aciertas en la barra de precisión. Tu nota sube o baja con cada acción.
 - Tras cada partido, Quique lo publica en tus redes y ganas seguidores; tus habilidades mejoran poco a poco.
-- Los capítulos siguientes (cantera, primer equipo, selección…) llegarán en las entregas B y C.
+- **Tiros**: primero eliges dónde en la portería, dividida en 9 cuadrados (ves hacia dónde está cerrado el portero), y luego cómo golpear con la barra. Si pulsas dentro del verde, el balón va al cuadrado elegido; cerca del verde se desvía a un cuadrado de al lado; lejos, se va fuera. El palo solo sale cuando se desvía poco.
+- **Pases**: primero eliges la zona del campo (verde = compañero libre, azul = espacio para correr, naranja = marcado, rojo = arriesgado) y luego la fuerza con la barra.
+- La aguja de la barra va a velocidad constante y más despacio que antes; la zona verde es más ancha cuanto mejor es tu habilidad.
+
+### Capítulo 2 · La cantera (entrega B1)
+
+- **Tu semana**: cada semana tienes 2 acciones (entrenar tiro, regate, pase o gimnasio con un mini-juego; descansar; grabar un vídeo con Quique; quedar con alguien) y después el partido.
+- **Confianza del míster** (0-100): desde 60 eres titular, desde 35 suplente (entras en la segunda parte) y por debajo no vas convocado. Sube con buenos entrenos, buenas notas y cumpliendo lo que te pide antes de cada partido.
+- **Forma** (baja con partidos y entrenos, afecta a tus habilidades en el campo) y **ánimo** (cambia tu nota de partida).
+- **Redes**: un muro con lo que dicen de ti y, tras cada partido, puedes publicar en tono humilde, ambicioso o rebelde (lo rebelde puede acabar en polémica). Con muchos seguidores llega tu primer patrocinador.
+- **Liga juvenil** de 7 jornadas con clasificación; los 4 primeros juegan la **Copa juvenil** (semifinal y final, con penaltis si hay empate).
+- Escenas nuevas: el vestuario, Yerai (compañero o rival según tu club), Irene, el despacho del míster, una fiesta la noche antes de un partido, Tomás, la semifinal, la final y tres finales distintos.
+- El capítulo 3 (primer equipo) llegará en la entrega B2.
 
 Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 
@@ -127,6 +139,7 @@ Consejos: respeta las comillas y las comas del formato JSON y no cambies los cam
 - `js/campo.js`: dibujo del campo 2D.
 - `js/sobornos.js`: ofertas y consecuencias de cada partido (sueldo, reputación, sospecha, prensa e investigación).
 - `js/modoJugador.js`: Modo jugador (creación, prólogo, ofertas y ficha del jugador).
+- `js/entrenos.js`: mini-juegos de entrenamiento (tiro, regate, pase y gimnasio).
 - `js/cine.js`: escenas de película (fondos pintados, retratos y diálogos con decisiones).
 - `js/partidoJugador.js`: partido como futbolista, en 3D, con decisiones y barra de precisión.
 - `js/historia.js`: Modo historia (academia, capítulos, escenas, relaciones, llamadas y rival).
