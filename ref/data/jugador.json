@@ -157,6 +157,35 @@
         "ropa": "#7b2d3b",
         "ropa2": "#f4f4f2"
       }
+    },
+    "olivia": {
+      "nombre": "Olivia Brandt",
+      "rol": "Agente de futbolistas",
+      "aspecto": {
+        "mujer": true,
+        "piel": "#e8b98f",
+        "pelo": "#151010",
+        "peinado": "largo",
+        "ojos": "#2f3a5a",
+        "edad": 40,
+        "ropa": "#1b1b1b",
+        "ropa2": "#d4af37",
+        "gafasSol": true
+      }
+    },
+    "saez": {
+      "nombre": "Dra. Elena Sáez",
+      "rol": "Médica del club",
+      "aspecto": {
+        "mujer": true,
+        "piel": "#f1c7a5",
+        "pelo": "#3b2416",
+        "peinado": "mono",
+        "gafas": true,
+        "edad": 48,
+        "ropa": "#f4f4f2",
+        "ropa2": "#5b7fa6"
+      }
     }
   },
   "posiciones": {
@@ -2891,6 +2920,1056 @@
           ]
         }
       ]
+    },
+    "c4_olivia": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 4 · La presión",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Lunes. Olivia Brandt llama a tu puerta con un café para cada uno y una carpeta debajo del brazo."
+        ],
+        [
+          "olivia",
+          "sonrisa",
+          "He mirado tu contrato. Cobras como un chaval de la cantera y juegas como alguien que vale diez veces más."
+        ],
+        [
+          "olivia",
+          "serio",
+          "Yo me quedo con un diez por ciento de lo que ganes. A cambio, nadie volverá a negociar por ti sin que yo esté delante."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Prefiero seguir sin agente. El club me ha tratado bien.",
+          "efectos": {
+            "rel": {
+              "lanza": 4,
+              "olivia": -6
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "serio",
+              "Como quieras. Pero el club no te va a querer siempre. Guarda mi tarjeta."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Trato hecho. Quiero lo que valgo.",
+          "efectos": {
+            "rel": {
+              "olivia": 10
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "feliz",
+              "Bienvenido a primera división de verdad."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Firmo, pero un cinco por ciento. Ni uno más.",
+          "efectos": {
+            "rel": {
+              "olivia": 2
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "sonrisa",
+              "Ocho. Y te prometo que lo vas a recuperar el primer mes."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_renovacion": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 4 · La renovación",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "El club quiere atarte antes de que llamen otros equipos. Reunión en el despacho de la dirección."
+        ],
+        [
+          "lanza",
+          "sonrisa",
+          "{nombre}, queremos que este sea tu club muchos años. Vamos a mejorar tu contrato."
+        ],
+        [
+          "narrador",
+          null,
+          "{ofertaRenov}"
+        ],
+        [
+          "narrador",
+          null,
+          "{lineaRenov}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Acepto. Aquí soy feliz.",
+          "efectos": {
+            "rel": {
+              "lanza": 6
+            },
+            "confianza": 3
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "feliz",
+              "Esto es lo que quería oír."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Quiero más. Y una cláusula alta: que nadie me robe barato.",
+          "efectos": {
+            "rel": {
+              "lanza": -3
+            }
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "serio",
+              "Lo hablamos… Está bien. Pero ahora te toca demostrarlo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "O me pagáis como a los mejores, o escucho otras ofertas.",
+          "efectos": {
+            "rel": {
+              "lanza": -10
+            },
+            "confianza": -5,
+            "presion": 8
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "enfadado",
+              "Firmamos. Pero que sepas que en este despacho no se olvida nada."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_prensa": {
+      "fondo": "prensa",
+      "titulo": "Capítulo 4 · Rueda de prensa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Sala de prensa llena. Más cámaras que nunca. Carla Ruiz levanta la mano la primera."
+        ],
+        [
+          "carla",
+          "serio",
+          "{preguntaPresion}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Las críticas me ayudan. Trabajo cada día para merecer esta camiseta.",
+          "efectos": {
+            "presion": -12,
+            "confianza": 2,
+            "rel": {
+              "carla": 4
+            }
+          },
+          "respuesta": [
+            [
+              "carla",
+              "sonrisa",
+              "Respuesta de capitán. Gracias."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Hablad lo que queráis. Al final del año miraremos los números.",
+          "efectos": {
+            "presion": 4,
+            "seguidores": 3000
+          },
+          "respuesta": [
+            [
+              "carla",
+              "neutral",
+              "Lo apuntamos. Y lo miraremos, no lo dude."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Y usted cuántos partidos ha jugado en Primera?",
+          "efectos": {
+            "presion": 14,
+            "seguidores": 8000,
+            "rel": {
+              "carla": -10
+            },
+            "confianza": -3
+          },
+          "respuesta": [
+            [
+              "carla",
+              "enfadado",
+              "Ninguno. Pero sé distinguir un buen partido de uno malo."
+            ],
+            [
+              "narrador",
+              null,
+              "El clip da la vuelta al país en una hora."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_lesion": {
+      "fondo": "clinica",
+      "titulo": "Capítulo 4 · El golpe",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Martes, entreno a puerta cerrada. Un sprint, un pinchazo detrás del muslo. Te tiras al suelo."
+        ],
+        [
+          "saez",
+          "serio",
+          "Rotura fibrilar leve en el isquiotibial. Lo prudente es parar esta semana. Si fuerzas, puede romperse del todo."
+        ],
+        [
+          "aldana",
+          "neutral",
+          "Tú decides cómo lo hacemos. Pero piénsalo bien."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Haré lo que digan los médicos. Me pierdo este partido.",
+          "efectos": {
+            "rel": {
+              "saez": 6,
+              "aldana": 3
+            },
+            "forma": 15
+          },
+          "respuesta": [
+            [
+              "saez",
+              "sonrisa",
+              "Buena decisión. Volverás mejor."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Fisio privado mañana y tarde. Quiero llegar al sábado.",
+          "efectos": {
+            "dinero": -6000,
+            "forma": 5
+          },
+          "respuesta": [
+            [
+              "saez",
+              "serio",
+              "Es arriesgado, pero se puede intentar. Con cuidado."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Me infiltro y juego el sábado. No pienso perder el sitio.",
+          "efectos": {
+            "confianza": 4,
+            "rel": {
+              "saez": -8
+            }
+          },
+          "respuesta": [
+            [
+              "saez",
+              "enfadado",
+              "Que conste que no lo recomiendo."
+            ],
+            [
+              "aldana",
+              "serio",
+              "Si te rompes, no me pidas explicaciones."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_racha": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 4 · La mala racha",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Llevas semanas sin ver puerta. Cada balón que tocas, la grada contiene la respiración. Y no de la buena manera."
+        ],
+        [
+          "aldana",
+          "serio",
+          "No te voy a mentir: si sigues así, te siento. Necesito que despiertes."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Me quedo después de entrenar con Santi a repetir hasta que salga.",
+          "efectos": {
+            "hab": {
+              "tiro": 2
+            },
+            "rel": {
+              "ferro": 5
+            },
+            "forma": -6,
+            "confianza": 3
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "sonrisa",
+              "Venga, chaval. Cien tiros. Y luego otros cien."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Contrato a un psicólogo deportivo. La cabeza también se entrena.",
+          "efectos": {
+            "dinero": -3000,
+            "animo": 12,
+            "presion": -6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "La primera sesión dura dos horas. Sales sintiéndote más ligero."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Cierro las redes. No quiero leer a nadie.",
+          "efectos": {
+            "seguidores": -3000,
+            "animo": 6,
+            "presion": -4,
+            "confianza": -2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Silencio total. Quique te escribe: «¿Estás vivo?»."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_yerai": {
+      "fondo": "tunel",
+      "titulo": "Capítulo 4 · El regreso de Yerai",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Túnel de vestuarios. Enfrente, el {clubYerai}. Y en su fila, una cresta que conoces desde el primer día."
+        ],
+        [
+          "yerai",
+          "{exprYerai4}",
+          "{lineaYerai4}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Me alegro mucho por ti, de verdad. Que gane el mejor.",
+          "efectos": {
+            "rel": {
+              "yerai": 8
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sonrisa",
+              "…Gracias, barrio. Pero hoy el mejor soy yo."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Bienvenido. Hoy vas a ver por qué yo llegué antes.",
+          "efectos": {
+            "rel": {
+              "yerai": -4
+            },
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "enfadado",
+              "Eso ya lo veremos en el césped."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No me hables. Hoy no somos nada.",
+          "efectos": {
+            "rel": {
+              "yerai": -10
+            },
+            "confianza": 2
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "enfadado",
+              "Perfecto. Mejor así."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_brazalete": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 4 · El brazalete",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Viernes. Santi Ferro te espera en el vestuario vacío con el brazalete en la mano."
+        ],
+        [
+          "ferro",
+          "sonrisa",
+          "Voy a anunciar que me retiro a final de temporada. Este sábado quiero que lo lleves tú. El vestuario te mira, aunque no lo sepas."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "No sé si estoy preparado… pero no te voy a fallar.",
+          "efectos": {
+            "rel": {
+              "ferro": 8
+            },
+            "confianza": 5,
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "feliz",
+              "Nadie está preparado. Por eso se lo doy a los que lo dudan."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Llevo esperando esto desde que llegué.",
+          "efectos": {
+            "rel": {
+              "ferro": 2
+            },
+            "animo": 10
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "sonrisa",
+              "Pues demuéstralo. El brazalete pesa más de lo que parece."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Gracias, pero no necesito un trozo de tela para liderar.",
+          "efectos": {
+            "rel": {
+              "ferro": -10
+            }
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "serio",
+              "Como quieras. Se lo daré a otro."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_bronca": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 4 · La bronca",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Después del entreno, Santi Ferro cierra la puerta del vestuario. Solo quedáis los dos."
+        ],
+        [
+          "ferro",
+          "enfadado",
+          "Te lo voy a decir una vez. Tu vida de fuera está entrando aquí dentro. Fiestas, cámaras, ruido. El vestuario está harto."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Tienes razón. Lo siento, capitán. Voy a cambiar.",
+          "efectos": {
+            "rel": {
+              "ferro": 10
+            },
+            "confianza": 3,
+            "presion": -4
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "neutral",
+              "No me lo digas a mí. Demuéstralo al grupo."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Lo que hago fuera es cosa mía, mientras rinda dentro.",
+          "efectos": {
+            "rel": {
+              "ferro": -3
+            }
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "serio",
+              "Entonces rinde. Porque ahora mismo no lo haces."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Celos, capitán? Tu tiempo ya pasó.",
+          "efectos": {
+            "rel": {
+              "ferro": -15
+            },
+            "confianza": -6,
+            "presion": 6
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "enfadado",
+              "Ojalá llegues a mi edad con la mitad de respeto que tengo yo."
+            ],
+            [
+              "narrador",
+              null,
+              "Alguien lo ha oído desde la puerta. El jueves lo sabe todo el país."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_irene": {
+      "fondo": "casa",
+      "titulo": "Capítulo 4 · Irene",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Irene te llama un miércoles por la noche. Por la voz, sabes que algo va mal."
+        ],
+        [
+          "irene",
+          "preocupado",
+          "El dueño vende todo el edificio. Tenemos un mes para irnos. No sé ni por dónde empezar, {nombre}."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Te compro una casa en el barrio. Se acabó preocuparse.",
+          "efectos": {
+            "rel": {
+              "irene": 15
+            },
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "¿Estás loco? … Te quiero, enano."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Te busco un piso mejor y te pago un año entero.",
+          "efectos": {
+            "rel": {
+              "irene": 8
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "irene",
+              "sonrisa",
+              "Gracias. De verdad. Te lo devolveré algún día."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Irene, no puedo arreglarle la vida a todo el mundo.",
+          "efectos": {
+            "rel": {
+              "irene": -12
+            },
+            "animo": -6
+          },
+          "respuesta": [
+            [
+              "irene",
+              "enfadado",
+              "No soy todo el mundo. Soy tu hermana."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_irene_casa": {
+      "fondo": "casa",
+      "titulo": "Capítulo 4 · Irene",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Irene te invita a cenar en la casa que le compraste. Ha colgado en el salón tu primera camiseta de El Hoyo."
+        ],
+        [
+          "irene",
+          "feliz",
+          "Todavía no me creo que esto sea mío. Cada vez que abro la puerta me acuerdo de ti."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Esta casa es tuya porque tú me criaste.",
+          "efectos": {
+            "rel": {
+              "irene": 6
+            },
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "Calla, que me haces llorar."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Esto es solo el principio. Ya verás.",
+          "efectos": {
+            "rel": {
+              "irene": 3
+            },
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "irene",
+              "sonrisa",
+              "No necesito más. Solo que estés bien."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Bueno, tampoco es para tanto.",
+          "efectos": {
+            "rel": {
+              "irene": -2
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "neutral",
+              "Para mí sí lo es."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_presion": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 4 · Demasiado ruido",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Tres de la mañana. No puedes dormir. El móvil no para: tertulias, memes, mensajes de desconocidos."
+        ],
+        [
+          "olivia",
+          "serio",
+          "Te llamo porque lo estoy viendo todo. Esto se está yendo de las manos. Tenemos que hacer algo."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Voy a pedir ayuda. Hablaré con un psicólogo del club.",
+          "efectos": {
+            "presion": -20,
+            "animo": 10,
+            "confianza": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Pedir ayuda no te hace débil. Es lo más valiente que has hecho esta temporada."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Una entrevista larga en la tele. Que me conozcan de verdad.",
+          "efectos": {
+            "presion": -10,
+            "seguidores": 10000
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "sonrisa",
+              "Eso sí sé hacerlo. Te consigo el mejor horario."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Que digan lo que quieran. Me da igual.",
+          "efectos": {
+            "presion": 5,
+            "animo": -8
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Sí que te importa. Por eso son las tres de la mañana."
+            ]
+          ]
+        }
+      ]
+    },
+    "ev_c4_tertulia": {
+      "fondo": "prensa",
+      "titulo": "La tertulia",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Un programa de televisión te invita a su tertulia del domingo. Te pagan 8.000 € por ir."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "No, gracias. Mi sitio es el campo.",
+          "efectos": {
+            "presion": -4,
+            "rel": {
+              "aldana": 3
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Aldana se entera y no dice nada. Pero al día siguiente te sonríe."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Voy, pero solo hablo de fútbol.",
+          "efectos": {
+            "dinero": 8000,
+            "seguidores": 4000,
+            "presion": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Sales bien parado. Hasta los que te criticaban te dan la razón."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Voy y digo todo lo que pienso del vestuario.",
+          "efectos": {
+            "dinero": 8000,
+            "seguidores": 12000,
+            "presion": 12,
+            "confianza": -8,
+            "rel": {
+              "ferro": -8
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Audiencia récord. El lunes, el vestuario no te habla."
+            ]
+          ]
+        }
+      ]
+    },
+    "ev_c4_cripto": {
+      "fondo": "vestuario",
+      "titulo": "El chivatazo",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Un compañero te enseña el móvil en el vestuario: «Mete 20.000 en esta moneda. Mi primo dice que se triplica en un mes.»"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Paso. No entiendo de eso.",
+          "efectos": {},
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Él se encoge de hombros. Dos semanas después nadie vuelve a hablar de esa moneda."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Meto 5.000, a ver qué pasa.",
+          "efectos": {
+            "dinero": -5000
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Lo apuntas en tus inversiones mentales. Spoiler: no va bien."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¡Meto 20.000! A lo grande.",
+          "efectos": {
+            "dinero": -20000,
+            "animo": -4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "La moneda se hunde un 90 % el viernes. Tu compañero no te mira a la cara."
+            ]
+          ]
+        }
+      ]
+    },
+    "c4_fin": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 4 · Balance",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Jornada 16. El estadio se vacía despacio. Te quedas un momento en el césped, mirando la grada."
+        ],
+        [
+          "aldana",
+          "{exprAldanaFin4}",
+          "{balanceAldana4}"
+        ],
+        [
+          "narrador",
+          null,
+          "En el móvil, un mensaje de Quique: «La semana que viene, el derbi contra el {clubDerbi}. Todo el barrio va a estar mirando.»"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Vamos a ganarlo por toda esa gente.",
+          "efectos": {
+            "rel": {
+              "quique": 4
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Quique responde con veinte emojis de fuego."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Ese partido lo voy a decidir yo.",
+          "efectos": {
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Lo escribes en una nota del móvil. Para leerla el sábado."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Un partido más. Nada especial.",
+          "efectos": {},
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Quique te manda un audio de tres minutos explicándote por qué te equivocas."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Continuará en el capítulo 5: el derbi."
+        ]
+      ]
+    },
+    "c4_yerai_grada": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 4 · El regreso de Yerai",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Hoy juega el {clubYerai}. Y con ellos, Yerai. Tú lo ves desde la grada, con la pierna vendada."
+        ],
+        [
+          "narrador",
+          null,
+          "Antes del partido te llega un mensaje suyo: «Qué pena que no estés. Quería ganarte a ti, no a tu banquillo.»"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "«Recupérate tú también de mí, barrio. Suerte hoy.»",
+          "efectos": {
+            "rel": {
+              "yerai": 6
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Yerai responde con un emoji de un puño. Por algo se empieza."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "«Disfruta, que en la vuelta estaré yo.»",
+          "efectos": {
+            "rel": {
+              "yerai": -2
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "«Te espero», contesta. Y lo dice en serio."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No le contestas.",
+          "efectos": {
+            "rel": {
+              "yerai": -6
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El mensaje se queda en «leído» todo el partido."
+            ]
+          ]
+        }
+      ]
     }
   },
   "cap2": {
@@ -3558,7 +4637,174 @@
         },
         "seguidores": 25000,
         "animo": 10
+      },
+      {
+        "id": "casaIrene",
+        "nombre": "Comprarle una casa a Irene en el barrio",
+        "precio": 220000,
+        "imagen": -6,
+        "icono": "🏡",
+        "rel": {
+          "irene": 20
+        },
+        "animo": 10
+      }
+    ],
+    "caprichos": [
+      {
+        "id": "pueblo",
+        "nombre": "Escapada al pueblo con la familia",
+        "precio": 4000,
+        "imagen": -3,
+        "icono": "🏞️",
+        "desc": "Tres días sin móvil.",
+        "texto": "Paella, siesta y Tomás contando batallitas. Vuelves con las pilas cargadas.",
+        "efectos": {
+          "forma": 12,
+          "animo": 10,
+          "rel": {
+            "irene": 4,
+            "tomas": 4
+          }
+        }
+      },
+      {
+        "id": "ibiza",
+        "nombre": "Fin de semana en Ibiza con compañeros",
+        "precio": 25000,
+        "imagen": 6,
+        "icono": "🏝️",
+        "desc": "Sol, barco y fiesta.",
+        "texto": "Fotos en un barco, música hasta el amanecer… y el lunes las piernas no responden.",
+        "efectos": {
+          "animo": 12,
+          "forma": -10,
+          "seguidores": 5000,
+          "presion": 6,
+          "rel": {
+            "ferro": -3
+          }
+        }
+      },
+      {
+        "id": "maldivas",
+        "nombre": "Escapada a Maldivas",
+        "precio": 70000,
+        "imagen": 9,
+        "icono": "🌴",
+        "desc": "Hotel sobre el agua.",
+        "texto": "Descanso de verdad, aunque cada foto que subes se comenta en todos los programas.",
+        "efectos": {
+          "forma": 18,
+          "animo": 12,
+          "seguidores": 8000,
+          "presion": 5
+        }
+      },
+      {
+        "id": "fiesta",
+        "nombre": "Fiesta en tu casa",
+        "precio": 15000,
+        "imagen": 5,
+        "icono": "🎉",
+        "desc": "DJ, catering y medio vestuario.",
+        "texto": "La fiesta sale en un vídeo viral. Aldana se entera el martes.",
+        "efectos": {
+          "animo": 8,
+          "forma": -12,
+          "seguidores": 6000,
+          "confianza": -4,
+          "presion": 8
+        }
+      }
+    ],
+    "yates": [
+      {
+        "id": "lancha",
+        "nombre": "Lancha deportiva",
+        "precio": 120000,
+        "imagen": 6,
+        "mant": 800,
+        "icono": "🚤"
+      },
+      {
+        "id": "yate",
+        "nombre": "Yate de 30 metros",
+        "precio": 1800000,
+        "imagen": 20,
+        "mant": 9000,
+        "icono": "🛥️"
       }
     ]
+  },
+  "cap4": {
+    "_nota": "Capítulo 4: jornadas 9 a 16. Hereda acciones, charlas, quedadas, primas y patrocinios del capítulo 3. Presión mediática 0-100: sube con partidos malos y con la imagen de lujo; por encima de 70 baja el ánimo cada semana.",
+    "titulo": "Capítulo 4 · La presión",
+    "semanas": 8,
+    "semanasPrevias": 8,
+    "semanaYerai": 5,
+    "objetivo": "Ya eres alguien en Primera. Ahora todos esperan algo de ti: el club, los medios, tu agente y tu gente.",
+    "escenasFijas": {
+      "1": "c4_olivia",
+      "2": "c4_renovacion",
+      "3": "c4_prensa",
+      "4": "c4_golpe",
+      "5": "c4_yerai",
+      "6": "c4_ferro",
+      "7": "c4_irene"
+    },
+    "eventos": [
+      "ev_c4_tertulia",
+      "ev_c4_cripto",
+      "ev_c3_noche"
+    ],
+    "muro": {
+      "bueno": [
+        [
+          "prensa",
+          "Diario Balón",
+          "{nombre} responde a las críticas con fútbol ({nota})."
+        ],
+        [
+          "aficionado",
+          "@grada_{clubCorto}",
+          "Que hablen ahora los de la tele 🤫🔥"
+        ],
+        [
+          "aficionado",
+          "@lariberaforever",
+          "El Hoyo está de fiesta otra vez 💙"
+        ]
+      ],
+      "normal": [
+        [
+          "prensa",
+          "Diario Balón",
+          "{nombre} cumple sin brillar ante el {rival}."
+        ],
+        [
+          "prensa",
+          "El Tertuliano",
+          "¿Le pesa el cartel a {nombre}? Hoy, ni frío ni calor."
+        ]
+      ],
+      "malo": [
+        [
+          "prensa",
+          "Diario Balón",
+          "Otra tarde gris de {nombre} ante el {rival}. La grada empieza a impacientarse."
+        ],
+        [
+          "aficionado",
+          "@critico_99",
+          "Renueva por una millonada y desaparece. Lo de siempre 🙄"
+        ],
+        [
+          "rival",
+          "@yerai_oficial",
+          "Los focos queman, ¿eh, barrio?"
+        ]
+      ]
+    }
   }
 }

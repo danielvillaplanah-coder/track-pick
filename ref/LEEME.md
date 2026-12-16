@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega B2)
+# Fut Simulator (Modo jugador, entrega B3a)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -67,6 +67,19 @@ Entre tus jugadas, el partido se juega de verdad en 3D:
   - *Ayudar*: el alquiler de Irene, el campo de El Hoyo o tu fundación.
 - **Imagen (humilde ↔ lujo)**: con mucho lujo ganas seguidores y marcas, pero la prensa te critica, el míster duda y Irene y Tomás se alejan. Siendo humilde la gente te adora, aunque las marcas tardan más. Hay escenas que reaccionan a tu coche y a tu estilo de vida.
 - Los precios y textos de la tienda están en `data/jugador.json` (apartado `tienda`) y el capítulo en el apartado `cap3`.
+
+### Capítulo 4 · La presión (entrega B3a)
+
+- **Jornadas 9 a 16** de la liga, con la clasificación que dejaste en el capítulo 3.
+- **Olivia Brandt, agente**: si firmas con ella se queda un 10 % (un 8 % si regateas) de tu sueldo y patrocinios cada semana, pero consigue renovaciones mucho mejores.
+- **Renovación del contrato** en la semana 2: sueldo y prima según tengas agente o no y según lo que pidas.
+- **📰 Presión mediática** (nueva barra): sube con los partidos malos, la vida de lujo y las respuestas polémicas; si pasa de 70, el ánimo baja cada semana y, si llega a 80, hay una escena especial.
+- **Semana 4, el golpe**: una lesión (más probable si llegas con poca forma) o una mala racha. En la lesión eliges: recuperarte bien (te pierdes un partido), fisio exprés (llegas con poco riesgo) o forzar e infiltrarte (juegas peor y puedes recaer tres semanas).
+- **Yerai vuelve** con otro club de Primera en la semana 5 (si estás lesionado, lo ves desde la grada).
+- **Santi Ferro** te da el brazalete para un partido (si os lleváis bien) o te monta una bronca en el vestuario.
+- **Irene** se queda sin piso: puedes comprarle una casa, pagarle un alquiler o desentenderte.
+- **💰 Tu vida** suma la pestaña *Caprichos*: vacaciones y fiestas (una vez cada una por capítulo, con efectos en forma, ánimo, presión y seguidores) y barcos con gasto semanal. En *Ayudar* aparece la casa para Irene.
+- El capítulo está en `data/jugador.json` (apartado `cap4`); hereda del `cap3` las acciones, charlas, primas y patrocinios.
 
 Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 

@@ -37,7 +37,7 @@ export const partida = () => { const p = X.G.cargarDe('jugador'); return p && p.
 export function resumenPortada(p) {
   const pos = J().posiciones[p.posicion]?.nombre || '';
   const club = buscarClub(p.clubDestino);
-  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
+  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap4' ? `Capítulo 4 · Semana ${p.c4?.semana || 1}` : p.paso === 'cap4fin' ? 'Capítulo 4 completado' : p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
 }
 export function continuar(p) { X.G.usarRanura('jugador'); j = p; avanzar(); }
 export function nueva() {
@@ -174,6 +174,8 @@ function aplicar(ef) {
   if (c) {
     const MED = { confianza: ['🧠', 'Confianza del míster'], forma: ['🔋', 'Forma'], animo: ['🙂', 'Ánimo'] };
     for (const k of Object.keys(MED)) if (ef[k]) { c[k] = clamp(c[k] + ef[k], 0, 100); out.push({ icono: MED[k][0], texto: `${MED[k][1]} ${ef[k] > 0 ? '+' : ''}${ef[k]}`, tono: ef[k] > 0 ? 'bueno' : 'malo' }); }
+    // la presión de los medios: subir es malo
+    if (ef.presion && c.presion != null) { c.presion = clamp(c.presion + ef.presion, 0, 100); out.push({ icono: '📰', texto: `Presión mediática ${ef.presion > 0 ? '+' : ''}${ef.presion}`, tono: ef.presion > 0 ? 'malo' : 'bueno' }); }
   }
   for (const [h, v] of Object.entries(ef.hab || {})) { j.hab[h] = clamp(j.hab[h] + v, 1, 99); out.push({ icono: '📈', texto: `${NOMBRE_HAB[h]} ${v > 0 ? '+' : ''}${v}`, tono: v > 0 ? 'bueno' : 'malo' }); }
   guardar();
@@ -317,7 +319,7 @@ function pHub() {
   const car = j.caracter, totC = car.humilde + car.ambicioso + car.rebelde || 1;
   const dom = Object.entries(car).sort((a, b) => b[1] - a[1])[0][0];
   const DOM = { humilde: '🤝 Humilde: la gente confía en ti', ambicioso: '🔥 Ambicioso: quieres comerte el mundo', rebelde: '⚡ Rebelde: nadie te dice qué hacer' };
-  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro'].filter((id) => j.rel[id] != null);
+  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro', 'olivia'].filter((id) => j.rel[id] != null);
   const jugados = j.partidos.filter((p) => p.nota != null);
   const media = jugados.length ? jugados.reduce((s, p) => s + p.nota, 0) / jugados.length : 0;
   X.pantalla(`
@@ -325,7 +327,7 @@ function pHub() {
     <div class="hub-cab" style="--c1:${club.colores[0]};--c2:${club.colores[1]}">
       <div class="hub-ret">${retrato(personaje('tu').aspecto, 'sonrisa')}</div>
       <div>
-        <p class="eyebrow">${escudo(club)} ${esc(club.nombre)} · ${j.c3 ? 'Primer equipo' : 'Juvenil'}${j.vida?.marca === 'nimbus' ? ' · 👟 Nimbus' : j.patrocinador ? ' · 👟 Vértice' : ''}</p>
+        <p class="eyebrow">${escudo(club)} ${esc(club.nombre)} · ${j.c3 ? 'Primer equipo' : 'Juvenil'}${j.capitan ? ' · ©️ Capitán' : ''}${j.vida?.marca === 'nimbus' ? ' · 👟 Nimbus' : j.patrocinador ? ' · 👟 Vértice' : ''}</p>
         <h2>${esc(j.nombre)} <span class="dorsal">#${j.dorsal}</span></h2>
         <p class="sutil">${esc(J().posiciones[j.posicion].nombre)} · ${esc(paisDe(j.pais).nombre)}</p>
         <div class="hub-datos"><span>📱 <b>${miles(j.seguidores)}</b> seguidores</span><span>⚽ <b>${j.partidos.reduce((s, p) => s + p.goles, 0)}</b> goles</span><span>⭐ Media <b>${fmt(media)}</b></span>${j.vida ? `<span>💶 <b>${euros(j.vida.dinero)}</b></span><span>🏦 Patrimonio <b>${euros(patrimonio())}</b></span>` : ''}</div>
@@ -359,40 +361,54 @@ function pHub() {
       <p><b>${esc(J().cap3.titulo)}</b></p>
       <p class="sutil">${esc(J().cap3.objetivo)} Primer contrato profesional, sueldo, primas… y la pestaña «Tu vida» para gastar e invertir.</p>
       <button class="btn primario" data-a="cap3">Empezar el capítulo 3</button>
-    </article>` : j.paso === 'cap3fin' ? `<article class="tarjeta proximo-cap">
+    </article>` : j.paso === 'cap3fin' ? `<article class="tarjeta proximo-cap listo">
       <h3>Capítulo 3 completado · ${posicionTabla()}.º en la liga tras 8 jornadas</h3>
-      <p class="sutil">Capítulo 4 · La presión: Olivia Brandt, el derbi y una lesión o mala racha llegarán en la próxima entrega.</p>
+      <p><b>${esc(J().cap4.titulo)}</b></p>
+      <p class="sutil">${esc(J().cap4.objetivo)}</p>
+      <button class="btn primario" data-a="cap4">Empezar el capítulo 4</button>
+    </article>` : j.paso === 'cap4fin' ? `<article class="tarjeta proximo-cap">
+      <h3>Capítulo 4 completado · ${posicionTabla()}.º en la liga tras 16 jornadas</h3>
+      <p class="sutil">Capítulo 5 · El derbi: la semana más larga del año, el final de la liga y la gala de premios llegarán en la próxima entrega.</p>
       <span class="chip">Próximamente</span>
     </article>` : ''}
-    <div class="acciones">${j.paso === 'cap2' || j.paso === 'cap3' ? '<button class="btn primario" data-a="semana">Volver a la semana</button>' : ''}${j.vida ? '<button class="btn sec" data-a="vida">💰 Tu vida</button>' : ''}<button class="btn sec" data-a="portada">Volver a la portada</button></div>
+    <div class="acciones">${j.paso === 'cap2' || enSemanaPro() ? '<button class="btn primario" data-a="semana">Volver a la semana</button>' : ''}${j.vida ? '<button class="btn sec" data-a="vida">💰 Tu vida</button>' : ''}<button class="btn sec" data-a="portada">Volver a la portada</button></div>
   </section>`, {
     portada: () => X.pInicio(),
     semana: () => pSemana(),
     cap2: () => { iniciarC2(); avanzar(); },
     cap3: () => { iniciarC3(); avanzar(); },
+    cap4: () => { iniciarC4(); avanzar(); },
     vida: () => pVida(),
   });
 }
 
 // ================= Capítulos 2 y 3 (mismo motor de semanas) =================
 const enC3 = () => j.paso === 'cap3' || j.paso === 'cap3fin';
-const CK = () => (enC3() ? j.c3 : j.c2);
-const CF = () => (enC3() ? J().cap3 : J().cap2);
+const enC4 = () => j.paso === 'cap4' || j.paso === 'cap4fin';
+// capítulos 3 y 4: primer equipo, sueldo y «Tu vida»
+const pro = () => enC3() || enC4();
+const enSemanaPro = () => j.paso === 'cap3' || j.paso === 'cap4';
+const CK = () => (enC4() ? j.c4 : enC3() ? j.c3 : j.c2);
+// el capítulo 4 hereda acciones, charlas y quedadas del 3
+const CF = () => (enC4() ? { ...J().cap3, ...J().cap4 } : enC3() ? J().cap3 : J().cap2);
 const C2 = CF;
 const FIN_TXT = { campeon: '🏆 Campeones de la Copa juvenil', final: '🥈 Subcampeones de la Copa juvenil', semi: 'Eliminados en semifinales', fuera: 'Sin clasificar para la Copa' };
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [b[i], b[k]] = [b[k], b[i]]; } return b; };
 const poisson = (l) => { let k = 0, p = 1; const L = Math.exp(-l); do { k++; p *= Math.random(); } while (p > L); return k - 1; };
 const nivelJ = (eq) => Math.round(50 + (eq.nivel - 60) * 0.5);
 const juv = (eq) => ({ id: eq.id, nombre: `${eq.nombre} Juvenil`, corto: `${eq.corto} Juv.`, abrev: eq.abrev, colores: eq.colores, nivel: eq.nivel, jugadores: plantilla() });
-const eqCap = (eq) => (enC3() ? { id: eq.id, nombre: eq.nombre, corto: eq.corto, abrev: eq.abrev, colores: eq.colores, nivel: eq.nivel, jugadores: plantilla() } : juv(eq));
-const nivelCap = (eq) => (enC3() ? eq.nivel : nivelJ(eq));
-const sufCap = () => (enC3() ? '' : ' Juv.');
+const eqCap = (eq) => (pro() ? { id: eq.id, nombre: eq.nombre, corto: eq.corto, abrev: eq.abrev, colores: eq.colores, nivel: eq.nivel, jugadores: plantilla() } : juv(eq));
+const nivelCap = (eq) => (pro() ? eq.nivel : nivelJ(eq));
+const sufCap = () => (pro() ? '' : ' Juv.');
 const clubC2 = (id) => { const c = CK(); const r = c.equipos.find((e) => e.id === id) || (id === j.club.id ? j.club : null); return buscarClub(r); };
 const yeraiCompa = () => j.club.id === j.clubDestino.id;
 const rolDe = (conf) => (conf >= CF().titular ? 'titular' : conf >= CF().suplente ? 'suplente' : 'fuera');
 // en el capítulo 3 debutas sí o sí en la semana 3
-const rolSemana = () => { const r = rolDe(CK().confianza); return enC3() && CK().semana === 3 && r === 'fuera' ? 'debut' : r; };
-const ROL_TXT = { titular: '🟢 Titular', suplente: '🟡 Suplente (entras en la 2.ª parte)', debut: '🟡 Convocado: debutas en los últimos minutos', fuera: '🔴 No convocado' };
+const rolSemana = () => {
+  if (enC4() && CK().lesion > 0) return 'lesionado';
+  const r = rolDe(CK().confianza); return enC3() && CK().semana === 3 && r === 'fuera' ? 'debut' : r;
+};
+const ROL_TXT = { titular: '🟢 Titular', suplente: '🟡 Suplente (entras en la 2.ª parte)', debut: '🟡 Convocado: debutas en los últimos minutos', fuera: '🔴 No convocado', lesionado: '🩹 Lesionado: no puedes jugar' };
 const mister = () => personaje(CF().mister || 'ferreira');
 const euros = (n) => `${miles(n)} €`;
 
@@ -427,6 +443,27 @@ function iniciarC3() {
   guardar();
 }
 
+function iniciarC4() {
+  j.paso = 'cap4';
+  const dest = buscarClub(j.clubDestino), liga = X.D.ligas[j.clubDestino.liga];
+  const c3 = j.c3, F = CF();
+  const otros = shuffle(liga.equipos.filter((e) => e.id !== dest.id));
+  // Yerai vuelve en otro club de Primera: el suyo si es de tu liga, si no uno cualquiera
+  const yId = j.club.liga === j.clubDestino.liga && j.club.id !== dest.id ? j.club.id : otros[0].id;
+  const resto = otros.filter((e) => e.id !== yId);
+  const derbi = (resto.find((e) => e.ciudad && e.ciudad === dest.ciudad) || resto[resto.length - 1]).id;
+  const cal = shuffle(resto.filter((e) => e.id !== derbi).map((e) => e.id)).slice(0, F.semanas - 1);
+  cal.splice(F.semanaYerai - 1, 0, yId);
+  const tabla = c3?.tabla && Object.keys(c3.tabla).length ? JSON.parse(JSON.stringify(c3.tabla)) : Object.fromEntries([dest, ...otros].map((e) => [e.id, { pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 }]));
+  j.c4 = {
+    semana: 1, jornada0: c3 ? F.semanasPrevias : 0, confianza: clamp(c3?.confianza ?? 55, 35, 85), forma: 90, animo: clamp(c3?.animo ?? 60, 40, 80), acciones: 2,
+    equipos: c3?.equipos?.length ? c3.equipos : [dest, ...otros].map((e) => ({ liga: liga.id, id: e.id })), calendario: cal, tabla, vistas: [], muro: (c3?.muro || []).slice(0, 2),
+    objetivo: null, polemica: false, fin: null, ultimoRival: '', balance: null,
+    presion: 35, lesion: 0, forzado: false, clubYerai: yId, derbi, caprichos: [],
+  };
+  guardar();
+}
+
 function varsC2(ry) {
   const c = CK();
   if (!c) return {};
@@ -451,6 +488,7 @@ function varsC2(ry) {
     lineaFinalYerai: comp ? 'Hoy somos uno, barrio. Hoy no hay puestos.' : ry >= 55 ? 'Que gane el mejor. Lo digo en serio.' : 'Hoy te devuelvo al autobús de La Ribera.',
     introFinSemi: c2.fin === 'fuera' ? `Última jornada de liga. Acabáis ${pos}.º: fuera de la Copa juvenil.` : 'Semifinal perdida. A un solo paso de la final.',
     ...varsC3(),
+    ...varsC4(ry),
   };
 }
 
@@ -474,6 +512,28 @@ function varsC3() {
       : c.confianza >= CF().suplente ? 'Has dado pasos. Todavía no eres indiscutible, pero ya no eres el chaval nuevo.'
         : 'Ha sido un comienzo difícil. Primera no espera a nadie. Piensa bien qué estás haciendo dentro y fuera del campo.',
     cocheNombre: cocheDe(v.coche)?.nombre?.toLowerCase() || 'coche',
+  };
+}
+
+function varsC4(ry) {
+  const v = j.vida, c = j.c4;
+  if (!v || !c) return {};
+  const rf = j.rel.ferro ?? 50, ag = !!v.agente, cy = clubC2(c.clubYerai);
+  return {
+    clubYerai: cy?.nombre || 'otro club', clubDerbi: clubC2(c.derbi)?.nombre || 'el vecino',
+    lineaRenov: ag ? 'Olivia, a tu lado, te susurra: «No firmes nada que no te haya enseñado yo. Y sonríe: hoy ganas tú.»' : 'Esta vez estás solo delante de la mesa. Nadie negocia por ti.',
+    ofertaRenov: ag ? 'Lanza desliza un papel: el doble de sueldo y una prima de renovación. Olivia ni lo mira. «Empezamos a hablar a partir de aquí.»'
+      : 'Lanza desliza un papel: un 25 % más de sueldo y una prima de renovación. «Es una buena oferta. No la mejores pidiendo demasiado.»',
+    preguntaPresion: c.presion >= 60 ? 'Tres tertulias piden que vuelva al banquillo. ¿Siente que el club le ha dado demasiado y demasiado pronto?'
+      : imagen() >= 60 ? 'Se le ve más en las revistas que en el área. ¿Tiene la cabeza en el fútbol?' : 'Todo el mundo habla de usted. ¿Cómo lleva la presión de ser la gran promesa?',
+    exprYerai4: ry >= 55 ? 'sonrisa' : 'enfadado',
+    lineaYerai4: ry >= 55 ? 'Al final los dos en Primera, barrio. Quién nos lo iba a decir en el autobús de la prueba. Hoy, sin amistad durante noventa minutos.'
+      : 'Me fichó el {clubYerai} y aquí estoy. Hoy vas a ver lo que es jugar contra alguien que de verdad lo quiere.',
+    exprFerro4: rf >= 60 ? 'sonrisa' : 'enfadado',
+    exprAldanaFin4: c.confianza >= CF().titular ? 'sonrisa' : c.confianza >= CF().suplente ? 'neutral' : 'serio',
+    balanceAldana4: c.presion >= 70 ? 'Has tenido encima más focos que nadie de esta plantilla. No todos lo aguantan. Ahora tienes que aprender a jugar con ese ruido.'
+      : c.confianza >= CF().titular ? 'Con toda la presión que has tenido, has respondido. Eso es lo que separa a los buenos de los que se quedan por el camino.'
+        : c.confianza >= CF().suplente ? 'Altibajos. Normal a tu edad. Pero en el derbi no quiero altibajos.' : 'Te has perdido entre tanto ruido. El derbi puede ser tu redención… o tu banquillo.',
   };
 }
 
@@ -501,9 +561,9 @@ function simularJornada(rivalId) {
 }
 function infoSemana() {
   const c = CK();
-  if (enC3()) {
-    const liga = X.D.ligas[j.clubDestino.liga];
-    return { comp: `${liga.nombre} · Jornada ${c.semana}`, corto: `Jornada ${c.semana}`, rival: c.calendario[c.semana - 1], tipo: 'liga' };
+  if (pro()) {
+    const liga = X.D.ligas[j.clubDestino.liga], jn = c.semana + (c.jornada0 || 0);
+    return { comp: `${liga.nombre} · Jornada ${jn}`, corto: `Jornada ${jn}`, rival: c.calendario[c.semana - 1], tipo: 'liga' };
   }
   if (c.semana <= 7) return { comp: `Liga juvenil · Jornada ${c.semana}`, corto: `Jornada ${c.semana}`, rival: c.calendario[c.semana - 1], tipo: 'liga' };
   if (c.semana === 8) return { comp: 'Copa juvenil · Semifinal', corto: 'Copa · Semifinal', rival: c.semi, tipo: 'semi' };
@@ -515,9 +575,18 @@ function escenaPendiente() {
   const visto = (k) => { if (c.vistas.includes(k)) return true; c.vistas.push(k); guardar(); return false; };
   if (c.fin) return null;
   const fija = CF().escenasFijas[c.semana];
-  if (fija && !visto(`${c.semana}:${fija}`)) return fija;
-  if (c.polemica) { c.polemica = false; guardar(); return enC3() ? 'c3_polemica' : 'c2_polemica'; }
-  if (enC3()) {
+  if (fija && !visto(`${c.semana}:${fija}`)) {
+    if (fija === 'c4_golpe') return c.forma < 60 || Math.random() < 0.55 ? 'c4_lesion' : 'c4_racha';
+    if (fija === 'c4_yerai' && c.lesion > 0) return 'c4_yerai_grada';
+    if (fija === 'c4_ferro' && c.lesion > 0) return null;
+    if (fija === 'c4_ferro') return (j.rel.ferro ?? 50) >= 60 && c.confianza >= CF().suplente ? 'c4_brazalete' : 'c4_bronca';
+    if (fija === 'c4_irene') return j.vida.ayudas.includes('casaIrene') ? 'c4_irene_casa' : 'c4_irene';
+    return fija;
+  }
+  if (c.polemica) { c.polemica = false; guardar(); return pro() ? 'c3_polemica' : 'c2_polemica'; }
+  if (enC4()) {
+    if (!c.presionAlta && c.presion >= 80) { c.presionAlta = true; guardar(); return 'c4_presion'; }
+  } else if (enC3()) {
     const v = j.vida;
     if (!c.coche && (cocheDe(v.coche)?.nivel || 0) >= 4) { c.coche = true; guardar(); return 'c3_coche'; }
     if (!c.lujo && imagen() >= 70) { c.lujo = true; guardar(); return 'c3_lujo'; }
@@ -547,15 +616,45 @@ function trasEscena(id, el) {
     const a = J().tienda.ayudas.find((x) => x.id === 'alquiler');
     if (v.dinero >= a.precio) { v.dinero -= a.precio; v.ayudas.push('alquiler'); v.imagenBase += a.imagen; return { html: `<h3>🏠 Alquiler pagado</h3><p>Has pagado un año de alquiler a Irene: <b>−${euros(a.precio)}</b>.</p>` }; }
   }
+  const c4 = j.c4;
+  if (id === 'c4_olivia') {
+    v.agente = t !== 'humilde'; v.comision = t === 'rebelde' ? 0.08 : 0.1;
+    return v.agente ? { html: `<h3>🤝 Olivia Brandt es tu agente</h3><p>Se queda con el <b>${Math.round(v.comision * 100)} %</b> de tu sueldo y tus patrocinios cada semana. A cambio, negociará por ti.</p>` }
+      : { html: '<h3>Sin agente</h3><p>Negociarás tú solo. No pagas comisión… pero tampoco tienes a nadie peleando por ti.</p>' };
+  }
+  if (id === 'c4_renovacion') {
+    const ag = !!v.agente;
+    const mult = ag ? { humilde: 1.7, ambicioso: 2.1, rebelde: 2.5 }[t] : { humilde: 1.25, ambicioso: 1.45, rebelde: 1.6 }[t];
+    const antes = v.sueldo;
+    v.sueldo = Math.round((antes * mult) / 100) * 100;
+    const prima = ag ? 150000 : 80000, com = ag ? Math.round(prima * v.comision) : 0;
+    v.dinero += prima - com;
+    return { html: `<h3>✍️ Renovación firmada</h3><p>Sueldo: <b>${euros(antes)}</b> → <b>${euros(v.sueldo)} a la semana</b>.</p><p>Prima de renovación: <b>${euros(prima)}</b>${com ? ` (Olivia se queda ${euros(com)})` : ''}.</p>` };
+  }
+  if (id === 'c4_lesion') {
+    if (t === 'humilde') { c4.lesion = 1; return { html: '<h3>🩹 Recuperación completa</h3><p>Te pierdes <b>este partido</b>. Volverás al cien por cien.</p>' }; }
+    if (t === 'ambicioso') { c4.lesion = 0; c4.forzado = 'leve'; return { html: '<h3>🩹 Recuperación exprés</h3><p>Fisio privado mañana y tarde. Llegas justo al sábado, aunque con <b>un pequeño riesgo de recaída</b>.</p>' }; }
+    c4.lesion = 0; c4.forzado = true;
+    return { html: '<h3>💉 Fuerzas la vuelta</h3><p>Juegas este sábado, pero no estás al cien por cien. <b>Si la pierna no aguanta, la recaída será peor.</b></p>' };
+  }
+  if (id === 'c4_irene' && t === 'humilde') {
+    const a = J().tienda.ayudas.find((x) => x.id === 'casaIrene');
+    if (v.dinero >= a.precio) { v.dinero -= a.precio; v.ayudas.push('casaIrene'); v.imagenBase += a.imagen; return { html: `<h3>🏡 Una casa para Irene</h3><p>Le compras a Irene una casa en el barrio: <b>−${euros(a.precio)}</b>.</p>` }; }
+    const r = Math.min(30000, v.dinero); v.dinero -= r;
+    return { html: `<h3>Sin dinero suficiente</h3><p>La casa cuesta ${euros(a.precio)} y no te llega. Le pagas la entrada de un piso de alquiler: <b>−${euros(r)}</b>.</p>` };
+  }
+  if (id === 'c4_irene' && t === 'ambicioso') { const r = Math.min(30000, v.dinero); v.dinero -= r; return { html: `<h3>🏠 Un piso nuevo</h3><p>Le pagas a Irene un año de alquiler en un piso mejor: <b>−${euros(r)}</b>.</p>` }; }
+  if (id === 'c4_brazalete' && t !== 'rebelde') { j.capitan = true; j.capitanHoy = true; return { html: '<h3>©️ Capitán por un día</h3><p>Este sábado sales con el brazalete. Juegas un momento más en el partido.</p>' }; }
   if (id === 'c3_marca' && t !== 'humilde') { v.marca = 'nimbus'; return { html: `<h3>✔️ Nimbus</h3><p>Nuevo patrocinio: <b>${euros(J().cap3.patrocinios.nimbus)} a la semana</b>.</p>` }; }
 }
 
 function medidorC2(nombre, v, clase = '') { return `<div class="medidor"><span>${nombre}</span><div class="barra ${clase}"><i style="width:${v}%"></i></div><b>${Math.round(v)}</b></div>`; }
 
 function pSemana() {
-  if (!CK()) { if (enC3()) iniciarC3(); else iniciarC2(); }
+  if (!CK()) { if (enC4()) iniciarC4(); else if (enC3()) iniciarC3(); else iniciarC2(); }
   const C = CK();
   if (C.fin) {
+    if (enC4()) return escena('c4_fin', 'cap4fin');
     if (enC3()) return escena('c3_fin', 'cap3fin');
     const id = { campeon: 'c2_fin_campeon', final: 'c2_fin_final', semi: 'c2_fin_semi', fuera: 'c2_fin_semi' }[C.fin];
     return escena(id, 'cap2fin');
@@ -570,7 +669,7 @@ function pSemana() {
   const rol = rolSemana();
   const A = CF().acciones;
   const orden = ordenTabla();
-  const c3 = enC3(), v = j.vida;
+  const c3 = pro(), v = j.vida, lesion = rol === 'lesionado';
   X.pantalla(`
   <section class="semana-jug">
     <div class="semana-cab" style="--c1:${dest.colores[0]};--c2:${dest.colores[1]}">
@@ -582,7 +681,7 @@ function pSemana() {
       <div class="semana-ret">${retrato(personaje('tu').aspecto, C.animo >= 60 ? 'sonrisa' : C.animo <= 35 ? 'triste' : 'neutral')}</div>
     </div>
     ${c3 ? `<div class="dinero-barra">
-      <span>💶 <b>${euros(v.dinero)}</b></span><span class="sutil">Sueldo ${euros(v.sueldo)}/sem.</span>
+      <span>💶 <b>${euros(v.dinero)}</b></span><span class="sutil">Sueldo ${euros(v.sueldo)}/sem.${v.agente ? ` · Olivia ${Math.round(v.comision * 100)} %` : ''}</span>
       <span class="imagen-mini" title="Imagen">🤝 <i style="--v:${imagen()}%"></i> 💎</span>
       <button class="btn primario" data-a="vida">💰 Tu vida</button>
     </div>${C.balance ? `<p class="balance-sem sutil peq">${esc(C.balance)}</p>` : ''}` : ''}
@@ -593,22 +692,24 @@ function pSemana() {
         <p class="rol-txt">${ROL_TXT[rol]}</p>
         ${medidorC2('🔋 Forma', C.forma, 'azul')}
         ${medidorC2('🙂 Ánimo', C.animo)}
-        <p class="sutil peq">La forma baja con los partidos y los entrenos y afecta a tus habilidades en el campo. El ánimo cambia tu nota de partida.</p>
+        ${C.presion != null ? medidorC2('📰 Presión', C.presion, C.presion >= 70 ? 'roja' : '') : ''}
+        <p class="sutil peq">${C.presion != null ? 'La presión de los medios sube con los partidos malos y la vida de lujo; si pasa de 70, te baja el ánimo cada semana. ' : ''}La forma baja con los partidos y los entrenos y afecta a tus habilidades en el campo. El ánimo cambia tu nota de partida.</p>
       </article>
       <article class="tarjeta proximo-jug">
         <h3>Próximo partido</h3>
         <p class="eyebrow">${esc(inf.comp)}</p>
         <div class="vs">${escudo(dest)}<b>${esc(dest.corto)}${sufCap()}</b><span class="sutil">vs</span><b>${esc(rival.corto)}${sufCap()}</b>${escudo(rival)}</div>
         <p>${ROL_TXT[rol]}</p>
-        <button class="btn primario ancho" data-a="partido">${C.acciones > 0 ? `Ir al partido (te quedan ${C.acciones} acciones)` : 'Ir al partido'}</button>
+        ${C.clubYerai === inf.rival ? '<p class="sutil peq">⚡ Juega Yerai.</p>' : ''}
+        <button class="btn primario ancho" data-a="partido">${lesion ? 'Ver el partido' : C.acciones > 0 ? `Ir al partido (te quedan ${C.acciones} acciones)` : 'Ir al partido'}</button>
       </article>
     </div>
     <article class="tarjeta">
       <h3>Esta semana <span class="sutil peq">· te quedan ${C.acciones} de 2 acciones</span></h3>
       <div class="acciones-jug">
-        ${Object.entries(A).map(([id, a]) => `<button class="accion-jug" data-a="accion" data-v="${id}" ${C.acciones <= 0 ? 'disabled' : ''}><span class="ico">${a.icono}</span><b>${esc(a.nombre)}</b><span class="sutil peq">${esc(a.desc)}${a.hab ? ` · ${NOMBRE_HAB[a.hab]} ${j.hab[a.hab]}` : ''}</span></button>`).join('')}
+        ${Object.entries(A).map(([id, a]) => `<button class="accion-jug" data-a="accion" data-v="${id}" ${C.acciones <= 0 || (lesion && a.hab) ? 'disabled' : ''}><span class="ico">${a.icono}</span><b>${esc(a.nombre)}</b><span class="sutil peq">${esc(a.desc)}${a.hab ? ` · ${NOMBRE_HAB[a.hab]} ${j.hab[a.hab]}` : ''}</span></button>`).join('')}
       </div>
-      ${c3 ? '<p class="sutil peq">Ir de compras o invertir en «Tu vida» no gasta acciones.</p>' : ''}
+      ${lesion ? '<p class="sutil peq">🩹 Lesionado: no puedes entrenar con el grupo.</p>' : ''}${c3 ? '<p class="sutil peq">Ir de compras o invertir en «Tu vida» no gasta acciones.</p>' : ''}
     </article>
     <div class="semana-grid">
       <article class="tarjeta">
@@ -620,7 +721,7 @@ function pSemana() {
         <table class="tabla-jug"><thead><tr><th></th><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody>
           ${orden.map(([id, t], k) => { const e = clubC2(id); return `<tr class="${id === dest.id ? 'mio' : ''} ${k === 3 && !c3 ? 'corte' : ''}"><td>${k + 1}</td><td>${esc(e.corto)}</td><td>${t.pj}</td><td>${t.gf - t.gc}</td><td><b>${t.pts}</b></td></tr>`; }).join('')}
         </tbody></table>
-        <p class="sutil peq">${c3 ? 'La liga sigue en el próximo capítulo.' : 'Los 4 primeros juegan la Copa juvenil.'}</p>
+        <p class="sutil peq">${enC4() ? 'Tras estas 8 jornadas llega el derbi.' : c3 ? 'La liga sigue en el próximo capítulo.' : 'Los 4 primeros juegan la Copa juvenil.'}</p>
       </article>
     </div>
     <div class="acciones"><button class="btn sec" data-a="ficha">Ficha del jugador</button><button class="btn sec" data-a="portada">Portada</button></div>
@@ -653,7 +754,7 @@ function hacerAccion(id) {
     C.acciones--;
     const g = Math.round(500 + Math.random() * 700 + j.seguidores * 0.04);
     const ef = aplicar({ seguidores: g, animo: 3, confianza: -1 });
-    return aviso(`<h3>📱 Vídeo con Quique</h3><p>${esc(pick(enC3() ? ['Un tour por tu casa.', 'Un reto de chilenas en la ciudad deportiva.', 'Abrís juntos las cajas de regalos de las marcas.'] : ['Un reto de toques en la residencia.', 'Un «un día conmigo en la cantera».', 'Reaccionáis a tus goles del barrio.']))} Quique lo sube con música épica.</p><ul class="lista-ef">${lineaEfectos(ef)}</ul>`, pSemana);
+    return aviso(`<h3>📱 Vídeo con Quique</h3><p>${esc(pick(pro() ? ['Un tour por tu casa.', 'Un reto de chilenas en la ciudad deportiva.', 'Abrís juntos las cajas de regalos de las marcas.'] : ['Un reto de toques en la residencia.', 'Un «un día conmigo en la cantera».', 'Reaccionáis a tus goles del barrio.']))} Quique lo sube con música épica.</p><ul class="lista-ef">${lineaEfectos(ef)}</ul>`, pSemana);
   }
   if (id === 'quedar') {
     const Q = CF().quedadas;
@@ -681,15 +782,19 @@ function pEntreno(tipo, hab) {
 }
 
 function charlaPrevia() {
-  const C = CK(), inf = infoSemana(), rol = rolSemana();
+  const C = CK(), inf = infoSemana(), rol = C.forzado || j.capitanHoy ? 'titular' : rolSemana();
   const fer = mister();
+  if (rol === 'lesionado') {
+    return X.abrirModal(`<div class="charla"><span class="mini-ret grande">${retrato(fer.aspecto, 'neutral')}</span><div><b>${esc(fer.nombre)}</b><p>«Primero, curarte. El equipo te necesita entero, no a medias.»</p></div></div>
+      <p class="sutil">Ves el partido desde el palco, con la pierna vendada.</p><div class="fila"><button class="btn primario" data-c="ok">Ver el resultado</button></div>`, () => sinJugar(true));
+  }
   if (rol === 'fuera') {
     return X.abrirModal(`<div class="charla"><span class="mini-ret grande">${retrato(fer.aspecto, 'serio')}</span><div><b>${esc(fer.nombre)}</b><p>«Esta semana no vas convocado. Entrena, demuéstramelo y volverás.»</p></div></div>
       <p class="sutil">Ves el partido desde la grada.</p><div class="fila"><button class="btn primario" data-c="ok">Ver el resultado</button></div>`, () => sinJugar());
   }
   C.objetivo = pick(CF().charlas);
   guardar();
-  const intro = rol === 'titular' ? '«Sales de inicio.' : rol === 'debut' ? '«Hoy debutas. Saldrás en los últimos minutos.' : '«Empiezas en el banquillo; entrarás en la segunda parte.';
+  const intro = C.forzado ? '«Los médicos no lo ven claro, pero tú dices que estás. Sales de inicio: no me falles.' : j.capitanHoy ? '«Hoy llevas el brazalete. Sales de inicio.' : rol === 'titular' ? '«Sales de inicio.' : rol === 'debut' ? '«Hoy debutas. Saldrás en los últimos minutos.' : '«Empiezas en el banquillo; entrarás en la segunda parte.';
   X.abrirModal(`<p class="eyebrow">${esc(inf.comp)}</p><div class="charla"><span class="mini-ret grande">${retrato(fer.aspecto, rol === 'titular' ? 'sonrisa' : 'neutral')}</span><div><b>${esc(fer.nombre)}</b>
     <p>${intro} ${esc(C.objetivo.texto)}»</p></div></div>
     <p class="sutil peq">🎯 Si cumples lo que te pide el míster, su confianza sube.</p>
@@ -698,12 +803,13 @@ function charlaPrevia() {
 
 function rivalNivel(id) { return nivelCap(clubC2(id)); }
 function partidoC2() {
-  const C = CK(), inf = infoSemana(), rol = rolSemana();
+  const C = CK(), inf = infoSemana(), rol = C.forzado || j.capitanHoy ? 'titular' : rolSemana();
   const dest = buscarClub(j.clubDestino);
   const local = eqCap(dest), visitante = eqCap(clubC2(inf.rival));
   const k = C.forma / 100;
-  const hab = Object.fromEntries(Object.entries(j.hab).map(([h, v]) => [h, Math.round(v * (0.82 + 0.18 * k))]));
-  const factores = enC3() ? {
+  const forz = C.forzado === true ? 0.85 : C.forzado ? 0.93 : 1;
+  const hab = Object.fromEntries(Object.entries(j.hab).map(([h, v]) => [h, Math.round(v * (0.82 + 0.18 * k) * forz)]));
+  const factores = pro() ? {
     horario: pick(['16:15', '18:30', '21:00']), clima: pick(['soleado', 'nublado', 'nublado', 'lluvia']), cesped: 'bueno', aforo: 'grande',
   } : {
     horario: inf.tipo === 'final' ? '20:45' : pick(['11:00', '12:00', '17:00']),
@@ -713,7 +819,7 @@ function partidoC2() {
   X.pantalla('<section class="pj-cont"></section>', {});
   const pj = new PartidoJugador(document.querySelector('.pj-cont'), {
     local, visitante, mio: 'L', titulo: inf.comp, duracion: 90,
-    momentos: rol === 'titular' ? (inf.tipo === 'liga' ? 4 : 5) : 2, minutos: rol === 'titular' ? [0, 90] : rol === 'debut' ? [75, 90] : [60, 90],
+    momentos: (rol === 'titular' ? (inf.tipo === 'liga' ? 4 : 5) : 2) + (j.capitanHoy ? 1 : 0), minutos: rol === 'titular' ? [0, 90] : rol === 'debut' ? [75, 90] : [60, 90],
     nivelPropio: nivelCap(dest) + 2, nivelRival: rivalNivel(inf.rival), factores, notaInicial: 6 + (C.animo - 50) / 100,
     yo: { nombre: j.nombre, dorsal: j.dorsal, posicion: j.posicion, hab, aspecto: aspecto3d() },
   }, (r) => trasPartidoC2(r, inf, local, visitante, rol));
@@ -725,9 +831,15 @@ function penaltis(nota) { return Math.random() < clamp(0.45 + (nota - 6) * 0.05,
 
 function cerrarSemana(inf, gf, gc, ganaPen) {
   const C = CK();
-  if (enC3()) {
+  if (pro()) {
     sumar(j.clubDestino.id, gf, gc); sumar(inf.rival, gc, gf); simularJornada(inf.rival);
     semanaDinero();
+    if (enC4()) {
+      if (C.lesion > 0) C.lesion--;
+      C.presion = clamp(C.presion + (imagen() >= 65 ? 3 : 0) - 2, 0, 100);
+      if (C.presion >= 70) C.animo = clamp(C.animo - 5, 0, 100);
+      j.capitanHoy = false;
+    }
     if (C.semana >= CF().semanas) C.fin = 'ok';
   } else if (inf.tipo === 'liga') {
     sumar(j.clubDestino.id, gf, gc); sumar(inf.rival, gc, gf); simularJornada(inf.rival);
@@ -762,23 +874,24 @@ function generarMuro(nota, rivalCorto) {
   const tpl = shuffle(M[cat]).filter(([, , t]) => !ya.has(r(t))).slice(0, 2);
   for (const [tipo, quien, t] of tpl) C.muro.unshift({ tipo, quien: r(quien), texto: r(t) });
   // con mucha imagen de lujo, la prensa habla más de tu vida que de tu fútbol
-  if (enC3() && imagen() >= 65 && Math.random() < 0.6) C.muro.unshift({ tipo: 'prensa', quien: 'Corazón y Balón', texto: `${j.nombre}, visto de compras de lujo dos días antes del partido. ¿Está centrado?` });
-  if (enC3() && imagen() <= 30 && Math.random() < 0.5) C.muro.unshift({ tipo: 'aficionado', quien: '@orgullo_de_barrio', texto: `${j.nombre} sigue viniendo a El Hoyo cada domingo. Así se hace 💙` });
+  if (pro() && imagen() >= 65 && Math.random() < 0.6) C.muro.unshift({ tipo: 'prensa', quien: 'Corazón y Balón', texto: `${j.nombre}, visto de compras de lujo dos días antes del partido. ¿Está centrado?` });
+  if (pro() && imagen() <= 30 && Math.random() < 0.5) C.muro.unshift({ tipo: 'aficionado', quien: '@orgullo_de_barrio', texto: `${j.nombre} sigue viniendo a El Hoyo cada domingo. Así se hace 💙` });
+  if (enC4() && C.presion >= 65 && Math.random() < 0.6) C.muro.unshift({ tipo: 'prensa', quien: 'El Tertuliano', texto: pick([`¿Es ${j.nombre} el fichaje más sobrevalorado del año? Debate abierto.`, `Fuentes del vestuario: «${j.nombre} está desbordado».`, `${j.nombre}, señalado por la grada tras otro partido gris.`]) });
   C.muro = C.muro.slice(0, 8);
 }
 
-function sinJugar() {
+function sinJugar(lesionado = false) {
   const C = CK(), inf = infoSemana();
   const rival = clubC2(inf.rival);
   const gf = poisson(1.3), gc = poisson(clamp(1.1 + (rival.nivel - buscarClub(j.clubDestino).nivel) / 40, 0.4, 2.4));
   const ganaPen = gf === gc && Math.random() < 0.5;
   C.ultimoRival = rival.corto;
-  aplicar({ animo: -8, confianza: 4 });
-  j.partidos.push({ tipo: inf.tipo, etiqueta: `${inf.corto} · no convocado`, nota: null, goles: 0, asist: 0, marcador: `${gf} - ${gc}`, rival: rival.corto, gana: gf > gc });
+  aplicar(lesionado ? { animo: -4, forma: 10 } : { animo: -8, confianza: 4 });
+  j.partidos.push({ tipo: inf.tipo, etiqueta: `${inf.corto} · ${lesionado ? 'lesionado' : 'no convocado'}`, nota: null, goles: 0, asist: 0, marcador: `${gf} - ${gc}`, rival: rival.corto, gana: gf > gc });
   cerrarSemana(inf, gf, gc, ganaPen);
   guardar();
   aviso(`<h3>Desde la grada</h3><p>${esc(buscarClub(j.clubDestino).corto)}${sufCap()} ${gf} - ${gc} ${esc(rival.corto)}${sufCap()}${gf === gc && inf.tipo !== 'liga' ? (ganaPen ? ' (ganáis en los penaltis)' : ' (perdéis en los penaltis)') : ''}</p>
-    <p class="sutil">Mirar desde fuera duele. Pero el míster ha visto que no has faltado a ningún entreno.</p>`, pSemana);
+    <p class="sutil">${lesionado ? `Rehabilitación, hielo y paciencia. ${CK().lesion > 0 ? 'Te queda una semana más de baja.' : 'La semana que viene ya puedes jugar.'}` : 'Mirar desde fuera duele. Pero el míster ha visto que no has faltado a ningún entreno.'}</p>`, pSemana);
 }
 
 function trasPartidoC2(r, inf, local, visitante, rol) {
@@ -797,15 +910,23 @@ function trasPartidoC2(r, inf, local, visitante, rol) {
   const mejora = pick(Object.keys(base).sort((a, b) => base[b] - base[a]).slice(0, 3));
   const sube = nota >= 7.5 ? 2 : nota >= 6 ? 1 : 0;
   if (sube) j.hab[mejora] = clamp(j.hab[mejora] + sube, 1, 99);
-  const mult = enC3() ? 2.5 : inf.tipo === 'liga' ? 1 : 1.8;
+  const mult = pro() ? 2.5 : inf.tipo === 'liga' ? 1 : 1.8;
   const ganSeg = Math.round(Math.max(0, (nota - 5) * 400 + r.goles * 1100 + r.asist * 500 + (gana ? 300 : 0)) * mult);
   j.seguidores += ganSeg;
   // primas del contrato profesional
   let primas = 0;
-  if (enC3()) {
+  if (pro()) {
     const P = CF().primas;
     primas = r.goles * P.gol + r.asist * P.asistencia + (gana ? P.victoria : 0);
     j.vida.dinero += primas;
+  }
+  // capítulo 4: presión de los medios y riesgo de recaída si forzaste
+  let recaida = false, dPres = 0;
+  if (enC4()) {
+    // un mal partido pesa más que uno bueno: la prensa olvida rápido lo bueno
+    dPres = Math.round(nota < 6.4 ? (6.4 - nota) * 10 : -((nota - 6.4) * 4 + r.goles * 2));
+    C.presion = clamp(C.presion + dPres, 0, 100);
+    if (C.forzado) { const riesgo = C.forzado === 'leve' ? 0.15 : 0.45; C.forzado = false; if (Math.random() < riesgo) { recaida = true; C.lesion = 4; } } // lesion 4: al cerrar la semana quedan 3 partidos de baja
   }
   j.partidos.push({ tipo: inf.tipo, etiqueta: `${inf.corto} · ${visitante.corto}`, nota, goles: r.goles, asist: r.asist, marcador: `${gf} - ${gc}`, rival: visitante.corto, gana });
   generarMuro(nota, visitante.corto);
@@ -819,7 +940,9 @@ function trasPartidoC2(r, inf, local, visitante, rol) {
     ${pen}
     <div class="nota-grande ${nota >= 7.5 ? 'buena' : nota >= 5.5 ? 'media' : 'mala'}">${fmt(nota)}</div>
     <p class="sutil">${r.goles} gol${r.goles === 1 ? '' : 'es'} · ${r.asist} asistencia${r.asist === 1 ? '' : 's'} · +${miles(ganSeg)} seguidores</p>
-    ${enC3() ? `<p class="primas">💶 Primas: <b>${euros(primas)}</b>${primas ? ` <span class="sutil peq">(${[r.goles ? `${r.goles} gol` : '', r.asist ? `${r.asist} asist.` : '', gana ? 'victoria' : ''].filter(Boolean).join(' · ')})</span>` : ''}</p>` : ''}
+    ${recaida ? '<p class="mal">🩹 Al final del partido notas un pinchazo. Recaída: <b>tres semanas de baja</b>.</p>' : ''}
+    ${dPres ? `<p class="sutil peq">📰 Presión mediática ${dPres > 0 ? '+' : ''}${dPres}</p>` : ''}
+    ${pro() ? `<p class="primas">💶 Primas: <b>${euros(primas)}</b>${primas ? ` <span class="sutil peq">(${[r.goles ? `${r.goles} gol` : '', r.asist ? `${r.asist} asist.` : '', gana ? 'victoria' : ''].filter(Boolean).join(' · ')})</span>` : ''}</p>` : ''}
     <p class="objetivo ${cumple ? 'bien' : 'mal'}">${cumple ? '✅' : '❌'} Objetivo del míster: ${esc(C.objetivo?.texto || '')}</p>
     <ul class="lista-ef">${lineaEfectos(ef)}${sube ? `<li class="bueno">📈 ${NOMBRE_HAB[mejora]} +${sube}</li>` : ''}</ul>
     <div class="publicar">
@@ -849,6 +972,7 @@ function trasPartidoC2(r, inf, local, visitante, rol) {
 const T = () => J().tienda;
 const cocheDe = (id) => T().coches.find((c) => c.id === id) || null;
 const casaDe = (id) => T().casas.find((c) => c.id === id) || T().casas[0];
+const yateDe = (id) => (T().yates || []).find((c) => c.id === id) || null;
 // la imagen (0 humilde … 100 lujo) sale de lo que llevas y tienes, más tus decisiones
 function imagen() {
   const v = j.vida;
@@ -861,20 +985,24 @@ function imagen() {
   s += t.tintes.find((x) => x.id === L.tinte)?.imagen || 0;
   s += cocheDe(v.coche)?.imagen || 0;
   s += casaDe(v.casa).imagen || 0;
+  s += yateDe(v.yate)?.imagen || 0;
   return clamp(Math.round(s), 0, 100);
 }
 function patrimonio() {
   const v = j.vida;
   const inv = Object.values(v.inversiones).reduce((a, b) => a + b, 0);
-  return v.dinero + inv + (cocheDe(v.coche)?.precio || 0) * 0.5 + casaDe(v.casa).precio * 0.9;
+  return v.dinero + inv + (cocheDe(v.coche)?.precio || 0) * 0.5 + casaDe(v.casa).precio * 0.9 + (yateDe(v.yate)?.precio || 0) * 0.6;
 }
 function semanaDinero() {
-  const v = j.vida, C = j.c3;
+  const v = j.vida, C = CK();
   const P = CF().patrocinios;
   const pat = v.marca === 'nimbus' ? P.nimbus : v.marca === 'vertice' ? P.vertice : 0;
   v.dinero += v.sueldo + pat;
   const partes = [`+${euros(v.sueldo)} de sueldo`];
   if (pat) partes.push(`+${euros(pat)} de ${v.marca === 'nimbus' ? 'Nimbus' : 'Vértice'}`);
+  if (v.agente) { const com = Math.round((v.sueldo + pat) * v.comision); v.dinero = Math.max(0, v.dinero - com); partes.push(`−${euros(com)} de comisión para Olivia`); }
+  const yate = yateDe(v.yate);
+  if (yate) { v.dinero = Math.max(0, v.dinero - yate.mant); partes.push(`−${euros(yate.mant)} de amarre y tripulación del barco`); }
   const im = imagen();
   if (im >= 65) {
     const g = Math.round(j.seguidores * 0.03);
@@ -906,7 +1034,7 @@ function semanaDinero() {
 function pVida(tab = 'aspecto') {
   const v = j.vida, t = T(), L = v.look;
   const im = imagen();
-  const TABS = [['aspecto', '💈 Aspecto'], ['ropa', '👔 Ropa y joyas'], ['coches', '🚗 Coches'], ['casa', '🏠 Casa'], ['inv', '📈 Inversiones'], ['ayudar', '💙 Ayudar']];
+  const TABS = [['aspecto', '💈 Aspecto'], ['ropa', '👔 Ropa y joyas'], ['coches', '🚗 Coches'], ['casa', '🏠 Casa'], ['caprichos', '🛥️ Caprichos'], ['inv', '📈 Inversiones'], ['ayudar', '💙 Ayudar']];
   const btn = (accion, id, txt, precio, dis = false, clase = 'primario') => `<button class="btn ${clase}" data-a="${accion}" data-v="${id}" ${dis || (precio > v.dinero) ? 'disabled' : ''}>${txt}${precio ? ` · ${euros(precio)}` : ''}</button>`;
   const item = (ico, nombre, sub, acciones, extra = '') => `<div class="vida-item ${extra}"><span class="ico">${ico}</span><span class="txt"><b>${esc(nombre)}</b><span class="sutil peq">${sub}</span></span><span class="ops">${acciones}</span></div>`;
   const imTxt = (n) => (n > 0 ? `💎 Imagen +${n}` : n < 0 ? `🤝 Imagen ${n}` : 'Imagen =');
@@ -940,6 +1068,12 @@ function pVida(tab = 'aspecto') {
         return `<div class="vida-carta ${v.casa === x.id ? 'mio' : ''}">${dibujoCasa(x.id)}<b>${esc(x.nombre)}</b><span class="sutil peq">${x.precio ? euros(x.precio) : 'Gratis'} · ${imTxt(x.imagen)}</span>
           ${v.casa === x.id ? '<span class="chip">Vives aquí</span>' : `<button class="btn ${x.precio < actual.precio ? 'sec' : 'primario'}" data-a="casa" data-v="${x.id}" ${cuesta > v.dinero ? 'disabled' : ''}>${cuesta > 0 ? `Mudarme · pagas ${euros(cuesta)}` : `Mudarme · recibes ${euros(-cuesta)}`}</button>`}</div>`;
       }).join('')}</div>`;
+  } else if (tab === 'caprichos') {
+    const C = enSemanaPro() ? CK() : null, hechos = C?.caprichos || [], yAct = yateDe(v.yate);
+    cuerpo = `<h3>Vacaciones y fiestas</h3><p class="sutil peq">${C ? 'Cada una, una vez por capítulo. No gasta acciones, pero cambia tu forma, tu ánimo y lo que se dice de ti.' : 'Solo durante las semanas de un capítulo.'}</p>
+      ${t.caprichos.map((x) => item(x.icono, x.nombre, `${imTxt(x.imagen)} · ${esc(x.desc)}`, hechos.includes(x.id) ? '<span class="chip">Hecho</span>' : btn('capricho', x.id, 'Hacerlo', x.precio, !C))).join('')}
+      <h3>Barcos</h3><p class="sutil peq">${yAct ? `Tienes un <b>${esc(yAct.nombre)}</b>. Cuesta ${euros(yAct.mant)} a la semana. Si lo vendes, recuperas el 60 %.` : 'Un barco pide amarre y tripulación cada semana.'}</p>
+      ${t.yates.map((x) => item(x.icono, x.nombre, `${euros(x.precio)} · ${imTxt(x.imagen)} · ${euros(x.mant)}/semana`, v.yate === x.id ? btn('venderYate', x.id, `Vender (+${euros(x.precio * 0.6)})`, 0, false, 'sec') : btn('yate', x.id, yAct ? `Cambiar · pagas ${euros(x.precio - yAct.precio * 0.6)}` : 'Comprar', 0, x.precio - (yAct ? yAct.precio * 0.6 : 0) > v.dinero))).join('')}`;
   } else if (tab === 'inv') {
     const inf = v.informe;
     cuerpo = `<p class="sutil">Cada 4 semanas recibes un informe con lo que ha ganado o perdido cada inversión. Puedes retirar el dinero cuando quieras.</p>
@@ -958,7 +1092,7 @@ function pVida(tab = 'aspecto') {
       <div class="vida-datos">
         <p class="eyebrow">💰 Tu vida</p>
         <h2>${euros(v.dinero)}</h2>
-        <p class="sutil">Sueldo ${euros(v.sueldo)}/semana${v.marca ? ` · Patrocinio ${v.marca === 'nimbus' ? 'Nimbus' : 'Vértice'}` : ''} · Patrimonio ${euros(patrimonio())}</p>
+        <p class="sutil">Sueldo ${euros(v.sueldo)}/semana${v.marca ? ` · Patrocinio ${v.marca === 'nimbus' ? 'Nimbus' : 'Vértice'}` : ''}${v.agente ? ` · Agente: Olivia (${Math.round(v.comision * 100)} %)` : ''} · Patrimonio ${euros(patrimonio())}</p>
         <div class="imagen-medidor"><span>🤝 Humilde</span><div class="barra-imagen"><i style="left:${im}%"></i></div><span>Lujo 💎</span></div>
         <p class="sutil peq">${im >= 65 ? 'Imagen de lujo: más seguidores y marcas, pero la prensa te critica y tu gente te nota lejos.' : im <= 30 ? 'Imagen humilde: la gente te adora, aunque las grandes marcas tardan más en llegar.' : 'Imagen equilibrada.'}</p>
       </div>
@@ -968,7 +1102,16 @@ function pVida(tab = 'aspecto') {
     <div class="acciones"><button class="btn primario" data-a="volver">Volver a la semana</button></div>
   </section>`, {
     tab: (b) => pVida(b.dataset.v),
-    volver: () => (j.paso === 'cap3' ? pSemana() : pHub()),
+    volver: () => (enSemanaPro() ? pSemana() : pHub()),
+    capricho: (b) => {
+      const x = t.caprichos.find((y) => y.id === b.dataset.v), C = CK();
+      if (!enSemanaPro() || x.precio > v.dinero || C.caprichos?.includes(x.id)) return;
+      v.dinero -= x.precio; v.imagenBase += x.imagen; (C.caprichos ||= []).push(x.id);
+      const ef = aplicar(x.efectos);
+      aviso(`<h3>${x.icono} ${esc(x.nombre)}</h3><p>${esc(x.texto)}</p><ul class="lista-ef">${lineaEfectos(ef)}</ul>`, () => pVida(tab));
+    },
+    yate: (b) => { const x = yateDe(b.dataset.v), act = yateDe(v.yate); comprar(Math.round(x.precio - (act ? act.precio * 0.6 : 0)), () => { v.yate = x.id; }); },
+    venderYate: () => comprar(0, () => { v.dinero += Math.round(yateDe(v.yate).precio * 0.6); v.yate = null; }),
     peinado: (b) => comprar(t.peinados.precio, () => { j.aspecto.peinado = b.dataset.v; }),
     barba: (b) => comprar(t.peinados.precio, () => { j.aspecto.barba = b.dataset.v; }),
     tinte: (b) => { const x = t.tintes.find((y) => y.id === b.dataset.v); comprar(x.precio, () => { L.tinte = x.id; }); },
@@ -1000,7 +1143,7 @@ function pVida(tab = 'aspecto') {
       const x = t.ayudas.find((y) => y.id === b.dataset.v);
       if (x.precio > v.dinero) return;
       v.dinero -= x.precio; v.ayudas.push(x.id); v.imagenBase += x.imagen;
-      const ef = aplicar({ rel: x.rel || {}, seguidores: x.seguidores || 0, ...(j.paso === 'cap3' ? { animo: x.animo || 0 } : {}) });
+      const ef = aplicar({ rel: x.rel || {}, seguidores: x.seguidores || 0, ...(enSemanaPro() ? { animo: x.animo || 0 } : {}) });
       aviso(`<h3>${x.icono} ${esc(x.nombre)}</h3><ul class="lista-ef">${lineaEfectos(ef)}</ul>`, () => pVida(tab));
     },
   });
@@ -1030,5 +1173,7 @@ const PASOS = {
   cap2fin: () => pHub(),
   cap3: () => pSemana(),
   cap3fin: () => pHub(),
+  cap4: () => pSemana(),
+  cap4fin: () => pHub(),
 };
 function avanzar() { (PASOS[j.paso] || PASOS.hub)(); }

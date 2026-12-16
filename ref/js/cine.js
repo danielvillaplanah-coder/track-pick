@@ -137,6 +137,27 @@ const FONDOS = {
     rect(g, 0, 515, W, 10, '#6b4a33');
     brillo(g, 920, 260, 500, 'rgba(255,255,240,A)', 0.18);
   },
+  clinica(g) { // sala médica del club: camilla, radiografías y luz fría
+    g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#cfdde3'], [1, '#a9bcc5']]); g.fillRect(0, 0, W, H);
+    rect(g, 0, 0, W, 60, '#e9f1f4'); for (let x = 80; x < W; x += 320) { rect(g, x, 18, 200, 22, '#ffffff'); brillo(g, x + 100, 60, 220, 'rgba(255,255,255,A)', 0.35); }
+    // negatoscopio con radiografías
+    rect(g, 760, 130, 420, 230, '#e8f4fb'); g.strokeStyle = '#6d7f88'; g.lineWidth = 8; g.strokeRect(760, 130, 420, 230);
+    for (let k = 0; k < 2; k++) {
+      const x = 790 + k * 200; rect(g, x, 150, 170, 190, '#1b2630');
+      g.strokeStyle = 'rgba(230,240,245,.8)'; g.lineWidth = 14; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x + 85, 165); g.lineTo(x + 78, 255); g.lineTo(x + 88, 330); g.stroke();
+      g.lineWidth = 6; g.beginPath(); g.ellipse(x + 80, 258, 16, 10, 0, 0, Math.PI * 2); g.stroke();
+    }
+    g.fillStyle = 'rgba(200,32,47,.85)'; g.beginPath(); g.arc(868, 215, 12, 0, Math.PI * 2); g.fill();
+    // armario con cruz
+    rect(g, 70, 140, 220, 330, '#f4f7f8'); g.strokeStyle = '#9fb0b8'; g.lineWidth = 4; g.strokeRect(70, 140, 220, 330); g.beginPath(); g.moveTo(180, 140); g.lineTo(180, 470); g.stroke();
+    rect(g, 160, 175, 40, 12, '#c8202f'); rect(g, 174, 161, 12, 40, '#c8202f');
+    // suelo y camilla
+    g.fillStyle = lin(g, 0, 480, 0, H, [[0, '#8aa0aa'], [1, '#6c818b']]); g.fillRect(0, 480, W, H - 480);
+    rect(g, 360, 470, 380, 34, '#2f6f8f'); rect(g, 360, 456, 380, 16, '#f4f4f2'); rect(g, 380, 504, 12, 90, '#56656c'); rect(g, 708, 504, 12, 90, '#56656c');
+    rect(g, 380, 440, 90, 22, '#ffffff');
+    ruido(g, 1500, 0.02, 2);
+  },
   ciudad(g) { // ciudad deportiva del club, mañana nublada
     g.fillStyle = lin(g, 0, 0, 0, H * 0.6, [[0, '#8796a3'], [1, '#c9d3da']]); g.fillRect(0, 0, W, H);
     for (let k = 0; k < 6; k++) { g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(150 + k * 230, 90 + (k % 2) * 40, 160, 40, 0, 0, Math.PI * 2); g.fill(); }
