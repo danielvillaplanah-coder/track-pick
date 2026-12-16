@@ -757,11 +757,10 @@ function generarMuro(nota, rivalCorto) {
   const C = CK(), M = CF().muro;
   const cat = nota >= 7 ? 'bueno' : nota >= 5.8 ? 'normal' : 'malo';
   const v = { ...vars(), nota: fmt(nota), rival: rivalCorto };
-  const tpl = shuffle(M[cat]).slice(0, 2);
-  for (const [tipo, quien, t] of tpl) {
-    const r = (x) => x.replace(/\{(\w+)\}/g, (m, n) => (v[n] != null ? v[n] : m));
-    C.muro.unshift({ tipo, quien: r(quien), texto: r(t) });
-  }
+  const r = (x) => x.replace(/\{(\w+)\}/g, (m, n) => (v[n] != null ? v[n] : m));
+  const ya = new Set(C.muro.slice(0, 4).map((m) => m.texto));
+  const tpl = shuffle(M[cat]).filter(([, , t]) => !ya.has(r(t))).slice(0, 2);
+  for (const [tipo, quien, t] of tpl) C.muro.unshift({ tipo, quien: r(quien), texto: r(t) });
   // con mucha imagen de lujo, la prensa habla más de tu vida que de tu fútbol
   if (enC3() && imagen() >= 65 && Math.random() < 0.6) C.muro.unshift({ tipo: 'prensa', quien: 'Corazón y Balón', texto: `${j.nombre}, visto de compras de lujo dos días antes del partido. ¿Está centrado?` });
   if (enC3() && imagen() <= 30 && Math.random() < 0.5) C.muro.unshift({ tipo: 'aficionado', quien: '@orgullo_de_barrio', texto: `${j.nombre} sigue viniendo a El Hoyo cada domingo. Así se hace 💙` });

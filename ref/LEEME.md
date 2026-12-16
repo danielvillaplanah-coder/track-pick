@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega B1)
+# Fut Simulator (Modo jugador, entrega B2)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -39,7 +39,21 @@ Una historia original con escenas «de película»: fondos pintados, retratos co
 - **Redes**: un muro con lo que dicen de ti y, tras cada partido, puedes publicar en tono humilde, ambicioso o rebelde (lo rebelde puede acabar en polémica). Con muchos seguidores llega tu primer patrocinador.
 - **Liga juvenil** de 7 jornadas con clasificación; los 4 primeros juegan la **Copa juvenil** (semifinal y final, con penaltis si hay empate).
 - Escenas nuevas: el vestuario, Yerai (compañero o rival según tu club), Irene, el despacho del míster, una fiesta la noche antes de un partido, Tomás, la semifinal, la final y tres finales distintos.
-- El capítulo 3 (primer equipo) llegará en la entrega B2.
+
+### Capítulo 3 · El salto (entrega B2)
+
+- **Primer equipo en Primera**: 8 jornadas contra todos los equipos de tu liga. Empiezas con poca confianza (no convocado), debutas sí o sí en la semana 3 y, desde 42 de confianza, eres suplente; desde 70, titular.
+- Personajes nuevos: **Rodrigo Aldana** (entrenador del primer equipo), **Santi Ferro** (capitán veterano: mentor o enemigo según lo trates) y **Carla Ruiz** (periodista). Al final aparece Olivia Brandt, que será tu agente en el capítulo 4.
+- **Dinero**: primer contrato (sueldo semanal y prima de 50.000 € por firmar; si negocias, cobras más pero el club lo recuerda), primas por gol, asistencia y victoria, patrocinio de Vértice y, con muchos seguidores, la oferta de la gran marca Nimbus.
+- **💰 Tu vida** (no gasta acciones):
+  - *Aspecto*: peinado, barba, tinte y tatuajes.
+  - *Ropa y joyas*: estilos de ropa, cadenas, pendientes, gafas de sol, bolso, reloj y botas doradas. Lo que llevas se ve en tu retrato, y el tinte y las botas también en el partido 3D.
+  - *Coches*: del compacto al hiperdeportivo.
+  - *Casa*: del piso con Nico a la mansión. Cambia el fondo de las escenas en casa.
+  - *Inversiones*: depósito, piso para alquilar, el negocio de Quique y una moneda digital arriesgada. Informe cada 4 semanas.
+  - *Ayudar*: el alquiler de Irene, el campo de El Hoyo o tu fundación.
+- **Imagen (humilde ↔ lujo)**: con mucho lujo ganas seguidores y marcas, pero la prensa te critica, el míster duda y Irene y Tomás se alejan. Siendo humilde la gente te adora, aunque las marcas tardan más. Hay escenas que reaccionan a tu coche y a tu estilo de vida.
+- Los precios y textos de la tienda están en `data/jugador.json` (apartado `tienda`) y el capítulo en el apartado `cap3`.
 
 Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 
