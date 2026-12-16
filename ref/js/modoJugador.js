@@ -439,7 +439,7 @@ function escenaPendiente() {
   const fija = C2().escenasFijas[c.semana];
   if (fija && !visto(`${c.semana}:${fija}`)) return fija;
   if (c.polemica) { c.polemica = false; guardar(); return 'c2_polemica'; }
-  if (!c.patrocinio && j.seguidores >= 12000) { c.patrocinio = true; guardar(); return 'c2_patrocinio'; }
+  if (!c.patrocinio && j.seguidores >= 20000) { c.patrocinio = true; guardar(); return 'c2_patrocinio'; }
   if (c.semana === 7 && !visto('7:ev')) return pick(C2().eventos);
   if (c.semana === 3 && !visto('3:ev') && Math.random() < 0.5) return pick(C2().eventos);
   return null;
