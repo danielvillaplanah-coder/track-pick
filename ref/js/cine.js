@@ -260,6 +260,7 @@ export function retrato(a = {}, expr = 'neutral') {
   const cadena = a.cadena ? `<path d="M78 186 Q100 214 122 186" fill="none" stroke="${oro}" stroke-width="3.2" stroke-dasharray="4 2"/>${a.cadena === 'oro' ? `<circle cx="100" cy="207" r="6" fill="${oro}" stroke="#a8862c" stroke-width="1.5"/>` : ''}` : '';
   const pendiente = a.pendiente ? `<circle cx="55" cy="142" r="3.6" fill="#e9f6ff" stroke="#9fd3ff" stroke-width="1.2"/><circle cx="145" cy="142" r="3.6" fill="#e9f6ff" stroke="#9fd3ff" stroke-width="1.2"/>` : '';
   const tatuaje = a.tatuajeCuello ? `<g fill="none" stroke="#1b2a3a" stroke-width="2" opacity=".7"><path d="M88 168 Q94 176 88 184"/><path d="M93 172 l6 -4 l2 7 z"/><path d="M110 166 q6 8 0 16"/></g>` : '';
+  const bolso = a.bolso ? `<path d="M58 196 L134 246" stroke="#5a3a1c" stroke-width="5" fill="none"/><circle cx="96" cy="221" r="3" fill="#e8c45a"/>` : '';
   const estilo = a.ropaEstilo === 'alta' ? `<path d="M64 186 L92 238 L100 206 Z M136 186 L108 238 L100 206 Z" fill="${oscurecer(ropa.startsWith('#') ? ropa : '#222222', 0.6)}" stroke="${ropa2}" stroke-width="2"/><path d="M92 196 L100 206 L108 196" fill="#f4f4f2"/>`
     : a.ropaEstilo === 'disenador' ? `<g fill="${ropa2}" opacity=".55">${[...Array(10)].map((_, k) => `<path d="M${36 + k * 14} ${222 - (k % 2) * 12} l4 -6 l4 6 l-4 6z"/>`).join('')}</g>`
     : a.ropaEstilo === 'marca' ? `<path d="M128 214 l14 -6 l-4 10 z" fill="${ropa2}"/>` : '';
@@ -275,7 +276,7 @@ export function retrato(a = {}, expr = 'neutral') {
   ${detras}
   <path d="M18 240 Q22 196 64 186 L136 186 Q178 196 182 240Z" fill="url(#${id}r)"/>
   <path d="M84 184 L100 206 L116 184" fill="none" stroke="${ropa2}" stroke-width="7" stroke-linejoin="round"/>
-  ${estilo}
+  ${estilo}${bolso}
   <path d="M84 160 L84 190 Q100 200 116 190 L116 160Z" fill="${oscurecer(piel, 0.82)}"/>${tatuaje}${cadena}
   <ellipse cx="57" cy="128" rx="8" ry="13" fill="${oscurecer(piel, 0.9)}"/><ellipse cx="143" cy="128" rx="8" ry="13" fill="${oscurecer(piel, 0.85)}"/>
   <path d="${cara}" fill="url(#${id}p)"/>

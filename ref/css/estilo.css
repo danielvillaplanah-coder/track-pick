@@ -665,3 +665,46 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
 .pj-mapa .pt.rival { background: #c8202f; }
 .pj-mapa .pt.yo { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--acento); color: #111; font-size: 10px; font-weight: 900; font-style: normal; display: grid; place-items: center; }
 .pt-ley { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; vertical-align: middle; }
+
+/* ---------- Entrega B2: dinero y «Tu vida» ---------- */
+.dinero-barra { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: linear-gradient(90deg, #1d2a20, var(--sup)); border: 1px solid #3ecf7a44; border-radius: var(--radio); padding: 10px 14px; margin: 12px 0 4px; }
+.dinero-barra > span:first-child { font-size: 18px; }
+.dinero-barra .btn { margin-left: auto; }
+.imagen-mini { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.imagen-mini i { position: relative; display: inline-block; width: 80px; height: 6px; border-radius: 99px; background: linear-gradient(90deg, #4aa3ff, #93a39a, #e8c45a); }
+.imagen-mini i::after { content: ""; position: absolute; top: -4px; left: calc(var(--v) - 4px); width: 8px; height: 14px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px #0008; }
+.balance-sem { margin: 4px 2px 10px; }
+.primas { font-size: 16px; }
+.vida-jug { display: grid; gap: 14px; }
+.vida-cab { display: flex; gap: 18px; align-items: center; background: radial-gradient(circle at 15% 30%, #e8c45a22, transparent 60%), var(--sup); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; }
+.vida-ret { width: 150px; flex: none; }
+.vida-ret svg { width: 100%; height: auto; display: block; }
+.vida-datos { flex: 1; min-width: 0; }
+.vida-datos h2 { font-size: 32px; margin-bottom: 2px; color: #7ee2a4; }
+.imagen-medidor { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; font-size: 13px; }
+.barra-imagen { position: relative; flex: 1; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #4aa3ff, #93a39a 50%, #e8c45a); }
+.barra-imagen i { position: absolute; top: -5px; width: 10px; height: 20px; margin-left: -5px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 2px #000a; transition: left .3s; }
+.vida-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.vida-tabs button { flex: none; background: var(--sup); color: var(--texto); border: 1px solid var(--linea); border-radius: 99px; padding: 8px 14px; cursor: pointer; }
+.vida-tabs button.activa { background: var(--acento); color: #111; border-color: var(--acento); font-weight: 700; }
+.vida-cuerpo h3 { margin-top: 16px; }
+.vida-cuerpo h3:first-child { margin-top: 0; }
+.vida-item { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.vida-item:last-child { border-bottom: 0; }
+.vida-item .ico { font-size: 24px; text-align: center; }
+.vida-item .txt { display: grid; }
+.vida-item .ops { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.vida-item .btn { padding: 7px 12px; font-size: 13px; }
+.mues { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--c); border: 2px solid #fff3; }
+.vida-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+.vida-carta { display: grid; gap: 6px; background: var(--sup2); border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px; }
+.vida-carta.mio { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento) inset; }
+.vida-carta .btn { font-size: 13px; }
+.dib-coche, .dib-casa { width: 100%; height: auto; display: block; border-radius: 10px; background: linear-gradient(#22303a, #151c20); }
+@media (max-width: 600px) {
+  .vida-cab { flex-direction: column; text-align: center; }
+  .vida-ret { width: 110px; }
+  .vida-item { grid-template-columns: 32px 1fr; }
+  .vida-item .ops { grid-column: 1 / -1; justify-content: flex-start; }
+  .dinero-barra .btn { margin-left: 0; width: 100%; }
+}

@@ -133,7 +133,7 @@ export class PartidoJugador {
         i, eq: mio ? 'L' : 'V', num: i === this.yoI ? this.cfg.yo.dorsal : (j.dorsal ?? k + 1),
         color: gk ? (mio ? '#2bd18f' : '#f28c28') : kit[0], color2: gk ? '#111' : kit[1], medias: gk ? '#111' : kit[0],
         guantes: gk ? '#f4f4f2' : null,
-        ...(i === this.yoI ? { piel: ap.piel, pelo: ap.pelo, peinado: ap.peinado3d, botas: '#f2d21b' } : {}),
+        ...(i === this.yoI ? { piel: ap.piel, pelo: ap.pelo, peinado: ap.peinado3d, botas: ap.botas || '#f2d21b' } : {}),
       });
     }
     mt.push({ i: ARB, eq: 'R' });
