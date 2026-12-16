@@ -117,6 +117,46 @@
         "ropa": "#111111",
         "ropa2": "#f5d90a"
       }
+    },
+    "aldana": {
+      "nombre": "Rodrigo Aldana",
+      "rol": "Entrenador del primer equipo",
+      "aspecto": {
+        "piel": "#e8b98f",
+        "pelo": "#3b3b3b",
+        "peinado": "rapado",
+        "barba": "corta",
+        "canas": true,
+        "edad": 55,
+        "ropa": "#1b1b1b",
+        "ropa2": "#f4f4f2"
+      }
+    },
+    "ferro": {
+      "nombre": "Santi Ferro",
+      "rol": "Capitán del primer equipo",
+      "aspecto": {
+        "piel": "#c98f62",
+        "pelo": "#2b1d14",
+        "peinado": "largo",
+        "barba": "corta",
+        "edad": 34,
+        "ropa": "#111111",
+        "ropa2": "#d4af37"
+      }
+    },
+    "carla": {
+      "nombre": "Carla Ruiz",
+      "rol": "Periodista deportiva",
+      "aspecto": {
+        "mujer": true,
+        "piel": "#f1c7a5",
+        "pelo": "#7a4a24",
+        "peinado": "largo",
+        "gafas": true,
+        "ropa": "#7b2d3b",
+        "ropa2": "#f4f4f2"
+      }
     }
   },
   "posiciones": {
@@ -1902,6 +1942,955 @@
           ]
         }
       ]
+    },
+    "c3_contrato": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 3 · El salto",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Lunes, nueve de la mañana. Despacho de la dirección deportiva. Encima de la mesa, un contrato con tu nombre."
+        ],
+        [
+          "lanza",
+          "sonrisa",
+          "{nombre}, el primer equipo te quiere. Contrato profesional: {sueldo} € a la semana y {primaFirma} € por firmar."
+        ],
+        [
+          "aldana",
+          "serio",
+          "Rodrigo Aldana. Conmigo no se juega por el apellido ni por los seguidores. Se juega por lo que veo cada día. Empiezas desde abajo."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Es más de lo que soñé. Firmo ahora mismo.",
+          "efectos": {
+            "rel": {
+              "lanza": 6
+            },
+            "confianza": 4
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "feliz",
+              "Bienvenido al fútbol profesional."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Gracias. Pero creo que valgo un poco más.",
+          "efectos": {
+            "rel": {
+              "lanza": -3
+            }
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "serio",
+              "…Está bien. Un 25 % más. Ni un euro más."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Tengo otras ofertas encima de la mesa.",
+          "efectos": {
+            "rel": {
+              "lanza": -8
+            },
+            "confianza": -5
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "enfadado",
+              "Un 40 % más. Y que sepas que esto no se olvida."
+            ],
+            [
+              "aldana",
+              "serio",
+              "Empezamos bien…"
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_ferro": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 3 · El capitán",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Vestuario del primer equipo. Aquí cada taquilla tiene un nombre que has visto en la tele."
+        ],
+        [
+          "ferro",
+          "serio",
+          "Así que tú eres el del vídeo del barrio. Santi Ferro. Llevo once años en este vestuario."
+        ],
+        [
+          "ferro",
+          "neutral",
+          "Aquí hay dos tipos de chavales: los que escuchan y los que duran un año. Tú eliges."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Es un honor, capitán. Vengo a aprender de usted.",
+          "efectos": {
+            "rel": {
+              "ferro": 10
+            }
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "sonrisa",
+              "De usted nada, que me haces viejo. Mañana te quedas conmigo a tirar faltas."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Vengo a aprender… y a quitarle el puesto a alguien.",
+          "efectos": {
+            "rel": {
+              "ferro": -6
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "serio",
+              "Me gusta el hambre. Que no se te atragante."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Los vídeos no juegan. Yo sí.",
+          "efectos": {
+            "rel": {
+              "ferro": -10
+            },
+            "seguidores": 800
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "enfadado",
+              "Pues ya veremos cuánto juegas."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_debut": {
+      "fondo": "tunel",
+      "titulo": "Capítulo 3 · El debut",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Sábado. Tu nombre aparece en la lista de convocados. En el móvil, cuarenta mensajes sin leer."
+        ],
+        [
+          "aldana",
+          "neutral",
+          "Hoy vienes con nosotros. Si el partido lo permite, sales en los últimos minutos. No pienses: juega."
+        ],
+        [
+          "irene",
+          "feliz",
+          "(mensaje) Estoy en la grada con Tomás y Quique. Quique lleva una pancarta que da vergüenza. ¡Te queremos!"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Gracias, míster. Daré todo lo que tengo.",
+          "efectos": {
+            "confianza": 4,
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "sonrisa",
+              "Con eso basta."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Póngame y no se arrepentirá.",
+          "efectos": {
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "serio",
+              "Eso lo decido yo. Pero me gusta oírlo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Solo los últimos minutos?",
+          "efectos": {
+            "confianza": -5
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "enfadado",
+              "Si no te gustan, la grada tiene sitio."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_quique": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 3 · El sueño de Quique",
+      "lineas": [
+        [
+          "quique",
+          "feliz",
+          "¡Tío! Tengo un plan: una escuela de fútbol en El Hoyo. Para los chavales del barrio. Con tu nombre en la puerta."
+        ],
+        [
+          "quique",
+          "preocupado",
+          "Necesito {invQuique} € para empezar. Si sale bien, te lo devuelvo con creces. Si sale mal… bueno, no va a salir mal."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Cuenta conmigo. Es para el barrio.",
+          "efectos": {
+            "rel": {
+              "quique": 12
+            }
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "¡SABÍA QUE DIRÍAS QUE SÍ! Te mando las fotos del local."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Vale, pero quiero que sea la mejor escuela del país.",
+          "efectos": {
+            "rel": {
+              "quique": 6
+            }
+          },
+          "respuesta": [
+            [
+              "quique",
+              "sonrisa",
+              "¡La mejor del mundo! Bueno, del país. Bueno, del barrio para empezar."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No es el momento, Quique. Tengo mis propios gastos.",
+          "efectos": {
+            "rel": {
+              "quique": -10
+            }
+          },
+          "respuesta": [
+            [
+              "quique",
+              "triste",
+              "Ya. Claro. Tus gastos."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_irene": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 3 · Irene viene de visita",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Irene ha venido a pasar el fin de semana. Es la primera vez que ve dónde vives."
+        ],
+        [
+          "irene",
+          "{exprIreneCasa}",
+          "{lineaIreneCasa}"
+        ],
+        [
+          "irene",
+          "preocupado",
+          "Por cierto… nos han subido el alquiler. No te lo digo para que hagas nada. Solo para que lo sepas."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Déjame ayudarte. Para eso estamos.",
+          "efectos": {
+            "rel": {
+              "irene": 8
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "No llores tú, que lloro yo. Gracias, enano."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Vente a vivir a la ciudad. Te busco algo cerca de mí.",
+          "efectos": {
+            "rel": {
+              "irene": 4
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "sonrisa",
+              "Mi vida está allí, {nombre}. Pero me encanta que lo digas."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Irene, cada uno tiene que apañarse con lo suyo.",
+          "efectos": {
+            "rel": {
+              "irene": -10
+            },
+            "animo": -4
+          },
+          "respuesta": [
+            [
+              "irene",
+              "enfadado",
+              "Eso no me lo decías cuando te hacía la cena cada noche."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_ferro2": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 3 · Santi Ferro",
+      "lineas": [
+        [
+          "ferro",
+          "{exprFerro}",
+          "{lineaFerro}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Gracias, capitán. Lo tendré en cuenta.",
+          "efectos": {
+            "rel": {
+              "ferro": 6
+            },
+            "hab": {
+              "tiro": 1
+            }
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "sonrisa",
+              "Así me gusta."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Algún día seré yo el capitán de este vestuario.",
+          "efectos": {
+            "rel": {
+              "ferro": -2
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "serio",
+              "Ojalá. Pero antes tienes que ser jugador."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No necesito que nadie me diga cómo vivir.",
+          "efectos": {
+            "rel": {
+              "ferro": -8
+            }
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "enfadado",
+              "Muy bien. Pues ya no te digo nada más."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_prensa": {
+      "fondo": "prensa",
+      "titulo": "Capítulo 3 · Rueda de prensa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Tu primera rueda de prensa. Focos, micrófonos y un cartel del club detrás de ti."
+        ],
+        [
+          "carla",
+          "neutral",
+          "Carla Ruiz, de Diario Balón. {preguntaPrensa}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Solo pienso en entrenar y en ayudar al equipo.",
+          "efectos": {
+            "imagen": -4,
+            "confianza": 3
+          },
+          "respuesta": [
+            [
+              "carla",
+              "sonrisa",
+              "Respuesta de capitán. Gracias, {nombre}."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Quiero ser el mejor. Y el mejor también vive como el mejor.",
+          "efectos": {
+            "imagen": 6,
+            "seguidores": 3000
+          },
+          "respuesta": [
+            [
+              "carla",
+              "sorpresa",
+              "Eso va a ser titular mañana…"
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Mi vida fuera del campo es asunto mío.",
+          "efectos": {
+            "imagen": 3,
+            "seguidores": 1500,
+            "confianza": -3
+          },
+          "respuesta": [
+            [
+              "carla",
+              "serio",
+              "Cuando eres futbolista de Primera, todo es asunto de todos."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_fin": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 3 · Balance",
+      "lineas": [
+        [
+          "aldana",
+          "{exprAldanaFin}",
+          "{balanceAldana}"
+        ],
+        [
+          "narrador",
+          null,
+          "Al salir del estadio, una mujer con gafas de sol te espera apoyada en tu coche."
+        ],
+        [
+          "narrador",
+          null,
+          "«Olivia Brandt. Represento a futbolistas que valen mucho más de lo que cobran. Como tú. Tenemos que hablar.»"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Ahora mismo solo pienso en este club.",
+          "efectos": {
+            "rel": {
+              "aldana": 4
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Olivia sonríe y te deja una tarjeta en el parabrisas."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Le escucho.",
+          "efectos": {
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "«Sabía que eras listo», dice Olivia. «Te llamo el lunes.»"
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No hablo con agentes en un aparcamiento.",
+          "efectos": {},
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "«Volverás a llamarme», dice Olivia mientras se aleja. «Todos lo hacen.»"
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Continuará en el capítulo 4: la presión."
+        ]
+      ]
+    },
+    "c3_polemica": {
+      "fondo": "despacho",
+      "titulo": "Polémica en redes",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Tu publicación ha llegado a todas las tertulias deportivas."
+        ],
+        [
+          "aldana",
+          "enfadado",
+          "En este club los problemas se hablan dentro. ¿Te ha quedado claro o te lo explico en el banquillo?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Clarísimo, míster. La borro y pido perdón al vestuario.",
+          "efectos": {
+            "confianza": 5,
+            "seguidores": -2000
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "serio",
+              "Bien. Que no se repita."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "No volverá a pasar. Pero no me arrepiento de lo que pienso.",
+          "efectos": {
+            "confianza": -2
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "serio",
+              "Piensa lo que quieras. Publica menos."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Tengo derecho a expresarme.",
+          "efectos": {
+            "confianza": -9,
+            "seguidores": 5000
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "enfadado",
+              "Y yo a hacer la alineación."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_coche": {
+      "fondo": "ciudad",
+      "titulo": "Tu coche nuevo",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Aparcas tu {cocheNombre} delante de la ciudad deportiva. Medio vestuario sale a verlo."
+        ],
+        [
+          "quique",
+          "sorpresa",
+          "(videollamada) ¿¡ESO ES TUYO!? Tío, eso cuesta más que todo nuestro bloque."
+        ],
+        [
+          "irene",
+          "serio",
+          "(mensaje) He visto la foto. Muy bonito. Espero que sepas lo que haces."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Me he pasado un poco. Lo usaré solo para venir a entrenar.",
+          "efectos": {
+            "rel": {
+              "irene": 3
+            },
+            "imagen": -3
+          },
+          "respuesta": [
+            [
+              "quique",
+              "sonrisa",
+              "Bueno, pero llévame a dar una vuelta cuando vaya."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Me lo he ganado. Esto es solo el principio.",
+          "efectos": {
+            "seguidores": 4000,
+            "imagen": 4
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "¡Foto, foto! ¡Esto revienta las redes!"
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Es mi dinero. Que cada uno opine lo que quiera.",
+          "efectos": {
+            "rel": {
+              "irene": -5
+            },
+            "seguidores": 2000
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "(mensaje) Vale. Ya no opino."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_lujo": {
+      "fondo": "barrio",
+      "titulo": "Tomás",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Vuelves a El Hoyo un domingo. Los niños te rodean. Tomás te mira las cadenas, el reloj, la ropa."
+        ],
+        [
+          "tomas",
+          "serio",
+          "Te queda bien todo eso, chaval. Pero cuando te miro ya no sé si veo al que se tiraba en este barro o a un anuncio."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Sigo siendo el mismo, Tomás. Te lo prometo.",
+          "efectos": {
+            "rel": {
+              "tomas": 6
+            },
+            "imagen": -5
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "sonrisa",
+              "Pues demuéstramelo: quítate el reloj y ponte de portería, que estos chavales quieren chutarte."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Los niños necesitan ver que se puede llegar a lo más alto.",
+          "efectos": {
+            "seguidores": 2000
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "neutral",
+              "Lo que necesitan es ver que se llega trabajando. Lo otro viene solo… o no."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No he venido a que me juzguen.",
+          "efectos": {
+            "rel": {
+              "tomas": -10
+            }
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "triste",
+              "No te juzgo. Te echo de menos."
+            ]
+          ]
+        }
+      ]
+    },
+    "c3_marca": {
+      "fondo": "ciudad",
+      "titulo": "Una marca mundial",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Una berlina negra te recoge a la salida del entrenamiento."
+        ],
+        [
+          "narrador",
+          null,
+          "«Nimbus, la marca deportiva más grande del mundo, quiere que seas su nueva cara joven. Contrato de cinco años. Vértice tendría que salir de tu vida.»"
+        ],
+        [
+          "quique",
+          "preocupado",
+          "(mensaje) Me han llamado los de Vértice. Están nerviosos… ¿qué hacemos?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Vértice confió en mí cuando nadie lo hacía. Me quedo con ellos.",
+          "efectos": {
+            "rel": {
+              "quique": 10
+            },
+            "imagen": -4
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "(mensaje) ¡LO SABÍA! Les acabo de dar la noticia. Marta casi llora."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Firmo con Nimbus. Es el siguiente paso.",
+          "efectos": {
+            "imagen": 8,
+            "seguidores": 15000
+          },
+          "respuesta": [
+            [
+              "quique",
+              "triste",
+              "(mensaje) Vale… se lo diré a Marta. Es lo que toca, supongo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Que pujen entre las dos. Me quedo con la que más pague.",
+          "efectos": {
+            "imagen": 6,
+            "rel": {
+              "quique": -6
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Nimbus sube la oferta. Vértice no puede seguir. Firmas con Nimbus… y Quique tarda tres días en contestarte."
+            ]
+          ]
+        }
+      ]
+    },
+    "ev_c3_fan": {
+      "fondo": "ciudad",
+      "titulo": "Un aficionado",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Llegas tarde al entrenamiento. Un niño con tu camiseta te para en la puerta de la ciudad deportiva. Te tiembla la mano al darle el rotulador."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "(Te paras, firmas la camiseta y os hacéis una foto.)",
+          "efectos": {
+            "seguidores": 3000,
+            "confianza": -1
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Llegas cinco minutos tarde. El niño sube la foto y se hace viral."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Firmo rápido y le prometo un gol para el sábado.",
+          "efectos": {
+            "seguidores": 1500
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El niño grita tu nombre mientras entras corriendo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "(Pasas de largo con los cascos puestos.)",
+          "efectos": {
+            "seguidores": -2000,
+            "imagen": 3
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Alguien lo graba. «La estrella que no saluda a los niños», titulan esa noche."
+            ]
+          ]
+        }
+      ]
+    },
+    "ev_c3_noche": {
+      "fondo": "ciudad",
+      "titulo": "Noche de reservado",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Jueves por la noche. Dos compañeros del primer equipo te escriben: reservado en la discoteca de moda. «Paga el nuevo, es la tradición.»"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Mañana hay entreno. Otro día, chicos.",
+          "efectos": {
+            "forma": 8,
+            "rel": {
+              "ferro": 3
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Al día siguiente, Santi Ferro te da una palmada en la espalda sin decir nada."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Voy, pago y me vuelvo pronto.",
+          "efectos": {
+            "dinero": -3000,
+            "forma": -8,
+            "imagen": 4,
+            "seguidores": 1000
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Pagas 3.000 € en botellas que ni pruebas. Vuelves a la una."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¡Esta noche invito yo a todo!",
+          "efectos": {
+            "dinero": -9000,
+            "forma": -20,
+            "imagen": 8,
+            "confianza": -6,
+            "seguidores": 3000
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "9.000 € y una foto tuya a las cinco de la mañana en todas las redes. Aldana no dice nada. No hace falta."
+            ]
+          ]
+        }
+      ]
     }
   },
   "cap2": {
@@ -2049,5 +3038,527 @@
         ]
       ]
     }
+  },
+  "cap3": {
+    "_nota": "Capítulo 3: primer equipo en Primera. 8 jornadas. Confianza: titular desde 70, suplente desde 42; empiezas en 30 (no convocado) y debutas a la fuerza en la semana 3. Dinero: sueldo semanal según el nivel del club, primas por gol, asistencia y victoria.",
+    "titulo": "Capítulo 3 · El salto",
+    "semanas": 8,
+    "titular": 70,
+    "suplente": 42,
+    "confianzaInicial": 30,
+    "mister": "aldana",
+    "objetivo": "Debuta en Primera, gánate minutos en el primer equipo y aprende a vivir como futbolista profesional.",
+    "primas": {
+      "gol": 1500,
+      "asistencia": 800,
+      "victoria": 1000
+    },
+    "patrocinios": {
+      "vertice": 1500,
+      "nimbus": 9000
+    },
+    "escenasFijas": {
+      "1": "c3_contrato",
+      "2": "c3_ferro",
+      "3": "c3_debut",
+      "4": "c3_quique",
+      "5": "c3_irene",
+      "6": "c3_ferro2",
+      "7": "c3_prensa"
+    },
+    "eventos": [
+      "ev_c3_fan",
+      "ev_c3_noche"
+    ],
+    "acciones": {
+      "tiro": {
+        "icono": "🎯",
+        "nombre": "Entrenar tiro",
+        "desc": "Mini-juego. Mejora el tiro",
+        "hab": "tiro"
+      },
+      "regate": {
+        "icono": "🌀",
+        "nombre": "Entrenar regate",
+        "desc": "Mini-juego. Mejora el regate",
+        "hab": "regate"
+      },
+      "pase": {
+        "icono": "👟",
+        "nombre": "Entrenar pase",
+        "desc": "Mini-juego. Mejora el pase",
+        "hab": "pase"
+      },
+      "fisico": {
+        "icono": "💪",
+        "nombre": "Gimnasio",
+        "desc": "Mini-juego. Mejora el físico",
+        "hab": "fisico"
+      },
+      "descanso": {
+        "icono": "😴",
+        "nombre": "Descansar",
+        "desc": "+ forma y + ánimo"
+      },
+      "video": {
+        "icono": "📱",
+        "nombre": "Grabar vídeo con Quique",
+        "desc": "+ seguidores, + ánimo"
+      },
+      "quedar": {
+        "icono": "☕",
+        "nombre": "Quedar con alguien",
+        "desc": "+ relación y + ánimo"
+      }
+    },
+    "quedadas": {
+      "irene": [
+        "Videollamada con Irene",
+        "Irene se ríe con tus historias de la residencia. «Te noto distinto. Más mayor.»"
+      ],
+      "quique": [
+        "Partida online con Quique",
+        "Quique te enseña las estadísticas de tu cuenta como si fueran goles en una final."
+      ],
+      "tomas": [
+        "Llamar a Tomás",
+        "«¿Comes bien? ¿Duermes? Pues entonces lo demás vendrá solo», te dice Tomás."
+      ],
+      "nico": [
+        "Cena con Nico",
+        "Nico te cuenta que su padre también jugó en la cantera y nunca llegó. Él sí quiere llegar."
+      ],
+      "ferro": [
+        "Comer con Santi Ferro",
+        "Santi pide por ti sin mirar la carta. «Aquí se viene a ganar, no a salir en las fotos.»"
+      ]
+    },
+    "charlas": [
+      {
+        "id": "marcar",
+        "texto": "En Primera las ocasiones no se repiten. Si tienes una, adentro."
+      },
+      {
+        "id": "nota7",
+        "texto": "Quiero un partido completo. Un 7 o no me sirve."
+      },
+      {
+        "id": "asistencia",
+        "texto": "Haz mejores a los de tu alrededor. Quiero una asistencia."
+      },
+      {
+        "id": "nota65",
+        "texto": "Sin miedo. Pide el balón. Un 6,5 me vale."
+      }
+    ],
+    "muro": {
+      "bueno": [
+        [
+          "prensa",
+          "Diario Balón",
+          "{nombre}, la perla del {clubDestino}, deslumbra en Primera ({nota})."
+        ],
+        [
+          "aficionado",
+          "@grada_{clubCorto}",
+          "Ese chaval tiene que ser titular YA 🔥🔥"
+        ],
+        [
+          "aficionado",
+          "@lariberaforever",
+          "Del barro de El Hoyo a Primera. Orgullo eterno 💪"
+        ]
+      ],
+      "normal": [
+        [
+          "prensa",
+          "Diario Balón",
+          "Partido discreto de {nombre} ante el {rival}."
+        ],
+        [
+          "aficionado",
+          "@tactica_total",
+          "{nombre} todavía se tiene que adaptar al ritmo de Primera."
+        ]
+      ],
+      "malo": [
+        [
+          "prensa",
+          "Diario Balón",
+          "{nombre} se pierde ante el {rival}. ¿Demasiado pronto para Primera?"
+        ],
+        [
+          "aficionado",
+          "@critico_99",
+          "Mucho coche y mucho Instagram, poco fútbol 😴"
+        ],
+        [
+          "rival",
+          "@yerai_oficial",
+          "Primera es otra cosa, ¿eh, barrio? 😏"
+        ]
+      ]
+    }
+  },
+  "tienda": {
+    "_nota": "Precios y efectos de la pestaña Tu vida. imagen: cuánto sube (o baja) tu imagen de lujo. Las cifras son del juego.",
+    "peinados": {
+      "precio": 60,
+      "lista": [
+        [
+          "corto",
+          "Corto"
+        ],
+        [
+          "rapado",
+          "Rapado"
+        ],
+        [
+          "rizado",
+          "Rizado"
+        ],
+        [
+          "largo",
+          "Largo"
+        ],
+        [
+          "cresta",
+          "Cresta"
+        ],
+        [
+          "coleta",
+          "Coleta"
+        ]
+      ]
+    },
+    "tintes": [
+      {
+        "id": "natural",
+        "nombre": "Color natural",
+        "precio": 0,
+        "color": null
+      },
+      {
+        "id": "platino",
+        "nombre": "Rubio platino",
+        "precio": 250,
+        "color": "#ece4c8",
+        "imagen": 4
+      },
+      {
+        "id": "rosa",
+        "nombre": "Rosa chicle",
+        "precio": 250,
+        "color": "#e070a8",
+        "imagen": 5
+      },
+      {
+        "id": "azul",
+        "nombre": "Azul eléctrico",
+        "precio": 250,
+        "color": "#3a63e0",
+        "imagen": 5
+      }
+    ],
+    "ropa": [
+      {
+        "id": "basica",
+        "nombre": "Chándal del club",
+        "precio": 0,
+        "imagen": 0,
+        "icono": "👕"
+      },
+      {
+        "id": "marca",
+        "nombre": "Ropa de marca",
+        "precio": 2500,
+        "imagen": 8,
+        "icono": "🧥",
+        "colores": [
+          "#151515",
+          "#f4f4f2"
+        ]
+      },
+      {
+        "id": "disenador",
+        "nombre": "Diseñador italiano",
+        "precio": 18000,
+        "imagen": 16,
+        "icono": "🕴️",
+        "colores": [
+          "#2b2340",
+          "#d4af37"
+        ]
+      },
+      {
+        "id": "alta",
+        "nombre": "Traje de alta costura",
+        "precio": 60000,
+        "imagen": 24,
+        "icono": "🤵",
+        "colores": [
+          "#0b0b0b",
+          "#e8c45a"
+        ]
+      }
+    ],
+    "joyas": [
+      {
+        "id": "gafas",
+        "nombre": "Gafas de sol de marca",
+        "precio": 900,
+        "imagen": 3,
+        "icono": "🕶️"
+      },
+      {
+        "id": "plata",
+        "nombre": "Cadena de plata",
+        "precio": 1200,
+        "imagen": 4,
+        "icono": "⛓️"
+      },
+      {
+        "id": "oro",
+        "nombre": "Cadena de oro",
+        "precio": 9000,
+        "imagen": 10,
+        "icono": "📿"
+      },
+      {
+        "id": "pendiente",
+        "nombre": "Pendientes de diamante",
+        "precio": 4500,
+        "imagen": 6,
+        "icono": "💎"
+      },
+      {
+        "id": "bolso",
+        "nombre": "Bolso de marca",
+        "precio": 7000,
+        "imagen": 8,
+        "icono": "👜"
+      },
+      {
+        "id": "reloj",
+        "nombre": "Reloj de lujo",
+        "precio": 35000,
+        "imagen": 14,
+        "icono": "⌚"
+      },
+      {
+        "id": "botasOro",
+        "nombre": "Botas doradas personalizadas",
+        "precio": 3000,
+        "imagen": 6,
+        "icono": "👟"
+      }
+    ],
+    "tatuajes": [
+      {
+        "id": "brazo",
+        "nombre": "Estrella en el brazo",
+        "precio": 600,
+        "imagen": 3,
+        "icono": "⭐"
+      },
+      {
+        "id": "mano",
+        "nombre": "Fecha de tu debut en la mano",
+        "precio": 400,
+        "imagen": 2,
+        "icono": "✋"
+      },
+      {
+        "id": "cuello",
+        "nombre": "Tatuaje en el cuello",
+        "precio": 900,
+        "imagen": 6,
+        "icono": "🖋️"
+      },
+      {
+        "id": "manga",
+        "nombre": "Manga completa",
+        "precio": 3500,
+        "imagen": 8,
+        "icono": "🐉"
+      }
+    ],
+    "coches": [
+      {
+        "id": "compacto",
+        "nombre": "Compacto",
+        "precio": 19000,
+        "imagen": 2,
+        "color": "#4a78c8",
+        "tipo": "compacto",
+        "nivel": 1
+      },
+      {
+        "id": "berlina",
+        "nombre": "Berlina alemana",
+        "precio": 48000,
+        "imagen": 7,
+        "color": "#2b2b2b",
+        "tipo": "berlina",
+        "nivel": 2
+      },
+      {
+        "id": "suv",
+        "nombre": "Todoterreno de lujo",
+        "precio": 95000,
+        "imagen": 12,
+        "color": "#f4f4f2",
+        "tipo": "suv",
+        "nivel": 3
+      },
+      {
+        "id": "deportivo",
+        "nombre": "Deportivo italiano",
+        "precio": 240000,
+        "imagen": 20,
+        "color": "#d6201f",
+        "tipo": "deportivo",
+        "nivel": 4
+      },
+      {
+        "id": "hiper",
+        "nombre": "Hiperdeportivo",
+        "precio": 1100000,
+        "imagen": 28,
+        "color": "#f2b51b",
+        "tipo": "hiper",
+        "nivel": 5
+      }
+    ],
+    "casas": [
+      {
+        "id": "compartido",
+        "nombre": "Piso compartido con Nico",
+        "precio": 0,
+        "imagen": 0,
+        "nivel": 0
+      },
+      {
+        "id": "apartamento",
+        "nombre": "Apartamento en el centro",
+        "precio": 190000,
+        "imagen": 5,
+        "nivel": 1
+      },
+      {
+        "id": "atico",
+        "nombre": "Ático con terraza",
+        "precio": 650000,
+        "imagen": 14,
+        "nivel": 2
+      },
+      {
+        "id": "mansion",
+        "nombre": "Mansión con piscina",
+        "precio": 2600000,
+        "imagen": 25,
+        "nivel": 3
+      }
+    ],
+    "inversiones": [
+      {
+        "id": "deposito",
+        "nombre": "Depósito en el banco",
+        "min": 5000,
+        "riesgo": "Muy bajo",
+        "icono": "🏦",
+        "rango": [
+          0.3,
+          0.5
+        ],
+        "desc": "Poco a poco, sin sustos."
+      },
+      {
+        "id": "inmueble",
+        "nombre": "Piso para alquilar",
+        "min": 150000,
+        "riesgo": "Bajo",
+        "icono": "🏢",
+        "rango": [
+          0.6,
+          1.6
+        ],
+        "desc": "Un alquiler que entra cada mes."
+      },
+      {
+        "id": "quique",
+        "nombre": "El negocio de Quique",
+        "min": 10000,
+        "riesgo": "Medio",
+        "icono": "⚽",
+        "rango": [
+          -12,
+          22
+        ],
+        "desc": "Una escuela de fútbol en El Hoyo. Puede ir muy bien… o no."
+      },
+      {
+        "id": "cripto",
+        "nombre": "Moneda digital de moda",
+        "min": 1000,
+        "riesgo": "Altísimo",
+        "icono": "🪙",
+        "rango": [
+          -55,
+          90
+        ],
+        "desc": "Todo el vestuario habla de ella. Puede multiplicarse o desaparecer."
+      }
+    ],
+    "ayudas": [
+      {
+        "id": "alquiler",
+        "nombre": "Pagar un año de alquiler a Irene",
+        "precio": 12000,
+        "imagen": -5,
+        "icono": "🏠",
+        "rel": {
+          "irene": 15
+        },
+        "animo": 8
+      },
+      {
+        "id": "regalo",
+        "nombre": "Regalarle una moto a Quique",
+        "precio": 8000,
+        "imagen": -2,
+        "icono": "🛵",
+        "rel": {
+          "quique": 12
+        },
+        "animo": 5
+      },
+      {
+        "id": "hoyo",
+        "nombre": "Arreglar el campo de El Hoyo",
+        "precio": 40000,
+        "imagen": -8,
+        "icono": "🏟️",
+        "rel": {
+          "tomas": 15
+        },
+        "seguidores": 6000,
+        "animo": 8
+      },
+      {
+        "id": "fundacion",
+        "nombre": "Crear tu fundación para niños del barrio",
+        "precio": 150000,
+        "imagen": -15,
+        "icono": "💙",
+        "rel": {
+          "irene": 5,
+          "tomas": 5,
+          "quique": 5
+        },
+        "seguidores": 25000,
+        "animo": 10
+      }
+    ]
   }
 }

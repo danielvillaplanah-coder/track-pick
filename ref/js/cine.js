@@ -63,6 +63,42 @@ const FONDOS = {
     brillo(g, 694, 300, 420, 'rgba(255,190,110,A)', 0.45);
     brillo(g, 950, 270, 300, 'rgba(90,130,220,A)', 0.12);
   },
+  micasa(g, o) { // tu casa: 0 residencia, 1 apartamento, 2 ático, 3 mansión
+    const n = o.nivel || 0;
+    if (n === 0) { // habitación de la residencia de la cantera
+      g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#cfd6dc'], [1, '#9aa5ad']]); g.fillRect(0, 0, W, H);
+      rect(g, 860, 120, 260, 220, '#8fb6d8'); g.strokeStyle = '#e8ecef'; g.lineWidth = 12; g.strokeRect(860, 120, 260, 220);
+      rect(g, 80, 260, 520, 30, '#5b6770'); rect(g, 80, 440, 520, 30, '#5b6770'); rect(g, 80, 260, 22, 380, '#4a555d'); rect(g, 578, 260, 22, 380, '#4a555d');
+      rect(g, 102, 400, 476, 40, '#e8e2d6'); rect(g, 102, 580, 476, 40, '#e8e2d6');
+      rect(g, 700, 300, 120, 160, '#c8202f'); rect(g, 720, 320, 80, 30, '#f4f4f2'); // póster
+      rect(g, 0, 640, W, 80, '#6f7a82');
+      return;
+    }
+    if (n === 3) { // mansión: salón enorme con piscina al fondo
+      g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#f3efe6'], [1, '#d9d2c4']]); g.fillRect(0, 0, W, H);
+      rect(g, 140, 90, 1000, 380, '#87c4ec');
+      g.fillStyle = lin(g, 0, 330, 0, 470, [[0, '#3fb2e0'], [1, '#1f86b8']]); g.fillRect(140, 330, 1000, 140);
+      for (let k = 0; k < 6; k++) rect(g, 160 + k * 170, 360 + (k % 2) * 30, 90, 4, 'rgba(255,255,255,.6)');
+      for (const x of [140, 390, 640, 890, 1140]) rect(g, x - 8, 90, 16, 380, '#ece7dc');
+      for (const x of [230, 1020]) { rect(g, x - 4, 140, 8, 200, '#5a4632'); g.fillStyle = '#3f8f4a'; g.beginPath(); g.arc(x, 140, 70, 0, Math.PI * 2); g.fill(); }
+      g.fillStyle = '#efe9df'; g.beginPath(); g.roundRect(120, 500, 640, 140, 40); g.fill(); g.fillStyle = '#e2dacd'; g.beginPath(); g.roundRect(150, 470, 580, 80, 30); g.fill();
+      rect(g, 0, 640, W, 80, '#b9ad98'); rect(g, 900, 520, 200, 120, '#2b2b2b'); rect(g, 915, 535, 170, 90, '#d4af37');
+      for (let k = 0; k < 14; k++) { const a2 = (k / 14) * Math.PI * 2; g.fillStyle = 'rgba(255,240,200,.9)'; g.beginPath(); g.arc(640 + Math.cos(a2) * 60, 40 + Math.sin(a2) * 14, 6, 0, Math.PI * 2); g.fill(); }
+      brillo(g, 640, 50, 260, 'rgba(255,236,190,A)', 0.5);
+      return;
+    }
+    // apartamento (1) y ático (2): ventanal con la ciudad
+    const noche = n === 2;
+    g.fillStyle = lin(g, 0, 0, 0, H, noche ? [[0, '#2a2630'], [1, '#18151c']] : [[0, '#e9e4dc'], [1, '#cbc3b6']]); g.fillRect(0, 0, W, H);
+    const vx = n === 2 ? 80 : 640, vw = n === 2 ? 1120 : 520;
+    rect(g, vx, 80, vw, 400, noche ? '#0c1530' : '#9cc8ea');
+    for (let k = 0; k < vw / 48; k++) { const x = vx + k * 48, h = 120 + (k * 53) % 220; rect(g, x, 480 - h, 42, h, noche ? '#18213f' : '#7f9cb8'); if (noche) ventanas(g, x, 480 - h + 6, 42, h - 10, 3, Math.floor(h / 22), 0.5); }
+    for (let x = vx; x <= vx + vw; x += vw / (n === 2 ? 4 : 2)) rect(g, x - 5, 80, 10, 400, noche ? '#0b0b0e' : '#f5f2ec');
+    g.fillStyle = noche ? '#3a3440' : '#7d8a96'; g.beginPath(); g.roundRect(90, 490, 560, 150, 30); g.fill();
+    g.fillStyle = noche ? '#4a4252' : '#909eaa'; g.beginPath(); g.roundRect(120, 455, 500, 90, 26); g.fill();
+    rect(g, 0, 640, W, 80, noche ? '#120f15' : '#a79a86');
+    if (noche) brillo(g, 640, 300, 500, 'rgba(120,140,255,A)', 0.12); else brillo(g, 900, 250, 400, 'rgba(255,250,230,A)', 0.4);
+  },
   vestuario(g, o) { // vestuario con taquillas y camisetas colgadas
     g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#cfd6d8'], [1, '#8d979b']]); g.fillRect(0, 0, W, H);
     // azulejos
@@ -217,7 +253,16 @@ export function retrato(a = {}, expr = 'neutral') {
   const barba = a.barba === 'corta' ? `<path d="M64 140 Q66 186 100 192 Q134 186 136 140 Q128 170 100 174 Q72 170 64 140Z" fill="${pelo}" opacity=".85"/><path d="M84 152 Q100 146 116 152 Q100 156 84 152Z" fill="${pelo}" opacity=".9"/>`
     : a.barba === 'bigote' ? `<path d="M82 153 Q100 144 118 153 Q100 157 82 153Z" fill="${pelo}"/>`
     : a.barba === 'sombra' ? `<path d="M64 140 Q66 186 100 192 Q134 186 136 140 Q128 170 100 174 Q72 170 64 140Z" fill="${pelo}" opacity=".25"/>` : '';
-  const gafas = a.gafas ? `<g fill="none" stroke="#1a1a1a" stroke-width="3"><rect x="66" y="112" width="28" height="22" rx="7"/><rect x="106" y="112" width="28" height="22" rx="7"/><path d="M94 122 L106 122"/></g>` : '';
+  const gafas = a.gafasSol ? `<g stroke="#111" stroke-width="3"><rect x="64" y="113" width="31" height="21" rx="8" fill="#151515"/><rect x="105" y="113" width="31" height="21" rx="8" fill="#151515"/><path d="M95 122 L105 122" fill="none"/><path d="M70 117 L80 117" stroke="#fff" stroke-opacity=".35"/></g>`
+    : a.gafas ? `<g fill="none" stroke="#1a1a1a" stroke-width="3"><rect x="66" y="112" width="28" height="22" rx="7"/><rect x="106" y="112" width="28" height="22" rx="7"/><path d="M94 122 L106 122"/></g>` : '';
+  // complementos que se compran en el modo jugador
+  const oro = a.cadena === 'oro' ? '#e8c45a' : '#d7dde2';
+  const cadena = a.cadena ? `<path d="M78 186 Q100 214 122 186" fill="none" stroke="${oro}" stroke-width="3.2" stroke-dasharray="4 2"/>${a.cadena === 'oro' ? `<circle cx="100" cy="207" r="6" fill="${oro}" stroke="#a8862c" stroke-width="1.5"/>` : ''}` : '';
+  const pendiente = a.pendiente ? `<circle cx="55" cy="142" r="3.6" fill="#e9f6ff" stroke="#9fd3ff" stroke-width="1.2"/><circle cx="145" cy="142" r="3.6" fill="#e9f6ff" stroke="#9fd3ff" stroke-width="1.2"/>` : '';
+  const tatuaje = a.tatuajeCuello ? `<g fill="none" stroke="#1b2a3a" stroke-width="2" opacity=".7"><path d="M88 168 Q94 176 88 184"/><path d="M93 172 l6 -4 l2 7 z"/><path d="M110 166 q6 8 0 16"/></g>` : '';
+  const estilo = a.ropaEstilo === 'alta' ? `<path d="M64 186 L92 238 L100 206 Z M136 186 L108 238 L100 206 Z" fill="${oscurecer(ropa.startsWith('#') ? ropa : '#222222', 0.6)}" stroke="${ropa2}" stroke-width="2"/><path d="M92 196 L100 206 L108 196" fill="#f4f4f2"/>`
+    : a.ropaEstilo === 'disenador' ? `<g fill="${ropa2}" opacity=".55">${[...Array(10)].map((_, k) => `<path d="M${36 + k * 14} ${222 - (k % 2) * 12} l4 -6 l4 6 l-4 6z"/>`).join('')}</g>`
+    : a.ropaEstilo === 'marca' ? `<path d="M128 214 l14 -6 l-4 10 z" fill="${ropa2}"/>` : '';
   const arrugas = a.edad > 50 ? `<g stroke="${oscurecer(piel, 0.7)}" stroke-width="1.5" fill="none" opacity=".7"><path d="M78 100 Q100 96 122 100"/><path d="M80 92 Q100 88 120 92"/><path d="M70 132 Q66 136 64 132"/><path d="M130 132 Q134 136 136 132"/><path d="M84 150 Q80 158 84 164"/><path d="M116 150 Q120 158 116 164"/></g>` : '';
   const mejillas = expr === 'feliz' || expr === 'sonrisa' ? `<ellipse cx="74" cy="146" rx="10" ry="6" fill="#e0706a" opacity=".22"/><ellipse cx="126" cy="146" rx="10" ry="6" fill="#e0706a" opacity=".22"/>` : '';
   const cara = m ? 'M60 118 Q60 70 100 66 Q140 70 140 118 Q140 168 100 190 Q60 168 60 118Z' : 'M58 116 Q58 68 100 64 Q142 68 142 116 Q143 166 112 186 Q100 193 88 186 Q57 166 58 116Z';
@@ -230,13 +275,14 @@ export function retrato(a = {}, expr = 'neutral') {
   ${detras}
   <path d="M18 240 Q22 196 64 186 L136 186 Q178 196 182 240Z" fill="url(#${id}r)"/>
   <path d="M84 184 L100 206 L116 184" fill="none" stroke="${ropa2}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M84 160 L84 190 Q100 200 116 190 L116 160Z" fill="${oscurecer(piel, 0.82)}"/>
+  ${estilo}
+  <path d="M84 160 L84 190 Q100 200 116 190 L116 160Z" fill="${oscurecer(piel, 0.82)}"/>${tatuaje}${cadena}
   <ellipse cx="57" cy="128" rx="8" ry="13" fill="${oscurecer(piel, 0.9)}"/><ellipse cx="143" cy="128" rx="8" ry="13" fill="${oscurecer(piel, 0.85)}"/>
   <path d="${cara}" fill="url(#${id}p)"/>
   ${arrugas}${mejillas}
   <path d="M100 124 Q96 142 92 146 Q100 150 108 146" fill="none" stroke="${oscurecer(piel, 0.68)}" stroke-width="2.2" stroke-linecap="round"/>
   ${ojo(80)}${ojo(120)}${ceja(80, 1)}${ceja(120, -1)}
-  ${barba}${boca}${gafas}${pelo2}
+  ${barba}${boca}${gafas}${pelo2}${pendiente}
   <path d="${cara}" fill="url(#${id}s)"/>
   </svg>`;
 }
@@ -260,7 +306,7 @@ export function reproducirEscena(cont, escena, ctx) {
     <button class="cine-saltar" title="Pasar">⏭</button>
   </div>`;
   const $ = (s) => cont.querySelector(s);
-  pintarFondo($('.cine-fondo'), escena.fondo, { colores: escena.colores });
+  pintarFondo($('.cine-fondo'), escena.fondo, { colores: escena.colores, nivel: escena.nivel });
   const actores = { izq: null, der: null };
   let cola = escena.lineas.map((l) => l.slice());
   let escribiendo = null, linea = null, fase = 'lineas', timer = null, vivo = true;
@@ -367,4 +413,33 @@ export function reproducirEscena(cont, escena, ctx) {
   });
   siguiente();
   return { destruir: () => { vivo = false; clearInterval(escribiendo); clearInterval(timer); } };
+}
+
+// ---------------- Ilustraciones de la tienda (modo jugador) ----------------
+export function dibujoCoche(color = '#c8202f', tipo = 'compacto') {
+  const cuerpos = {
+    compacto: 'M20 70 Q22 52 44 50 L70 34 Q80 30 96 30 L130 30 Q146 30 156 44 L172 52 Q186 56 186 70 L186 78 L20 78Z',
+    berlina: 'M12 70 Q14 54 36 52 L66 36 Q76 32 92 32 L138 32 Q152 34 164 46 L182 52 Q194 56 194 70 L194 78 L12 78Z',
+    suv: 'M14 72 L14 50 Q16 40 30 38 L52 22 Q60 18 74 18 L150 18 Q166 18 174 30 L186 40 Q194 44 194 56 L194 78 L14 78Z',
+    deportivo: 'M8 72 Q12 60 40 56 L80 40 Q92 36 112 36 L132 38 Q156 42 176 56 Q196 60 196 70 L196 76 L8 76Z',
+    hiper: 'M4 72 Q10 64 44 60 L90 42 Q104 38 120 40 L140 44 Q168 52 186 60 Q198 64 198 70 L198 74 L4 74Z',
+  };
+  const cristal = { compacto: 'M74 38 L96 34 L128 34 Q140 34 148 46 L74 48Z', berlina: 'M70 40 L92 36 L136 36 Q148 38 156 48 L70 50Z', suv: 'M56 26 L74 22 L148 22 Q160 22 168 34 L56 38Z', deportivo: 'M86 44 L112 40 L130 42 Q146 46 156 54 L86 56Z', hiper: 'M94 46 L118 43 L138 47 Q154 52 162 58 L94 60Z' }[tipo];
+  return `<svg viewBox="0 0 210 100" class="dib-coche" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="104" cy="88" rx="96" ry="6" fill="#000" opacity=".35"/>
+    <path d="${cuerpos[tipo] || cuerpos.compacto}" fill="${color}"/>
+    <path d="${cristal}" fill="#bfe2f5" opacity=".85"/>
+    <path d="M20 66 L190 66" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+    ${[52, 158].map((x) => `<circle cx="${x}" cy="78" r="14" fill="#151515"/><circle cx="${x}" cy="78" r="7" fill="#b9c0c6"/>`).join('')}
+    <rect x="${tipo === 'suv' ? 186 : 184}" y="62" width="10" height="5" rx="2" fill="#ffe9a8"/>
+  </svg>`;
+}
+export function dibujoCasa(tipo = 'compartido') {
+  const d = {
+    compartido: '<rect x="40" y="20" width="130" height="90" fill="#8f9aa3"/>' + [0, 1, 2].map((f) => [0, 1, 2, 3].map((c) => `<rect x="${52 + c * 30}" y="${30 + f * 26}" width="18" height="16" fill="${f === 1 && c === 1 ? '#ffd27a' : '#c9d6df'}"/>`).join('')).join(''),
+    apartamento: '<rect x="60" y="6" width="90" height="104" fill="#c7b8a3"/>' + [0, 1, 2, 3].map((f) => [0, 1, 2].map((c) => `<rect x="${70 + c * 26}" y="${14 + f * 24}" width="16" height="16" fill="${f === 2 ? '#ffd27a' : '#dfe9f0'}"/>`).join('')).join(''),
+    atico: '<rect x="50" y="20" width="110" height="90" fill="#5d6670"/><rect x="40" y="8" width="130" height="16" fill="#2c3238"/><rect x="58" y="-2" width="94" height="12" fill="#9fd0ef"/>' + [0, 1, 2].map((f) => `<rect x="60" y="${32 + f * 26}" width="90" height="14" fill="#9fd0ef" opacity=".8"/>`).join(''),
+    mansion: '<rect x="20" y="50" width="170" height="60" fill="#f1ece2"/><path d="M14 52 L105 14 L196 52Z" fill="#8b5a3c"/><rect x="92" y="74" width="26" height="36" fill="#6b4a2f"/>' + [34, 60, 140, 166].map((x) => `<rect x="${x}" y="64" width="16" height="22" fill="#9fd0ef"/>`).join('') + '<rect x="0" y="110" width="210" height="8" fill="#3fb2e0"/>',
+  }[tipo] || '';
+  return `<svg viewBox="0 0 210 120" class="dib-casa" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="110" width="210" height="10" fill="#3f8f4a"/>${d}</svg>`;
 }
