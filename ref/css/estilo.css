@@ -710,3 +710,16 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
   .vida-tabs { flex-wrap: wrap; overflow: visible; }
   .vida-tabs button { padding: 7px 11px; font-size: 13px; }
 }
+
+/* ---------- Partidos realistas ---------- */
+.pj-estad { display: flex; justify-content: center; gap: 6px 18px; flex-wrap: wrap; font-size: 12px; color: var(--sutil); padding: 4px 8px; }
+.pj-estad span { white-space: nowrap; }
+.pj-estad b { color: var(--texto); font-variant-numeric: tabular-nums; margin: 0 4px; }
+.pj-botones { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pj-tabla-est { width: 100%; max-width: 360px; margin: 8px auto 12px; border-collapse: collapse; font-size: 14px; }
+.pj-tabla-est td { width: 30%; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; padding: 3px 0; }
+.pj-tabla-est th { font-weight: 500; color: var(--sutil); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.pj-tabla-est thead td { font-size: 12px; color: var(--sutil); font-weight: 700; }
+.pj-tabla-est tbody tr + tr { border-top: 1px solid var(--linea); }
+.pj-rotulo.repe { top: 6%; left: 14px; transform: none; font-size: 13px; letter-spacing: .2em; background: #c8202f; padding: 4px 10px; border-radius: 4px; text-shadow: none; }
+.pj-rotulo.repe.visible { transform: none; }

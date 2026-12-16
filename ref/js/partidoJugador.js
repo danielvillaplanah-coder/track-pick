@@ -1,6 +1,7 @@
 // Partido como futbolista: el partido avanza solo y se detiene en tus jugadas clave.
 // Se ve en 3D (estadio de escena3d.js); si el navegador no admite 3D, se juega con textos.
 import { Escena3D, soporta3D } from './escena3d.js';
+import { MotorJuego } from './simPartido.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -67,7 +68,8 @@ export class PartidoJugador {
     this.suEq = this.mio === 'L' ? cfg.visitante : cfg.local;
     this.yoI = MI_INDICE[cfg.yo.posicion] ?? 9;
     this.dur = cfg.duracion || 90;
-    this.min = 0; this.vel = 1;
+    this.min = 0; this.vel = 1; this.extra = 0; this.parte = 1;
+    this.anad = [1 + Math.floor(Math.random() * 3), 2 + Math.floor(Math.random() * 4)]; // minutos añadidos de cada parte
     this.marc = { yo: 0, el: 0 };
     this.nota = 6.0;
     this.stats = { goles: 0, asist: 0, acciones: [] };
@@ -78,14 +80,22 @@ export class PartidoJugador {
     this._planificar();
     this._montar();
     this._ambienteInicial();
+    this._crearMotor();
     // nota de partida (según el ánimo) y suplentes que entran con el partido empezado
     if (cfg.notaInicial != null) { this.nota = clamp(cfg.notaInicial, 4, 8); this._notaUI(); }
     const ini = cfg.minutos?.[0] || 0;
     if (ini > 0) {
-      for (let m = 1; m < ini; m++) { this.min = m; this._minuto(m); }
+      for (let m = 1; m < ini; m++) { this.min = m; this._minutoTexto(m); if (m === 45) this._feed("Descanso"); }
       this.min = ini;
+      if (ini >= 45) this.parte = 2;
       this._feed(`${ini}' Entras al campo. ¡A por todas!`, 'yo');
+      this.motor._colocarFormacion(1);
+      this.motor._darBalon(pick([6, 7, 5]));
+    } else {
+      this._feed("0' ¡Empieza el partido!");
+      this.motor.saqueCentro(0);
     }
+    this._estadUI();
     let ultimo = performance.now();
     const bucle = (ahora) => {
       if (!this.vivo) return;
@@ -154,6 +164,7 @@ export class PartidoJugador {
         <span class="eq v"><b>${esc(V.corto)}</b>${escudo(V)}</span>
         <span class="min" id="pjMin">0'</span>
       </div>
+      <div class="pj-estad" id="pjEstad"></div>
       <div class="pj-escena">
         <canvas class="pj-cv"></canvas>
         <div class="pj-sin3d oculto">⚽</div>
@@ -165,15 +176,17 @@ export class PartidoJugador {
         <div class="pj-yo"><span class="dorsal">${c.yo.dorsal}</span><div><b>${esc(c.yo.nombre)}</b><span class="sutil peq">${NOMBRE_POS[c.yo.posicion] || ''}</span></div></div>
         <div class="pj-nota"><span class="sutil peq">Nota</span><b id="pjNota">6,0</b></div>
         <div class="pj-stats" id="pjStats"></div>
-        <button class="btn sec peq" id="pjVel">⏩ ×1</button>
+        <div class="pj-botones"><button class="btn sec peq" id="pjVel">⏩ ×1</button><button class="btn sec peq" id="pjSaltar">⏭ Saltar a mi jugada</button></div>
       </div>
       <ol class="pj-feed" id="pjFeed"><li class="sutil">${esc(c.titulo || 'Empieza el partido')}</li></ol>
     </div>`;
     this.el = {
       min: this.cont.querySelector('#pjMin'), nota: this.cont.querySelector('#pjNota'), stats: this.cont.querySelector('#pjStats'),
       feed: this.cont.querySelector('#pjFeed'), panel: this.cont.querySelector('#pjPanel'), rotulo: this.cont.querySelector('#pjRotulo'),
+      estad: this.cont.querySelector('#pjEstad'), saltar: this.cont.querySelector('#pjSaltar'),
       gL: this.cont.querySelector('[data-g=L]'), gV: this.cont.querySelector('[data-g=V]'), escena: this.cont.querySelector('.pj-escena'),
     };
+    this.el.saltar.addEventListener('click', () => this._saltar());
     this.cont.querySelector('#pjVel').addEventListener('click', (e) => { this.vel = this.vel === 1 ? 2 : this.vel === 2 ? 4 : 1; e.target.textContent = `⏩ ×${this.vel}`; });
     this.el.panel.addEventListener('click', (e) => {
       const b = e.target.closest('[data-op]');
@@ -184,6 +197,7 @@ export class PartidoJugador {
       if (zn) this._zonaElegida(+zn.dataset.zona);
       if (e.target.closest('[data-ya]')) this._golpeo();
       if (e.target.closest('[data-fin]')) this._salir();
+      if (e.target.closest('[data-seguir]')) this._segundaParte();
     });
     if (soporta3D()) {
       try {
@@ -200,7 +214,6 @@ export class PartidoJugador {
     this.pos.push({ x: 50, y: 40 });
     this.prev = this.pos.map((p) => ({ ...p }));
     this.bola = { x: 52.5, y: 34, z: 0 };
-    this.amb = { dueno: 6, desde: { x: 52.5, y: 34 }, hacia: null, t: 0, tPase: 1 };
     this.cam = 'tv';
   }
   _formacion(i, bola) {
@@ -209,46 +222,140 @@ export class PartidoJugador {
     if (!mio) { x = 105 - x; y = 68 - y; }
     if (k === 0) return { x: mio ? clamp(4 + (bola.x - 52) * 0.05, 2, 9) : clamp(101 + (bola.x - 52) * 0.05, 96, 103), y: 34 + (bola.y - 34) * 0.2 };
     const desp = (bola.x - 52.5) * 0.45;
-    const t = performance.now() / 1000;
-    return { x: clamp(x + desp + Math.sin(t * 0.6 + i) * 1.2, 3, 102), y: clamp(y + (bola.y - y) * 0.18 + Math.cos(t * 0.5 + i * 2) * 1.2, 2, 66) };
+    return { x: clamp(x + desp, 3, 102), y: clamp(y + (bola.y - y) * 0.18, 2, 66) };
   }
-  _ambiente(dt) {
-    const a = this.amb;
-    a.t += dt;
-    if (!a.hacia || a.t >= a.tPase) {
-      // nuevo pase: casi siempre al mismo equipo; a veces roba el rival
-      const mio = a.dueno < 11;
-      const cambio = Math.random() < 0.22;
-      const equipo = (mio !== cambio) ? [...Array(10)].map((_, k) => k + 1) : [...Array(10)].map((_, k) => k + 12);
-      const nuevo = pick(equipo.filter((i) => i !== a.dueno));
-      a.desde = { ...this.bola }; a.dueno = nuevo; a.hacia = this._formacion(nuevo, this.bola); a.t = 0; a.tPase = rnd(0.8, 1.5);
+  // el motor que juega el partido entre tus jugadas (simPartido.js)
+  _crearMotor() {
+    const dN = ((this.cfg.nivelPropio ?? 75) - (this.cfg.nivelRival ?? 75)) / 30;
+    this.motor = new MotorJuego(this.pos, {
+      yoI: this.yoI,
+      nivel: [clamp(1 + dN * 0.6, 0.55, 1.6), clamp(1 - dN * 0.6, 0.55, 1.6)],
+      nombre: (i) => this._jugador(i),
+      equipo: (t) => (t === 0 ? this.miEq.corto : this.suEq.corto),
+      minuto: () => this._reloj(),
+      aviso: {
+        feed: (t, cls = '') => this._feed(t, cls),
+        rotulo: (t, cls, ms) => this._rotulo(t, cls, ms),
+        gol: (t, i) => this._golVisto(t, i),
+      },
+    });
+    this.camP = { x: 52.5, y: 34 };
+  }
+  _jugador(i) {
+    if (i === this.yoI) return this.cfg.yo.nombre;
+    const eq = i < 11 ? this.miEq : this.suEq, j = eq.jugadores?.[i % 11];
+    return j ? j.nombre.split(' ').slice(-1)[0] : `el ${i % 11 === 0 ? 'portero' : 'jugador'}`;
+  }
+  _reloj() {
+    if (this.extra > 0 && this.parte === 1) return `45+${Math.max(1, Math.ceil(this.extra))}'`;
+    if (this.extra > 0 && this.parte === 2) return `90+${Math.max(1, Math.ceil(this.extra))}'`;
+    return `${Math.max(this.parte === 2 ? 46 : 1, Math.floor(this.min) + (this.parte === 2 && this.min >= 45 ? 1 : 0))}'`;
+  }
+  _golVisto(t, i) {
+    const lado = t === 0 ? 'yo' : 'el';
+    this.marc[lado]++;
+    this._marcador();
+    this._feed(`⚽ ${this._reloj()} ¡Gol de ${lado === 'yo' ? this.miEq.corto : this.suEq.corto}! Marca ${this._jugador(i)}`, lado === 'yo' ? 'bien' : 'mal');
+    this._rotulo(lado === 'yo' ? '¡GOOOL!' : `Gol del ${this.suEq.corto}`, lado === 'yo' ? 'gol' : 'mal', 2600);
+    this._estadUI();
+  }
+  _estad() {
+    const E = this.motor.est, tot = E.pos[0] + E.pos[1];
+    const p0 = Math.round((E.pos[0] / tot) * 100);
+    // en pantalla, primero el equipo local
+    const L = (a) => (this.mio === 'L' ? a : [a[1], a[0]]);
+    return { pos: L([p0, 100 - p0]), tiros: L(E.tiros), puerta: L(E.puerta), corners: L(E.corners), faltas: L(E.faltas), amarillas: L(E.amarillas) };
+  }
+  _estadUI() {
+    const e = this._estad();
+    this.el.estad.innerHTML = `<span><b>${e.pos[0]}%</b> Posesión <b>${e.pos[1]}%</b></span><span><b>${e.tiros[0]}</b> Tiros <b>${e.tiros[1]}</b></span><span><b>${e.puerta[0]}</b> A puerta <b>${e.puerta[1]}</b></span><span><b>${e.corners[0]}</b> Córners <b>${e.corners[1]}</b></span>`;
+  }
+  _tablaEstad() {
+    const e = this._estad(), c = this.cfg;
+    const fila = (n, a) => `<tr><td>${a[0]}</td><th>${n}</th><td>${a[1]}</td></tr>`;
+    return `<table class="pj-tabla-est"><thead><tr><td>${esc(c.local.corto)}</td><th></th><td>${esc(c.visitante.corto)}</td></tr></thead><tbody>
+      ${fila('Posesión', e.pos.map((v) => v + '%'))}${fila('Tiros', e.tiros)}${fila('A puerta', e.puerta)}${fila('Córners', e.corners)}${fila('Faltas', e.faltas)}${fila('Amarillas', e.amarillas)}</tbody></table>`;
+  }
+  // descanso entre las dos partes
+  _descanso() {
+    this.fase = 'descanso';
+    this.tDesc = 0;
+    this._feed(`Descanso: ${this.miEq.corto} ${this.marc.yo} - ${this.marc.el} ${this.suEq.corto}`);
+    this.el.panel.innerHTML = `
+      <div class="pj-dec centro">
+        <div class="sutil">Descanso</div>
+        <h3 class="pj-final">${esc(this.cfg.local.corto)} ${this.mio === 'L' ? this.marc.yo : this.marc.el} - ${this.mio === 'L' ? this.marc.el : this.marc.yo} ${esc(this.cfg.visitante.corto)}</h3>
+        ${this._tablaEstad()}
+        <button class="btn primario ancho" data-seguir="1">Segunda parte</button>
+      </div>`;
+    this.el.panel.classList.add('visible');
+  }
+  _segundaParte() {
+    if (this.fase !== 'descanso') return;
+    this.el.panel.classList.remove('visible'); this.el.panel.innerHTML = '';
+    this.parte = 2; this.min = 45; this.extra = 0;
+    this.fase = 'juego';
+    this._feed("46' Empieza la segunda parte");
+    this.motor.saqueCentro(1);
+  }
+  // salta hasta tu próxima jugada (lo de en medio se resume en textos)
+  _saltar() {
+    if (this.fase !== 'juego' || this.motor.estado !== 'juego') return;
+    const sig = this.plan.find((m) => !m.hecho);
+    for (const pd of this.motor.pend) if (pd.tipo === 'gol') this._golAjeno(pd.eq === 0 ? 'yo' : 'el');
+    this.motor.pend = [];
+    const hasta = sig ? sig.min : this.dur;
+    for (let m = Math.floor(this.min) + 1; m <= hasta; m++) {
+      if (this.parte === 1 && m > 45) { this.parte = 2; this.extra = 0; this._feed('Descanso'); }
+      this.min = m;
+      if (m < hasta || !sig) this._minutoTexto(m);
     }
-    const u = clamp(a.t / (a.tPase * 0.7), 0, 1);
-    this.bola = { x: a.desde.x + (a.hacia.x - a.desde.x) * u, y: a.desde.y + (a.hacia.y - a.desde.y) * u, z: Math.sin(u * Math.PI) * (Math.hypot(a.hacia.x - a.desde.x, a.hacia.y - a.desde.y) > 25 ? 3 : 0.2) };
-    for (let i = 0; i < 22; i++) {
-      const obj = i === a.dueno && u >= 1 ? this.bola : this._formacion(i, this.bola);
-      const p = this.pos[i], dx = obj.x - p.x, dy = obj.y - p.y, d = Math.hypot(dx, dy);
-      const v = Math.min(d, 7 * dt);
-      if (d > 0.01) { p.x += dx / d * v; p.y += dy / d * v; }
-      p.pose = i % 11 === 0 ? 'portero' : null; p.poseT = 0;
-    }
-    const r = this.pos[ARB]; r.x += (this.bola.x - 8 - r.x) * dt * 0.8; r.y += (this.bola.y + 9 - r.y) * dt * 0.8;
+    this.extra = 0;
+    this.min = hasta;
+    if (!sig) { this.extra = this.anad[1]; return this._final(); }
+    this.motor._colocarFormacion(1);
+    this.motor._darBalon(6);
+    this.bola = this.motor.bola;
   }
 
   // ---------- Bucle ----------
   _update(dt) {
     const enJuego = this.fase === 'juego';
     if (enJuego) {
-      const dm = dt * 1.25 * this.vel;
-      const antes = this.min;
-      this.min = Math.min(this.dur, this.min + dm);
-      for (let k = 0; k < this.vel; k++) this._ambiente(dt);
-      // goles del resto del equipo y del rival
-      if (Math.floor(this.min) !== Math.floor(antes)) this._minuto(Math.floor(this.min));
-      const sig = this.plan.find((m) => !m.hecho && this.min >= m.min);
+      const M = this.motor;
+      // el reloj se para durante la celebración y la repetición de un gol
+      if (M.estado === 'juego') {
+        const dm = dt * 0.5 * this.vel;
+        const tope = this.parte === 1 ? 45 : this.dur;
+        if (this.min >= tope) {
+          if (this.extra === 0) { this._rotulo(`+${this.anad[this.parte - 1]}' de añadido`, '', 1800); { const n = this.anad[this.parte - 1]; this._feed(`${this.parte === 1 ? 45 : 90}' El cuarto árbitro: ${n} minuto${n === 1 ? '' : 's'} de añadido`); } }
+          const antes = this.extra;
+          this.extra += dm;
+          if (Math.floor(this.extra) !== Math.floor(antes)) this._minuto(tope);
+          const peligro = M.vuelo && (M.vuelo.tipo === 'tiro' || M.vuelo.tipo === 'centro');
+          if (this.extra >= this.anad[this.parte - 1] && !peligro && M.parado?.tipo !== 'corner') {
+            if (this.parte === 1 && this.dur > 45) { this._rotulo('Descanso', '', 1600); return this._descanso(); }
+            return this._final();
+          }
+        } else {
+          const antes = this.min;
+          this.min = Math.min(tope, this.min + dm);
+          if (Math.floor(this.min) !== Math.floor(antes)) this._minuto(Math.floor(this.min));
+        }
+      }
+      // la celebración y la repetición siempre a velocidad normal
+      const pasos = M.estado === 'juego' ? this.vel : 1;
+      for (let k = 0; k < pasos; k++) M.paso(dt);
+      this.bola = M.bola;
+      const sig = M.estado === 'juego' && M.vuelo?.tipo !== 'tiro' && this.plan.find((m) => !m.hecho && this.min >= m.min && this.extra === 0);
       if (sig) { sig.hecho = true; this._empezarJugada(sig.tipo); }
-      else if (this.min >= this.dur) this._final();
-      this.el.min.textContent = `${Math.floor(this.min)}'`;
+      this.el.min.textContent = this._reloj();
+      this.tEst = (this.tEst || 0) + dt;
+      if (this.tEst > 0.5) { this.tEst = 0; this._estadUI(); }
+      this.el.saltar.textContent = this.plan.some((m) => !m.hecho) ? '⏭ Saltar a mi jugada' : '⏭ Saltar al final';
+    } else if (this.fase === 'descanso') {
+      this.tDesc += dt;
+      if (this.tDesc > 8) this._segundaParte();
     } else if (this.clip && (this.fase === 'jugada' || this.fase === 'resultado')) {
       this.tc = Math.min(this.tc + dt * (this.lento ? 0.45 : 1), this.clip.dur + 0.01);
       this._aplicarClip(this.tc);
@@ -260,7 +367,15 @@ export class PartidoJugador {
     }
     this._dibujar(dt);
   }
-  _minuto(m) {
+  // cada minuto de juego: ¿toca un gol o una ocasión? (se verán en el campo)
+  _minuto() {
+    if (Math.random() < this.lamYo) this.motor.programar(0, 'gol');
+    else if (Math.random() < this.lamEl) this.motor.programar(1, 'gol');
+    else if (Math.random() < this.lamYo * 5) this.motor.programar(0, 'ocasion');
+    else if (Math.random() < this.lamEl * 5) this.motor.programar(1, 'ocasion');
+  }
+  // minutos que no se ven (suplente que entra tarde o "saltar"): solo texto
+  _minutoTexto(m) {
     m = Math.max(1, m);
     if (Math.random() < this.lamYo * 1.0) this._golAjeno('yo');
     else if (Math.random() < this.lamEl) this._golAjeno('el');
@@ -274,7 +389,7 @@ export class PartidoJugador {
   }
   _feed(t, cls = '') {
     this.feed.unshift({ t, cls });
-    this.el.feed.innerHTML = this.feed.slice(0, 4).map((f) => `<li class="${f.cls}">${esc(f.t)}</li>`).join('');
+    this.el.feed.innerHTML = this.feed.slice(0, 5).map((f) => `<li class="${f.cls}">${esc(f.t)}</li>`).join('');
   }
   _marcador() {
     const gL = this.mio === 'L' ? this.marc.yo : this.marc.el, gV = this.mio === 'L' ? this.marc.el : this.marc.yo;
@@ -290,6 +405,8 @@ export class PartidoJugador {
   // ---------- Jugadas ----------
   _empezarJugada(tipo, desde = null) {
     this.tipo = tipo;
+    this.motor.pausar();
+    for (let i = 0; i < 22; i++) if (this.pos[i].pose !== 'portero') { this.pos[i].pose = null; this.pos[i].poseHasta = null; }
     this.defensa = null;
     this.fase = 'jugada';
     this.lento = false;
@@ -751,9 +868,11 @@ export class PartidoJugador {
     this.fase = 'juego';
     this.cam = 'tv';
     this.focoCelebra = null;
-    // tras la jugada, el balón vuelve a circular desde donde quedó
-    this.amb.desde = { ...this.bola, z: 0 }; this.amb.hacia = null;
-    this.min = Math.min(this.dur, this.min + 1);
+    // tras la jugada, el partido sigue desde donde quedó
+    this.min = Math.min(this.parte === 1 ? 45 : this.dur, this.min + 1);
+    this.motor.bola = { ...this.bola, z: 0 };
+    this.motor.reanudar(this.res);
+    this.bola = this.motor.bola;
   }
 
   _final() {
@@ -762,6 +881,7 @@ export class PartidoJugador {
     if (gana === 'yo') this._sumar(0.3); else if (gana === 'el') this._sumar(-0.2);
     this.nota = Math.round(this.nota * 10) / 10;
     this._notaUI();
+    this._estadUI();
     this._feed(`Final del partido: ${this.miEq.corto} ${this.marc.yo} - ${this.marc.el} ${this.suEq.corto}`);
     this.el.panel.innerHTML = `
       <div class="pj-dec centro">
@@ -769,6 +889,7 @@ export class PartidoJugador {
         <h3 class="pj-final">${esc(this.miEq.corto)} ${this.marc.yo} - ${this.marc.el} ${esc(this.suEq.corto)}</h3>
         <div class="nota-grande ${this.nota >= 7.5 ? 'buena' : this.nota >= 5.5 ? 'media' : 'mala'}">${this.nota.toFixed(1).replace('.', ',')}</div>
         <p>${this.stats.goles ? `⚽ ${this.stats.goles} gol${this.stats.goles > 1 ? 'es' : ''} ` : ''}${this.stats.asist ? `👟 ${this.stats.asist} asistencia${this.stats.asist > 1 ? 's' : ''}` : ''}${!this.stats.goles && !this.stats.asist ? 'Sin goles ni asistencias' : ''}</p>
+        ${this._tablaEstad()}
         <button class="btn primario ancho" data-fin="1">Continuar</button>
       </div>`;
     this.el.panel.classList.add('visible');
@@ -792,7 +913,19 @@ export class PartidoJugador {
       ents.push({ x: p.x, y: p.y, eq: i === ARB ? 'R' : i < 11 ? 'L' : 'V', fuera: false, caido: 0, pose: p.pose || null, poseT: p.poseT || 0 });
       q.x = p.x; q.y = p.y;
     }
-    this.escena.actualizar({ ents, vel, rumbo, balon: this.bola, efectos: [], t: performance.now() / 1000, resaltar: this.fase === 'juego' ? [] : [this.yoI], lineaFuera: null });
+    const repe = this.fase === 'juego' && this.motor.estado === 'repe';
+    this.escena.actualizar({ ents, vel, rumbo, balon: this.bola, efectos: [], t: performance.now() / 1000, resaltar: repe ? [] : [this.yoI], lineaFuera: null });
+    if (this.fase === 'juego' || this.fase === 'descanso') {
+      // cámara de televisión que sigue el balón con suavidad (o la que pida el motor: celebración, repetición)
+      const mc = this.motor.camara();
+      const b = this.bola, k = Math.min(1, dt * 2.2);
+      this.camP.x += (b.x - this.camP.x) * k; this.camP.y += (b.y - this.camP.y) * k;
+      if (this.fase === 'descanso') this.escena.camara('grada', { arb: this.pos[ARB], balon: { x: 52.5, y: 34 }, punto: { x: 52.5, y: 34 }, A: 'L', orbita: this.orbita, resaltar: [] });
+      else if (mc.tipo === 'tv') this.escena.camara('tv', { arb: this.pos[ARB], balon: this.camP, punto: this.camP, A: 'L', orbita: this.orbita, foco: this.camP, resaltar: [], porteria: 105 });
+      else this.escena.camara(mc.tipo, { arb: this.pos[ARB], balon: b, punto: b, A: mc.A || 'L', orbita: this.orbita, foco: mc.foco || b, resaltar: [], porteria: 105 });
+      this.escena.dibujar();
+      return;
+    }
     const foco = this.focoCelebra != null && this.fase === 'resultado' && this.tc > 1.2 ? this.pos[this.focoCelebra] : this.pos[this.yoI];
     let tipo = this.cam;
     if (this.fase === 'resultado' && this.focoCelebra != null && this.tc > 1.1) tipo = 'celebra';
