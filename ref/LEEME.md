@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega B3a)
+# Fut Simulator (Modo jugador, entrega B3a + estadio nuevo)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -12,6 +12,15 @@ El juego lee sus datos de archivos JSON, y los navegadores no permiten leerlos s
 ## Vista 3D
 
 En cada jugada clave la acción se ve en 3D. Cada tipo de entrada tiene su propio gesto (de pie, lanzada con una pierna, plancha a dos piernas con los tacos por delante, piscinazo…). El botón «Ir al contacto» salta al instante del choque y «❓ Criterios del reglamento» recuerda cuándo sacar tarjeta (textos editables en `data/momentos.json`). Cámaras: Árbitro (lo que ve tu árbitro), TV, Primer plano (a ras de césped, junto al choque), Asistente (a ras de la línea del fuera de juego), Portería y Libre (arrastra para girar, rueda para acercar). Se puede desactivar durante el partido con el botón «Jugadas en 3D». Si el navegador no admite 3D, el juego sigue en 2D.
+
+### Estadio y gráficos (nuevo)
+
+- **Estadio en forma de cuenco**: las gradas rodean todo el campo con las esquinas cerradas. Según la categoría del partido hay tres tamaños: *pequeño* (dos gradas bajas, torres de luz y árboles alrededor), *mediano* (un anfiteatro y cubierta en las bandas) y *grande* (dos anfiteatros, palcos acristalados, cubierta completa con focos y dos videomarcadores con el resultado).
+- **Público en 3D**: miles de aficionados con los colores del equipo local, la afición visitante en una esquina, y todos saltan cuando marca su equipo. Las filas de atrás quedan en la sombra de la cubierta.
+- Vallas de publicidad luminosas que se desplazan, banquillos con suplentes, banderines que ondean, redes de malla, edificios de la ciudad y cielo con nubes (o estrellas por la noche).
+- **Jugadores más realistas**: cuerpo con hombros y cintura, rodillas y codos que se doblan al correr, cara con ojos y cejas, y el nombre y el dorsal en la espalda.
+- **Calidad automática**: en el móvil (o en ordenadores sin tarjeta gráfica) se dibuja una versión más ligera. Se puede forzar escribiendo en la consola del navegador `localStorage.setItem('fut-graficos', 'alta')` (o `'baja'`).
+- El código del estadio está en `js/estadio3d.js`.
 
 ## Modos de juego
 

@@ -142,6 +142,7 @@ export class PartidoJugador {
       const j = eq.jugadores?.[k] || {};
       mt.push({
         i, eq: mio ? 'L' : 'V', num: i === this.yoI ? this.cfg.yo.dorsal : (j.dorsal ?? k + 1),
+        nombre: i === this.yoI ? String(this.cfg.yo.nombre || '').split(' ').slice(-1)[0] : String(j.nombre || '').split(' ').slice(-1)[0],
         color: gk ? (mio ? '#2bd18f' : '#f28c28') : kit[0], color2: gk ? '#111' : kit[1], medias: gk ? '#111' : kit[0],
         guantes: gk ? '#f4f4f2' : null,
         ...(i === this.yoI ? { piel: ap.piel, pelo: ap.pelo, peinado: ap.peinado3d, botas: ap.botas || '#f2d21b' } : {}),
@@ -268,6 +269,7 @@ export class PartidoJugador {
     return { pos: L([p0, 100 - p0]), tiros: L(E.tiros), puerta: L(E.puerta), corners: L(E.corners), faltas: L(E.faltas), amarillas: L(E.amarillas) };
   }
   _estadUI() {
+    this._pantalla();
     const e = this._estad();
     this.el.estad.innerHTML = `<span><b>${e.pos[0]}%</b> Posesión <b>${e.pos[1]}%</b></span><span><b>${e.tiros[0]}</b> Tiros <b>${e.tiros[1]}</b></span><span><b>${e.puerta[0]}</b> A puerta <b>${e.puerta[1]}</b></span><span><b>${e.corners[0]}</b> Córners <b>${e.corners[1]}</b></span>`;
   }
@@ -394,7 +396,21 @@ export class PartidoJugador {
   }
   _marcador() {
     const gL = this.mio === 'L' ? this.marc.yo : this.marc.el, gV = this.mio === 'L' ? this.marc.el : this.marc.yo;
+    // gol nuevo: el público del equipo que marca salta y la pantalla gigante lo celebra
+    const prev = this._prevMarc || { yo: 0, el: 0 };
+    const gol = this.marc.yo > prev.yo ? 'L' : this.marc.el > prev.el ? 'V' : null;
+    this._prevMarc = { ...this.marc };
+    if (gol && this.escena) { this.escena.celebrar(gol); this._golPantalla = performance.now() + 6000; }
     this.el.gL.textContent = gL; this.el.gV.textContent = gV;
+    this._pantalla();
+  }
+  _pantalla() {
+    if (!this.escena) return;
+    const L = this.cfg.local, V = this.cfg.visitante;
+    const gL = this.mio === 'L' ? this.marc.yo : this.marc.el, gV = this.mio === 'L' ? this.marc.el : this.marc.yo;
+    const m = { l: L.abrev, v: V.abrev, gl: gL, gv: gV, min: this._reloj?.() || '', gol: (this._golPantalla || 0) > performance.now(), c1: L.colores[0], c2: V.colores[0] };
+    const k = JSON.stringify(m);
+    if (k !== this._pantallaK) { this._pantallaK = k; this.escena.marcador(m); }
   }
   _notaUI() {
     this.el.nota.textContent = this.nota.toFixed(1).replace('.', ',');

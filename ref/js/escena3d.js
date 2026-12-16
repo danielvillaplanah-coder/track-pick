@@ -1,5 +1,6 @@
 // Escena 3D del estadio para analizar las jugadas clave (usa Three.js).
 import * as THREE from '../lib/three.min.js';
+import { construirEstadio, crearCielo, materialRed, calidadGrafica } from './estadio3d.js';
 
 const P = (x, y, h = 0) => new THREE.Vector3(x - 52.5, h, y - 34);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -176,7 +177,8 @@ export class Escena3D {
   constructor(canvas, { factores = {}, meta }) {
     this.cv = canvas;
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.calidad = calidadGrafica(this.r);
+    this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.calidad === 'alta' ? 1.75 : 1.25));
     this.r.shadowMap.enabled = true;
     this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.r.toneMapping = THREE.ACESFilmicToneMapping;
@@ -189,13 +191,14 @@ export class Escena3D {
     const cielo = this.noche ? 0x0b1430 : this.lluvia ? 0x8d99a3 : 0xa9d4f0;
     // cielo con degradado (y halo de focos de noche)
     const [arriba, horizonte] = this.noche ? ['#03060f', '#1c2a4a'] : this.lluvia ? ['#5f6b75', '#a9b3ba'] : ['#3f86c9', '#d6ebf7'];
-    this.scene.background = texturaCanvas(16, 256, (g, w, h) => {
-      const gr = g.createLinearGradient(0, 0, 0, h);
-      gr.addColorStop(0, arriba); gr.addColorStop(0.62, horizonte); gr.addColorStop(1, horizonte);
-      g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    });
-    this.scene.fog = new THREE.Fog(cielo, 120, this.lluvia ? 200 : 320);
-    this.cam = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 600);
+    this.scene.background = new THREE.Color(horizonte);
+    void arriba;
+    crearCielo(this.scene, { noche: this.noche, lluvia: this.lluvia });
+    this.scene.fog = new THREE.Fog(cielo, 140, this.lluvia ? 230 : 420);
+    this.cam = new THREE.PerspectiveCamera(50, 16 / 9, 0.1, 900);
+    // colores de la afición (local y visitante) a partir de las camisetas
+    const kit = (eq) => { const m = meta.find((x) => x.eq === eq && x.i % 11 !== 0) || meta.find((x) => x.eq === eq); return m ? [m.color, m.color2] : ['#c8202f', '#f4f4f2']; };
+    this.colAficion = { local: kit('L'), visitante: kit('V') };
 
     const hemi = new THREE.HemisphereLight(this.noche ? 0xbcd0ff : 0xeaf4ff, 0x30452a, this.noche ? 0.9 : 1.15);
     const sol = new THREE.DirectionalLight(this.noche ? 0xfff6e0 : 0xfff3df, this.noche ? 2.2 : this.lluvia ? 1.4 : 2.9);
@@ -205,7 +208,7 @@ export class Escena3D {
     }
     sol.position.set(-35, 70, -25);
     sol.castShadow = true;
-    sol.shadow.mapSize.set(2048, 2048);
+    sol.shadow.mapSize.set(this.calidad === 'alta' ? 2048 : 1024, this.calidad === 'alta' ? 2048 : 1024);
     Object.assign(sol.shadow.camera, { left: -65, right: 65, top: 45, bottom: -45, near: 10, far: 200 });
     sol.shadow.camera.updateProjectionMatrix();
     sol.shadow.bias = -0.0006;
@@ -305,7 +308,7 @@ export class Escena3D {
     suelo.rotation.x = -Math.PI / 2;
     suelo.receiveShadow = true;
     this.scene.add(suelo);
-    const exterior = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x2f5d34, roughness: 1 }));
+    const exterior = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x3e4a3b, roughness: 1 }));
     exterior.rotation.x = -Math.PI / 2;
     exterior.position.y = -0.02;
     exterior.receiveShadow = true;
@@ -314,7 +317,7 @@ export class Escena3D {
 
   _porterias() {
     const blanco = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
-    const red = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.45 });
+    const hacerRed = materialRed();
     for (const lado of [-1, 1]) {
       const x = lado * 52.5;
       const g = new THREE.Group();
@@ -324,12 +327,12 @@ export class Escena3D {
       }
       const larg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 7.44, 10), blanco);
       larg.rotation.x = Math.PI / 2; larg.position.set(x, 2.44, 0); larg.castShadow = true; g.add(larg);
-      const fondo = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44, 24, 8), red);
+      const fondo = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44, 24, 8), hacerRed(46, 15));
       fondo.position.set(x + lado * 2, 1.22, 0); fondo.rotation.y = Math.PI / 2; g.add(fondo);
-      const techo = new THREE.Mesh(new THREE.PlaneGeometry(2, 7.32, 6, 24), red);
+      const techo = new THREE.Mesh(new THREE.PlaneGeometry(2, 7.32, 6, 24), hacerRed(12, 46));
       techo.rotation.x = -Math.PI / 2; techo.position.set(x + lado, 2.44, 0); g.add(techo);
       for (const z of [-3.66, 3.66]) {
-        const lat = new THREE.Mesh(new THREE.PlaneGeometry(2, 2.44, 6, 8), red);
+        const lat = new THREE.Mesh(new THREE.PlaneGeometry(2, 2.44, 6, 8), hacerRed(12, 15));
         lat.position.set(x + lado, 1.22, z); g.add(lat);
       }
       this.scene.add(g);
@@ -348,97 +351,14 @@ export class Escena3D {
   }
 
   _estadio() {
-    const publi = texturaCanvas(1024, 64, (g, w, h) => {
-      const bloques = [['#f5d90a', '#111', 'AGUA SIERRA'], ['#1d3a8a', '#fff', 'FUT SIMULATOR'], ['#c8202f', '#fff', 'JUEGO LIMPIO'], ['#111', '#f5d90a', 'DIARIO BALÓN']];
-      bloques.forEach(([f, t, txt], i) => {
-        g.fillStyle = f; g.fillRect(i * w / 4, 0, w / 4, h);
-        g.fillStyle = t; g.font = '900 30px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText(txt, i * w / 4 + w / 8, h / 2);
-      });
-    });
-    publi.wrapS = THREE.RepeatWrapping;
-    const mPub = new THREE.MeshBasicMaterial({ map: publi, side: THREE.DoubleSide });
-    // público: filas de aficionados (cabeza y torso) con asientos vacíos aquí y allá
-    const publico = texturaCanvas(1024, 512, (g, w, h) => {
-      g.fillStyle = '#20252e'; g.fillRect(0, 0, w, h);
-      const cols = ['#e8e8e8', '#c8202f', '#1d3a8a', '#f2d21b', '#2c2c2c', '#7a1a3d', '#3f9150', '#f4a259', '#5a6b8c', '#d9d2c3'];
-      const pieles = ['#f1c7a5', '#d9a577', '#b57a4f', '#8a5634', '#e8b98f'];
-      const fila = 21;
-      for (let y = 0; y < h; y += fila) {
-        g.fillStyle = '#151920'; g.fillRect(0, y + fila - 4, w, 4); // escalón
-        for (let x = 2; x < w; x += 9 + Math.random() * 2) {
-          if (Math.random() < 0.1) { g.fillStyle = '#3b4658'; g.fillRect(x, y + 10, 7, 7); continue; } // asiento vacío
-          const sombra = 0.75 + Math.random() * 0.25;
-          g.globalAlpha = sombra;
-          g.fillStyle = cols[Math.floor(Math.random() * cols.length)];
-          g.fillRect(x, y + 8, 7.5, 9);
-          g.fillStyle = pieles[Math.floor(Math.random() * pieles.length)];
-          g.beginPath(); g.arc(x + 3.7, y + 5.5, 3, 0, Math.PI * 2); g.fill();
-          if (Math.random() < 0.06) { g.fillStyle = cols[Math.floor(Math.random() * 4)]; g.fillRect(x - 1, y + 1, 10, 3); } // bufanda al aire
-          g.globalAlpha = 1;
-        }
-      }
-    });
-    publico.wrapS = publico.wrapT = THREE.RepeatWrapping;
-    const mGrada = new THREE.MeshStandardMaterial({ map: publico, roughness: 1, side: THREE.DoubleSide });
-    // vallas publicitarias
-    const v = 4.5, hv = 0.9;
-    this._quad(P(-v, -v), P(105 + v, -v), P(105 + v, -v, hv), P(-v, -v, hv), mPub, [5, 1]);
-    this._quad(P(-v, 68 + v), P(105 + v, 68 + v), P(105 + v, 68 + v, hv), P(-v, 68 + v, hv), mPub, [5, 1]);
-    this._quad(P(-v, -v), P(-v, 68 + v), P(-v, 68 + v, hv), P(-v, -v, hv), mPub, [3, 1]);
-    this._quad(P(105 + v, -v), P(105 + v, 68 + v), P(105 + v, 68 + v, hv), P(105 + v, -v, hv), mPub, [3, 1]);
-    // gradas: muro frontal, graderío inclinado, muro trasero y cubierta
-    const a = 9, [b, alto] = { pequeno: [15, 4.5], mediano: [23, 11] }[this.aforo] || [34, 20];
-    const hormigon = texturaCanvas(256, 64, (g, w, h) => {
-      g.fillStyle = '#3c424b'; g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 900; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.05)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
-      g.fillStyle = 'rgba(0,0,0,.35)'; for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 2, h);
-    });
-    hormigon.wrapS = THREE.RepeatWrapping;
-    const mMuro = new THREE.MeshStandardMaterial({ map: hormigon, roughness: 0.95, side: THREE.DoubleSide });
-    const mTecho = new THREE.MeshStandardMaterial({ color: 0x5b636e, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide });
-    const mViga = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.5, metalness: 0.6 });
-    const conTecho = this.aforo !== 'pequeno';
-    const lados = [
-      [[-a, -a], [105 + a, -a], [105 + b, -b], [-b, -b]],
-      [[105 + a, 68 + a], [-a, 68 + a], [-b, 68 + b], [105 + b, 68 + b]],
-      [[-a, 68 + a], [-a, -a], [-b, -b], [-b, 68 + b]],
-      [[105 + a, -a], [105 + a, 68 + a], [105 + b, 68 + b], [105 + b, -b]],
-    ];
-    for (const [q1, q2, q3, q4] of lados) {
-      const largo = Math.hypot(q2[0] - q1[0], q2[1] - q1[1]);
-      this._quad(P(...q1, 0), P(...q2, 0), P(...q2, 1.5), P(...q1, 1.5), mMuro, [largo / 8, 1]);
-      this._quad(P(...q1, 1.5), P(...q2, 1.5), P(...q3, alto), P(...q4, alto), mGrada, [largo / 14, 2.4]);
-      if (!conTecho) continue;
-      const hT = alto + 5.5;
-      this._quad(P(...q4, alto), P(...q3, alto), P(...q3, hT), P(...q4, hT), mMuro, [largo / 8, 1]);
-      // cubierta que vuela sobre la grada
-      const mid = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
-      const i1 = mid(q4, q1, 0.62), i2 = mid(q3, q2, 0.62);
-      const t = this._quad(P(...q4, hT), P(...q3, hT), P(...i2, hT - 1.2), P(...i1, hT - 1.2), mTecho);
-      t.castShadow = true;
-      for (let k = 0.08; k < 1; k += 0.14) {
-        const c = mid(q4, q3, k);
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, hT, 6), mViga);
-        col.position.copy(P(...c, hT / 2)); this.scene.add(col);
-      }
-    }
-    // torres de luz
-    const mPoste = new THREE.MeshStandardMaterial({ color: 0x8a9099, metalness: 0.5, roughness: 0.5 });
-    const mFoco = new THREE.MeshBasicMaterial({ color: this.noche ? 0xfffbe0 : 0xd8dde3 });
-    const halo = this.noche ? new THREE.SpriteMaterial({ map: texturaCanvas(128, 128, (g, w) => {
-      const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
-      gr.addColorStop(0, 'rgba(255,250,225,.95)'); gr.addColorStop(0.25, 'rgba(255,245,210,.35)'); gr.addColorStop(1, 'rgba(255,245,210,0)');
-      g.fillStyle = gr; g.fillRect(0, 0, w, w);
-    }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }) : null;
-    for (const [x, y] of [[-30, -30], [135, -30], [-30, 98], [135, 98]]) {
-      const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.8, 45, 8), mPoste);
-      poste.position.copy(P(x, y, 22.5)); this.scene.add(poste);
-      const foco = new THREE.Mesh(new THREE.BoxGeometry(7, 4, 1), mFoco);
-      foco.position.copy(P(x, y, 46)); foco.lookAt(P(52.5, 34, 0)); this.scene.add(foco);
-      if (halo) { const sp = new THREE.Sprite(halo); sp.scale.set(26, 26, 1); sp.position.copy(P(x, y, 46)); this.scene.add(sp); }
-    }
+    this.estadio = construirEstadio(this.scene, this.r, { aforo: this.aforo, noche: this.noche, lluvia: this.lluvia, calidad: this.calidad, colores: this.colAficion });
+    this.tPrev = performance.now() / 1000;
   }
+
+  // marcador de las pantallas gigantes: { l, v, gl, gv, min, gol, c1, c2 } (null = logotipo)
+  marcador(m) { this.estadio?.marcador(m); }
+  // el público salta: 'L' afición local, 'V' afición visitante
+  celebrar(lado) { this.estadio?.celebrar(lado); }
 
   _textoTex(texto, color, fondo = null, tam = 128) {
     return texturaCanvas(tam, tam, (g, w, h) => {
@@ -453,58 +373,82 @@ export class Escena3D {
   _figura(mt) {
     this.geoTaco ??= new THREE.BoxGeometry(0.028, 0.03, 0.028);
     this.matTaco ??= new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.3 });
+    this.matOjo ??= new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.3 });
     this.texSombra ??= texturaCanvas(64, 64, (g, w) => {
       const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
       gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = gr; g.fillRect(0, 0, w, w);
     });
+    // tronco con forma (hombros anchos, cintura estrecha): perfil girado
+    this.geoTorso ??= (() => {
+      const pf = [[0.001, 1.0], [0.155, 1.0], [0.162, 1.1], [0.185, 1.25], [0.212, 1.38], [0.215, 1.44], [0.17, 1.5], [0.075, 1.535], [0.001, 1.54]].map(([r, y]) => new THREE.Vector2(r, y));
+      return new THREE.LatheGeometry(pf, 18);
+    })();
     const esOficial = mt.eq === 'R' || mt.eq === 'A';
     const camiseta = esOficial ? '#161616' : mt.color;
     const detalle = esOficial ? '#f5d90a' : mt.color2;
     const mat = (c, r = 0.75) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
-    const mCam = mat(camiseta, 0.7), mPant = mat(esOficial ? '#161616' : detalle, 0.7), mMed = mat(mt.medias || camiseta, 0.8);
-    const mPiel = mat(mt.piel || PIELES[(mt.i * 7 + 3) % PIELES.length], 0.55);
+    const mCam = mat(camiseta, 0.72), mPant = mat(esOficial ? '#161616' : detalle, 0.7), mMed = mat(mt.medias || camiseta, 0.8), mDet = mat(detalle, 0.7);
+    const mPiel = mat(mt.piel || PIELES[(mt.i * 7 + 3) % PIELES.length], 0.58);
     const PELOS = ['#1c140f', '#2b1d14', '#0d0d0d', '#5a3a1e', '#b88a4a', '#3a2a1a'];
-    const mPelo = mat(mt.pelo || PELOS[(mt.i * 5 + 1) % PELOS.length], 0.85), mBota = mat(mt.botas || ['#111', '#f2f2f2', '#e84a1a', '#1a6fe8'][(mt.i * 3) % 4], 0.45);
+    const colPelo = mt.pelo || PELOS[(mt.i * 5 + 1) % PELOS.length];
+    const mPelo = mat(colPelo, 0.85), mBota = mat(mt.botas || ['#111', '#f2f2f2', '#e84a1a', '#1a6fe8'][(mt.i * 3) % 4], 0.45);
     const g = new THREE.Group();
     const cuerpo = new THREE.Group();
     g.add(cuerpo);
-    const add = (geo, m, x, y, z, padre = cuerpo) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = true; padre.add(me); return me; };
-    // tronco: pecho más ancho que la cintura
-    const torso = add(new THREE.CapsuleGeometry(0.19, 0.36, 6, 16), mCam, 0, 1.24, 0);
-    torso.scale.set(1.32, 1, 0.78);
-    const cintura = add(new THREE.CylinderGeometry(0.2, 0.22, 0.14, 16), mCam, 0, 1.0, 0);
-    cintura.scale.set(1.05, 1, 0.8);
-    const short = add(new THREE.CylinderGeometry(0.22, 0.25, 0.22, 16), mPant, 0, 0.88, 0);
-    short.scale.set(1.05, 1, 0.85);
-    add(new THREE.CylinderGeometry(0.055, 0.065, 0.1, 10), mPiel, 0, 1.55, 0); // cuello
-    const cabeza = add(new THREE.SphereGeometry(0.115, 20, 16), mPiel, 0, 1.68, 0.005);
-    cabeza.scale.set(0.92, 1.08, 1);
-    add(new THREE.SphereGeometry(0.025, 8, 6), mPiel, 0, 1.665, 0.112); // nariz
-    for (const sx of [-1, 1]) add(new THREE.SphereGeometry(0.026, 8, 6), mPiel, 0.105 * sx, 1.675, 0); // orejas
+    const add = (geo, m, x, y, z, padre = cuerpo, sombra = true) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.castShadow = sombra; padre.add(me); return me; };
+    const torso = add(this.geoTorso, mCam, 0, 0, 0);
+    torso.scale.set(1, 1, 0.64);
+    add(new THREE.TorusGeometry(0.06, 0.014, 6, 14), mDet, 0, 1.535, 0.012, cuerpo, false).rotation.x = Math.PI / 2; // cuello de la camiseta
+    const short = add(new THREE.CylinderGeometry(0.17, 0.19, 0.2, 16), mPant, 0, 0.92, 0);
+    short.scale.set(1.06, 1, 0.78);
+    add(new THREE.CylinderGeometry(0.052, 0.06, 0.11, 10), mPiel, 0, 1.58, 0); // cuello
+    // cabeza: cráneo, mandíbula, nariz, orejas, ojos y cejas
+    const cabeza = add(new THREE.SphereGeometry(0.108, 20, 16), mPiel, 0, 1.715, 0);
+    cabeza.scale.set(0.9, 1.08, 1);
+    const mand = add(new THREE.SphereGeometry(0.078, 14, 10), mPiel, 0, 1.655, 0.022);
+    mand.scale.set(1, 0.85, 1);
+    add(new THREE.SphereGeometry(0.019, 8, 6), mPiel, 0, 1.7, 0.104, cuerpo, false).scale.set(0.9, 1.3, 1); // nariz
+    for (const sx of [-1, 1]) {
+      add(new THREE.SphereGeometry(0.024, 8, 6), mPiel, 0.098 * sx, 1.71, 0, cuerpo, false).scale.set(0.6, 1, 1); // orejas
+      add(new THREE.SphereGeometry(0.0115, 8, 6), this.matOjo, 0.036 * sx, 1.728, 0.093, cuerpo, false); // ojos
+      const ceja = add(new THREE.BoxGeometry(0.035, 0.008, 0.008), mPelo, 0.036 * sx, 1.752, 0.097, cuerpo, false);
+      ceja.rotation.z = -0.15 * sx;
+    }
     const estilo = mt.peinado ?? (mt.i * 11 + 2) % 5;
     if (estilo !== 4) { // 4 = rapado
-      const pelo = add(new THREE.SphereGeometry(0.122, 18, 10, 0, Math.PI * 2, 0, Math.PI * (estilo === 1 ? 0.62 : 0.52)), mPelo, 0, 1.69, -0.012);
-      pelo.scale.set(0.97, estilo === 2 ? 1.18 : 1.0, 1.04);
-      if (estilo === 3) { const cola = add(new THREE.CapsuleGeometry(0.045, 0.12, 4, 8), mPelo, 0, 1.6, -0.12); cola.rotation.x = 0.4; } // coleta
-      if (estilo === 2) for (let k = 0; k < 7; k++) add(new THREE.SphereGeometry(0.045, 8, 6), mPelo, Math.cos(k) * 0.08, 1.77 + (k % 2) * 0.02, Math.sin(k) * 0.07 - 0.01); // rizos
-    } else add(new THREE.SphereGeometry(0.118, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), mat(mt.pelo || '#2b1d14', 1), 0, 1.685, -0.008).material.opacity = 0.6;
+      const pelo = add(new THREE.SphereGeometry(0.114, 18, 10, 0, Math.PI * 2, 0, Math.PI * (estilo === 1 ? 0.62 : 0.5)), mPelo, 0, 1.73, -0.01);
+      pelo.scale.set(0.96, estilo === 2 ? 1.18 : 1.02, 1.04);
+      if (estilo === 3) { const cola = add(new THREE.CapsuleGeometry(0.04, 0.12, 4, 8), mPelo, 0, 1.64, -0.11); cola.rotation.x = 0.4; } // coleta
+      if (estilo === 2) for (let k = 0; k < 7; k++) add(new THREE.SphereGeometry(0.042, 8, 6), mPelo, Math.cos(k) * 0.075, 1.81 + (k % 2) * 0.02, Math.sin(k) * 0.065 - 0.01); // rizos
+    } else add(new THREE.SphereGeometry(0.111, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), mat(colPelo, 1), 0, 1.725, -0.006);
     if (esOficial) add(new THREE.BoxGeometry(0.42, 0.05, 0.3), mat('#f5d90a'), 0, 1.43, 0);
+    // piernas: cadera → rodilla (pivote propio) → bota
+    const rodillas = [];
     const piernas = [-1, 1].map((s) => {
-      const piv = new THREE.Group(); piv.position.set(0.1 * s, 0.84, 0); cuerpo.add(piv);
-      add(new THREE.CapsuleGeometry(0.078, 0.3, 6, 10), mPiel, 0, -0.2, 0, piv); // muslo
-      add(new THREE.CapsuleGeometry(0.068, 0.3, 6, 10), mMed, 0, -0.56, 0, piv); // media
-      add(new THREE.CylinderGeometry(0.072, 0.072, 0.045, 10), mat(detalle, 0.8), 0, -0.4, 0, piv); // franja de la media
-      const bota = add(new THREE.CapsuleGeometry(0.05, 0.16, 4, 8), mBota, 0, -0.8, 0.05, piv);
-      bota.rotation.x = Math.PI / 2; bota.scale.set(1.1, 1, 0.8);
-      for (const zz of [-0.05, 0.04, 0.13]) for (const xx of [-0.03, 0.03]) add(this.geoTaco, this.matTaco, xx, -0.85, zz, piv);
+      const piv = new THREE.Group(); piv.position.set(0.095 * s, 0.88, 0); cuerpo.add(piv);
+      add(new THREE.CylinderGeometry(0.088, 0.083, 0.15, 12), mPant, 0, -0.04, 0, piv); // pernera del pantalón
+      add(new THREE.CapsuleGeometry(0.072, 0.24, 6, 12), mPiel, 0, -0.22, 0.005, piv); // muslo
+      const rod = new THREE.Group(); rod.position.set(0, -0.42, 0); piv.add(rod); rodillas.push(rod);
+      add(new THREE.SphereGeometry(0.062, 10, 8), mPiel, 0, 0, 0.01, rod); // rodilla
+      const gemelo = add(new THREE.CapsuleGeometry(0.06, 0.24, 6, 12), mMed, 0, -0.2, -0.005, rod); // media con gemelo
+      gemelo.scale.set(1, 1, 1.08);
+      add(new THREE.CylinderGeometry(0.064, 0.064, 0.04, 12), mDet, 0, -0.06, 0, rod, false); // franja de la media
+      const bota = add(new THREE.CapsuleGeometry(0.048, 0.15, 4, 10), mBota, 0, -0.395, 0.05, rod);
+      bota.rotation.x = Math.PI / 2; bota.scale.set(1.12, 1, 0.75);
+      for (const zz of [-0.03, 0.05, 0.12]) for (const xx of [-0.028, 0.028]) add(this.geoTaco, this.matTaco, xx, -0.44, zz, rod, false);
       return piv;
     });
+    // brazos: hombro → codo (pivote propio) → mano
+    const codos = [];
     const brazos = [-1, 1].map((s) => {
-      const piv = new THREE.Group(); piv.position.set(0.29 * s, 1.43, 0); cuerpo.add(piv);
-      add(new THREE.CapsuleGeometry(0.068, 0.13, 6, 10), mCam, 0, -0.08, 0, piv); // manga
-      add(new THREE.CapsuleGeometry(0.052, 0.26, 6, 10), mPiel, 0, -0.33, 0, piv);
-      add(new THREE.SphereGeometry(0.05, 10, 8), mt.guantes ? mat(mt.guantes, 0.6) : mPiel, 0, -0.5, 0, piv); // mano
+      const piv = new THREE.Group(); piv.position.set(0.235 * s, 1.43, 0); cuerpo.add(piv);
+      add(new THREE.SphereGeometry(0.07, 12, 10), mCam, 0, 0, 0, piv); // hombro
+      add(new THREE.CapsuleGeometry(0.06, 0.1, 6, 10), mCam, 0, -0.08, 0, piv); // manga
+      add(new THREE.CapsuleGeometry(0.046, 0.12, 6, 10), mPiel, 0, -0.18, 0, piv); // brazo
+      const codo = new THREE.Group(); codo.position.set(0, -0.27, 0); piv.add(codo); codos.push(codo);
+      add(new THREE.CapsuleGeometry(0.04, 0.17, 6, 10), mPiel, 0, -0.11, 0, codo); // antebrazo
+      add(new THREE.SphereGeometry(0.046, 10, 8), mt.guantes ? mat(mt.guantes, 0.6) : mPiel, 0, -0.24, 0.005, codo).scale.set(0.8, 1.1, 0.6); // mano
       return piv;
     });
     let bandera = null;
@@ -517,19 +461,28 @@ export class Escena3D {
       brazos[1].add(bandera);
     }
     if (!esOficial) {
+      // dorsal y nombre a la espalda, número pequeño en el pecho
       const texN = this._textoTex(String(mt.num), detalle);
       const mN = new THREE.MeshBasicMaterial({ map: texN, transparent: true });
-      const atras = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), mN);
-      atras.position.set(0, 1.25, -0.155); atras.rotation.y = Math.PI; cuerpo.add(atras);
-      const delante = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.12), mN);
-      delante.position.set(0.09, 1.35, 0.155); cuerpo.add(delante);
+      const atras = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), mN);
+      atras.position.set(0, 1.24, -0.142); atras.rotation.y = Math.PI; cuerpo.add(atras);
+      if (mt.nombre) {
+        const texNom = texturaCanvas(256, 48, (gg, w, h) => {
+          gg.fillStyle = detalle; gg.font = '800 34px system-ui, sans-serif'; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+          gg.fillText(String(mt.nombre).toUpperCase().slice(0, 12), w / 2, h / 2 + 2);
+        });
+        const nom = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.056), new THREE.MeshBasicMaterial({ map: texNom, transparent: true }));
+        nom.position.set(0, 1.405, -0.135); nom.rotation.y = Math.PI; nom.rotation.x = 0.12; cuerpo.add(nom);
+      }
+      const delante = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.1), mN);
+      delante.position.set(0.08, 1.36, 0.142); cuerpo.add(delante);
     }
     // sombra suave de contacto bajo los pies
     const sombra = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: this.texSombra, transparent: true, depthWrite: false }));
     sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.02; sombra.renderOrder = 1;
     g.add(sombra);
     this.scene.add(g);
-    return { g, cuerpo, piernas, brazos, bandera, sombra, eq: mt.eq };
+    return { g, cuerpo, piernas, brazos, rodillas, codos, bandera, sombra, eq: mt.eq };
   }
 
   _balon() {
@@ -640,6 +593,11 @@ export class Escena3D {
       f.piernas[1].rotation.x = -Math.sin(fase) * amp;
       f.brazos[0].rotation.set(-Math.sin(fase) * amp * 0.8, 0, -0.12);
       f.brazos[1].rotation.set(Math.sin(fase) * amp * 0.8, 0, 0.12);
+      // la rodilla se dobla cuando la pierna va hacia atrás; los codos, doblados al correr
+      const kneeA = amp * 1.5, codo = conPose || caido ? 0.15 : 0.25 + amp * 1.1;
+      f.rodillas[0].rotation.x = conPose || caido ? 0 : Math.max(0, Math.sin(fase + 0.9)) * kneeA + 0.06;
+      f.rodillas[1].rotation.x = conPose || caido ? 0 : Math.max(0, -Math.sin(fase + 0.9)) * kneeA + 0.06;
+      f.codos[0].rotation.x = -codo; f.codos[1].rotation.x = -codo;
       // salto de cabeza
       const dB = Math.hypot(balon.x - en.x, balon.y - en.y);
       let salto = 0;
@@ -751,7 +709,7 @@ export class Escena3D {
       pos = P(f.x - 3.2, f.y + 4.2, 1.55); obj = P(f.x, f.y, 1.25); fov = 38;
     } else if (tipo === 'grada') { // plano general desde lo alto
       const m = mezcla(0.5);
-      pos = P(clamp(m.x, 20, 85), -42, 30); obj = P(m.x, 34, 0); fov = 34;
+      pos = P(clamp(m.x, 20, 85), -27, 21); obj = P(m.x, 34, 0); fov = 40;
     } else if (tipo === 'porteria') {
       const gx = c.A === 'L' ? 105 : 0, dir = c.A === 'L' ? 1 : -1;
       pos = P(gx + dir * 9, 34, 4.2); obj = P(c.punto.x, c.punto.y, 0.8); fov = 52;
@@ -770,6 +728,9 @@ export class Escena3D {
   dibujar() {
     this._tam();
     this._animarLluvia();
+    const t = performance.now() / 1000;
+    this.estadio?.animar(t, Math.min(0.1, t - (this.tPrev || t)));
+    this.tPrev = t;
     this.r.render(this.scene, this.cam);
   }
 }
