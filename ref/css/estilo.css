@@ -707,4 +707,6 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
   .vida-item { grid-template-columns: 32px 1fr; }
   .vida-item .ops { grid-column: 1 / -1; justify-content: flex-start; }
   .dinero-barra .btn { margin-left: 0; width: 100%; }
+  .vida-tabs { flex-wrap: wrap; overflow: visible; }
+  .vida-tabs button { padding: 7px 11px; font-size: 13px; }
 }
