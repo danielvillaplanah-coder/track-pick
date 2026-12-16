@@ -1,0 +1,133 @@
+{
+  "_nota": "Modo historia de jugador. Puedes cambiar personajes (nombre, rol y aspecto del retrato), escenas, diálogos y efectos. Variables: {nombre}, {pais}, {club} (club de la prueba), {clubDestino}, {ciudadDestino}, {seguidores}. Tonos de respuesta: humilde, ambicioso, rebelde. Expresiones: neutral, feliz, sonrisa, enfadado, triste, sorpresa, serio, preocupado. Efectos: rel (relación con un personaje), seguidores, hab (habilidades: tiro, pase, regate, fisico, cabeza).",
+  "personajes": {
+    "narrador": { "nombre": "", "rol": "" },
+    "irene": { "nombre": "Irene", "rol": "Tu hermana mayor", "aspecto": { "mujer": true, "piel": "#d9a577", "pelo": "#2b1d14", "peinado": "coleta", "ojos": "#4a3020", "ropa": "#5b7fa6", "ropa2": "#3d5a7a" } },
+    "tomas": { "nombre": "Tomás Requena", "rol": "Exportero · cuida el campo del barrio", "aspecto": { "piel": "#c98f62", "canas": true, "peinado": "calvo", "barba": "corta", "gafas": true, "edad": 68, "ropa": "#6b4f3a", "ropa2": "#4a3626" } },
+    "quique": { "nombre": "Quique", "rol": "Tu mejor amigo", "aspecto": { "piel": "#8a5634", "pelo": "#0d0d0d", "peinado": "rizado", "ropa": "#e0662b", "ropa2": "#b34d1c" } },
+    "montoro": { "nombre": "Rafael Montoro", "rol": "Ojeador", "aspecto": { "piel": "#e8b98f", "pelo": "#6b6b6b", "peinado": "corto", "barba": "sombra", "edad": 52, "ropa": "#22303f", "ropa2": "#e8e8e8" } },
+    "lanza": { "nombre": "Beatriz Lanza", "rol": "Directora de la cantera", "aspecto": { "mujer": true, "piel": "#f1c7a5", "pelo": "#5a3a1e", "peinado": "mono", "ojos": "#2f5a3a", "edad": 45, "ropa": "#1d3a8a", "ropa2": "#f4f4f2" } },
+    "yerai": { "nombre": "Yerai", "rol": "Otro chico de la prueba", "aspecto": { "piel": "#b57a4f", "pelo": "#1c140f", "peinado": "cresta", "ropa": "#151515", "ropa2": "#f2d21b" } },
+    "ferreira": { "nombre": "Hugo Ferreira", "rol": "Entrenador del juvenil", "aspecto": { "piel": "#d9a577", "pelo": "#1c140f", "peinado": "corto", "barba": "corta", "edad": 40, "ropa": "#2c2c2c", "ropa2": "#f4f4f2" } }
+  },
+  "posiciones": {
+    "delantero": { "nombre": "Delantero centro", "desc": "Vives del gol: remates, desmarques y cabezazos.", "dorsal": 9, "hab": { "tiro": 58, "pase": 44, "regate": 50, "fisico": 52, "cabeza": 56 } },
+    "extremo": { "nombre": "Extremo", "desc": "Velocidad y regate en la banda. Centros y diagonales.", "dorsal": 11, "hab": { "tiro": 50, "pase": 50, "regate": 60, "fisico": 58, "cabeza": 40 } },
+    "mediapunta": { "nombre": "Mediapunta", "desc": "El cerebro: último pase, llegada y disparo lejano.", "dorsal": 10, "hab": { "tiro": 52, "pase": 60, "regate": 55, "fisico": 47, "cabeza": 42 } }
+  },
+  "partidos": {
+    "barrio": {
+      "titulo": "Torneo del barrio · Final", "duracion": 40, "momentos": 3, "nivelPropio": 50, "nivelRival": 42,
+      "local": { "id": "ribera", "nombre": "CD La Ribera", "corto": "La Ribera", "abrev": "RIB", "colores": ["#c8202f", "#f4f4f2"] },
+      "visitante": { "id": "puerto", "nombre": "Puerto Viejo FC", "corto": "Puerto Viejo", "abrev": "PVJ", "colores": ["#1d3a8a", "#f2d21b"] },
+      "factores": { "horario": "18:30", "clima": "soleado", "cesped": "malo", "aforo": "pequeno" }
+    },
+    "prueba": {
+      "titulo": "Jornada de pruebas · Partido final", "duracion": 60, "momentos": 5, "nivelPropio": 58, "nivelRival": 62,
+      "factores": { "horario": "12:00", "clima": "nublado", "cesped": "bueno", "aforo": "pequeno" }
+    }
+  },
+  "escenas": {
+    "barrio": {
+      "fondo": "barrio", "titulo": "Prólogo · El Hoyo",
+      "lineas": [
+        ["narrador", null, "La Ribera, {pais}. Al campo de tierra del barrio lo llaman El Hoyo: cuando llueve es una piscina; cuando no, el mejor estadio del mundo."],
+        ["quique", "feliz", "¡{nombre}! ¡Esa chilena la tengo grabada! Doce mil visitas en una hora. ¡Doce mil!"],
+        ["tomas", "serio", "Doce mil personas viendo un gol en un campo sin césped. Mañana nadie se acordará. Lo que cuenta es lo que hagas el domingo."],
+        ["quique", "sonrisa", "El domingo es la final del torneo del barrio. Dicen que viene un ojeador. Uno de verdad, con chaqueta y todo."]
+      ],
+      "opciones": [
+        { "tono": "humilde", "texto": "Tomás tiene razón. El domingo es lo único que importa.", "efectos": { "rel": { "tomas": 8 } }, "respuesta": [["tomas", "sonrisa", "Por fin alguien que me escucha en este barrio."]] },
+        { "tono": "ambicioso", "texto": "Que venga. Pienso marcarle tres goles delante de sus narices.", "efectos": { "rel": { "quique": 5 }, "seguidores": 300 }, "respuesta": [["quique", "feliz", "¡Eso! ¡Lo subo ahora mismo con ese titular!"]] },
+        { "tono": "rebelde", "texto": "¿Ojeadores aquí? Llevan años sin pisar este barrio. No me lo creo.", "efectos": { "rel": { "tomas": -3 } }, "respuesta": [["tomas", "preocupado", "Si no te lo crees tú, chaval, no se lo va a creer nadie."]] }
+      ],
+      "cierre": [["tomas", "neutral", "Y ahora a casa, que tu hermana me mata si vuelves a llegar tarde."]]
+    },
+    "casa": {
+      "fondo": "casa", "titulo": "Prólogo · Irene",
+      "lineas": [
+        ["narrador", null, "Desde que vuestra madre se fue a trabajar fuera, Irene hace turnos dobles en el hospital. Y aun así siempre te espera despierta."],
+        ["irene", "preocupado", "Ha llamado tu tutora. Dos suspensos, {nombre}. Dos."],
+        ["irene", "serio", "No te digo que dejes el fútbol. Te digo que el fútbol no paga el alquiler. Yo sí."]
+      ],
+      "opciones": [
+        { "tono": "humilde", "texto": "Tienes razón. Estudiaré más, te lo prometo.", "efectos": { "rel": { "irene": 10 } }, "respuesta": [["irene", "sonrisa", "Con eso me vale. Y el domingo iré a verte, aunque salga de guardia."]] },
+        { "tono": "ambicioso", "texto": "El domingo viene un ojeador. Si me ficha, no tendrás que doblar turnos nunca más.", "efectos": { "rel": { "irene": 3 } }, "respuesta": [["irene", "triste", "No quiero que lo hagas por mí. Quiero que lo hagas por ti… y que no te rompas si sale mal."]] },
+        { "tono": "rebelde", "texto": "Siempre igual. Nunca confías en mí.", "efectos": { "rel": { "irene": -8 } }, "respuesta": [["irene", "enfadado", "Confío en ti más que nadie. Por eso me duele verte tirar los estudios."]] }
+      ]
+    },
+    "ojeador": {
+      "fondo": "barrio", "titulo": "Prólogo · El ojeador",
+      "lineas": [
+        ["narrador", null, "Se ha ido el sol. La gente recoge las sillas de plástico. Un hombre de chaqueta oscura cruza el campo hacia ti."],
+        ["montoro", "serio", "¿{nombre}? Rafael Montoro, ojeador del {club}. Llevo tres semanas viniendo a este campo."],
+        ["montoro", "{exprOjeador}", "{valoracionOjeador}"],
+        ["montoro", "sonrisa", "El sábado hay una jornada de pruebas en nuestra ciudad deportiva. Treinta chicos, cuatro plazas. Quiero que seas uno de ellos."],
+        ["tomas", "sorpresa", "…¿El {club}? ¿De verdad?"]
+      ],
+      "opciones": [
+        { "tono": "humilde", "texto": "Gracias. Allí estaré y daré lo mejor de mí.", "efectos": { "rel": { "tomas": 5 } }, "respuesta": [["montoro", "sonrisa", "Es lo único que te pido."]] },
+        { "tono": "ambicioso", "texto": "¿Cuatro plazas? Pues una ya es mía.", "efectos": { "seguidores": 200 }, "respuesta": [["montoro", "sonrisa", "Me gusta esa confianza. Demuéstramela el sábado."]] },
+        { "tono": "rebelde", "texto": "¿Y por qué ahora? Nunca venís a barrios como este.", "efectos": { "rel": { "tomas": -2 } }, "respuesta": [["montoro", "serio", "Porque ahora hay alguien en este barrio que merece la pena. No lo desperdicies."]] }
+      ],
+      "cierre": [["quique", "feliz", "¡Esto también lo tengo grabado! ¡Mañana eres tendencia!"]]
+    },
+    "pruebaLlegada": {
+      "fondo": "ciudad", "titulo": "Capítulo 1 · La prueba",
+      "lineas": [
+        ["narrador", null, "Sábado, ocho de la mañana. Ciudad deportiva del {club}. Treinta chicos con la mejor ropa que tenían. Tú llevas las botas que te regaló Tomás."],
+        ["lanza", "serio", "Soy Beatriz Lanza, directora de la cantera. Hoy no busco al que más corre ni al que más regatea. Busco al que entiende el juego."],
+        ["yerai", "sonrisa", "Bonitas botas. ¿Eran de tu abuelo? Yo vengo de la mejor escuela de la capital. Tú vienes de… ¿dónde?"]
+      ],
+      "opciones": [
+        { "tono": "humilde", "texto": "De La Ribera. Y estoy encantado de estar aquí, igual que tú.", "efectos": { "rel": { "yerai": 8 } }, "respuesta": [["yerai", "sorpresa", "…Vale. Eres raro. Pero vale."]] },
+        { "tono": "ambicioso", "texto": "De donde salen los que te van a quitar el puesto.", "efectos": { "rel": { "yerai": -6, "lanza": 2 } }, "respuesta": [["yerai", "enfadado", "Eso ya lo veremos en el campo."]] },
+        { "tono": "rebelde", "texto": "(No le contestas. Te agachas y te atas las botas.)", "efectos": { "rel": { "yerai": -3, "lanza": 3 } }, "respuesta": [["narrador", null, "Yerai se queda con la palabra en la boca. Desde la banda, Beatriz Lanza lo ha visto todo."]] }
+      ],
+      "cierre": [["lanza", "neutral", "Partido final: treinta minutos por parte. Sois del equipo azul. A calentar."]]
+    },
+    "veredicto": {
+      "fondo": "vestuario", "titulo": "Capítulo 1 · El veredicto",
+      "lineas": [
+        ["narrador", null, "El vestuario huele a linimento y a nervios. Nadie habla. Beatriz Lanza entra con una carpeta."],
+        ["lanza", "{exprVeredicto}", "{veredicto}"],
+        ["yerai", "{exprYerai}", "{reaccionYerai}"],
+        ["lanza", "neutral", "Y no somos los únicos que nos hemos fijado en ti. Te han llegado ofertas. Elige con la cabeza, no con el escudo."]
+      ],
+      "opciones": [
+        { "tono": "humilde", "texto": "Gracias por la oportunidad. Lo hablaré con mi familia.", "efectos": { "rel": { "lanza": 6, "irene": 3 } }, "respuesta": [["lanza", "sonrisa", "Eso dice mucho de ti."]] },
+        { "tono": "ambicioso", "texto": "Quiero el club que me deje debutar antes.", "efectos": { "rel": { "lanza": 2 } }, "respuesta": [["lanza", "serio", "Ambición. Bien. Pero debutar pronto no es lo mismo que llegar lejos."]] },
+        { "tono": "rebelde", "texto": "Lo pensaré. Sin prisas.", "efectos": { "rel": { "lanza": -3 } }, "respuesta": [["lanza", "serio", "No tardes mucho. Estas puertas no se quedan abiertas para siempre."]] }
+      ]
+    },
+    "despedida": {
+      "fondo": "estacion", "titulo": "Capítulo 1 · Despedida",
+      "lineas": [
+        ["narrador", null, "Seis y cuarenta de la mañana. El autobús a {ciudadDestino} sale en diez minutos."],
+        ["irene", "triste", "Llévate el táper. Y llámame. Y estudia. Y… llámame."],
+        ["quique", "feliz", "He abierto tu cuenta oficial. Ya tienes {seguidores} seguidores. Yo me encargo de todo lo de fuera; tú, de meter goles."],
+        ["tomas", "serio", "Allí todos tendrán más técnica que tú. Algunos, más velocidad. Pero nadie tendrá más hambre. No la pierdas nunca."]
+      ],
+      "opciones": [
+        { "tono": "humilde", "texto": "Todo lo que soy es gracias a vosotros.", "efectos": { "rel": { "irene": 5, "tomas": 5, "quique": 5 } }, "respuesta": [["irene", "triste", "Anda, sube ya, que no quiero llorar en la estación."]] },
+        { "tono": "ambicioso", "texto": "La próxima vez que me veáis será por la tele.", "efectos": { "rel": { "quique": 5 }, "seguidores": 500 }, "respuesta": [["quique", "feliz", "¡Y yo en la grada con una pancarta gigante!"]] },
+        { "tono": "rebelde", "texto": "No os pongáis así, que tampoco me voy a la guerra.", "efectos": { "rel": { "irene": -3 } }, "respuesta": [["tomas", "sonrisa", "Eso dices ahora. Ya me llamarás la primera noche."]] }
+      ],
+      "cierre": [["narrador", null, "El autobús arranca. Por la ventanilla, La Ribera se hace pequeña. Tu historia empieza ahora."]]
+    },
+    "cantera": {
+      "fondo": "vestuario", "titulo": "Capítulo 2 · La cantera",
+      "lineas": [
+        ["narrador", null, "Primer día en la residencia del {clubDestino}. Una taquilla con tu nombre. Un dorsal que todavía no es tuyo del todo."],
+        ["ferreira", "serio", "Bienvenido al {clubDestino}. Soy Hugo Ferreira, tu entrenador en el juvenil. Aquí se entrena cada día como si fuera una final."],
+        ["ferreira", "neutral", "Si lo haces, te veré en el primer equipo. Si no, te veré en el autobús de vuelta. Tú eliges."]
+      ],
+      "opciones": [
+        { "tono": "humilde", "texto": "Entendido, míster. Vengo a aprender.", "efectos": { "rel": { "ferreira": 6 } }, "respuesta": [["ferreira", "sonrisa", "Así se empieza. Mañana, a las ocho, en el campo dos."]] },
+        { "tono": "ambicioso", "texto": "No pienso volver en ese autobús.", "efectos": { "rel": { "ferreira": 3 } }, "respuesta": [["ferreira", "sonrisa", "Eso quiero oír. Demuéstralo."]] },
+        { "tono": "rebelde", "texto": "Ya veremos quién se sube a qué autobús.", "efectos": { "rel": { "ferreira": -5 } }, "respuesta": [["ferreira", "enfadado", "Cuidado con ese tono, chaval. Aquí los chulos duran poco."]] }
+      ],
+      "cierre": [["narrador", null, "Continuará…"]]
+    }
+  }
+}

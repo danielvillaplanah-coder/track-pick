@@ -1,4 +1,4 @@
-/* REF: Simulador de Árbitro — estilo limpio, oscuro y pensado para móvil */
+/* Fut Simulator — estilo limpio, oscuro y pensado para móvil */
 :root {
   --fondo: #0e1311;
   --sup: #161d1a;
@@ -403,3 +403,164 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
 .objetivo-h { border-color: var(--acento); }
 .tarjeta.estrecha.escena, .tarjeta.estrecha.llamada { max-width: 580px; margin: 3vh auto; }
 .pasos-acad + .tarjeta.estrecha, .cabecera + .pasos-acad + .tarjeta.estrecha { margin-top: 12px; }
+
+/* ================= Entrega A · Modo jugador ================= */
+.modo.jugador { border-color: #3b5bdb55; background: linear-gradient(160deg, #18213a, var(--sup) 60%); }
+.portada h1 { font-size: clamp(42px, 11vw, 96px); }
+.portada h1 span { margin: 0 .06em; }
+.oculto { display: none !important; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--acento); font-weight: 700; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #ffffff14; border: 1px solid #ffffff22; }
+
+/* --- Escenas de película --- */
+.cine-cont { margin: -4px -4px 0; }
+.cine { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - 40px); overflow: hidden; border-radius: 12px; background: #000; user-select: none; cursor: pointer; animation: cineEntra .5s ease; }
+@keyframes cineEntra { from { opacity: 0; } to { opacity: 1; } }
+.cine.sale { animation: cineSale .35s ease forwards; }
+@keyframes cineSale { to { opacity: 0; } }
+.cine-fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kenburns 30s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-1.5%, -1%); } }
+.cine-actores { position: absolute; inset: 0; pointer-events: none; }
+.actor { position: absolute; bottom: 0; width: 34%; max-width: 360px; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s, filter .35s; filter: brightness(.55) saturate(.8); }
+.actor svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 28px rgba(0,0,0,.6)); }
+.actor.izq { left: 4%; } .actor.der { right: 4%; }
+.actor.der svg { transform: scaleX(-1); }
+.actor.visible { opacity: 1; transform: none; }
+.actor.habla { filter: none; transform: translateY(-4px) scale(1.03); }
+.cine-banda { position: absolute; left: 0; right: 0; height: 7%; background: #000; z-index: 2; }
+.cine-banda.arriba { top: 0; } .cine-banda.abajo { bottom: 0; }
+.cine-titulo { position: absolute; top: 9%; left: 50%; transform: translateX(-50%); z-index: 3; font-size: clamp(11px, 1.6vw, 15px); text-transform: uppercase; letter-spacing: .3em; color: #fff; background: rgba(0,0,0,.45); padding: 6px 14px; border-radius: 4px; white-space: nowrap; animation: tituloFade 4s ease forwards; }
+@keyframes tituloFade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.cine-sub { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); width: min(86%, 760px); z-index: 4; background: linear-gradient(180deg, rgba(8,10,14,.78), rgba(8,10,14,.9)); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 12px 18px 14px; backdrop-filter: blur(4px); }
+.cine-sub.narra { background: rgba(0,0,0,.55); text-align: center; font-style: italic; border-color: transparent; }
+.cine-quien b { color: var(--acento); font-size: 14px; }
+.cine-quien span { color: var(--sutil); font-size: 12px; margin-left: 6px; }
+.cine-texto { margin: 4px 0 0; font-size: clamp(14px, 1.9vw, 19px); line-height: 1.4; min-height: 2.8em; color: #fff; text-shadow: 0 1px 2px #000; }
+.cine-sig { position: absolute; right: 14px; bottom: 6px; font-size: 11px; color: var(--acento); animation: parpadeo 1s infinite; }
+.cine-sig.oculto { display: none; }
+@keyframes parpadeo { 50% { opacity: .2; } }
+.cine-ops { position: absolute; inset: auto 0 7% 0; z-index: 5; display: none; flex-direction: column; align-items: center; gap: 8px; padding: 14px 14px 18px; background: linear-gradient(transparent, rgba(0,0,0,.85) 30%); cursor: default; }
+.cine-ops.visible { display: flex; animation: cineEntra .3s; }
+.cine-reloj { width: min(80%, 520px); height: 4px; background: #ffffff22; border-radius: 99px; overflow: hidden; }
+.cine-reloj i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--rojo), var(--acento)); }
+.cine-op { width: min(92%, 620px); text-align: left; padding: 10px 14px; border-radius: 10px; border: 1px solid #ffffff2a; background: rgba(20,24,30,.92); color: #fff; cursor: pointer; font-size: clamp(13px, 1.7vw, 16px); display: flex; gap: 10px; align-items: center; transition: transform .12s, border-color .12s; }
+.cine-op:hover { transform: translateX(4px); }
+.cine-op .tono { flex: none; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 3px 7px; border-radius: 6px; }
+.cine-op.humilde { border-left: 4px solid #3ecf7a; } .cine-op.humilde .tono { background: #3ecf7a22; color: #6ee7a0; }
+.cine-op.ambicioso { border-left: 4px solid #ff9f1c; } .cine-op.ambicioso .tono { background: #ff9f1c22; color: #ffc46b; }
+.cine-op.rebelde { border-left: 4px solid #a06bff; } .cine-op.rebelde .tono { background: #a06bff22; color: #c7a8ff; }
+.cine-efectos { position: absolute; top: 12%; right: 3%; z-index: 6; display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateX(20px); transition: .35s; pointer-events: none; }
+.cine-efectos.visible { opacity: 1; transform: none; }
+.cine-efectos div { background: rgba(0,0,0,.78); border-radius: 8px; padding: 6px 10px; font-size: 13px; border-left: 3px solid var(--sutil); }
+.cine-efectos .bueno { border-left-color: var(--verde); } .cine-efectos .malo { border-left-color: var(--rojo); }
+.cine-saltar { position: absolute; top: 9%; right: 2%; z-index: 6; background: rgba(0,0,0,.5); color: #fff; border: 1px solid #ffffff33; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+@media (max-width: 700px) {
+  .cine { aspect-ratio: auto; height: calc(100svh - 30px); max-height: none; }
+  .actor { width: 52%; bottom: 30%; }
+  .actor.izq { left: -4%; } .actor.der { right: -4%; }
+  .cine-sub { bottom: 8%; width: 94%; padding: 10px 12px; }
+  .cine-ops { bottom: 5%; }
+  .cine-titulo { top: 8%; letter-spacing: .15em; }
+}
+
+/* --- Partido como jugador --- */
+.pj-intro { text-align: center; padding: 30px 16px; background: var(--sup); border: 1px solid var(--linea); border-radius: var(--radio); }
+.pj-intro h2 { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.pj { display: flex; flex-direction: column; gap: 10px; }
+.pj-marcador { display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--sup); border: 1px solid var(--linea); border-radius: 12px; padding: 8px 12px; }
+.pj-marcador .eq { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.pj-marcador .eq b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pj-marcador .eq.v { justify-content: flex-end; }
+.pj-marcador .escudo { width: 30px; height: 34px; font-size: 9px; border-radius: 7px 7px 15px 15px; }
+.pj-marcador .goles { font-size: 24px; font-weight: 900; display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+.pj-marcador .goles i { color: var(--sutil); font-style: normal; }
+.pj-escena { position: relative; border-radius: 12px; overflow: hidden; background: #0b100d; }
+.pj-cv { display: block; width: 100%; }
+.pj-sin3d { aspect-ratio: 16 / 9; display: grid; place-items: center; font-size: 60px; }
+.pj-cine { position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height .4s; z-index: 2; }
+.pj-cine.arriba { top: 0; } .pj-cine.abajo { bottom: 0; }
+.pj-escena.en-jugada .pj-cine { height: 8%; }
+.pj-rotulo { position: absolute; top: 14%; left: 50%; transform: translate(-50%, -10px) scale(.9); z-index: 3; font-size: clamp(18px, 4vw, 40px); font-weight: 900; color: #fff; text-shadow: 0 3px 12px #000; opacity: 0; transition: .25s; white-space: nowrap; letter-spacing: .02em; }
+.pj-rotulo.visible { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.pj-rotulo.gol { color: var(--acento); font-size: clamp(30px, 8vw, 72px); }
+.pj-rotulo.mal { color: #ffb0aa; } .pj-rotulo.bien { color: #8af0b4; } .pj-rotulo.jugada { font-size: clamp(16px, 3vw, 28px); color: var(--acento); }
+.pj-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 12px; background: linear-gradient(transparent, rgba(0,0,0,.88) 25%); transform: translateY(100%); opacity: 0; transition: .3s; pointer-events: none; }
+.pj-panel.visible { transform: none; opacity: 1; pointer-events: auto; }
+.pj-dec { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.pj-dec.centro { text-align: center; align-items: center; background: rgba(10,14,12,.9); border-radius: 12px; padding: 14px; }
+.pj-dec-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pj-dec-cab b { font-size: 17px; color: var(--acento); }
+.pj-tiempo { height: 4px; background: #ffffff22; border-radius: 99px; overflow: hidden; }
+.pj-tiempo i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--rojo), var(--acento)); }
+.pj-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.btn.opcion { text-align: left; display: flex; flex-direction: column; gap: 2px; background: rgba(22,29,26,.95); padding: 10px 12px; }
+.btn.opcion span { font-size: 12px; color: var(--sutil); }
+.pj-barra { position: relative; height: 30px; border-radius: 8px; background: linear-gradient(90deg, #3a1d1d, #2a2a1d 40%, #2a2a1d 60%, #3a1d1d); border: 1px solid #ffffff22; overflow: hidden; }
+.pj-barra .zona { position: absolute; top: 0; bottom: 0; background: #3ecf7a55; border-left: 2px solid var(--verde); border-right: 2px solid var(--verde); }
+.pj-barra .zona i { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #fff8; }
+.pj-barra .aguja { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 8px #fff; border-radius: 2px; }
+.pj-final { margin: 4px 0; }
+.pj-info { display: flex; align-items: center; gap: 14px; background: var(--sup); border: 1px solid var(--linea); border-radius: 12px; padding: 8px 12px; flex-wrap: wrap; }
+.pj-yo { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 160px; }
+.pj-yo div { display: flex; flex-direction: column; }
+.dorsal { display: inline-grid; place-items: center; min-width: 38px; height: 38px; border-radius: 10px; background: var(--acento); color: #111; font-weight: 900; font-size: 17px; }
+.pj-nota { display: flex; flex-direction: column; align-items: center; }
+.pj-nota b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.pj-stats { font-size: 14px; }
+.pj-feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.pj-feed li { background: var(--sup); border-left: 3px solid var(--linea); border-radius: 6px; padding: 5px 10px; }
+.pj-feed li.bien { border-left-color: var(--verde); } .pj-feed li.mal { border-left-color: var(--rojo); } .pj-feed li.yo { border-left-color: var(--acento); }
+@media (max-width: 700px) {
+  .pj-panel { position: static; transform: none; background: var(--sup); border-radius: 0 0 12px 12px; display: none; }
+  .pj-panel.visible { display: block; }
+  .pj-ops { grid-template-columns: 1fr 1fr; }
+  .btn.opcion span { display: none; }
+}
+
+/* --- Creación del jugador --- */
+.crear-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .crear-grid { grid-template-columns: 300px 1fr; } }
+.crear-retrato { display: flex; flex-direction: column; align-items: center; gap: 4px; background: radial-gradient(circle at 50% 35%, #2b3a63, #121722 70%); border-radius: var(--radio); padding: 16px 16px 12px; align-self: start; }
+.crear-retrato svg { width: min(240px, 60vw); height: auto; }
+.crear-retrato b { font-size: 20px; }
+.crear-campos { display: flex; flex-direction: column; gap: 12px; }
+.crear-campos label, .grupo > span { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--sutil); }
+.crear-campos input, .crear-campos select { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--linea); background: var(--fondo); color: var(--texto); }
+.posiciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 6px; }
+.pos { text-align: left; background: var(--sup2); color: var(--texto); border: 1px solid var(--linea); border-radius: 10px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.pos.elegido, .op-ap.elegido { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento) inset; }
+.fila-ap { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.op-ap { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--linea); background: var(--c); cursor: pointer; }
+.fila-ap.txt .op-ap { width: auto; height: auto; border-radius: 99px; padding: 6px 12px; background: var(--sup2); color: var(--texto); font-size: 13px; }
+
+/* --- Tras el partido, ofertas y hub --- */
+.tras-partido { text-align: center; max-width: 620px; margin: 0 auto; }
+.tras-partido h2 { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.post-red { text-align: left; background: var(--fondo); border: 1px solid var(--linea); border-radius: 12px; padding: 12px; margin: 16px 0; }
+.post-cab { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mini-ret { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: #26324a; flex: none; display: inline-block; }
+.mini-ret svg { width: 100%; height: auto; transform: scale(1.5) translateY(14%); }
+.mejora { color: var(--verde); }
+.ofertas-lista { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 14px; }
+.oferta-club { position: relative; overflow: hidden; text-align: left; background: var(--sup2); color: var(--texto); border: 1px solid var(--linea); border-radius: var(--radio); padding: 18px 14px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; transition: transform .15s, border-color .15s; }
+.oferta-club:hover { transform: translateY(-3px); border-color: var(--acento); }
+.oferta-club .franja { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%); }
+.oferta-club .cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; }
+.oferta-club .datos { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--sutil); }
+.hub-jug { display: flex; flex-direction: column; gap: 14px; }
+.hub-cab { display: flex; gap: 18px; align-items: flex-end; padding: 18px 18px 0; border-radius: var(--radio); background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 45%, #0e1311), #121722 70%); border: 1px solid var(--linea); overflow: hidden; flex-wrap: wrap; }
+.hub-ret { width: 170px; flex: none; }
+.hub-ret svg { width: 100%; height: auto; display: block; }
+.hub-cab > div:last-child { padding-bottom: 18px; flex: 1; min-width: 220px; }
+.hub-cab h2 { margin: 4px 0; font-size: 30px; display: flex; align-items: center; gap: 10px; }
+.hub-datos { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; margin-top: 8px; }
+.hub-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.medidor.humilde .barra i { background: #3ecf7a; } .medidor.ambicioso .barra i { background: #ff9f1c; } .medidor.rebelde .barra i { background: #a06bff; }
+.rel-lista { display: flex; flex-direction: column; gap: 8px; }
+.rel-jug { display: grid; grid-template-columns: 40px 1fr 80px; gap: 10px; align-items: center; }
+.rel-jug > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.2; }
+.fila-partido { display: grid; grid-template-columns: 1fr auto auto 40px; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--linea); font-size: 14px; }
+.proximo-cap { border-style: dashed; }
+.cine:has(.cine-ops.visible) .cine-sub { opacity: 0; }
+.actor { bottom: 7%; }
+@media (max-width: 700px) { .pj-escena.en-jugada .pj-cine { height: 0; } .pj-escena { overflow: visible; } }

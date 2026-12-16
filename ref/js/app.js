@@ -8,6 +8,7 @@ import * as M from './mundo.js';
 import * as Copa from './copa.js';
 import * as Int from './internacional.js';
 import * as H from './historia.js';
+import * as MJ from './modoJugador.js';
 import { pick, pickW, shuffle, esc, euros, rellenar } from './util.js';
 
 const app = document.getElementById('app');
@@ -49,7 +50,7 @@ const escudo = (eq) => `<span class="escudo" style="--c1:${eq.colores[0]};--c2:$
 // ---------------- Arranque ----------------
 async function iniciar() {
   try {
-    const rutas = { carrera: 'data/carrera.json', paises: 'data/paises.json', selecciones: 'data/selecciones.json', competiciones: 'data/competiciones.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json', redes: 'data/redes.json', presiones: 'data/presiones.json', historia: 'data/historia.json' };
+    const rutas = { carrera: 'data/carrera.json', paises: 'data/paises.json', selecciones: 'data/selecciones.json', competiciones: 'data/competiciones.json', momentos: 'data/momentos.json', sobornos: 'data/sobornos.json', prensa: 'data/prensa.json', redes: 'data/redes.json', presiones: 'data/presiones.json', historia: 'data/historia.json', jugador: 'data/jugador.json' };
     D = {};
     const leer = async (r) => {
       const res = await fetch(r, { cache: 'no-cache' });
@@ -73,6 +74,7 @@ async function iniciar() {
     const [{ soporta3D }, mod] = await Promise.all([import('./escena3d.js'), import('./visor3d.js')]);
     if (soporta3D()) Visor3D = mod.Visor3D;
   } catch (err) { console.warn('Vista 3D no disponible:', err); }
+  MJ.init({ pantalla, abrirModal, D, esc, pInicio, G, limpiar: (f) => limpiar.push(f) });
   pInicio();
 }
 
@@ -162,6 +164,7 @@ const lineaPerfil = (p) => `${esc(paisDe(p.pais).nombre)} · ${esc(K.categoria(C
 function pInicio() {
   const pt = prepararPerfil(G.cargarDe('temporada'));
   const ph = prepararPerfil(G.cargarDe('historia'));
+  const pj = MJ.partida();
   if (ph && !H.esHistoria(ph)) { ph.modo = 'historia'; ph.historia = H.crear(); }
   perfil = null;
   prox = null;
@@ -169,12 +172,12 @@ function pInicio() {
   pantalla(`
   <section class="portada">
     <div class="tarjetas-deco"><span class="t-am"></span><span class="t-ro"></span></div>
-    <h1>REF<span>.</span></h1>
-    <p class="lema">Simulador de Árbitro</p>
-    <p class="intro">Empieza pitando en campos de tierra y sube hasta la élite. Decide en segundos, entrena, cuida tu imagen y aguanta la presión… o acaba en los titulares por un escándalo.</p>
+    <h1>FUT<span>·</span>SIMULATOR</h1>
+    <p class="lema">Vive el fútbol desde dentro</p>
+    <p class="intro">Pita en campos de tierra hasta llegar a la élite… o sal del barrio con unas botas viejas y conviértete en estrella. Tres modos, decisiones que cuentan y partidos en 3D.</p>
     <div class="modos">
       <article class="modo">
-        <h3>🏟️ Modo temporada</h3>
+        <h3>🏟️ Árbitro · temporada</h3>
         <p class="sutil peq">Elige país y haz carrera temporada a temporada: ligas, copas, presiones y sobornos.</p>
         <div class="acciones">
           ${pt ? `<button class="btn primario" data-a="continuar">Continuar · ${esc(pt.nombre)}</button>
@@ -184,7 +187,7 @@ function pInicio() {
         ${pt ? `<p class="sutil peq">${lineaPerfil(pt)}</p>` : ''}
       </article>
       <article class="modo historia">
-        <h3>📖 Modo historia <span class="nuevo">Nuevo</span></h3>
+        <h3>📖 Árbitro · historia</h3>
         <p class="sutil peq">Desde la academia de árbitros hasta la final de un Mundial: un mentor, un rival, decisiones que cuentan y llamadas antes de los grandes partidos.</p>
         <div class="acciones">
           ${ph ? `<button class="btn primario" data-a="continuarH">Continuar · ${esc(ph.nombre)}</button>
@@ -193,8 +196,18 @@ function pInicio() {
         </div>
         ${ph ? `<p class="sutil peq">${ph.historia.fase === 'academia' ? '🎓 En la Academia de Árbitros' : `${capH ? `Capítulo ${capH.n}: ${esc(capH.titulo)}` : 'Historia completada'} · ${lineaPerfil(ph)}`}</p>` : ''}
       </article>
+      <article class="modo jugador">
+        <h3>⚽ Jugador · historia <span class="nuevo">Nuevo</span></h3>
+        <p class="sutil peq">Del campo de tierra del barrio a las grandes noches. Escenas de película, decisiones con tu familia y tus amigos, y partidos en 3D en los que tú decides cada jugada.</p>
+        <div class="acciones">
+          ${pj ? `<button class="btn primario" data-a="continuarJ">Continuar · ${esc(pj.nombre)}</button>
+                  <button class="btn" data-a="nuevaJ">Nueva historia</button>`
+               : '<button class="btn primario" data-a="nuevaJ">Empezar historia</button>'}
+        </div>
+        ${pj ? `<p class="sutil peq">${MJ.resumenPortada(pj)}</p>` : ''}
+      </article>
     </div>
-    <p class="version">Fase 7 · Modo historia · versión de prueba</p>
+    <p class="version">Entrega A · Modo jugador · versión de prueba</p>
   </section>`, {
     continuar: () => {
       G.usarRanura('temporada'); perfil = pt; G.guardar(perfil);
@@ -207,6 +220,8 @@ function pInicio() {
         <div class="fila"><button class="btn sec" data-c="no">Cancelar</button><button class="btn peligro" data-c="si">Borrar y empezar</button></div>`,
       (c) => { if (c === 'si') pNuevo(); });
     },
+    continuarJ: () => MJ.continuar(pj),
+    nuevaJ: () => MJ.nueva(),
     continuarH: () => { G.usarRanura('historia'); perfil = ph; G.guardar(perfil); irHistoria(); },
     nuevaH: () => {
       G.usarRanura('historia');

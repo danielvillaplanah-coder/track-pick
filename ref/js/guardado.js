@@ -1,9 +1,9 @@
 // Partida guardada en el navegador (localStorage).
-// Hay dos ranuras independientes: el Modo temporada y el Modo historia.
-const CLAVES = { temporada: 'ref-simulador-arbitro-v1', historia: 'ref-historia-v1' };
+// Hay tres ranuras independientes: árbitro temporada, árbitro historia y jugador historia.
+const CLAVES = { temporada: 'ref-simulador-arbitro-v1', historia: 'ref-historia-v1', jugador: 'fut-jugador-v1' };
 let CLAVE = CLAVES.temporada;
 export function usarRanura(r) { CLAVE = CLAVES[r] || CLAVES.temporada; }
-export const ranura = () => (CLAVE === CLAVES.historia ? 'historia' : 'temporada');
+export const ranura = () => Object.keys(CLAVES).find((k) => CLAVES[k] === CLAVE) || 'temporada';
 export function cargarDe(r) {
   try { return JSON.parse(localStorage.getItem(CLAVES[r])); } catch { return null; }
 }

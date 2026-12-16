@@ -1,4 +1,4 @@
-# REF: Simulador de Árbitro (Fase 7: Modo historia, 1.ª entrega)
+# Fut Simulator (Modo jugador, entrega A)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -15,8 +15,21 @@ En cada jugada clave la acción se ve en 3D. Cada tipo de entrada tiene su propi
 
 ## Modos de juego
 
-- **Modo temporada**: la carrera de siempre, ahora con 10 países y copas.
-- **Modo historia**: tu carrera contada como una historia, desde la academia hasta la final del Mundial (ver abajo).
+- **Árbitro · temporada**: la carrera de siempre, ahora con 10 países y copas.
+- **Árbitro · historia**: tu carrera contada como una historia, desde la academia hasta la final del Mundial (ver abajo).
+- **Jugador · historia** (nuevo): eres un chaval del barrio que quiere llegar a futbolista (ver abajo).
+
+## Jugador · historia (entrega A)
+
+Una historia original con escenas «de película»: fondos pintados, retratos con expresiones, subtítulos y decisiones con tiempo límite. Cada respuesta tiene un tono (🤝 humilde, 🔥 ambicioso, ⚡ rebelde) que va formando tu carácter y cambia tu relación con cada personaje (tu hermana Irene, el viejo portero Tomás, tu amigo Quique, el ojeador, la directora de la cantera, el rival Yerai…).
+
+- **Creación**: nombre, país, posición (delantero, extremo o mediapunta), aspecto y dorsal.
+- **Prólogo**: escena en el barrio → final del torneo del barrio → el ojeador → noche en casa → jornada de pruebas → veredicto → ofertas de clubes (según tu nota, incluso del extranjero) → despedida en la estación → llegada a la cantera.
+- **Partidos como jugador**: el partido avanza solo en 3D y se congela en tus jugadas. Eliges qué hacer (disparo, regate, pase, desmarque…) y aciertas en la barra de precisión. Tu nota sube o baja con cada acción.
+- Tras cada partido, Quique lo publica en tus redes y ganas seguidores; tus habilidades mejoran poco a poco.
+- Los capítulos siguientes (cantera, primer equipo, selección…) llegarán en las entregas B y C.
+
+Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 
 Cada modo tiene su propia partida guardada: empezar o borrar una historia no toca tu carrera del Modo temporada, ni al revés.
 
@@ -92,6 +105,7 @@ Todo está en la carpeta `data/`:
 | `paises.json` | Los 10 países: nombre, descripción, colores, dónde se empieza, nombre de la copa, estilo de juego y qué archivo de liga usa cada categoría |
 | `primera-{país}.json`, `segunda-{país}.json` | Primera y Segunda de cada país (por ejemplo `primera-albion.json`) |
 | `selecciones.json` | Las 16 selecciones ficticias: nombre, colores, nivel, estadios (si organizan un torneo), jugadores y estilo (las de otros continentes) |
+| `jugador.json` | Modo jugador: personajes (nombre, rol y aspecto del retrato), posiciones, partidos del prólogo y todas las escenas con sus diálogos, opciones y efectos |
 | `historia.json` | Modo historia: personajes, capítulos y objetivos, escenas y diálogos (con sus opciones y efectos), eventos, llamadas, objetivos de las llamadas, preguntas del examen de la academia y ofertas según la nota |
 | `competiciones.json` | Nombres, rondas, primas y requisitos de la insignia, la Copa Continental de Clubes y los torneos de selecciones, y medios extranjeros |
 | `liga-iberica.json` | Primera División: clubes, colores, estadios, jugadores (dorsal, nombre, posición, temperamento) y derbis |
@@ -112,10 +126,13 @@ Consejos: respeta las comillas y las comas del formato JSON y no cambies los cam
 - `lib/three.min.js`: Three.js 0.187.0 (licencia MIT, ver `lib/three-LICENSE.txt`), la librería del 3D.
 - `js/campo.js`: dibujo del campo 2D.
 - `js/sobornos.js`: ofertas y consecuencias de cada partido (sueldo, reputación, sospecha, prensa e investigación).
+- `js/modoJugador.js`: Modo jugador (creación, prólogo, ofertas y ficha del jugador).
+- `js/cine.js`: escenas de película (fondos pintados, retratos y diálogos con decisiones).
+- `js/partidoJugador.js`: partido como futbolista, en 3D, con decisiones y barra de precisión.
 - `js/historia.js`: Modo historia (academia, capítulos, escenas, relaciones, llamadas y rival).
 - `js/internacional.js`: insignia, Copa Continental de Clubes y torneos de selecciones.
 - `js/copa.js`: copas nacionales (cuadro, designaciones, resultados y final).
 - `js/carrera.js`: modo carrera (semana, habilidades, cansancio, dinero, reputación, temporadas y ascensos).
 - `js/mundo.js`: lo de fuera del campo (móvil, presiones, redes, clubes, amenazas, chantajes, investigación y rueda de prensa).
 - `js/app.js`: pantallas e interfaz.
-- `js/guardado.js`: partidas guardadas en el navegador (localStorage), una para cada modo.
+- `js/guardado.js`: partidas guardadas en el navegador (localStorage), una para cada modo (árbitro temporada, árbitro historia y jugador).
