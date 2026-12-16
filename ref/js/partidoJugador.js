@@ -78,6 +78,14 @@ export class PartidoJugador {
     this._planificar();
     this._montar();
     this._ambienteInicial();
+    // nota de partida (según el ánimo) y suplentes que entran con el partido empezado
+    if (cfg.notaInicial != null) { this.nota = clamp(cfg.notaInicial, 4, 8); this._notaUI(); }
+    const ini = cfg.minutos?.[0] || 0;
+    if (ini > 0) {
+      for (let m = 1; m < ini; m++) { this.min = m; this._minuto(m); }
+      this.min = ini;
+      this._feed(`${ini}' Entras al campo. ¡A por todas!`, 'yo');
+    }
     let ultimo = performance.now();
     const bucle = (ahora) => {
       if (!this.vivo) return;

@@ -1,133 +1,2053 @@
 {
   "_nota": "Modo historia de jugador. Puedes cambiar personajes (nombre, rol y aspecto del retrato), escenas, diálogos y efectos. Variables: {nombre}, {pais}, {club} (club de la prueba), {clubDestino}, {ciudadDestino}, {seguidores}. Tonos de respuesta: humilde, ambicioso, rebelde. Expresiones: neutral, feliz, sonrisa, enfadado, triste, sorpresa, serio, preocupado. Efectos: rel (relación con un personaje), seguidores, hab (habilidades: tiro, pase, regate, fisico, cabeza).",
   "personajes": {
-    "narrador": { "nombre": "", "rol": "" },
-    "irene": { "nombre": "Irene", "rol": "Tu hermana mayor", "aspecto": { "mujer": true, "piel": "#d9a577", "pelo": "#2b1d14", "peinado": "coleta", "ojos": "#4a3020", "ropa": "#5b7fa6", "ropa2": "#3d5a7a" } },
-    "tomas": { "nombre": "Tomás Requena", "rol": "Exportero · cuida el campo del barrio", "aspecto": { "piel": "#c98f62", "canas": true, "peinado": "calvo", "barba": "corta", "gafas": true, "edad": 68, "ropa": "#6b4f3a", "ropa2": "#4a3626" } },
-    "quique": { "nombre": "Quique", "rol": "Tu mejor amigo", "aspecto": { "piel": "#8a5634", "pelo": "#0d0d0d", "peinado": "rizado", "ropa": "#e0662b", "ropa2": "#b34d1c" } },
-    "montoro": { "nombre": "Rafael Montoro", "rol": "Ojeador", "aspecto": { "piel": "#e8b98f", "pelo": "#6b6b6b", "peinado": "corto", "barba": "sombra", "edad": 52, "ropa": "#22303f", "ropa2": "#e8e8e8" } },
-    "lanza": { "nombre": "Beatriz Lanza", "rol": "Directora de la cantera", "aspecto": { "mujer": true, "piel": "#f1c7a5", "pelo": "#5a3a1e", "peinado": "mono", "ojos": "#2f5a3a", "edad": 45, "ropa": "#1d3a8a", "ropa2": "#f4f4f2" } },
-    "yerai": { "nombre": "Yerai", "rol": "Otro chico de la prueba", "aspecto": { "piel": "#b57a4f", "pelo": "#1c140f", "peinado": "cresta", "ropa": "#151515", "ropa2": "#f2d21b" } },
-    "ferreira": { "nombre": "Hugo Ferreira", "rol": "Entrenador del juvenil", "aspecto": { "piel": "#d9a577", "pelo": "#1c140f", "peinado": "corto", "barba": "corta", "edad": 40, "ropa": "#2c2c2c", "ropa2": "#f4f4f2" } }
+    "narrador": {
+      "nombre": "",
+      "rol": ""
+    },
+    "irene": {
+      "nombre": "Irene",
+      "rol": "Tu hermana mayor",
+      "aspecto": {
+        "mujer": true,
+        "piel": "#d9a577",
+        "pelo": "#2b1d14",
+        "peinado": "coleta",
+        "ojos": "#4a3020",
+        "ropa": "#5b7fa6",
+        "ropa2": "#3d5a7a"
+      }
+    },
+    "tomas": {
+      "nombre": "Tomás Requena",
+      "rol": "Exportero · cuida el campo del barrio",
+      "aspecto": {
+        "piel": "#c98f62",
+        "canas": true,
+        "peinado": "calvo",
+        "barba": "corta",
+        "gafas": true,
+        "edad": 68,
+        "ropa": "#6b4f3a",
+        "ropa2": "#4a3626"
+      }
+    },
+    "quique": {
+      "nombre": "Quique",
+      "rol": "Tu mejor amigo",
+      "aspecto": {
+        "piel": "#8a5634",
+        "pelo": "#0d0d0d",
+        "peinado": "rizado",
+        "ropa": "#e0662b",
+        "ropa2": "#b34d1c"
+      }
+    },
+    "montoro": {
+      "nombre": "Rafael Montoro",
+      "rol": "Ojeador",
+      "aspecto": {
+        "piel": "#e8b98f",
+        "pelo": "#6b6b6b",
+        "peinado": "corto",
+        "barba": "sombra",
+        "edad": 52,
+        "ropa": "#22303f",
+        "ropa2": "#e8e8e8"
+      }
+    },
+    "lanza": {
+      "nombre": "Beatriz Lanza",
+      "rol": "Directora de la cantera",
+      "aspecto": {
+        "mujer": true,
+        "piel": "#f1c7a5",
+        "pelo": "#5a3a1e",
+        "peinado": "mono",
+        "ojos": "#2f5a3a",
+        "edad": 45,
+        "ropa": "#1d3a8a",
+        "ropa2": "#f4f4f2"
+      }
+    },
+    "yerai": {
+      "nombre": "Yerai",
+      "rol": "Otro chico de la prueba",
+      "aspecto": {
+        "piel": "#b57a4f",
+        "pelo": "#1c140f",
+        "peinado": "cresta",
+        "ropa": "#151515",
+        "ropa2": "#f2d21b"
+      }
+    },
+    "ferreira": {
+      "nombre": "Hugo Ferreira",
+      "rol": "Entrenador del juvenil",
+      "aspecto": {
+        "piel": "#d9a577",
+        "pelo": "#1c140f",
+        "peinado": "corto",
+        "barba": "corta",
+        "edad": 40,
+        "ropa": "#2c2c2c",
+        "ropa2": "#f4f4f2"
+      }
+    },
+    "nico": {
+      "nombre": "Nico Salas",
+      "rol": "Compañero de habitación",
+      "aspecto": {
+        "piel": "#e8b98f",
+        "pelo": "#c99a52",
+        "peinado": "largo",
+        "ropa": "#3a3a3a",
+        "ropa2": "#f4f4f2"
+      }
+    },
+    "vertice": {
+      "nombre": "Marta Gil",
+      "rol": "Marca deportiva Vértice",
+      "aspecto": {
+        "mujer": true,
+        "piel": "#c98f62",
+        "pelo": "#151010",
+        "peinado": "largo",
+        "gafas": true,
+        "ropa": "#111111",
+        "ropa2": "#f5d90a"
+      }
+    }
   },
   "posiciones": {
-    "delantero": { "nombre": "Delantero centro", "desc": "Vives del gol: remates, desmarques y cabezazos.", "dorsal": 9, "hab": { "tiro": 58, "pase": 44, "regate": 50, "fisico": 52, "cabeza": 56 } },
-    "extremo": { "nombre": "Extremo", "desc": "Velocidad y regate en la banda. Centros y diagonales.", "dorsal": 11, "hab": { "tiro": 50, "pase": 50, "regate": 60, "fisico": 58, "cabeza": 40 } },
-    "mediapunta": { "nombre": "Mediapunta", "desc": "El cerebro: último pase, llegada y disparo lejano.", "dorsal": 10, "hab": { "tiro": 52, "pase": 60, "regate": 55, "fisico": 47, "cabeza": 42 } }
+    "delantero": {
+      "nombre": "Delantero centro",
+      "desc": "Vives del gol: remates, desmarques y cabezazos.",
+      "dorsal": 9,
+      "hab": {
+        "tiro": 58,
+        "pase": 44,
+        "regate": 50,
+        "fisico": 52,
+        "cabeza": 56
+      }
+    },
+    "extremo": {
+      "nombre": "Extremo",
+      "desc": "Velocidad y regate en la banda. Centros y diagonales.",
+      "dorsal": 11,
+      "hab": {
+        "tiro": 50,
+        "pase": 50,
+        "regate": 60,
+        "fisico": 58,
+        "cabeza": 40
+      }
+    },
+    "mediapunta": {
+      "nombre": "Mediapunta",
+      "desc": "El cerebro: último pase, llegada y disparo lejano.",
+      "dorsal": 10,
+      "hab": {
+        "tiro": 52,
+        "pase": 60,
+        "regate": 55,
+        "fisico": 47,
+        "cabeza": 42
+      }
+    }
   },
   "partidos": {
     "barrio": {
-      "titulo": "Torneo del barrio · Final", "duracion": 40, "momentos": 3, "nivelPropio": 50, "nivelRival": 42,
-      "local": { "id": "ribera", "nombre": "CD La Ribera", "corto": "La Ribera", "abrev": "RIB", "colores": ["#c8202f", "#f4f4f2"] },
-      "visitante": { "id": "puerto", "nombre": "Puerto Viejo FC", "corto": "Puerto Viejo", "abrev": "PVJ", "colores": ["#1d3a8a", "#f2d21b"] },
-      "factores": { "horario": "18:30", "clima": "soleado", "cesped": "malo", "aforo": "pequeno" }
+      "titulo": "Torneo del barrio · Final",
+      "duracion": 40,
+      "momentos": 3,
+      "nivelPropio": 50,
+      "nivelRival": 42,
+      "local": {
+        "id": "ribera",
+        "nombre": "CD La Ribera",
+        "corto": "La Ribera",
+        "abrev": "RIB",
+        "colores": [
+          "#c8202f",
+          "#f4f4f2"
+        ]
+      },
+      "visitante": {
+        "id": "puerto",
+        "nombre": "Puerto Viejo FC",
+        "corto": "Puerto Viejo",
+        "abrev": "PVJ",
+        "colores": [
+          "#1d3a8a",
+          "#f2d21b"
+        ]
+      },
+      "factores": {
+        "horario": "18:30",
+        "clima": "soleado",
+        "cesped": "malo",
+        "aforo": "pequeno"
+      }
     },
     "prueba": {
-      "titulo": "Jornada de pruebas · Partido final", "duracion": 60, "momentos": 5, "nivelPropio": 58, "nivelRival": 62,
-      "factores": { "horario": "12:00", "clima": "nublado", "cesped": "bueno", "aforo": "pequeno" }
+      "titulo": "Jornada de pruebas · Partido final",
+      "duracion": 60,
+      "momentos": 5,
+      "nivelPropio": 58,
+      "nivelRival": 62,
+      "factores": {
+        "horario": "12:00",
+        "clima": "nublado",
+        "cesped": "bueno",
+        "aforo": "pequeno"
+      }
     }
   },
   "escenas": {
     "barrio": {
-      "fondo": "barrio", "titulo": "Prólogo · El Hoyo",
+      "fondo": "barrio",
+      "titulo": "Prólogo · El Hoyo",
       "lineas": [
-        ["narrador", null, "La Ribera, {pais}. Al campo de tierra del barrio lo llaman El Hoyo: cuando llueve es una piscina; cuando no, el mejor estadio del mundo."],
-        ["quique", "feliz", "¡{nombre}! ¡Esa chilena la tengo grabada! Doce mil visitas en una hora. ¡Doce mil!"],
-        ["tomas", "serio", "Doce mil personas viendo un gol en un campo sin césped. Mañana nadie se acordará. Lo que cuenta es lo que hagas el domingo."],
-        ["quique", "sonrisa", "El domingo es la final del torneo del barrio. Dicen que viene un ojeador. Uno de verdad, con chaqueta y todo."]
+        [
+          "narrador",
+          null,
+          "La Ribera, {pais}. Al campo de tierra del barrio lo llaman El Hoyo: cuando llueve es una piscina; cuando no, el mejor estadio del mundo."
+        ],
+        [
+          "quique",
+          "feliz",
+          "¡{nombre}! ¡Esa chilena la tengo grabada! Doce mil visitas en una hora. ¡Doce mil!"
+        ],
+        [
+          "tomas",
+          "serio",
+          "Doce mil personas viendo un gol en un campo sin césped. Mañana nadie se acordará. Lo que cuenta es lo que hagas el domingo."
+        ],
+        [
+          "quique",
+          "sonrisa",
+          "El domingo es la final del torneo del barrio. Dicen que viene un ojeador. Uno de verdad, con chaqueta y todo."
+        ]
       ],
       "opciones": [
-        { "tono": "humilde", "texto": "Tomás tiene razón. El domingo es lo único que importa.", "efectos": { "rel": { "tomas": 8 } }, "respuesta": [["tomas", "sonrisa", "Por fin alguien que me escucha en este barrio."]] },
-        { "tono": "ambicioso", "texto": "Que venga. Pienso marcarle tres goles delante de sus narices.", "efectos": { "rel": { "quique": 5 }, "seguidores": 300 }, "respuesta": [["quique", "feliz", "¡Eso! ¡Lo subo ahora mismo con ese titular!"]] },
-        { "tono": "rebelde", "texto": "¿Ojeadores aquí? Llevan años sin pisar este barrio. No me lo creo.", "efectos": { "rel": { "tomas": -3 } }, "respuesta": [["tomas", "preocupado", "Si no te lo crees tú, chaval, no se lo va a creer nadie."]] }
+        {
+          "tono": "humilde",
+          "texto": "Tomás tiene razón. El domingo es lo único que importa.",
+          "efectos": {
+            "rel": {
+              "tomas": 8
+            }
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "sonrisa",
+              "Por fin alguien que me escucha en este barrio."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Que venga. Pienso marcarle tres goles delante de sus narices.",
+          "efectos": {
+            "rel": {
+              "quique": 5
+            },
+            "seguidores": 300
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "¡Eso! ¡Lo subo ahora mismo con ese titular!"
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Ojeadores aquí? Llevan años sin pisar este barrio. No me lo creo.",
+          "efectos": {
+            "rel": {
+              "tomas": -3
+            }
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "preocupado",
+              "Si no te lo crees tú, chaval, no se lo va a creer nadie."
+            ]
+          ]
+        }
       ],
-      "cierre": [["tomas", "neutral", "Y ahora a casa, que tu hermana me mata si vuelves a llegar tarde."]]
+      "cierre": [
+        [
+          "tomas",
+          "neutral",
+          "Y ahora a casa, que tu hermana me mata si vuelves a llegar tarde."
+        ]
+      ]
     },
     "casa": {
-      "fondo": "casa", "titulo": "Prólogo · Irene",
+      "fondo": "casa",
+      "titulo": "Prólogo · Irene",
       "lineas": [
-        ["narrador", null, "Desde que vuestra madre se fue a trabajar fuera, Irene hace turnos dobles en el hospital. Y aun así siempre te espera despierta."],
-        ["irene", "preocupado", "Ha llamado tu tutora. Dos suspensos, {nombre}. Dos."],
-        ["irene", "serio", "No te digo que dejes el fútbol. Te digo que el fútbol no paga el alquiler. Yo sí."]
+        [
+          "narrador",
+          null,
+          "Desde que vuestra madre se fue a trabajar fuera, Irene hace turnos dobles en el hospital. Y aun así siempre te espera despierta."
+        ],
+        [
+          "irene",
+          "preocupado",
+          "Ha llamado tu tutora. Dos suspensos, {nombre}. Dos."
+        ],
+        [
+          "irene",
+          "serio",
+          "No te digo que dejes el fútbol. Te digo que el fútbol no paga el alquiler. Yo sí."
+        ]
       ],
       "opciones": [
-        { "tono": "humilde", "texto": "Tienes razón. Estudiaré más, te lo prometo.", "efectos": { "rel": { "irene": 10 } }, "respuesta": [["irene", "sonrisa", "Con eso me vale. Y el domingo iré a verte, aunque salga de guardia."]] },
-        { "tono": "ambicioso", "texto": "El domingo viene un ojeador. Si me ficha, no tendrás que doblar turnos nunca más.", "efectos": { "rel": { "irene": 3 } }, "respuesta": [["irene", "triste", "No quiero que lo hagas por mí. Quiero que lo hagas por ti… y que no te rompas si sale mal."]] },
-        { "tono": "rebelde", "texto": "Siempre igual. Nunca confías en mí.", "efectos": { "rel": { "irene": -8 } }, "respuesta": [["irene", "enfadado", "Confío en ti más que nadie. Por eso me duele verte tirar los estudios."]] }
+        {
+          "tono": "humilde",
+          "texto": "Tienes razón. Estudiaré más, te lo prometo.",
+          "efectos": {
+            "rel": {
+              "irene": 10
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "sonrisa",
+              "Con eso me vale. Y el domingo iré a verte, aunque salga de guardia."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "El domingo viene un ojeador. Si me ficha, no tendrás que doblar turnos nunca más.",
+          "efectos": {
+            "rel": {
+              "irene": 3
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "No quiero que lo hagas por mí. Quiero que lo hagas por ti… y que no te rompas si sale mal."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Siempre igual. Nunca confías en mí.",
+          "efectos": {
+            "rel": {
+              "irene": -8
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "enfadado",
+              "Confío en ti más que nadie. Por eso me duele verte tirar los estudios."
+            ]
+          ]
+        }
       ]
     },
     "ojeador": {
-      "fondo": "barrio", "titulo": "Prólogo · El ojeador",
+      "fondo": "barrio",
+      "titulo": "Prólogo · El ojeador",
       "lineas": [
-        ["narrador", null, "Se ha ido el sol. La gente recoge las sillas de plástico. Un hombre de chaqueta oscura cruza el campo hacia ti."],
-        ["montoro", "serio", "¿{nombre}? Rafael Montoro, ojeador del {club}. Llevo tres semanas viniendo a este campo."],
-        ["montoro", "{exprOjeador}", "{valoracionOjeador}"],
-        ["montoro", "sonrisa", "El sábado hay una jornada de pruebas en nuestra ciudad deportiva. Treinta chicos, cuatro plazas. Quiero que seas uno de ellos."],
-        ["tomas", "sorpresa", "…¿El {club}? ¿De verdad?"]
+        [
+          "narrador",
+          null,
+          "Se ha ido el sol. La gente recoge las sillas de plástico. Un hombre de chaqueta oscura cruza el campo hacia ti."
+        ],
+        [
+          "montoro",
+          "serio",
+          "¿{nombre}? Rafael Montoro, ojeador del {club}. Llevo tres semanas viniendo a este campo."
+        ],
+        [
+          "montoro",
+          "{exprOjeador}",
+          "{valoracionOjeador}"
+        ],
+        [
+          "montoro",
+          "sonrisa",
+          "El sábado hay una jornada de pruebas en nuestra ciudad deportiva. Treinta chicos, cuatro plazas. Quiero que seas uno de ellos."
+        ],
+        [
+          "tomas",
+          "sorpresa",
+          "…¿El {club}? ¿De verdad?"
+        ]
       ],
       "opciones": [
-        { "tono": "humilde", "texto": "Gracias. Allí estaré y daré lo mejor de mí.", "efectos": { "rel": { "tomas": 5 } }, "respuesta": [["montoro", "sonrisa", "Es lo único que te pido."]] },
-        { "tono": "ambicioso", "texto": "¿Cuatro plazas? Pues una ya es mía.", "efectos": { "seguidores": 200 }, "respuesta": [["montoro", "sonrisa", "Me gusta esa confianza. Demuéstramela el sábado."]] },
-        { "tono": "rebelde", "texto": "¿Y por qué ahora? Nunca venís a barrios como este.", "efectos": { "rel": { "tomas": -2 } }, "respuesta": [["montoro", "serio", "Porque ahora hay alguien en este barrio que merece la pena. No lo desperdicies."]] }
+        {
+          "tono": "humilde",
+          "texto": "Gracias. Allí estaré y daré lo mejor de mí.",
+          "efectos": {
+            "rel": {
+              "tomas": 5
+            }
+          },
+          "respuesta": [
+            [
+              "montoro",
+              "sonrisa",
+              "Es lo único que te pido."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "¿Cuatro plazas? Pues una ya es mía.",
+          "efectos": {
+            "seguidores": 200
+          },
+          "respuesta": [
+            [
+              "montoro",
+              "sonrisa",
+              "Me gusta esa confianza. Demuéstramela el sábado."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Y por qué ahora? Nunca venís a barrios como este.",
+          "efectos": {
+            "rel": {
+              "tomas": -2
+            }
+          },
+          "respuesta": [
+            [
+              "montoro",
+              "serio",
+              "Porque ahora hay alguien en este barrio que merece la pena. No lo desperdicies."
+            ]
+          ]
+        }
       ],
-      "cierre": [["quique", "feliz", "¡Esto también lo tengo grabado! ¡Mañana eres tendencia!"]]
+      "cierre": [
+        [
+          "quique",
+          "feliz",
+          "¡Esto también lo tengo grabado! ¡Mañana eres tendencia!"
+        ]
+      ]
     },
     "pruebaLlegada": {
-      "fondo": "ciudad", "titulo": "Capítulo 1 · La prueba",
+      "fondo": "ciudad",
+      "titulo": "Capítulo 1 · La prueba",
       "lineas": [
-        ["narrador", null, "Sábado, ocho de la mañana. Ciudad deportiva del {club}. Treinta chicos con la mejor ropa que tenían. Tú llevas las botas que te regaló Tomás."],
-        ["lanza", "serio", "Soy Beatriz Lanza, directora de la cantera. Hoy no busco al que más corre ni al que más regatea. Busco al que entiende el juego."],
-        ["yerai", "sonrisa", "Bonitas botas. ¿Eran de tu abuelo? Yo vengo de la mejor escuela de la capital. Tú vienes de… ¿dónde?"]
+        [
+          "narrador",
+          null,
+          "Sábado, ocho de la mañana. Ciudad deportiva del {club}. Treinta chicos con la mejor ropa que tenían. Tú llevas las botas que te regaló Tomás."
+        ],
+        [
+          "lanza",
+          "serio",
+          "Soy Beatriz Lanza, directora de la cantera. Hoy no busco al que más corre ni al que más regatea. Busco al que entiende el juego."
+        ],
+        [
+          "yerai",
+          "sonrisa",
+          "Bonitas botas. ¿Eran de tu abuelo? Yo vengo de la mejor escuela de la capital. Tú vienes de… ¿dónde?"
+        ]
       ],
       "opciones": [
-        { "tono": "humilde", "texto": "De La Ribera. Y estoy encantado de estar aquí, igual que tú.", "efectos": { "rel": { "yerai": 8 } }, "respuesta": [["yerai", "sorpresa", "…Vale. Eres raro. Pero vale."]] },
-        { "tono": "ambicioso", "texto": "De donde salen los que te van a quitar el puesto.", "efectos": { "rel": { "yerai": -6, "lanza": 2 } }, "respuesta": [["yerai", "enfadado", "Eso ya lo veremos en el campo."]] },
-        { "tono": "rebelde", "texto": "(No le contestas. Te agachas y te atas las botas.)", "efectos": { "rel": { "yerai": -3, "lanza": 3 } }, "respuesta": [["narrador", null, "Yerai se queda con la palabra en la boca. Desde la banda, Beatriz Lanza lo ha visto todo."]] }
+        {
+          "tono": "humilde",
+          "texto": "De La Ribera. Y estoy encantado de estar aquí, igual que tú.",
+          "efectos": {
+            "rel": {
+              "yerai": 8
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sorpresa",
+              "…Vale. Eres raro. Pero vale."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "De donde salen los que te van a quitar el puesto.",
+          "efectos": {
+            "rel": {
+              "yerai": -6,
+              "lanza": 2
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "enfadado",
+              "Eso ya lo veremos en el campo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "(No le contestas. Te agachas y te atas las botas.)",
+          "efectos": {
+            "rel": {
+              "yerai": -3,
+              "lanza": 3
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Yerai se queda con la palabra en la boca. Desde la banda, Beatriz Lanza lo ha visto todo."
+            ]
+          ]
+        }
       ],
-      "cierre": [["lanza", "neutral", "Partido final: treinta minutos por parte. Sois del equipo azul. A calentar."]]
+      "cierre": [
+        [
+          "lanza",
+          "neutral",
+          "Partido final: treinta minutos por parte. Sois del equipo azul. A calentar."
+        ]
+      ]
     },
     "veredicto": {
-      "fondo": "vestuario", "titulo": "Capítulo 1 · El veredicto",
+      "fondo": "vestuario",
+      "titulo": "Capítulo 1 · El veredicto",
       "lineas": [
-        ["narrador", null, "El vestuario huele a linimento y a nervios. Nadie habla. Beatriz Lanza entra con una carpeta."],
-        ["lanza", "{exprVeredicto}", "{veredicto}"],
-        ["yerai", "{exprYerai}", "{reaccionYerai}"],
-        ["lanza", "neutral", "Y no somos los únicos que nos hemos fijado en ti. Te han llegado ofertas. Elige con la cabeza, no con el escudo."]
+        [
+          "narrador",
+          null,
+          "El vestuario huele a linimento y a nervios. Nadie habla. Beatriz Lanza entra con una carpeta."
+        ],
+        [
+          "lanza",
+          "{exprVeredicto}",
+          "{veredicto}"
+        ],
+        [
+          "yerai",
+          "{exprYerai}",
+          "{reaccionYerai}"
+        ],
+        [
+          "lanza",
+          "neutral",
+          "Y no somos los únicos que nos hemos fijado en ti. Te han llegado ofertas. Elige con la cabeza, no con el escudo."
+        ]
       ],
       "opciones": [
-        { "tono": "humilde", "texto": "Gracias por la oportunidad. Lo hablaré con mi familia.", "efectos": { "rel": { "lanza": 6, "irene": 3 } }, "respuesta": [["lanza", "sonrisa", "Eso dice mucho de ti."]] },
-        { "tono": "ambicioso", "texto": "Quiero el club que me deje debutar antes.", "efectos": { "rel": { "lanza": 2 } }, "respuesta": [["lanza", "serio", "Ambición. Bien. Pero debutar pronto no es lo mismo que llegar lejos."]] },
-        { "tono": "rebelde", "texto": "Lo pensaré. Sin prisas.", "efectos": { "rel": { "lanza": -3 } }, "respuesta": [["lanza", "serio", "No tardes mucho. Estas puertas no se quedan abiertas para siempre."]] }
+        {
+          "tono": "humilde",
+          "texto": "Gracias por la oportunidad. Lo hablaré con mi familia.",
+          "efectos": {
+            "rel": {
+              "lanza": 6,
+              "irene": 3
+            }
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "sonrisa",
+              "Eso dice mucho de ti."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Quiero el club que me deje debutar antes.",
+          "efectos": {
+            "rel": {
+              "lanza": 2
+            }
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "serio",
+              "Ambición. Bien. Pero debutar pronto no es lo mismo que llegar lejos."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Lo pensaré. Sin prisas.",
+          "efectos": {
+            "rel": {
+              "lanza": -3
+            }
+          },
+          "respuesta": [
+            [
+              "lanza",
+              "serio",
+              "No tardes mucho. Estas puertas no se quedan abiertas para siempre."
+            ]
+          ]
+        }
       ]
     },
     "despedida": {
-      "fondo": "estacion", "titulo": "Capítulo 1 · Despedida",
+      "fondo": "estacion",
+      "titulo": "Capítulo 1 · Despedida",
       "lineas": [
-        ["narrador", null, "Seis y cuarenta de la mañana. El autobús a {ciudadDestino} sale en diez minutos."],
-        ["irene", "triste", "Llévate el táper. Y llámame. Y estudia. Y… llámame."],
-        ["quique", "feliz", "He abierto tu cuenta oficial. Ya tienes {seguidores} seguidores. Yo me encargo de todo lo de fuera; tú, de meter goles."],
-        ["tomas", "serio", "Allí todos tendrán más técnica que tú. Algunos, más velocidad. Pero nadie tendrá más hambre. No la pierdas nunca."]
+        [
+          "narrador",
+          null,
+          "Seis y cuarenta de la mañana. El autobús a {ciudadDestino} sale en diez minutos."
+        ],
+        [
+          "irene",
+          "triste",
+          "Llévate el táper. Y llámame. Y estudia. Y… llámame."
+        ],
+        [
+          "quique",
+          "feliz",
+          "He abierto tu cuenta oficial. Ya tienes {seguidores} seguidores. Yo me encargo de todo lo de fuera; tú, de meter goles."
+        ],
+        [
+          "tomas",
+          "serio",
+          "Allí todos tendrán más técnica que tú. Algunos, más velocidad. Pero nadie tendrá más hambre. No la pierdas nunca."
+        ]
       ],
       "opciones": [
-        { "tono": "humilde", "texto": "Todo lo que soy es gracias a vosotros.", "efectos": { "rel": { "irene": 5, "tomas": 5, "quique": 5 } }, "respuesta": [["irene", "triste", "Anda, sube ya, que no quiero llorar en la estación."]] },
-        { "tono": "ambicioso", "texto": "La próxima vez que me veáis será por la tele.", "efectos": { "rel": { "quique": 5 }, "seguidores": 500 }, "respuesta": [["quique", "feliz", "¡Y yo en la grada con una pancarta gigante!"]] },
-        { "tono": "rebelde", "texto": "No os pongáis así, que tampoco me voy a la guerra.", "efectos": { "rel": { "irene": -3 } }, "respuesta": [["tomas", "sonrisa", "Eso dices ahora. Ya me llamarás la primera noche."]] }
+        {
+          "tono": "humilde",
+          "texto": "Todo lo que soy es gracias a vosotros.",
+          "efectos": {
+            "rel": {
+              "irene": 5,
+              "tomas": 5,
+              "quique": 5
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "Anda, sube ya, que no quiero llorar en la estación."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "La próxima vez que me veáis será por la tele.",
+          "efectos": {
+            "rel": {
+              "quique": 5
+            },
+            "seguidores": 500
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "¡Y yo en la grada con una pancarta gigante!"
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No os pongáis así, que tampoco me voy a la guerra.",
+          "efectos": {
+            "rel": {
+              "irene": -3
+            }
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "sonrisa",
+              "Eso dices ahora. Ya me llamarás la primera noche."
+            ]
+          ]
+        }
       ],
-      "cierre": [["narrador", null, "El autobús arranca. Por la ventanilla, La Ribera se hace pequeña. Tu historia empieza ahora."]]
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "El autobús arranca. Por la ventanilla, La Ribera se hace pequeña. Tu historia empieza ahora."
+        ]
+      ]
     },
     "cantera": {
-      "fondo": "vestuario", "titulo": "Capítulo 2 · La cantera",
+      "fondo": "vestuario",
+      "titulo": "Capítulo 2 · La cantera",
       "lineas": [
-        ["narrador", null, "Primer día en la residencia del {clubDestino}. Una taquilla con tu nombre. Un dorsal que todavía no es tuyo del todo."],
-        ["ferreira", "serio", "Bienvenido al {clubDestino}. Soy Hugo Ferreira, tu entrenador en el juvenil. Aquí se entrena cada día como si fuera una final."],
-        ["ferreira", "neutral", "Si lo haces, te veré en el primer equipo. Si no, te veré en el autobús de vuelta. Tú eliges."]
+        [
+          "narrador",
+          null,
+          "Primer día en la residencia del {clubDestino}. Una taquilla con tu nombre. Un dorsal que todavía no es tuyo del todo."
+        ],
+        [
+          "ferreira",
+          "serio",
+          "Bienvenido al {clubDestino}. Soy Hugo Ferreira, tu entrenador en el juvenil. Aquí se entrena cada día como si fuera una final."
+        ],
+        [
+          "ferreira",
+          "neutral",
+          "Si lo haces, te veré en el primer equipo. Si no, te veré en el autobús de vuelta. Tú eliges."
+        ]
       ],
       "opciones": [
-        { "tono": "humilde", "texto": "Entendido, míster. Vengo a aprender.", "efectos": { "rel": { "ferreira": 6 } }, "respuesta": [["ferreira", "sonrisa", "Así se empieza. Mañana, a las ocho, en el campo dos."]] },
-        { "tono": "ambicioso", "texto": "No pienso volver en ese autobús.", "efectos": { "rel": { "ferreira": 3 } }, "respuesta": [["ferreira", "sonrisa", "Eso quiero oír. Demuéstralo."]] },
-        { "tono": "rebelde", "texto": "Ya veremos quién se sube a qué autobús.", "efectos": { "rel": { "ferreira": -5 } }, "respuesta": [["ferreira", "enfadado", "Cuidado con ese tono, chaval. Aquí los chulos duran poco."]] }
+        {
+          "tono": "humilde",
+          "texto": "Entendido, míster. Vengo a aprender.",
+          "efectos": {
+            "rel": {
+              "ferreira": 6
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "sonrisa",
+              "Así se empieza. Mañana, a las ocho, en el campo dos."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "No pienso volver en ese autobús.",
+          "efectos": {
+            "rel": {
+              "ferreira": 3
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "sonrisa",
+              "Eso quiero oír. Demuéstralo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Ya veremos quién se sube a qué autobús.",
+          "efectos": {
+            "rel": {
+              "ferreira": -5
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "enfadado",
+              "Cuidado con ese tono, chaval. Aquí los chulos duran poco."
+            ]
+          ]
+        }
       ],
-      "cierre": [["narrador", null, "Continuará…"]]
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Esa noche, en la residencia, casi no duermes. Mañana empieza todo."
+        ]
+      ]
+    },
+    "c2_inicio": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 2 · La cantera",
+      "lineas": [
+        [
+          "ferreira",
+          "serio",
+          "Escuchad. Siete jornadas de liga. Los cuatro primeros juegan la Copa juvenil: semifinal y final, en el estadio del primer equipo."
+        ],
+        [
+          "ferreira",
+          "neutral",
+          "{nombre}, tú acabas de llegar. Ahora mismo empiezas en el banquillo. El puesto te lo ganas entrenando, no con vídeos."
+        ],
+        [
+          "nico",
+          "sonrisa",
+          "(en voz baja) Tranqui. A mí me dijo lo mismo el año pasado. Soy Nico, tu compañero de habitación. Ronco poco, lo juro."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Entendido, míster. Me lo ganaré en cada entrenamiento.",
+          "efectos": {
+            "confianza": 6,
+            "rel": {
+              "ferreira": 5
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "sonrisa",
+              "Eso quiero ver."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Deme dos semanas y le quito el puesto a quien haga falta.",
+          "efectos": {
+            "confianza": 3,
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "serio",
+              "Dos semanas. Te tomo la palabra."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿En el banquillo? Si no me ha visto jugar todavía.",
+          "efectos": {
+            "confianza": -6,
+            "rel": {
+              "ferreira": -6
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "enfadado",
+              "Te vi en la prueba. Por eso estás aquí. Y por eso mismo sé lo que te falta."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_yerai": {
+      "fondo": "{fondoYerai}",
+      "titulo": "Capítulo 2 · Viejos conocidos",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "{introYerai}"
+        ],
+        [
+          "yerai",
+          "{exprYerai2}",
+          "{lineaYerai}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Me alegro de verte, de verdad. Ojalá nos vaya bien a los dos.",
+          "efectos": {
+            "rel": {
+              "yerai": 10
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sorpresa",
+              "…Sigues siendo raro. Pero gracias."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Me alegro. Así podré ganarte delante de todos.",
+          "efectos": {
+            "rel": {
+              "yerai": -5
+            },
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sonrisa",
+              "Eso habrá que verlo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "(Le das la espalda y sigues con lo tuyo.)",
+          "efectos": {
+            "rel": {
+              "yerai": -10
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "enfadado",
+              "Muy bien, barrio. Tú sabrás."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_irene": {
+      "fondo": "casa",
+      "titulo": "Capítulo 2 · Lejos de casa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Domingo por la noche. Videollamada. Detrás de Irene se ve tu cuarto, tal y como lo dejaste."
+        ],
+        [
+          "irene",
+          "preocupado",
+          "Te veo cansado. ¿Comes? ¿Duermes? ¿Estudias algo, o allí eso ya no existe?"
+        ],
+        [
+          "irene",
+          "triste",
+          "Mamá ha llamado. Pregunta por ti. Le he dicho que estás bien… ¿Lo estás?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Es más duro de lo que pensaba. Pero estoy aprendiendo mucho.",
+          "efectos": {
+            "rel": {
+              "irene": 8
+            },
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "irene",
+              "sonrisa",
+              "Gracias por decírmelo. Así sí puedo ayudarte."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Estoy genial. En nada me suben al primer equipo, ya verás.",
+          "efectos": {
+            "rel": {
+              "irene": 2
+            },
+            "animo": 3
+          },
+          "respuesta": [
+            [
+              "irene",
+              "serio",
+              "Vale, campeón. Pero no te olvides de llamar aunque no subas."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Irene, no empieces. Ya no tengo doce años.",
+          "efectos": {
+            "rel": {
+              "irene": -8
+            },
+            "animo": -4
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "No. Tienes diecisiete. Y sigo siendo tu hermana."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_mister": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 2 · El despacho del míster",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Hugo Ferreira te cita en su despacho. Encima de la mesa, una pizarra con tu nombre."
+        ],
+        [
+          "ferreira",
+          "{exprMister}",
+          "{charlaMister}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "¿Qué tengo que mejorar, míster?",
+          "efectos": {
+            "confianza": 5,
+            "rel": {
+              "ferreira": 5
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "sonrisa",
+              "Trabajo sin balón. Presiona, ofrécete, ayuda atrás. Lo demás ya lo tienes."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Quiero ser titular en la semifinal. ¿Qué hace falta?",
+          "efectos": {
+            "confianza": 2,
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "serio",
+              "Hechos. Partidos buenos seguidos. No uno: tres."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Creo que no me está dando las mismas oportunidades que a otros.",
+          "efectos": {
+            "confianza": -5,
+            "rel": {
+              "ferreira": -5
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "enfadado",
+              "Las oportunidades no se dan. Se cogen. Cierra la puerta al salir."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_fiesta": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 2 · Viernes noche",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Viernes, diez de la noche. Mañana hay partido."
+        ],
+        [
+          "nico",
+          "sonrisa",
+          "Los del primer equipo dan una fiesta en un ático. ¡Nos han invitado! Esto no pasa dos veces, {nombre}."
+        ],
+        [
+          "quique",
+          "feliz",
+          "(por mensaje) Si vas, mándame fotos. Bueno, mejor no. Bueno, sí."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Mañana hay partido. Me quedo a descansar.",
+          "efectos": {
+            "forma": 10,
+            "confianza": 3,
+            "rel": {
+              "nico": -3
+            }
+          },
+          "respuesta": [
+            [
+              "nico",
+              "triste",
+              "Qué serio te has vuelto… Vale, te traigo un trozo de tarta."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Voy un rato. Conocer al primer equipo también es entrenar.",
+          "efectos": {
+            "forma": -8,
+            "rel": {
+              "nico": 5
+            },
+            "seguidores": 500
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Saludas a dos jugadores del primer equipo y vuelves antes de la una. Más o menos."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¡Vamos! Una noche no hace daño a nadie.",
+          "efectos": {
+            "forma": -22,
+            "animo": 10,
+            "confianza": -6,
+            "rel": {
+              "nico": 8
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Vuelves a las cuatro. A las nueve, el míster te mira las ojeras en el desayuno y no dice nada. Eso es peor."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_tomas": {
+      "fondo": "barrio",
+      "titulo": "Capítulo 2 · Tomás",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Tomás ha cogido tres autobuses para verte entrenar. Se queda detrás de la valla, como siempre."
+        ],
+        [
+          "tomas",
+          "sonrisa",
+          "He visto el entrenamiento. Corres más que antes. Pero piensas menos. Cuando juegas para la grada se te nota."
+        ],
+        [
+          "tomas",
+          "serio",
+          "El fútbol de verdad es el que no sale en los vídeos de Quique."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Tienes razón. Me estoy obsesionando con gustar.",
+          "efectos": {
+            "rel": {
+              "tomas": 8
+            },
+            "hab": {
+              "pase": 1
+            },
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "sonrisa",
+              "Pues ya está. Ya lo has visto. Eso es medio camino."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "La grada también cuenta, Tomás. Las estrellas llenan estadios.",
+          "efectos": {
+            "rel": {
+              "tomas": -2
+            },
+            "seguidores": 300
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "serio",
+              "Las estrellas llenan estadios un año. Los futbolistas, quince."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Has venido hasta aquí para regañarme?",
+          "efectos": {
+            "rel": {
+              "tomas": -8
+            },
+            "animo": -3
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "triste",
+              "He venido porque te echo de menos, chaval. Lo otro se me escapa solo."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_previaSemi": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 2 · Semifinal",
+      "lineas": [
+        [
+          "ferreira",
+          "serio",
+          "Semifinal de la Copa juvenil. Hay ojeadores de medio país en la grada… y el entrenador del primer equipo."
+        ],
+        [
+          "nico",
+          "preocupado",
+          "Me tiemblan las piernas. ¿A ti no?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "A mí también. Pero lo vamos a hacer juntos.",
+          "efectos": {
+            "rel": {
+              "nico": 6
+            },
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "nico",
+              "sonrisa",
+              "Juntos. Vale. Vale. ¡Vamos!"
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Hoy es el día en que se van a aprender mi nombre.",
+          "efectos": {
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "nico",
+              "sorpresa",
+              "Ojalá tener tu cabeza."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Que tiemblen ellos.",
+          "efectos": {
+            "animo": 4,
+            "rel": {
+              "ferreira": -2
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "serio",
+              "Menos frases y más correr, {nombre}."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_previaFinal": {
+      "fondo": "tunel",
+      "titulo": "Capítulo 2 · La final",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "El túnel del estadio del primer equipo. El ruido de la grada llega como un trueno lejano."
+        ],
+        [
+          "narrador",
+          null,
+          "{introFinal}"
+        ],
+        [
+          "yerai",
+          "{exprYerai}",
+          "{lineaFinalYerai}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Que gane el mejor. Y que lo disfrutemos.",
+          "efectos": {
+            "rel": {
+              "yerai": 6
+            },
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sonrisa",
+              "…Que lo disfrutemos."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Esta copa me la llevo yo.",
+          "efectos": {
+            "animo": 8,
+            "rel": {
+              "yerai": -3
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "serio",
+              "Eso ya lo veremos ahí fuera."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "(Le miras a los ojos y no dices nada.)",
+          "efectos": {
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Sale el árbitro. Suena el himno de la competición. Ya no hay vuelta atrás."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_fin_campeon": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 2 · Campeones",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Pitido final. Campeones de la Copa juvenil. Te tiras al césped y miras el cielo."
+        ],
+        [
+          "ferreira",
+          "feliz",
+          "¡{nombre}! Ven aquí. Hay alguien en el palco que quiere hablar contigo el lunes. Alguien del primer equipo."
+        ],
+        [
+          "irene",
+          "feliz",
+          "(mensaje) ESTOY LLORANDO EN LA SALA DE ENFERMERÍA. TE QUIERO."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Esta copa es de todo el equipo.",
+          "efectos": {
+            "rel": {
+              "ferreira": 5,
+              "nico": 5
+            },
+            "seguidores": 2000
+          },
+          "respuesta": [
+            [
+              "nico",
+              "feliz",
+              "¡Y de la tarta que no te comiste!"
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "El lunes. Primer equipo. Allá voy.",
+          "efectos": {
+            "seguidores": 3000
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "sonrisa",
+              "Primero celébralo. El lunes, más."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Ahora sí me ven? Pues que miren bien.",
+          "efectos": {
+            "seguidores": 4000,
+            "rel": {
+              "ferreira": -3
+            }
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "(mensaje) ESE TITULAR LO PONGO YO."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Continuará en el capítulo 3: el salto al primer equipo."
+        ]
+      ]
+    },
+    "c2_fin_final": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 2 · Subcampeones",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Final perdida. El vestuario está en silencio. Alguien llora en la ducha."
+        ],
+        [
+          "ferreira",
+          "serio",
+          "Escuchadme. Hoy duele. Pero hace dos meses nadie daba un duro por este equipo."
+        ],
+        [
+          "ferreira",
+          "neutral",
+          "{nombre}, quédate un momento. El entrenador del primer equipo me ha preguntado por ti. No por el resultado. Por ti."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Gracias, míster. Sin usted no habría llegado aquí.",
+          "efectos": {
+            "rel": {
+              "ferreira": 6
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "sonrisa",
+              "Has llegado tú. Yo solo te he abierto la puerta."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Dígale que estoy listo.",
+          "efectos": {
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "serio",
+              "Se lo diré. Más te vale estarlo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No quiero hablar de nada ahora.",
+          "efectos": {
+            "rel": {
+              "ferreira": -3
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "neutral",
+              "Lo entiendo. El lunes, en mi despacho."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Continuará en el capítulo 3: el salto al primer equipo."
+        ]
+      ]
+    },
+    "c2_fin_semi": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 2 · Fin de temporada",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "{introFinSemi}"
+        ],
+        [
+          "ferreira",
+          "serio",
+          "No ha salido como queríamos. Pero el fútbol da muchas vueltas. Y tú, {nombre}, has crecido."
+        ],
+        [
+          "nico",
+          "triste",
+          "El año que viene, la ganamos. ¿Trato?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Trato. Y entrenaré el doble.",
+          "efectos": {
+            "rel": {
+              "nico": 6
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "nico",
+              "sonrisa",
+              "El doble no, que ronco cuando estoy cansado."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "El año que viene no estaré en el juvenil.",
+          "efectos": {
+            "animo": 3,
+            "rel": {
+              "nico": -3
+            }
+          },
+          "respuesta": [
+            [
+              "nico",
+              "serio",
+              "Ojalá. De verdad."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Esto ha sido culpa del míster.",
+          "efectos": {
+            "rel": {
+              "ferreira": -8
+            }
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "enfadado",
+              "Lo he oído, {nombre}."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Continuará en el capítulo 3: el salto al primer equipo."
+        ]
+      ]
+    },
+    "c2_polemica": {
+      "fondo": "despacho",
+      "titulo": "Polémica en redes",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Tu publicación se ha hecho viral. Por las razones equivocadas."
+        ],
+        [
+          "ferreira",
+          "enfadado",
+          "¿Sabes cuántas llamadas he recibido hoy por tu mensajito? En este club, los problemas se hablan dentro."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Tiene razón. La borro y pido disculpas al vestuario.",
+          "efectos": {
+            "confianza": 5,
+            "seguidores": -800
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "serio",
+              "Bien. Que no se repita."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Solo dije lo que pienso. Pero no volverá a pasar.",
+          "efectos": {
+            "confianza": -2
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "serio",
+              "Pensar está bien. Publicarlo, no siempre."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Tengo derecho a decir lo que quiera.",
+          "efectos": {
+            "confianza": -8,
+            "seguidores": 1500
+          },
+          "respuesta": [
+            [
+              "ferreira",
+              "enfadado",
+              "Y yo a elegir el once. Recuérdalo el sábado."
+            ]
+          ]
+        }
+      ]
+    },
+    "c2_patrocinio": {
+      "fondo": "ciudad",
+      "titulo": "Tu primer patrocinador",
+      "lineas": [
+        [
+          "quique",
+          "feliz",
+          "¡{nombre}! Me ha escrito una marca de botas. ¡Una marca de verdad! Se llama Vértice."
+        ],
+        [
+          "vertice",
+          "sonrisa",
+          "Hola, {nombre}. Marta Gil, de Vértice. Te seguimos desde el vídeo del barrio. Queremos que seas la cara de nuestras nuevas botas."
+        ],
+        [
+          "vertice",
+          "neutral",
+          "Botas gratis, un pequeño contrato y una sesión de fotos. ¿Qué me dices?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "¡Claro! Y que Quique lleve todo lo de las redes.",
+          "efectos": {
+            "rel": {
+              "quique": 10
+            },
+            "animo": 8,
+            "seguidores": 1500
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "¡SOY REPRESENTANTE DE MARCAS! (más o menos)"
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Acepto si las botas llevan mi nombre bordado.",
+          "efectos": {
+            "animo": 6,
+            "seguidores": 2500
+          },
+          "respuesta": [
+            [
+              "vertice",
+              "sonrisa",
+              "Hecho. Me gusta cómo negocias."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Prefiero esperar a una marca más grande.",
+          "efectos": {
+            "rel": {
+              "quique": -5
+            },
+            "animo": -2
+          },
+          "respuesta": [
+            [
+              "vertice",
+              "serio",
+              "Respeto tu decisión. La oferta no estará siempre."
+            ],
+            [
+              "quique",
+              "triste",
+              "…Era nuestra primera marca, tío."
+            ]
+          ]
+        }
+      ]
+    },
+    "ev_aficionado": {
+      "fondo": "barrio",
+      "titulo": "Un mensaje del barrio",
+      "lineas": [
+        [
+          "quique",
+          "sonrisa",
+          "Mira esto: un niño del barrio ha pintado tu dorsal en la pared de El Hoyo. Dice que quiere ser como tú."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Grábale un vídeo de mi parte. Dile que estudie… y que entrene.",
+          "efectos": {
+            "animo": 8,
+            "seguidores": 800
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "Ya está enviado. Ha llorado. Su madre también."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Dile que algún día jugaremos juntos.",
+          "efectos": {
+            "animo": 6,
+            "seguidores": 600
+          },
+          "respuesta": [
+            [
+              "quique",
+              "sonrisa",
+              "Se lo diré. Ya tiene póster tuyo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Ahora no tengo tiempo para eso.",
+          "efectos": {
+            "rel": {
+              "quique": -5
+            }
+          },
+          "respuesta": [
+            [
+              "quique",
+              "triste",
+              "Vale… se lo diré de otra forma."
+            ]
+          ]
+        }
+      ]
+    },
+    "ev_prensa": {
+      "fondo": "prensa",
+      "titulo": "Una entrevista",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Un periodista del diario local te para a la salida del entrenamiento."
+        ],
+        [
+          "narrador",
+          null,
+          "«¿Es verdad que el primer equipo se ha fijado en ti? ¿Te ves ya en Primera?»"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Solo pienso en el juvenil y en el próximo partido.",
+          "efectos": {
+            "confianza": 3
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Titular del día siguiente: «{nombre}, con los pies en el suelo»."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Me veo preparado. Cuando me llamen, estaré.",
+          "efectos": {
+            "seguidores": 1000,
+            "confianza": -1
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Titular: «{nombre}: “Estoy preparado para Primera”»."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Sin comentarios. (Te pones los cascos y te vas.)",
+          "efectos": {
+            "seguidores": -300
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Titular: «El chico del barrio no quiere hablar»."
+            ]
+          ]
+        }
+      ]
+    },
+    "ev_companero": {
+      "fondo": "vestuario",
+      "titulo": "Un compañero en apuros",
+      "lineas": [
+        [
+          "nico",
+          "preocupado",
+          "{nombre}… El míster dice que si no mejoro el físico me bajan al cadete. ¿Me ayudas a entrenar por las tardes?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Claro. Mañana a las seis en el gimnasio.",
+          "efectos": {
+            "rel": {
+              "nico": 10
+            },
+            "forma": -6,
+            "hab": {
+              "fisico": 1
+            }
+          },
+          "respuesta": [
+            [
+              "nico",
+              "feliz",
+              "¡Te debo una! Bueno, te debo muchas."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Vale, pero solo si me ayudas tú con el tiro.",
+          "efectos": {
+            "rel": {
+              "nico": 4
+            },
+            "hab": {
+              "tiro": 1
+            }
+          },
+          "respuesta": [
+            [
+              "nico",
+              "sonrisa",
+              "Trato. Aunque tiro peor que tú."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Bastante tengo con lo mío, Nico.",
+          "efectos": {
+            "rel": {
+              "nico": -10
+            }
+          },
+          "respuesta": [
+            [
+              "nico",
+              "triste",
+              "Ya. Claro. Perdona."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cap2": {
+    "_nota": "Capítulo 2: liga juvenil (7 jornadas), semifinal y final de la Copa juvenil. Confianza del míster: titular desde 60, suplente desde 35, por debajo no vas convocado.",
+    "titular": 60,
+    "suplente": 35,
+    "objetivo": "Gánate la titularidad en el juvenil, mete al equipo entre los 4 primeros y gana la Copa juvenil.",
+    "escenasFijas": {
+      "1": "c2_inicio",
+      "2": "c2_yerai",
+      "3": "c2_irene",
+      "4": "c2_mister",
+      "5": "c2_fiesta",
+      "6": "c2_tomas",
+      "8": "c2_previaSemi",
+      "9": "c2_previaFinal"
+    },
+    "eventos": [
+      "ev_aficionado",
+      "ev_prensa",
+      "ev_companero"
+    ],
+    "acciones": {
+      "tiro": {
+        "icono": "🎯",
+        "nombre": "Entrenar tiro",
+        "desc": "Mini-juego. Mejora el tiro",
+        "hab": "tiro"
+      },
+      "regate": {
+        "icono": "🌀",
+        "nombre": "Entrenar regate",
+        "desc": "Mini-juego. Mejora el regate",
+        "hab": "regate"
+      },
+      "pase": {
+        "icono": "👟",
+        "nombre": "Entrenar pase",
+        "desc": "Mini-juego. Mejora el pase",
+        "hab": "pase"
+      },
+      "fisico": {
+        "icono": "💪",
+        "nombre": "Gimnasio",
+        "desc": "Mini-juego. Mejora el físico",
+        "hab": "fisico"
+      },
+      "descanso": {
+        "icono": "😴",
+        "nombre": "Descansar",
+        "desc": "+ forma y + ánimo"
+      },
+      "video": {
+        "icono": "📱",
+        "nombre": "Grabar vídeo con Quique",
+        "desc": "+ seguidores, + ánimo"
+      },
+      "quedar": {
+        "icono": "☕",
+        "nombre": "Quedar con alguien",
+        "desc": "+ relación y + ánimo"
+      }
+    },
+    "quedadas": {
+      "irene": [
+        "Videollamada con Irene",
+        "Irene se ríe con tus historias de la residencia. «Te noto distinto. Más mayor.»"
+      ],
+      "quique": [
+        "Partida online con Quique",
+        "Quique te enseña las estadísticas de tu cuenta como si fueran goles en una final."
+      ],
+      "tomas": [
+        "Llamar a Tomás",
+        "«¿Comes bien? ¿Duermes? Pues entonces lo demás vendrá solo», te dice Tomás."
+      ],
+      "nico": [
+        "Cena con Nico",
+        "Nico te cuenta que su padre también jugó en la cantera y nunca llegó. Él sí quiere llegar."
+      ]
+    },
+    "charlas": [
+      {
+        "id": "marcar",
+        "texto": "Hoy quiero gol. Si te llega, no la regales."
+      },
+      {
+        "id": "nota7",
+        "texto": "Quiero un partido serio de principio a fin. Un 7 como mínimo."
+      },
+      {
+        "id": "asistencia",
+        "texto": "Levanta la cabeza: quiero que hagas jugar a los demás. Una asistencia."
+      },
+      {
+        "id": "nota65",
+        "texto": "Pide el balón y no te escondas. Un 6,5 me vale."
+      }
+    ],
+    "muro": {
+      "bueno": [
+        [
+          "aficionado",
+          "@peña_{clubCorto}",
+          "Ese {nombre} del juvenil tiene algo. Que lo suban ya 🔥"
+        ],
+        [
+          "prensa",
+          "Diario de la Cantera",
+          "{nombre} brilla en el juvenil del {clubDestino} ({nota})."
+        ],
+        [
+          "aficionado",
+          "@lariberaforever",
+          "Orgullo de barrio. {nombre} ya juega en el {clubDestino} 💪"
+        ]
+      ],
+      "normal": [
+        [
+          "aficionado",
+          "@futbolbase_{clubCorto}",
+          "Partido correcto de {nombre}. Le falta un poco de chispa."
+        ],
+        [
+          "prensa",
+          "Diario de la Cantera",
+          "El juvenil del {clubDestino} suma ante {rival}."
+        ]
+      ],
+      "malo": [
+        [
+          "aficionado",
+          "@critico_99",
+          "¿Este es el fenómeno del barrio? Pues vaya…"
+        ],
+        [
+          "prensa",
+          "Diario de la Cantera",
+          "Tarde gris de {nombre} ante {rival}."
+        ],
+        [
+          "rival",
+          "@yerai_oficial",
+          "Algunos se creen estrellas por un vídeo viral 😴"
+        ]
+      ]
     }
   }
 }
