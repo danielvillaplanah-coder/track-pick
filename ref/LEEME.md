@@ -31,6 +31,19 @@ Una historia original con escenas «de película»: fondos pintados, retratos co
 - **Pases**: primero eliges la zona del campo (verde = compañero libre, azul = espacio para correr, naranja = marcado, rojo = arriesgado) y luego la fuerza con la barra.
 - La aguja de la barra va a velocidad constante y más despacio que antes; la zona verde es más ancha cuanto mejor es tu habilidad.
 
+### Partidos realistas
+
+Entre tus jugadas, el partido se juega de verdad en 3D:
+
+- Cada equipo construye la jugada con pases cortos a compañeros cercanos, conducciones, cambios de banda, centros y desmarques. El balón se pierde por entradas, intercepciones, despejes o porque sale fuera.
+- Los equipos suben y se repliegan como un bloque. Uno o dos jugadores presionan al que lleva el balón, la defensa mantiene su línea y los laterales suben por la banda.
+- Hay saque inicial, saques de banda, de puerta y de esquina, faltas con su saque, tarjetas amarillas y fueras de juego.
+- Los goles y las ocasiones de los demás se ven en el campo (disparo, parada, palo o gol), con celebración, repetición y saque de centro. El resultado sigue dependiendo del nivel de cada equipo.
+- El partido tiene descanso (con estadísticas), tiempo añadido en cada parte y pitido final. La cámara de televisión sigue el balón.
+- En directo se ven la posesión, los tiros, los tiros a puerta y los córners.
+- Un partido dura unos 3 minutos al ritmo normal. Puedes acelerarlo (×2, ×4) o pulsar «Saltar a mi jugada».
+- El motor está en `js/simPartido.js`.
+
 ### Capítulo 2 · La cantera (entrega B1)
 
 - **Tu semana**: cada semana tienes 2 acciones (entrenar tiro, regate, pase o gimnasio con un mini-juego; descansar; grabar un vídeo con Quique; quedar con alguien) y después el partido.

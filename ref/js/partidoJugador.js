@@ -68,6 +68,7 @@ export class PartidoJugador {
     this.suEq = this.mio === 'L' ? cfg.visitante : cfg.local;
     this.yoI = MI_INDICE[cfg.yo.posicion] ?? 9;
     this.dur = cfg.duracion || 90;
+    this.mitad = Math.round(this.dur / 2); // descanso a mitad de partido (45 en uno de 90)
     this.min = 0; this.vel = 1; this.extra = 0; this.parte = 1;
     this.anad = [1 + Math.floor(Math.random() * 3), 2 + Math.floor(Math.random() * 4)]; // minutos añadidos de cada parte
     this.marc = { yo: 0, el: 0 };
@@ -85,9 +86,9 @@ export class PartidoJugador {
     if (cfg.notaInicial != null) { this.nota = clamp(cfg.notaInicial, 4, 8); this._notaUI(); }
     const ini = cfg.minutos?.[0] || 0;
     if (ini > 0) {
-      for (let m = 1; m < ini; m++) { this.min = m; this._minutoTexto(m); if (m === 45) this._feed("Descanso"); }
+      for (let m = 1; m < ini; m++) { this.min = m; this._minutoTexto(m); if (m === this.mitad) this._feed("Descanso"); }
       this.min = ini;
-      if (ini >= 45) this.parte = 2;
+      if (ini >= this.mitad) this.parte = 2;
       this._feed(`${ini}' Entras al campo. ¡A por todas!`, 'yo');
       this.motor._colocarFormacion(1);
       this.motor._darBalon(pick([6, 7, 5]));
@@ -247,9 +248,9 @@ export class PartidoJugador {
     return j ? j.nombre.split(' ').slice(-1)[0] : `el ${i % 11 === 0 ? 'portero' : 'jugador'}`;
   }
   _reloj() {
-    if (this.extra > 0 && this.parte === 1) return `45+${Math.max(1, Math.ceil(this.extra))}'`;
-    if (this.extra > 0 && this.parte === 2) return `90+${Math.max(1, Math.ceil(this.extra))}'`;
-    return `${Math.max(this.parte === 2 ? 46 : 1, Math.floor(this.min) + (this.parte === 2 && this.min >= 45 ? 1 : 0))}'`;
+    if (this.extra > 0 && this.parte === 1) return `${this.mitad}+${Math.max(1, Math.ceil(this.extra))}'`;
+    if (this.extra > 0 && this.parte === 2) return `${this.dur}+${Math.max(1, Math.ceil(this.extra))}'`;
+    return `${Math.max(this.parte === 2 ? this.mitad + 1 : 1, Math.floor(this.min) + (this.parte === 2 && this.min >= this.mitad ? 1 : 0))}'`;
   }
   _golVisto(t, i) {
     const lado = t === 0 ? 'yo' : 'el';
@@ -293,9 +294,9 @@ export class PartidoJugador {
   _segundaParte() {
     if (this.fase !== 'descanso') return;
     this.el.panel.classList.remove('visible'); this.el.panel.innerHTML = '';
-    this.parte = 2; this.min = 45; this.extra = 0;
+    this.parte = 2; this.min = this.mitad; this.extra = 0;
     this.fase = 'juego';
-    this._feed("46' Empieza la segunda parte");
+    this._feed(`${this.mitad + 1}' Empieza la segunda parte`);
     this.motor.saqueCentro(1);
   }
   // salta hasta tu próxima jugada (lo de en medio se resume en textos)
@@ -306,7 +307,7 @@ export class PartidoJugador {
     this.motor.pend = [];
     const hasta = sig ? sig.min : this.dur;
     for (let m = Math.floor(this.min) + 1; m <= hasta; m++) {
-      if (this.parte === 1 && m > 45) { this.parte = 2; this.extra = 0; this._feed('Descanso'); }
+      if (this.parte === 1 && m > this.mitad) { this.parte = 2; this.extra = 0; this._feed('Descanso'); }
       this.min = m;
       if (m < hasta || !sig) this._minutoTexto(m);
     }
@@ -326,15 +327,15 @@ export class PartidoJugador {
       // el reloj se para durante la celebración y la repetición de un gol
       if (M.estado === 'juego') {
         const dm = dt * 0.5 * this.vel;
-        const tope = this.parte === 1 ? 45 : this.dur;
+        const tope = this.parte === 1 ? this.mitad : this.dur;
         if (this.min >= tope) {
-          if (this.extra === 0) { this._rotulo(`+${this.anad[this.parte - 1]}' de añadido`, '', 1800); { const n = this.anad[this.parte - 1]; this._feed(`${this.parte === 1 ? 45 : 90}' El cuarto árbitro: ${n} minuto${n === 1 ? '' : 's'} de añadido`); } }
+          if (this.extra === 0) { this._rotulo(`+${this.anad[this.parte - 1]}' de añadido`, '', 1800); { const n = this.anad[this.parte - 1]; this._feed(`${tope}' El cuarto árbitro: ${n} minuto${n === 1 ? '' : 's'} de añadido`); } }
           const antes = this.extra;
           this.extra += dm;
           if (Math.floor(this.extra) !== Math.floor(antes)) this._minuto(tope);
           const peligro = M.vuelo && (M.vuelo.tipo === 'tiro' || M.vuelo.tipo === 'centro');
           if (this.extra >= this.anad[this.parte - 1] && !peligro && M.parado?.tipo !== 'corner') {
-            if (this.parte === 1 && this.dur > 45) { this._rotulo('Descanso', '', 1600); return this._descanso(); }
+            if (this.parte === 1) { this._rotulo('Descanso', '', 1600); return this._descanso(); }
             return this._final();
           }
         } else {
@@ -869,7 +870,7 @@ export class PartidoJugador {
     this.cam = 'tv';
     this.focoCelebra = null;
     // tras la jugada, el partido sigue desde donde quedó
-    this.min = Math.min(this.parte === 1 ? 45 : this.dur, this.min + 1);
+    this.min = Math.min(this.parte === 1 ? this.mitad : this.dur, this.min + 1);
     this.motor.bola = { ...this.bola, z: 0 };
     this.motor.reanudar(this.res);
     this.bola = this.motor.bola;
