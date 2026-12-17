@@ -207,7 +207,7 @@ function pInicio() {
         ${pj ? `<p class="sutil peq">${MJ.resumenPortada(pj)}</p>` : ''}
       </article>
     </div>
-    <p class="version">Entrega C1 · Capítulo 6, el mercado · versión de prueba</p>
+    <p class="version">Entrega C · Capítulos 6 y 7 · versión de prueba</p>
   </section>`, {
     continuar: () => {
       G.usarRanura('temporada'); perfil = pt; G.guardar(perfil);

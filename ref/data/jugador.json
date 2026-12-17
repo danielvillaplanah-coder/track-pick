@@ -5732,6 +5732,490 @@
           "Nueva ciudad, nuevo club, nueva vida. Continuará en la entrega C2: la pretemporada."
         ]
       ]
+    },
+    "c7_llegada": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 7 · Primera semana",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Primera semana de pretemporada en el {clubDestino}. Doble sesión, calor y un idioma que todavía no entiendes."
+        ],
+        [
+          "mister2",
+          "serio",
+          "Aquí se corre más que en tu liga. Si no aguantas el ritmo en julio, no jugarás en septiembre."
+        ],
+        [
+          "compa2",
+          "sonrisa",
+          "Tranquilo. A mí me pasó igual. El primer mes es el peor."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Corres el primero en todas las series, aunque acabes vomitando.",
+          "efectos": {
+            "confianza": 6,
+            "forma": -8,
+            "adaptacion": 4
+          },
+          "respuesta": [
+            [
+              "mister2",
+              "sonrisa",
+              "Bien. Eso lo ve el vestuario."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Pides quedarte después a tirar a puerta con los porteros.",
+          "efectos": {
+            "confianza": 4,
+            "hab": {
+              "tiro": 1
+            }
+          },
+          "respuesta": [
+            [
+              "mister2",
+              "neutral",
+              "Ganas tienes. Veremos si también tienes cabeza."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Le dices al preparador que tus métodos son mejores.",
+          "efectos": {
+            "confianza": -6,
+            "adaptacion": -3
+          },
+          "respuesta": [
+            [
+              "mister2",
+              "enfadado",
+              "Aquí se hace lo que digo yo. Apúntatelo."
+            ]
+          ]
+        }
+      ]
+    },
+    "c7_casa": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 7 · Primera semana",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "{lineaCasa7}"
+        ],
+        [
+          "aldana",
+          "sonrisa",
+          "Este año quiero que tires del grupo. Los nuevos te miran a ti."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Reúnes a los fichajes y les enseñas la ciudad deportiva.",
+          "efectos": {
+            "confianza": 5,
+            "rel": {
+              "aldana": 4
+            }
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "feliz",
+              "Eso es ser capitán, aunque no lleves brazalete."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Prometes en el vestuario que este año se gana algo.",
+          "efectos": {
+            "confianza": 3,
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "sonrisa",
+              "Cuidado con lo que prometes. Pero me gusta."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Exiges que te dejen tirar todas las faltas.",
+          "efectos": {
+            "confianza": -4,
+            "rel": {
+              "aldana": -4
+            }
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "serio",
+              "Las faltas las tira quien yo diga."
+            ]
+          ]
+        }
+      ]
+    },
+    "c7_gira": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 7 · La gira",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Gira de verano. El equipo vuela a jugar contra el {clubGira}. En el hotel hay aficionados esperando desde las seis de la mañana."
+        ],
+        [
+          "narrador",
+          null,
+          "El club ha organizado un acto con patrocinadores y una sesión de firmas."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Firmas a todos los aficionados, uno por uno, hasta el último.",
+          "efectos": {
+            "seguidores": 6000,
+            "imagen": -2,
+            "forma": -4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Tres horas de firmas. Un niño llora cuando le das tu camiseta."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Vas al acto de patrocinadores con tu mejor traje.",
+          "efectos": {
+            "dinero": 15000,
+            "seguidores": 3000,
+            "imagen": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Un directivo de una marca te da su tarjeta. «Hablemos después del verano»."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Te escapas del hotel a conocer la ciudad de noche.",
+          "efectos": {
+            "forma": -10,
+            "seguidores": 5000,
+            "confianza": -4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Vuelves a las tres. El delegado del equipo te estaba esperando en el vestíbulo."
+            ]
+          ]
+        }
+      ]
+    },
+    "c7_yerai": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 7 · Un mensaje",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Te llega un mensaje de Yerai a medianoche."
+        ],
+        [
+          "yerai",
+          "{exprYerai7}",
+          "{lineaYerai7}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "«Mucha suerte, hermano. Te lo mereces»",
+          "efectos": {
+            "rel": {
+              "yerai": 8
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "feliz",
+              "«Tú también. Sin rencores, ¿vale?»"
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "«Que gane el mejor. Este año voy a por todo»",
+          "efectos": {
+            "rel": {
+              "yerai": 2
+            },
+            "animo": 3
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sonrisa",
+              "«Como siempre. Ya veremos quién llega más lejos»"
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Le dejas en visto.",
+          "efectos": {
+            "rel": {
+              "yerai": -8
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "serio",
+              "«Ya veo que sigues igual»"
+            ]
+          ]
+        }
+      ]
+    },
+    "c7_seleccion": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 7 · La selección",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Concentración de {seleccionPropia}. En el hotel te cruzas con jugadores que veías por la tele hace dos años."
+        ],
+        [
+          "herrero",
+          "sonrisa",
+          "Bienvenido, {nombre}. El viernes jugamos un amistoso contra {rivalSeleccion}. Vas a tener minutos. Disfrútalo, pero no te relajes."
+        ],
+        [
+          "narrador",
+          null,
+          "Te dan tu primera camiseta de la selección. Irene te pide una foto con ella antes de que te la pongas."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Mandas la foto a Irene, Tomás y Quique antes que a nadie.",
+          "efectos": {
+            "rel": {
+              "irene": 6,
+              "tomas": 5,
+              "quique": 5
+            },
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Quique la imprime en grande y la cuelga en el bar de El Hoyo."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Le pides a Herrero que te deje jugar en tu posición, no de relleno.",
+          "efectos": {
+            "rel": {
+              "herrero": 3
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "herrero",
+              "neutral",
+              "Gánatelo en los entrenos y hablamos."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Subes la foto a redes antes de que el equipo la haga oficial.",
+          "efectos": {
+            "seguidores": 20000,
+            "rel": {
+              "herrero": -6
+            },
+            "presion": 5
+          },
+          "respuesta": [
+            [
+              "herrero",
+              "serio",
+              "Aquí las cosas se anuncian cuando toca. Primera y última vez."
+            ]
+          ]
+        }
+      ]
+    },
+    "c7_trofeo": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 7 · El trofeo de verano",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Semana del trofeo de verano, el partido de presentación ante tu afición."
+        ],
+        [
+          "narrador",
+          null,
+          "Herrero ha anunciado su lista para el amistoso de la selección. Tu nombre no está. Todavía."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "«Me lo tengo que ganar en el campo». Y a entrenar.",
+          "efectos": {
+            "confianza": 5,
+            "animo": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El preparador te ve llegar el primero cada mañana."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Te prometes que en la próxima lista estarás.",
+          "efectos": {
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Te apuntas la fecha de la próxima convocatoria en el móvil."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Publicas un mensaje con indirecta para el seleccionador.",
+          "efectos": {
+            "seguidores": 8000,
+            "presion": 6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Los periodistas se lo enseñan a Herrero. No sonríe."
+            ]
+          ]
+        }
+      ]
+    },
+    "c7_fin": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 7 · Arranca la temporada",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Se acaba el verano. {lineaFin7}"
+        ],
+        [
+          "narrador",
+          null,
+          "{lineaAdapt} {lineaSel7}"
+        ],
+        [
+          "olivia",
+          "sonrisa",
+          "Segunda temporada, {nombre}. La primera te la perdonan. La segunda, no."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Paso a paso. Como siempre.",
+          "efectos": {
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Esa noche llamas a Tomás. Te dice lo mismo que a los once años: «Disfruta»."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Este año, títulos.",
+          "efectos": {
+            "animo": 6,
+            "presion": 4
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "feliz",
+              "Así me gusta."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Que se preparen.",
+          "efectos": {
+            "seguidores": 5000,
+            "presion": 5
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "sonrisa",
+              "Ya están preparados, créeme. Por eso da miedo."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Fin de la pretemporada. Continuará en la próxima entrega: la segunda temporada."
+        ]
+      ]
     }
   },
   "cap2": {
@@ -6704,6 +7188,30 @@
           "¿Ídolo local o estrella fuera? El verano de {nombre} divide a la ciudad."
         ]
       ]
+    }
+  },
+  "cap7": {
+    "_nota": "Capítulo 7: dos semanas de pretemporada. Semana 1: amistoso de gira contra un grande de otro país. Semana 2: amistoso con la selección si te convocaron o, si no, el trofeo de verano. Los amistosos no dan primas ni cuentan para la liga. Si te fuiste, la adaptación sube 10 por semana y con la acción «Clase de idioma» (+8); por debajo de 100 resta algo a tus habilidades en el campo.",
+    "titulo": "Capítulo 7 · La pretemporada",
+    "semanas": 2,
+    "objetivo": "Dos semanas para ponerte a punto: entrenamientos, gira de verano y amistosos antes de la segunda temporada.",
+    "escenasFijas": {
+      "1": [
+        "c7_inicio",
+        "c7_gira"
+      ],
+      "2": [
+        "c7_yerai",
+        "c7_semana2"
+      ]
+    },
+    "eventos": [],
+    "accionesFuera": {
+      "idioma": {
+        "icono": "🗣️",
+        "nombre": "Clase de idioma",
+        "desc": "+ adaptación"
+      }
     }
   }
 }

@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega C1 · el mercado)
+# Fut Simulator (Modo jugador, entrega C · mercado y pretemporada)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -111,6 +111,14 @@ Entre tus jugadas, el partido se juega de verdad en 3D:
 - **Irte**: rueda de prensa de despedida, último adiós en El Hoyo, mudanza (vender tu casa o dejársela a Irene y Tomás, vender o llevarte el coche, elegir casa en la nueva ciudad), elección de dorsal, presentación ante la nueva afición y primer día con el nuevo entrenador y un compañero que te ayuda.
 - **🌍 Adaptación** (nueva barra, solo si te vas): empieza en 30/100. En la entrega C2 hará que rindas un poco menos al principio.
 - Está en `data/jugador.json` (apartado `cap6`, con idioma, ambiente y nombres por país, y escenas `c6_*`).
+
+### Capítulo 7 · La pretemporada (entrega C2)
+
+- **Dos semanas** con el motor de semanas de siempre (acciones, charlas con el míster, Tu vida), pero sin liga: los amistosos no dan primas ni suman puntos.
+- **Semana 1**: primer día (si te fuiste, con tu nuevo entrenador y compañero; si te quedaste, como referente o capitán), la **gira de verano** (firmas, patrocinadores o escapada nocturna) y un **amistoso jugable** contra un grande de otro país.
+- **Semana 2**: Yerai te escribe (a veces cambia de equipo, a veces se queda) y, si el seleccionador te convocó, **concentración y debut con la selección** en un amistoso internacional jugable, con Herrero como míster. Si no, el **trofeo de verano** ante tu afición.
+- **🌍 Adaptación** (si te fuiste): resta un poco a tus habilidades en los partidos del club mientras no llegue a 100. Sube 10 cada semana y con la nueva acción **«Clase de idioma»** (+8). Con la selección no cuenta.
+- Escena final: arranca tu segunda temporada. Está en `data/jugador.json` (apartado `cap7` y escenas `c7_*`).
 
 Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 
