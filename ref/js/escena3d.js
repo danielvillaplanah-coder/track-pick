@@ -720,6 +720,13 @@ export class Escena3D {
       pos = obj.clone().add(new THREE.Vector3(Math.cos(o.pitch) * Math.sin(o.yaw) * o.dist, Math.sin(o.pitch) * o.dist, Math.cos(o.pitch) * Math.cos(o.yaw) * o.dist));
       fov = 45;
     }
+    // las cámaras a ras de suelo nunca salen del césped: más allá se meterían en la grada o el banquillo
+    if ((tipo === 'libre' || tipo === 'detras' || tipo === 'celebra') && pos.y < 8) {
+      // si se iba a salir, se coloca al otro lado del jugador (dentro del campo, mirando hacia la grada)
+      if (Math.abs(pos.z) > 35.8) pos.z = 2 * obj.z - pos.z;
+      if (Math.abs(pos.x) > 56) pos.x = 2 * obj.x - pos.x;
+      pos.x = clamp(pos.x, -56, 56); pos.z = clamp(pos.z, -35.8, 35.8); pos.y = Math.max(pos.y, 0.6);
+    }
     cam.position.copy(pos);
     if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
     cam.lookAt(obj);

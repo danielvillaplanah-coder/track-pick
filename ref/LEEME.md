@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega C · mercado y pretemporada)
+# Fut Simulator (Modo jugador, entrega D1 · segunda temporada)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -119,6 +119,16 @@ Entre tus jugadas, el partido se juega de verdad en 3D:
 - **Semana 2**: Yerai te escribe (a veces cambia de equipo, a veces se queda) y, si el seleccionador te convocó, **concentración y debut con la selección** en un amistoso internacional jugable, con Herrero como míster. Si no, el **trofeo de verano** ante tu afición.
 - **🌍 Adaptación** (si te fuiste): resta un poco a tus habilidades en los partidos del club mientras no llegue a 100. Sube 10 cada semana y con la nueva acción **«Clase de idioma»** (+8). Con la selección no cuenta.
 - Escena final: arranca tu segunda temporada. Está en `data/jugador.json` (apartado `cap7` y escenas `c7_*`).
+
+### Capítulo 8 · Segunda temporada (entrega D1)
+
+- **Jornadas 1 a 9** de tu segunda liga (la de tu club nuevo si te fuiste), con la clasificación al día.
+- **Copa Continental**: si tu club entra (los mejores de su liga), juegas la **fase de grupos** (3 partidos a las 21:00 contra clubes de otros países) con su propia tabla. Los dos primeros pasan a las eliminatorias del capítulo 9.
+- **Selección**: a mitad de capítulo Herrero da su lista para un partido de clasificación. Entras si tu media de notas y tu presión lo permiten; si no, es una semana de parón para descansar.
+- **Darío Montes**, un rival que llega para quitarte el puesto: según cómo le trates acabará siendo un amigo o un choque.
+- Una escena de **vestuario** (si te quedaste) o de **añoranza** (si te fuiste), y Yerai si juega en tu misma liga.
+- Al final, el **mercado de invierno**: una oferta que puedes aceptar o rechazar (si no te adaptas, tu antiguo club te propone volver).
+- Todo está en `data/jugador.json` (apartado `cap8` y escenas `c8_*`). El capítulo 9 («Todo o nada») cerrará la temporada.
 
 Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 

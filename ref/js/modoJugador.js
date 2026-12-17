@@ -37,7 +37,7 @@ export const partida = () => { const p = X.G.cargarDe('jugador'); return p && p.
 export function resumenPortada(p) {
   const pos = J().posiciones[p.posicion]?.nombre || '';
   const club = buscarClub(p.clubDestino);
-  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap7' ? `Capítulo 7 · Semana ${p.c7?.semana || 1}` : p.paso === 'cap7fin' ? 'Pretemporada completada' : p.paso === 'cap6' ? 'Capítulo 6 · El mercado' : p.paso === 'cap6fin' ? 'Capítulo 6 completado' : p.paso === 'cap5' ? `Capítulo 5 · Semana ${p.c5?.semana || 1}` : p.paso === 'cap5fin' ? 'Primera temporada completada' : p.paso === 'cap4' ? `Capítulo 4 · Semana ${p.c4?.semana || 1}` : p.paso === 'cap4fin' ? 'Capítulo 4 completado' : p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
+  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap8' ? `Capítulo 8 · Semana ${p.c8?.semana || 1}` : p.paso === 'cap8fin' ? 'Primera vuelta completada' : p.paso === 'cap7' ? `Capítulo 7 · Semana ${p.c7?.semana || 1}` : p.paso === 'cap7fin' ? 'Pretemporada completada' : p.paso === 'cap6' ? 'Capítulo 6 · El mercado' : p.paso === 'cap6fin' ? 'Capítulo 6 completado' : p.paso === 'cap5' ? `Capítulo 5 · Semana ${p.c5?.semana || 1}` : p.paso === 'cap5fin' ? 'Primera temporada completada' : p.paso === 'cap4' ? `Capítulo 4 · Semana ${p.c4?.semana || 1}` : p.paso === 'cap4fin' ? 'Capítulo 4 completado' : p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
 }
 export function continuar(p) { X.G.usarRanura('jugador'); j = p; avanzar(); }
 export function nueva() {
@@ -325,7 +325,7 @@ function pHub() {
   const car = j.caracter, totC = car.humilde + car.ambicioso + car.rebelde || 1;
   const dom = Object.entries(car).sort((a, b) => b[1] - a[1])[0][0];
   const DOM = { humilde: '🤝 Humilde: la gente confía en ti', ambicioso: '🔥 Ambicioso: quieres comerte el mundo', rebelde: '⚡ Rebelde: nadie te dice qué hacer' };
-  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro', 'olivia', 'herrero', 'presidente', 'mister2', 'compa2'].filter((id) => j.rel[id] != null);
+  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro', 'olivia', 'herrero', 'presidente', 'mister2', 'compa2', 'montes'].filter((id) => j.rel[id] != null);
   const jugados = j.partidos.filter((p) => p.nota != null);
   const media = jugados.length ? jugados.reduce((s, p) => s + p.nota, 0) / jugados.length : 0;
   X.pantalla(`
@@ -390,7 +390,13 @@ function pHub() {
       <button class="btn primario" data-a="cap7">Empezar el capítulo 7</button>
     </article>` : j.paso === 'cap7fin' ? `<article class="tarjeta proximo-cap">
       <h3>🏁 Pretemporada completada · ${esc(club.nombre)}</h3>
-      <p class="sutil">${j.internacional ? `⭐ Internacional con ${j.internacional} partido${j.internacional > 1 ? 's' : ''}. ` : ''}${seVa() && j.adaptacion != null ? `🌍 Adaptación: <b>${j.adaptacion}/100</b>. ` : ''}La segunda temporada llegará en la próxima entrega.</p>
+      <p class="sutil">${j.internacional ? `⭐ Internacional con ${j.internacional} partido${j.internacional > 1 ? 's' : ''}. ` : ''}${seVa() && j.adaptacion != null ? `🌍 Adaptación: <b>${j.adaptacion}/100</b>. ` : ''}</p>
+      <p><b>${esc(J().cap8.titulo)}</b></p>
+      <p class="sutil">${esc(J().cap8.objetivo)}</p>
+      <button class="btn primario" data-a="cap8">Empezar el capítulo 8</button>
+    </article>` : j.paso === 'cap8fin' ? `<article class="tarjeta proximo-cap">
+      <h3>❄️ Primera vuelta completada · ${esc(club.nombre)}${j.c8?.tabla?.[club.id] ? ` · ${posicionTabla()}.º en la liga` : ''}</h3>
+      <p class="sutil">${j.c8?.invierno?.acepta ? `Has fichado en invierno por el ${esc(club.nombre)}. ` : ''}${j.c8?.grupo && !j.c8?.invierno?.acepta ? (j.c8.pasaGrupo ? '🌟 Clasificados para las eliminatorias de la Copa Continental. ' : 'Eliminados en la fase de grupos de la Copa Continental. ') : ''}Capítulo 9 · Todo o nada: la segunda vuelta, las eliminatorias europeas, la segunda convocatoria y la gala llegarán en la próxima entrega.</p>
       <span class="chip">Próximamente</span>
     </article>` : ''}
     <div class="acciones">${j.paso === 'cap2' || enSemanaPro() ? '<button class="btn primario" data-a="semana">Volver a la semana</button>' : ''}${j.vida ? '<button class="btn sec" data-a="vida">💰 Tu vida</button>' : ''}<button class="btn sec" data-a="portada">Volver a la portada</button></div>
@@ -403,6 +409,7 @@ function pHub() {
     cap5: () => { iniciarC5(); avanzar(); },
     cap6: () => { iniciarC6(); avanzar(); },
     cap7: () => { iniciarC7(); avanzar(); },
+    cap8: () => { iniciarC8(); avanzar(); },
     vida: () => pVida(),
   });
 }
@@ -413,16 +420,17 @@ const enC4 = () => j.paso === 'cap4' || j.paso === 'cap4fin';
 const enC5 = () => j.paso === 'cap5' || j.paso === 'cap5fin';
 const enC6 = () => j.paso === 'cap6' || j.paso === 'cap6fin';
 const enC7 = () => j.paso === 'cap7' || j.paso === 'cap7fin';
+const enC8 = () => j.paso === 'cap8' || j.paso === 'cap8fin';
 const conPen = (inf) => inf.tipo === 'semi' || inf.tipo === 'final';
 const seVa = () => j.c6?.decision === 'fuera';
 // capítulos 3, 4 y 5: primer equipo, sueldo y «Tu vida»
-const pro = () => enC3() || enC4() || enC5() || enC7();
+const pro = () => enC3() || enC4() || enC5() || enC7() || enC8();
 // capítulos 4 y 5: presión mediática y lesiones
-const c45 = () => enC4() || enC5() || enC7();
-const enSemanaPro = () => j.paso === 'cap3' || j.paso === 'cap4' || j.paso === 'cap5' || j.paso === 'cap7';
-const CK = () => (enC7() ? j.c7 : enC6() ? j.c6 : enC5() ? j.c5 : enC4() ? j.c4 : enC3() ? j.c3 : j.c2);
+const c45 = () => enC4() || enC5() || enC7() || enC8();
+const enSemanaPro = () => j.paso === 'cap3' || j.paso === 'cap4' || j.paso === 'cap5' || j.paso === 'cap7' || j.paso === 'cap8';
+const CK = () => (enC8() ? j.c8 : enC7() ? j.c7 : enC6() ? j.c6 : enC5() ? j.c5 : enC4() ? j.c4 : enC3() ? j.c3 : j.c2);
 // los capítulos 4 y 5 heredan acciones, charlas, quedadas, primas y muro de los anteriores
-const CF = () => (enC7() ? { ...J().cap3, ...J().cap4, ...J().cap5, ...J().cap7, mister: seVa() ? 'mister2' : J().cap3.mister, acciones: { ...J().cap3.acciones, ...(seVa() ? J().cap7.accionesFuera : {}) } } : enC6() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC5() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC4() ? { ...J().cap3, ...J().cap4 } : enC3() ? J().cap3 : J().cap2);
+const CF = () => (enC8() ? { ...J().cap3, ...J().cap4, ...J().cap5, ...J().cap8, semanas: j.c8?.partidos8?.length || 13, mister: seVa() ? 'mister2' : J().cap3.mister, acciones: { ...J().cap3.acciones, ...(seVa() ? J().cap7.accionesFuera : {}) } } : enC7() ? { ...J().cap3, ...J().cap4, ...J().cap5, ...J().cap7, mister: seVa() ? 'mister2' : J().cap3.mister, acciones: { ...J().cap3.acciones, ...(seVa() ? J().cap7.accionesFuera : {}) } } : enC6() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC5() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC4() ? { ...J().cap3, ...J().cap4 } : enC3() ? J().cap3 : J().cap2);
 const C2 = CF;
 const FIN_TXT = { campeon: '🏆 Campeones de la Copa juvenil', final: '🥈 Subcampeones de la Copa juvenil', semi: 'Eliminados en semifinales', fuera: 'Sin clasificar para la Copa' };
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [b[i], b[k]] = [b[k], b[i]]; } return b; };
@@ -437,12 +445,12 @@ const yeraiCompa = () => j.club.id === j.clubDestino.id;
 const rolDe = (conf) => (conf >= CF().titular ? 'titular' : conf >= CF().suplente ? 'suplente' : 'fuera');
 // en el capítulo 3 debutas sí o sí en la semana 3
 const rolSemana = () => {
-  if (enC7()) { const inf = infoSemana(); if (inf.rol && !(CK().lesion > 0)) return inf.rol; }
+  if (enC7() || enC8()) { const inf = infoSemana(); if (inf.rol && !(CK().lesion > 0)) return inf.rol; }
   if (c45() && CK().lesion > 0) return 'lesionado';
   const r = rolDe(CK().confianza); return enC3() && CK().semana === 3 && r === 'fuera' ? 'debut' : r;
 };
 const ROL_TXT = { titular: '🟢 Titular', suplente: '🟡 Suplente (entras en la 2.ª parte)', debut: '🟡 Convocado: debutas en los últimos minutos', fuera: '🔴 No convocado', lesionado: '🩹 Lesionado: no puedes jugar' };
-const mister = () => (enC7() && infoSemana().tipo === 'seleccion' ? personaje('herrero') : personaje(CF().mister || 'ferreira'));
+const mister = () => ((enC7() || enC8()) && infoSemana().tipo === 'seleccion' ? personaje('herrero') : personaje(CF().mister || 'ferreira'));
 const euros = (n) => `${miles(n)} €`;
 
 function iniciarC2() {
@@ -562,6 +570,7 @@ function varsC2(ry) {
     ...varsC5(ry),
     ...varsC6(),
     ...varsC7(),
+    ...varsC8(),
   };
 }
 
@@ -677,6 +686,13 @@ function simularJornada(rivalId) {
 }
 function infoSemana() {
   const c = CK();
+  if (enC8()) {
+    const P = c.partidos8[c.semana - 1], liga = X.D.ligas[j.clubDestino.liga];
+    if (P.tipo === 'liga') return { comp: `${liga.nombre} · Jornada ${P.jn}`, corto: `Jornada ${P.jn}`, rival: P.rival, tipo: 'liga' };
+    if (P.tipo === 'europa') return { comp: `Copa Continental · Fase de grupos · Jornada ${P.ronda}`, corto: `Copa Continental · J${P.ronda}`, rival: P.rival, tipo: 'europa', ronda: P.ronda };
+    if (!c.selConvocado) return { comp: 'Parón de selecciones', corto: 'Parón', rival: P.rival, tipo: 'paron' };
+    return { comp: 'Selección · Clasificación', corto: 'Selección', rival: P.rival, tipo: 'seleccion', local: c.especiales[c.selPropia], rol: (j.internacional || 0) >= 1 && mediaTemp8() >= 6.8 ? 'titular' : 'suplente' };
+  }
   if (enC7()) {
     const P = c.partidos7[c.semana - 1];
     return { ...P, rival: c.calendario[c.semana - 1], local: P.tipo === 'seleccion' ? c.especiales[c.selPropia] : null };
@@ -695,10 +711,13 @@ function escenaPendiente() {
   const c = CK();
   const visto = (k) => { if (c.vistas.includes(k)) return true; c.vistas.push(k); guardar(); return false; };
   if (c.fin) return null;
-  let fija = CF().escenasFijas[c.semana];
+  let fija = (c.escenas8 || CF().escenasFijas)[c.semana];
   // una semana puede tener varias escenas seguidas (capítulo 5: de lunes a viernes)
   if (Array.isArray(fija)) fija = fija.find((f) => !c.vistas.includes(`${c.semana}:${f}`));
   if (fija && !visto(`${c.semana}:${fija}`)) {
+    if (fija === 'c8_semana4') return seVa() ? 'c8_anoranza' : 'c8_vestuario';
+    if (fija === 'c8_lista') { c.selConvocado = convocaHerrero(); guardar(); return c.selConvocado ? 'c8_lista_si' : 'c8_lista_no'; }
+    if (fija === 'c8_rival2') return (j.rel.montes ?? 50) >= 55 ? 'c8_rival_amigo' : 'c8_rival_choque';
     if (fija === 'c7_inicio') return seVa() ? 'c7_llegada' : 'c7_casa';
     if (fija === 'c7_semana2') return j.seleccion === 'convocado' ? 'c7_seleccion' : 'c7_trofeo';
     if (fija === 'c5_ferro') return (j.rel.ferro ?? 50) >= 60 ? 'c5_ferro_brazalete' : 'c5_ferro_adios';
@@ -709,6 +728,7 @@ function escenaPendiente() {
     if (fija === 'c4_irene') return j.vida.ayudas.includes('casaIrene') ? 'c4_irene_casa' : 'c4_irene';
     return fija;
   }
+  if (enC8() && c.clubYerai && c.calendario[c.semana - 1] === c.clubYerai && !visto('yerai8')) return 'c8_yerai';
   if (c.polemica) { c.polemica = false; guardar(); return pro() ? 'c3_polemica' : 'c2_polemica'; }
   if (c45()) {
     if (!c.presionAlta && c.presion >= 80) { c.presionAlta = true; guardar(); return 'c4_presion'; }
@@ -779,9 +799,10 @@ function trasEscena(id, el) {
 function medidorC2(nombre, v, clase = '') { return `<div class="medidor"><span>${nombre}</span><div class="barra ${clase}"><i style="width:${v}%"></i></div><b>${Math.round(v)}</b></div>`; }
 
 function pSemana() {
-  if (!CK()) { if (enC7()) iniciarC7(); else if (enC5()) iniciarC5(); else if (enC4()) iniciarC4(); else if (enC3()) iniciarC3(); else iniciarC2(); }
+  if (!CK()) { if (enC8()) iniciarC8(); else if (enC7()) iniciarC7(); else if (enC5()) iniciarC5(); else if (enC4()) iniciarC4(); else if (enC3()) iniciarC3(); else iniciarC2(); }
   const C = CK();
   if (C.fin) {
+    if (enC8()) return finalC8();
     if (enC7()) return escena('c7_fin', 'cap7fin');
     if (enC5()) return finalC5();
     if (enC4()) return escena('c4_fin', 'cap4fin');
@@ -799,6 +820,7 @@ function pSemana() {
   const rol = rolSemana();
   const A = CF().acciones;
   const orden = enC7() ? [] : ordenTabla();
+  const paron = inf.tipo === 'paron';
   const loc = inf.local || dest;
   const c3 = pro(), v = j.vida, lesion = rol === 'lesionado';
   X.pantalla(`
@@ -823,17 +845,18 @@ function pSemana() {
         <p class="rol-txt">${ROL_TXT[rol]}</p>
         ${medidorC2('🔋 Forma', C.forma, 'azul')}
         ${medidorC2('🙂 Ánimo', C.animo)}
-        ${enC7() && seVa() && j.adaptacion != null ? medidorC2('🌍 Adaptación', j.adaptacion, j.adaptacion < 50 ? 'roja' : 'verde') : ''}
+        ${(enC7() || enC8()) && seVa() && j.adaptacion != null ? medidorC2('🌍 Adaptación', j.adaptacion, j.adaptacion < 50 ? 'roja' : 'verde') : ''}
         ${C.presion != null ? medidorC2('📰 Presión', C.presion, C.presion >= 70 ? 'roja' : '') : ''}
         <p class="sutil peq">${C.presion != null ? 'La presión de los medios sube con los partidos malos y la vida de lujo; si pasa de 70, te baja el ánimo cada semana. ' : ''}La forma baja con los partidos y los entrenos y afecta a tus habilidades en el campo. El ánimo cambia tu nota de partida.</p>
       </article>
       <article class="tarjeta proximo-jug">
         <h3>Próximo partido</h3>
         <p class="eyebrow">${esc(inf.comp)}</p>
-        <div class="vs">${escudo(loc)}<b>${esc(loc.corto)}${sufCap()}</b><span class="sutil">vs</span><b>${esc(rival.corto)}${sufCap()}</b>${escudo(rival)}</div>
-        <p>${ROL_TXT[rol]}</p>
+        ${paron ? '' : `<div class="vs">${escudo(loc)}<b>${esc(loc.corto)}${sufCap()}</b><span class="sutil">vs</span><b>${esc(rival.corto)}${sufCap()}</b>${escudo(rival)}</div>
+        <p>${ROL_TXT[rol]}</p>`}
         ${C.clubYerai === inf.rival ? '<p class="sutil peq">⚡ Juega Yerai.</p>' : ''}
-        <button class="btn primario ancho" data-a="partido">${lesion ? 'Ver el partido' : C.acciones > 0 ? `Ir al partido (te quedan ${C.acciones} acciones)` : 'Ir al partido'}</button>
+        ${paron ? '<p class="sutil">Esta semana juegan las selecciones y Herrero no te ha llamado. Sin partido: aprovecha para entrenar.</p>' : ''}
+        <button class="btn primario ancho" data-a="partido">${paron ? 'Terminar la semana' : lesion ? 'Ver el partido' : C.acciones > 0 ? `Ir al partido (te quedan ${C.acciones} acciones)` : 'Ir al partido'}</button>
       </article>
     </div>
     <article class="tarjeta">
@@ -857,7 +880,10 @@ function pSemana() {
         <table class="tabla-jug"><thead><tr><th></th><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody>
           ${orden.map(([id, t], k) => { const e = clubC2(id); return `<tr class="${id === dest.id ? 'mio' : ''} ${k === 3 && !c3 ? 'corte' : ''}"><td>${k + 1}</td><td>${esc(e.corto)}</td><td>${t.pj}</td><td>${t.gf - t.gc}</td><td><b>${t.pts}</b></td></tr>`; }).join('')}
         </tbody></table>
-        <p class="sutil peq">${enC5() ? 'Las dos últimas jornadas de la temporada.' : enC4() ? 'Tras estas 8 jornadas llega el derbi.' : c3 ? 'La liga sigue en el próximo capítulo.' : 'Los 4 primeros juegan la Copa juvenil.'}</p>
+        ${C.grupo ? `<h3>🌟 Copa Continental · Grupo</h3><table class="tabla-jug"><thead><tr><th></th><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody>
+          ${ordenGrupo().map(([id, t], k) => { const e = clubC2(id); return `<tr class="${id === dest.id ? 'mio' : ''} ${k === 1 ? 'corte' : ''}"><td>${k + 1}</td><td>${esc(e.corto)}</td><td>${t.pj}</td><td>${t.gf - t.gc}</td><td><b>${t.pts}</b></td></tr>`; }).join('')}
+        </tbody></table>` : ''}
+        <p class="sutil peq">${enC8() ? `Primera vuelta de la segunda temporada.${C.grupo ? ' Los 2 primeros del grupo pasan a las eliminatorias.' : ''}` : enC5() ? 'Las dos últimas jornadas de la temporada.' : enC4() ? 'Tras estas 8 jornadas llega el derbi.' : c3 ? 'La liga sigue en el próximo capítulo.' : 'Los 4 primeros juegan la Copa juvenil.'}</p>
       </article>`}
     </div>
     <div class="acciones"><button class="btn sec" data-a="ficha">Ficha del jugador</button><button class="btn sec" data-a="portada">Portada</button></div>
@@ -952,6 +978,151 @@ function pResumen(despues) {
     </article>
     <div class="acciones"><button class="btn primario" data-a="seguir">Continuar</button></div>
   </section>`, { seguir: () => despues() });
+}
+
+// ================= Capítulo 8 · Segunda temporada (primera vuelta) =================
+function iniciarC8() {
+  j.paso = 'cap8';
+  const c7 = j.c7 || {}, dest = buscarClub(j.clubDestino), liga = X.D.ligas[j.clubDestino.liga];
+  const otros = shuffle(liga.equipos.filter((e) => e.id !== dest.id));
+  const equipos = liga.equipos.map((e) => ref(liga, e));
+  const tabla = Object.fromEntries(liga.equipos.map((e) => [e.id, { pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 }]));
+  // ¿jugamos en Europa? Si te quedaste, por la posición final; si te fuiste, si el club es de los fuertes de su liga
+  const rank = [...liga.equipos].sort((a, b) => b.nivel - a.nivel).findIndex((e) => e.id === dest.id);
+  const posAnt = j.c5?.tabla ? Object.entries(j.c5.tabla).sort((a, b) => b[1].pts - a[1].pts || (b[1].gf - b[1].gc) - (a[1].gf - a[1].gc)).findIndex(([id]) => id === dest.id) + 1 : 0;
+  const europa = seVa() ? rank <= 2 : (posAnt > 0 ? posAnt <= 3 : rank <= 2);
+  let grupo = null; const rivalesE = [];
+  if (europa) {
+    const paisD = paisDeLiga(j.clubDestino.liga).id;
+    for (const pa of shuffle(X.D.paises.filter((x) => x.id !== paisD)).slice(0, 3)) {
+      const lg = primera(pa.id), eq = [...lg.equipos].sort((a, b) => Math.abs(a.nivel - dest.nivel) - Math.abs(b.nivel - dest.nivel))[Math.floor(Math.random() * 3)];
+      equipos.push(ref(lg, eq)); rivalesE.push(eq.id);
+    }
+    grupo = Object.fromEntries([dest.id, ...rivalesE].map((id) => [id, { pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 }]));
+  }
+  // selección: rival de clasificación
+  const sels = X.D.selecciones, mia = sels.find((x) => x.pais === j.pais) || sels[0];
+  const rivalS = pick(sels.filter((x) => x.id !== mia.id));
+  const ob = (x) => ({ id: x.id, nombre: x.nombre, corto: x.corto, abrev: x.abrev, colores: x.colores, nivel: x.nivel });
+  const especiales = { [mia.id]: ob(mia), [rivalS.id]: ob(rivalS) };
+  // calendario: 9 jornadas + 3 de Europa + 1 ventana de selecciones
+  const L = otros.slice(0, 9).map((e, k) => ({ tipo: 'liga', jn: k + 1, rival: e.id }));
+  const S = { tipo: 'seleccion', rival: rivalS.id };
+  const E = rivalesE.map((id, k) => ({ tipo: 'europa', ronda: k + 1, rival: id }));
+  const partidos8 = europa ? [L[0], L[1], E[0], L[2], L[3], S, E[1], L[4], L[5], E[2], L[6], L[7], L[8]] : [L[0], L[1], L[2], L[3], S, L[4], L[5], L[6], L[7], L[8]];
+  const sem = (f) => partidos8.findIndex(f) + 1;
+  const escenas8 = {};
+  const pon = (k, id) => { (escenas8[k] = escenas8[k] || []).push(id); };
+  pon(1, 'c8_inicio'); pon(2, 'c8_rival'); if (europa) pon(sem((x) => x.tipo === 'europa'), 'c8_europa');
+  pon(4, 'c8_semana4'); pon(sem((x) => x.tipo === 'seleccion'), 'c8_lista'); pon(partidos8.length - 2, 'c8_rival2');
+  // Yerai: ¿juega en tu liga?
+  const yRef = j.yerai7 || (j.c4?.clubYerai ? { liga: j.c5?.equipos?.[0]?.liga || j.clubDestino.liga, id: j.c4.clubYerai } : null);
+  const clubYerai = yRef && yRef.liga === liga.id && yRef.id !== dest.id ? yRef.id : null;
+  j.c8 = {
+    semana: 1, jornada0: 0, confianza: clamp(c7.confianza ?? 60, 40, 90), forma: 90, animo: clamp(c7.animo ?? 65, 40, 90), acciones: 2,
+    equipos, calendario: partidos8.map((x) => x.rival), partidos8, escenas8, especiales, selPropia: mia.id, selConvocado: null, tabla, grupo,
+    vistas: [], muro: [], objetivo: null, polemica: false, fin: null, ultimoRival: '', balance: null,
+    presion: clamp(c7.presion ?? 30, 0, 100), lesion: 0, forzado: false, caprichos: [], clubYerai, inicio: j.partidos.length, invierno: null, finPaso: 0,
+  };
+  j.rel.montes = j.rel.montes ?? 50;
+  guardar();
+}
+function mediaTemp8() {
+  const c = j.c8; if (!c) return 0;
+  const js = j.partidos.slice(c.inicio).filter((p) => p.nota != null && p.tipo !== 'seleccion');
+  return js.length ? js.reduce((a, p) => a + p.nota, 0) / js.length : 6.3;
+}
+function convocaHerrero() {
+  const m = mediaTemp8(), pr = j.c8.presion;
+  if (j.seleccion === 'convocado') return m >= 6.1 && pr < 80;
+  return m >= 6.6 && pr < 75;
+}
+const ordenGrupo = () => Object.entries(CK().grupo).sort((a, b) => b[1].pts - a[1].pts || (b[1].gf - b[1].gc) - (a[1].gf - a[1].gc) || b[1].gf - a[1].gf);
+function jornadaGrupo(inf, gf, gc) {
+  const G = CK().grupo, sumG = (id, a, b) => { const t = G[id]; t.pj++; t.gf += a; t.gc += b; if (a > b) { t.g++; t.pts += 3; } else if (a === b) { t.e++; t.pts++; } else t.p++; };
+  sumG(j.clubDestino.id, gf, gc); sumG(inf.rival, gc, gf);
+  const resto = Object.keys(G).filter((id) => id !== j.clubDestino.id && id !== inf.rival);
+  if (resto.length === 2) {
+    const a = clubC2(resto[0]), b = clubC2(resto[1]);
+    const ga = poisson(clamp(1.3 + (a.nivel - b.nivel) / 40, 0.4, 2.6)), gb = poisson(clamp(1.2 + (b.nivel - a.nivel) / 40, 0.4, 2.6));
+    sumG(a.id, ga, gb); sumG(b.id, gb, ga);
+  }
+}
+// mercado de invierno: una oferta inesperada al final de la primera vuelta
+function ofertaInvierno() {
+  const dest = buscarClub(j.clubDestino), v = j.vida, m = mediaTemp8();
+  const ant = j.c6?.clubAnterior && j.c6.clubAnterior.id !== dest.id ? j.c6.clubAnterior : null;
+  if (seVa() && ant && (j.adaptacion ?? 100) < 55) {
+    return { ...ant, vuelta: true, sueldo: Math.round((v.sueldo * 1.05) / 500) * 500, prima: Math.round((v.sueldo * 4) / 5000) * 5000 };
+  }
+  const paisD = paisDeLiga(j.clubDestino.liga).id;
+  const cands = X.D.paises.filter((pa) => pa.id !== paisD && pa.id !== j.pais).map((pa) => { const lg = primera(pa.id); const top = [...lg.equipos].sort((a, b) => b.nivel - a.nivel)[0]; return { lg, top }; })
+    .filter((x) => x.top.nivel > dest.nivel).sort((a, b) => b.top.nivel - a.top.nivel);
+  const c = cands.length ? cands[Math.floor(Math.random() * Math.min(3, cands.length))] : null;
+  if (!c) return null;
+  const fac = clamp(1.6 + (m - 6.5) * 0.6 + Math.random() * 0.4, 1.3, 2.5);
+  return { ...ref(c.lg, c.top), sueldo: Math.round((v.sueldo * fac) / 500) * 500, prima: Math.round((v.sueldo * fac * 12) / 5000) * 5000, papel: m >= 7 ? 'titular' : 'rotacion' };
+}
+const PASOS_FIN8 = ['c8_invierno', 'decision', 'c8_fin'];
+function finalC8() {
+  const C = j.c8, paso = PASOS_FIN8[C.finPaso || 0];
+  const sigue = () => { C.finPaso = (C.finPaso || 0) + 1; guardar(); finalC8(); };
+  if (C.grupo && C.pasaGrupo == null) { C.pasaGrupo = ordenGrupo().findIndex(([id]) => id === j.clubDestino.id) <= 1; guardar(); }
+  if (C.invierno == null) { C.invierno = ofertaInvierno() || false; guardar(); }
+  if (paso === 'c8_invierno') return C.invierno ? escena(C.invierno.vuelta ? 'c8_invierno_vuelta' : 'c8_invierno', sigue) : sigue();
+  if (paso === 'decision') return C.invierno ? pInvierno(sigue) : sigue();
+  if (paso === 'c8_fin') return escena('c8_fin', 'cap8fin');
+  j.paso = 'cap8fin'; guardar(); avanzar();
+}
+function pInvierno(despues) {
+  const C = j.c8, o = C.invierno, c = buscarClub(o), liga = X.D.ligas[o.liga], v = j.vida, P = J().cap6.paises[paisDeLiga(o.liga).id] || {};
+  X.pantalla(`
+  <section class="tarjeta mercado-jug">
+    <p class="eyebrow">Capítulo 8 · Mercado de invierno</p>
+    <h2>${o.vuelta ? '¿Vuelves a casa?' : 'Una oferta que nadie esperaba'}</h2>
+    <p class="sutil">Ahora cobras <b>${euros(v.sueldo)}/semana</b>. Tienes hasta mañana para decidir.</p>
+    <div class="ofertas-lista">
+      <div class="oferta-club oferta-merc" style="--c1:${c.colores[0]};--c2:${c.colores[1]}">
+        <span class="franja"></span>
+        <span class="cab">${escudo(c)}<b>${esc(c.nombre)}</b><span class="chip">${o.vuelta ? '🏠 Tu antiguo club' : '✈️ Extranjero'}</span></span>
+        <span class="sutil peq">${esc(liga.nombre)} · ${esc(c.ciudad || '')} · nivel ${c.nivel}</span>
+        <span class="datos"><span>💶 Sueldo: <b>${euros(o.sueldo)}/sem.</b></span><span>✍️ Prima: <b>${euros(o.prima)}</b></span></span>
+        ${o.vuelta ? '<span class="txt">Vuelves con tu gente. Tu adaptación deja de importar.</span>' : `<span class="txt">⚽ ${esc(PAPEL[o.papel] || '')}</span><span class="sutil peq">🗣️ Idioma: ${esc(P.idioma || '—')} · ${esc(P.ambiente || '')}</span>`}
+        ${C.grupo && !o.vuelta ? '<span class="sutil peq">Ojo: con tu nuevo club no podrás jugar la Copa Continental esta temporada.</span>' : ''}
+      </div>
+    </div>
+    <div class="acciones"><button class="btn sec" data-a="no">Me quedo</button><button class="btn primario" data-a="si">${o.vuelta ? 'Vuelvo' : 'Acepto'}</button></div>
+  </section>`, {
+    no: () => { o.acepta = false; aplicar({ confianza: 6, rel: { mister2: seVa() ? 4 : 0, aldana: seVa() ? 0 : 4 } }); guardar(); aviso('<h3>Te quedas</h3><p>El vestuario se entera de que has dicho que no. Eso se valora.</p>', despues); },
+    si: () => {
+      o.acepta = true;
+      const com = v.agente ? Math.round(o.prima * v.comision) : 0, antes = v.sueldo;
+      v.sueldo = o.sueldo; v.dinero += o.prima - com;
+      j.clubDestino = { liga: o.liga, id: o.id }; j.capitan = false;
+      if (o.vuelta) { j.c6.decision = 'casa'; j.c6.paisNuevo = null; j.fuera = false; j.adaptacion = null; aplicar({ rel: { quique: 8, irene: 6 }, seguidores: 15000 }); }
+      else { j.c6.decision = 'fuera'; j.c6.paisNuevo = paisDeLiga(o.liga).id; j.fuera = true; j.adaptacion = 30; j.rel.mister2 = 50; j.rel.compa2 = 50; aplicar({ seguidores: 30000, rel: { quique: -4 } }); }
+      guardar();
+      aviso(`<h3>✍️ Fichaje de invierno</h3><p>Sueldo: <b>${euros(antes)}</b> → <b>${euros(v.sueldo)}/semana</b>. Prima: <b>${euros(o.prima)}</b>${com ? ` (Olivia se queda ${euros(com)})` : ''}.</p>${o.vuelta ? '' : '<p>🌍 Adaptación: vuelves a empezar en 30/100.</p>'}`, despues);
+    },
+  });
+}
+function varsC8() {
+  const c = j.c8;
+  if (!c) return {};
+  const club = buscarClub(j.clubDestino), o = c.invierno, oc = o ? buscarClub(o) : null;
+  const eu = c.partidos8.find((x) => x.tipo === 'europa'), rivalE = eu ? clubC2(eu.rival) : null;
+  const pos = c.tabla?.[j.clubDestino.id] ? posicionTabla() : 0, m = mediaTemp8();
+  return {
+    lineaInicio8: seVa() ? `Primera jornada de liga con el ${club?.nombre}. En la grada hay una pancarta en ${J().cap6.paises[j.c6?.paisNuevo]?.idioma || 'otro idioma'} con tu nombre mal escrito.` : `Primera jornada de tu segunda temporada en el ${club?.nombre}. Ya no eres la sorpresa: ahora todos te esperan.`,
+    rivalEuropa: rivalE?.nombre || 'el rival', europaTxt: c.grupo ? 'Además, este año jugáis la Copa Continental.' : 'Este año no hay Europa: todo está en la liga.',
+    lineaHerrero8: c.selConvocado ? (j.internacional ? 'Vuelves a estar en la lista. Esta vez es un partido de clasificación: aquí ya no hay amistosos.' : 'Te he estado siguiendo. Estás en la lista para la clasificación. Es tu oportunidad.')
+      : (j.seleccion === 'convocado' ? 'Esta vez no vas. Tu nivel ha bajado y con esa presión encima no te quiero aquí. Vuelve a ser tú.' : 'Todavía no. Te sigo, pero necesito ver más.'),
+    exprHerrero8: c.selConvocado ? 'sonrisa' : 'serio',
+    mediaTemp: fmt(m), posLiga: pos ? `${pos}.º` : '',
+    lineaFin8: `Acaba la primera vuelta${pos ? ` y vais ${pos}.º` : ''}.${c.grupo && !(o && o.acepta) ? (c.pasaGrupo ? ' En Europa, pasáis a las eliminatorias.' : ' En Europa, eliminados en la fase de grupos.') : ''} Tu nota media: ${fmt(m)}.`,
+    clubInvierno: oc?.nombre || '', sueldoInvierno: o ? euros(o.sueldo) : '',
+    lineaDecisionInv: o ? (o.acepta ? `Ahora juegas en el ${club?.nombre}. Nueva ciudad a mitad de temporada.` : `Has dicho que no al ${oc?.nombre}. Sigues en el ${club?.nombre}.`) : 'En invierno no ha llegado ninguna oferta. Mejor: así solo piensas en jugar.',
+  };
 }
 
 // ================= Capítulo 7 · La pretemporada =================
@@ -1285,6 +1456,7 @@ function pEntreno(tipo, hab) {
 
 function charlaPrevia() {
   const C = CK(), inf = infoSemana(), rol = C.forzado || j.capitanHoy ? 'titular' : rolSemana();
+  if (inf.tipo === 'paron') { cerrarSemana(inf, 0, 0, false); guardar(); return aviso('<h3>🗓️ Parón de selecciones</h3><p>Ves a la selección por la tele. Te prometes que la próxima vez estarás ahí.</p>', pSemana); }
   const fer = mister();
   if (rol === 'lesionado') {
     return X.abrirModal(`<div class="charla"><span class="mini-ret grande">${retrato(fer.aspecto, 'neutral')}</span><div><b>${esc(fer.nombre)}</b><p>«Primero, curarte. El equipo te necesita entero, no a medias.»</p></div></div>
@@ -1313,7 +1485,9 @@ function partidoC2() {
   const k = C.forma / 100;
   const forz = C.forzado === true ? 0.85 : C.forzado ? 0.93 : 1;
   const hab = Object.fromEntries(Object.entries(j.hab).map(([h, v]) => [h, Math.round(v * (0.82 + 0.18 * k) * forz * adapt)]));
-  const factores = inf.tipo === 'seleccion' ? {
+  const factores = inf.tipo === 'europa' ? {
+    horario: '21:00', clima: pick(['soleado', 'nublado', 'lluvia']), cesped: 'bueno', aforo: 'grande',
+  } : inf.tipo === 'seleccion' ? {
     horario: '21:00', clima: 'soleado', cesped: 'bueno', aforo: 'grande',
   } : inf.tipo === 'amistoso' ? {
     horario: pick(['19:00', '21:00']), clima: pick(['soleado', 'nublado']), cesped: 'bueno', aforo: inf.gira ? 'mediano' : 'grande',
@@ -1329,7 +1503,7 @@ function partidoC2() {
   X.pantalla('<section class="pj-cont"></section>', {});
   const pj = new PartidoJugador(document.querySelector('.pj-cont'), {
     local, visitante, mio: 'L', titulo: inf.comp, duracion: 90,
-    momentos: (rol === 'titular' ? (inf.tipo === 'liga' ? 4 : 5) : 2) + (j.capitanHoy ? 1 : 0) + (inf.derbi ? 1 : 0), minutos: rol === 'titular' ? [0, 90] : rol === 'debut' ? [75, 90] : [60, 90],
+    momentos: (rol === 'titular' ? (inf.tipo === 'liga' ? 4 : 5) : 2) + (j.capitanHoy ? 1 : 0) + (inf.derbi || inf.tipo === 'europa' ? 1 : 0), minutos: rol === 'titular' ? [0, 90] : rol === 'debut' ? [75, 90] : [60, 90],
     nivelPropio: nivelCap(dest) + 2, nivelRival: rivalNivel(inf.rival), factores, notaInicial: 6 + (C.animo - 50) / 100 + (inf.derbi && C.estudio ? 0.3 : 0),
     yo: { nombre: j.nombre, dorsal: j.dorsal, posicion: j.posicion, hab, aspecto: aspecto3d() },
   }, (r) => trasPartidoC2(r, inf, local, visitante, rol));
@@ -1342,7 +1516,9 @@ function penaltis(nota) { return Math.random() < clamp(0.45 + (nota - 6) * 0.05,
 function cerrarSemana(inf, gf, gc, ganaPen) {
   const C = CK();
   if (pro()) {
-    if (!enC7()) { sumar(j.clubDestino.id, gf, gc); sumar(inf.rival, gc, gf); simularJornada(inf.rival); }
+    if (inf.tipo === 'liga') { sumar(j.clubDestino.id, gf, gc); sumar(inf.rival, gc, gf); simularJornada(inf.rival); }
+    if (inf.tipo === 'europa') jornadaGrupo(inf, gf, gc);
+    if (enC8() && seVa() && j.adaptacion != null) j.adaptacion = clamp(j.adaptacion + 6, 0, 100);
     if (enC7() && seVa() && j.adaptacion != null) j.adaptacion = clamp(j.adaptacion + 10, 0, 100);
     if (inf.tipo === 'seleccion') j.internacional = (j.internacional || 0) + 1;
     semanaDinero();
@@ -1423,14 +1599,14 @@ function trasPartidoC2(r, inf, local, visitante, rol) {
   const mejora = pick(Object.keys(base).sort((a, b) => base[b] - base[a]).slice(0, 3));
   const sube = nota >= 7.5 ? 2 : nota >= 6 ? 1 : 0;
   if (sube) j.hab[mejora] = clamp(j.hab[mejora] + sube, 1, 99);
-  const mult = inf.tipo === 'seleccion' ? 4 : pro() ? 2.5 : inf.tipo === 'liga' ? 1 : 1.8;
+  const mult = inf.tipo === 'seleccion' ? 4 : inf.tipo === 'europa' ? 3.2 : pro() ? 2.5 : inf.tipo === 'liga' ? 1 : 1.8;
   const ganSeg = Math.round(Math.max(0, (nota - 5) * 400 + r.goles * 1100 + r.asist * 500 + (gana ? 300 : 0)) * mult * (inf.derbi ? 1.6 : 1));
   j.seguidores += ganSeg;
   // primas del contrato profesional
   let primas = 0;
-  if (pro() && inf.tipo === 'liga') {
-    const P = CF().primas;
-    primas = r.goles * P.gol + r.asist * P.asistencia + (gana ? P.victoria : 0);
+  if (pro() && (inf.tipo === 'liga' || inf.tipo === 'europa')) {
+    const P = CF().primas, xE = inf.tipo === 'europa' ? 2 : 1;
+    primas = (r.goles * P.gol + r.asist * P.asistencia + (gana ? P.victoria : 0)) * xE;
     j.vida.dinero += primas;
   }
   // capítulo 4: presión de los medios y riesgo de recaída si forzaste
@@ -1457,7 +1633,7 @@ function trasPartidoC2(r, inf, local, visitante, rol) {
     <p class="sutil">${r.goles} gol${r.goles === 1 ? '' : 'es'} · ${r.asist} asistencia${r.asist === 1 ? '' : 's'} · +${miles(ganSeg)} seguidores</p>
     ${recaida ? '<p class="mal">🩹 Al final del partido notas un pinchazo. Recaída: <b>tres semanas de baja</b>.</p>' : ''}
     ${dPres ? `<p class="sutil peq">📰 Presión mediática ${dPres > 0 ? '+' : ''}${dPres}</p>` : ''}
-    ${pro() && inf.tipo === 'liga' ? `<p class="primas">💶 Primas: <b>${euros(primas)}</b>${primas ? ` <span class="sutil peq">(${[r.goles ? `${r.goles} gol` : '', r.asist ? `${r.asist} asist.` : '', gana ? 'victoria' : ''].filter(Boolean).join(' · ')})</span>` : ''}</p>` : ''}
+    ${pro() && (inf.tipo === 'liga' || inf.tipo === 'europa') ? `<p class="primas">💶 Primas: <b>${euros(primas)}</b>${primas ? ` <span class="sutil peq">(${[r.goles ? `${r.goles} gol` : '', r.asist ? `${r.asist} asist.` : '', gana ? 'victoria' : ''].filter(Boolean).join(' · ')})</span>` : ''}</p>` : ''}
     <p class="objetivo ${cumple ? 'bien' : 'mal'}">${cumple ? '✅' : '❌'} Objetivo del míster: ${esc(C.objetivo?.texto || '')}</p>
     <ul class="lista-ef">${lineaEfectos(ef)}${sube ? `<li class="bueno">📈 ${NOMBRE_HAB[mejora]} +${sube}</li>` : ''}</ul>
     <div class="publicar">
@@ -1696,5 +1872,7 @@ const PASOS = {
   cap6fin: () => pHub(),
   cap7: () => pSemana(),
   cap7fin: () => pHub(),
+  cap8: () => pSemana(),
+  cap8fin: () => pHub(),
 };
 function avanzar() { (PASOS[j.paso] || PASOS.hub)(); }

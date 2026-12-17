@@ -241,6 +241,20 @@
         "ropa": "#2a2a2a",
         "ropa2": "#f4f4f2"
       }
+    },
+    "montes": {
+      "nombre": "Darío Montes",
+      "rol": "Delantero veterano · rival por tu puesto",
+      "aspecto": {
+        "piel": "#d9a577",
+        "pelo": "#2a1a10",
+        "peinado": "corto",
+        "ojos": "#3a2a1a",
+        "edad": 31,
+        "ropa": "#2a2a2a",
+        "ropa2": "#f4f4f2",
+        "barba": true
+      }
     }
   },
   "posiciones": {
@@ -6216,6 +6230,891 @@
           "Fin de la pretemporada. Continuará en la próxima entrega: la segunda temporada."
         ]
       ]
+    },
+    "c8_inicio": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 8 · Segunda temporada",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "{lineaInicio8}"
+        ],
+        [
+          "narrador",
+          null,
+          "{europaTxt}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Saludas a la grada antes del calentamiento, uno a uno.",
+          "efectos": {
+            "seguidores": 4000,
+            "animo": 4,
+            "adaptacion": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "La grada responde con tu nombre. Mal pronunciado, pero con cariño."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Te pones como objetivo diez goles en la primera vuelta.",
+          "efectos": {
+            "animo": 5,
+            "presion": 3
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Lo apuntas en un papel y lo pegas en la taquilla."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Dices en zona mixta que este año la liga se queda pequeña.",
+          "efectos": {
+            "seguidores": 8000,
+            "presion": 8
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El titular sale en todas las portadas. Los rivales lo recortan y lo cuelgan en su vestuario."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_rival": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 8 · Un rival en casa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "El club ha fichado a Darío Montes: treinta y un años, internacional, y juega en tu puesto."
+        ],
+        [
+          "montes",
+          "neutral",
+          "Así que tú eres el chaval del que habla todo el mundo. Vengo a jugar, no a hacer amigos. Pero si me preguntas algo, te contestaré."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "«Encantado. Seguro que aprendo mucho de ti»",
+          "efectos": {
+            "rel": {
+              "montes": 10
+            },
+            "confianza": -2
+          },
+          "respuesta": [
+            [
+              "montes",
+              "sonrisa",
+              "Primera lección: llega antes que yo al entreno. Si puedes."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "«El puesto es mío. Te va a tocar el banquillo»",
+          "efectos": {
+            "rel": {
+              "montes": -6
+            },
+            "confianza": 3,
+            "animo": 3
+          },
+          "respuesta": [
+            [
+              "montes",
+              "sonrisa",
+              "Me gusta. Así me lo pones más fácil para disfrutar."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Ni le das la mano.",
+          "efectos": {
+            "rel": {
+              "montes": -12
+            },
+            "confianza": -3
+          },
+          "respuesta": [
+            [
+              "montes",
+              "serio",
+              "Vale. Ya nos veremos en el campo."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_europa": {
+      "fondo": "tunel",
+      "titulo": "Capítulo 8 · Noche europea",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Primera noche de la Copa Continental. El {rivalEuropa} en el túnel. El estadio entero canta el himno de la competición."
+        ],
+        [
+          "narrador",
+          null,
+          "Se te pone la piel de gallina. De niño veías esto en el bar de El Hoyo con Quique."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Le mandas a Quique un audio desde el túnel: «Esto es por nosotros».",
+          "efectos": {
+            "rel": {
+              "quique": 6
+            },
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "«¡¡QUE ESTÁS EN EUROPA, TÍO!!» (audio de dos minutos gritando)."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Te concentras. Esta noche te ve todo el continente.",
+          "efectos": {
+            "animo": 4,
+            "confianza": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Respiras hondo. Suena el silbato."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Le dices al capitán rival que se prepare para sufrir.",
+          "efectos": {
+            "presion": 4,
+            "seguidores": 5000
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El capitán rival se ríe. Hasta el árbitro os mira."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_vestuario": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 8 · Problemas en el vestuario",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "El fichaje más caro del verano no se integra. Llega tarde, no pasa el balón y en el vestuario ya hay grupitos."
+        ],
+        [
+          "aldana",
+          "preocupado",
+          "Tú conoces este vestuario mejor que nadie. Necesito que lo arregles antes de que se rompa."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Lo invitas a cenar con el grupo de siempre para integrarlo.",
+          "efectos": {
+            "confianza": 6,
+            "rel": {
+              "aldana": 5
+            },
+            "animo": 3
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Tres cenas después, el fichaje se ríe en el vestuario. En el campo empieza a pasarte el balón."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Le dices delante de todos que aquí se corre o se sienta.",
+          "efectos": {
+            "confianza": 3,
+            "presion": 3
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "sonrisa",
+              "Duro. Pero a veces hace falta."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No es tu problema. Que lo arregle el míster.",
+          "efectos": {
+            "confianza": -6,
+            "rel": {
+              "aldana": -6
+            }
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "enfadado",
+              "Pensaba que eras uno de los nuestros."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_anoranza": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 8 · Lejos de casa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Domingo por la noche en {ciudadNueva}. Llueve. Has cenado solo otra vez."
+        ],
+        [
+          "irene",
+          "sonrisa",
+          "Por videollamada: «Tomás y yo hemos mirado vuelos. ¿Te viene bien que vayamos el mes que viene?»"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Les pagas el viaje a Irene y a Tomás.",
+          "efectos": {
+            "dinero": -6000,
+            "rel": {
+              "irene": 8,
+              "tomas": 8
+            },
+            "animo": 10,
+            "adaptacion": 6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Tomás se pasa el fin de semana preguntando a todo el mundo por el fútbol local en un idioma que no habla."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Te traes a Quique a vivir contigo una temporada.",
+          "efectos": {
+            "dinero": -30000,
+            "rel": {
+              "quique": 12
+            },
+            "animo": 8,
+            "adaptacion": 10
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "¡Tío, aquí hay un bar que pone los partidos de El Hoyo! Bueno, no. Pero lo voy a montar."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Les dices que estás bien. Que no hace falta.",
+          "efectos": {
+            "animo": -6,
+            "rel": {
+              "irene": -4
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "Vale. Pero sé que no estás bien."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_lista_si": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 8 · La lista",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Ventana de selecciones. Julián Herrero da la lista por televisión."
+        ],
+        [
+          "herrero",
+          "{exprHerrero8}",
+          "{lineaHerrero8}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Lo celebras en silencio y llamas a Tomás.",
+          "efectos": {
+            "rel": {
+              "tomas": 4
+            },
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "feliz",
+              "Hoy invito yo en El Hoyo. Bueno, tú pagas, pero invito yo."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Te marcas el objetivo de ser titular con la selección.",
+          "efectos": {
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Lo escribes en tu libreta, debajo de los diez goles."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Publicas una foto con la camiseta antes que nadie.",
+          "efectos": {
+            "seguidores": 12000,
+            "rel": {
+              "herrero": -4
+            }
+          },
+          "respuesta": [
+            [
+              "herrero",
+              "serio",
+              "Te dije que esto no se hace."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_lista_no": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 8 · La lista",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Ventana de selecciones. Julián Herrero da la lista por televisión. Tu nombre no aparece."
+        ],
+        [
+          "herrero",
+          "{exprHerrero8}",
+          "{lineaHerrero8}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "«Tiene razón. Me lo tengo que ganar»",
+          "efectos": {
+            "confianza": 4,
+            "animo": -2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Al día siguiente eres el primero en llegar al entreno."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Usas la rabia para entrenar el doble esta semana.",
+          "efectos": {
+            "forma": -8,
+            "hab": {
+              "tiro": 1
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El preparador te tiene que sacar del gimnasio a las diez de la noche."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Dices en redes que hay jugadores en la lista que no lo merecen.",
+          "efectos": {
+            "seguidores": 9000,
+            "presion": 10,
+            "rel": {
+              "herrero": -10
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Herrero no responde. No le hace falta."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_rival_amigo": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 8 · Darío Montes",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Después del entreno, Darío Montes se queda contigo a tirar a puerta."
+        ],
+        [
+          "montes",
+          "sonrisa",
+          "Mira, chaval: el año que viene me voy. Quiero que el puesto se quede en buenas manos. Te enseño un par de cosas que nadie me enseñó a mí."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Aceptas y te quedas cada día una hora más.",
+          "efectos": {
+            "hab": {
+              "tiro": 2
+            },
+            "rel": {
+              "montes": 6
+            },
+            "forma": -6
+          },
+          "respuesta": [
+            [
+              "montes",
+              "feliz",
+              "Así se hace. Ahora tira con la izquierda. Otra vez."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Le pides que te enseñe a moverte en el área como él.",
+          "efectos": {
+            "hab": {
+              "cabeza": 1,
+              "tiro": 1
+            },
+            "rel": {
+              "montes": 4
+            }
+          },
+          "respuesta": [
+            [
+              "montes",
+              "sonrisa",
+              "El secreto es que el central nunca sepa dónde estás. Ni tú."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "«Gracias, pero aprendo solo»",
+          "efectos": {
+            "rel": {
+              "montes": -8
+            }
+          },
+          "respuesta": [
+            [
+              "montes",
+              "neutral",
+              "Como quieras. La oferta caduca."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_rival_choque": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 8 · Darío Montes",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "En el entreno, Darío Montes te entra fuerte por detrás. El vestuario se queda en silencio."
+        ],
+        [
+          "montes",
+          "enfadado",
+          "¿Qué pasa? ¿El niño bonito no aguanta un poco de contacto?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Te levantas y le das la mano. «Sigamos»",
+          "efectos": {
+            "rel": {
+              "montes": 8
+            },
+            "confianza": 4
+          },
+          "respuesta": [
+            [
+              "montes",
+              "neutral",
+              "…Vale. Tienes más cabeza de lo que pensaba."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Le respondes con un caño en la siguiente jugada.",
+          "efectos": {
+            "rel": {
+              "montes": -4
+            },
+            "confianza": 3,
+            "seguidores": 3000
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El vestuario estalla en risas. Montes no se ríe."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Os encaráis y hay que separaros.",
+          "efectos": {
+            "rel": {
+              "montes": -10
+            },
+            "confianza": -6,
+            "presion": 6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El míster os multa a los dos. Alguien lo filtra a la prensa esa misma tarde."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_yerai": {
+      "fondo": "tunel",
+      "titulo": "Capítulo 8 · Otra vez Yerai",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Esta semana jugáis contra el equipo de Yerai. Os cruzáis en el túnel antes del calentamiento."
+        ],
+        [
+          "yerai",
+          "{exprYerai7}",
+          "Cada vez que nos vemos hay más cámaras, ¿eh, barrio?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Le das un abrazo delante de todos.",
+          "efectos": {
+            "rel": {
+              "yerai": 6
+            },
+            "seguidores": 4000
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sonrisa",
+              "Venga, que no se diga. Pero hoy no te regalo nada."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "«Hoy te toca mirarme desde atrás»",
+          "efectos": {
+            "rel": {
+              "yerai": -2
+            },
+            "animo": 3
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "neutral",
+              "Eso dijiste la última vez."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Pasas de largo sin mirarle.",
+          "efectos": {
+            "rel": {
+              "yerai": -6
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "serio",
+              "Como quieras."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_invierno": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 8 · Mercado de invierno",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Diciembre. Una semana antes de Navidad suena el teléfono."
+        ],
+        [
+          "olivia",
+          "sorpresa",
+          "No te lo vas a creer: el {clubInvierno} pregunta por ti. Ahora. A mitad de temporada. Ofrecen {sueldoInvierno} a la semana."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Me pilla a mitad de temporada… Lo pienso con calma.",
+          "efectos": {},
+          "respuesta": [
+            [
+              "olivia",
+              "neutral",
+              "Piensa rápido. Estas cosas caducan."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "¿Ese club? Escucho todo lo que tengan que decir.",
+          "efectos": {
+            "rel": {
+              "olivia": 4
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "feliz",
+              "Sabía que dirías eso."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Que esperen al verano si me quieren.",
+          "efectos": {
+            "imagen": 2
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "sonrisa",
+              "Si quieren, esperarán. Pero antes mira los números."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_invierno_vuelta": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 8 · Una llamada de casa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Diciembre. Sigues sin terminar de adaptarte a {ciudadNueva}. Suena el teléfono: es Ignacio Valcárcel, el presidente de tu antiguo club."
+        ],
+        [
+          "presidente",
+          "sonrisa",
+          "Aquí sigue habiendo un sitio para ti. Vuelve a casa, {nombre}. El barrio te espera."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Gracias por acordarse de mí, presidente.",
+          "efectos": {
+            "rel": {
+              "presidente": 6
+            }
+          },
+          "respuesta": [
+            [
+              "presidente",
+              "feliz",
+              "Nunca nos olvidamos de los nuestros."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Volver sería un paso atrás… o no.",
+          "efectos": {},
+          "respuesta": [
+            [
+              "presidente",
+              "neutral",
+              "Piénsalo. Pero no tardes."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Me fui por algo. No es tan fácil.",
+          "efectos": {
+            "rel": {
+              "presidente": -3
+            }
+          },
+          "respuesta": [
+            [
+              "presidente",
+              "serio",
+              "Lo sé. Por eso te llamo yo."
+            ]
+          ]
+        }
+      ]
+    },
+    "c8_fin": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 8 · Fin de la primera vuelta",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "{lineaFin8}"
+        ],
+        [
+          "narrador",
+          null,
+          "{lineaDecisionInv}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Navidad con tu gente, en el barrio.",
+          "efectos": {
+            "rel": {
+              "irene": 5,
+              "tomas": 5,
+              "quique": 4
+            },
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Tomás saca el álbum de fotos de El Hoyo. Irene llora de risa con tus fotos de los once años."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Te quedas entrenando en Navidad.",
+          "efectos": {
+            "forma": 10,
+            "animo": -2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "La ciudad deportiva está vacía. Solo tú y el sonido del balón contra la red."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Vacaciones en la nieve con amigos famosos.",
+          "efectos": {
+            "dinero": -40000,
+            "seguidores": 15000,
+            "imagen": 5
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Tus fotos esquiando salen en todas partes. El club te recuerda que la cláusula prohíbe esquiar."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Continuará en la próxima entrega: el capítulo 9, «Todo o nada»."
+        ]
+      ]
     }
   },
   "cap2": {
@@ -7213,5 +8112,15 @@
         "desc": "+ adaptación"
       }
     }
+  },
+  "cap8": {
+    "_nota": "Capítulo 8: primera vuelta de la segunda temporada (9 jornadas). Si el club juega la Copa Continental, 3 partidos de fase de grupos (4 equipos, pasan 2). Una ventana de selecciones: Herrero te convoca según tu nota media de esta temporada y la presión. Al final, mercado de invierno con una oferta (o la vuelta a tu antiguo club si no te has adaptado).",
+    "titulo": "Capítulo 8 · Segunda temporada",
+    "objetivo": "La primera vuelta de tu segunda temporada: liga, noches europeas, la selección y un rival por tu puesto.",
+    "eventos": [
+      "ev_c4_tertulia",
+      "ev_c4_cripto",
+      "ev_c3_noche"
+    ]
   }
 }

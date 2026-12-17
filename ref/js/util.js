@@ -20,3 +20,15 @@ export const pickW = (pesos) => {
 export const rellenar = (txt, vars) => txt.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
 export const euros = (n) => n.toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' €';
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Navegadores antiguos (Safari < 16) no tienen roundRect en el lienzo: versión sencilla de repuesto.
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r = 0) {
+    const rr = Math.max(0, Math.min(Array.isArray(r) ? r[0] || 0 : r, Math.abs(w) / 2, Math.abs(h) / 2));
+    this.moveTo(x + rr, y);
+    this.arcTo(x + w, y, x + w, y + h, rr); this.arcTo(x + w, y + h, x, y + h, rr);
+    this.arcTo(x, y + h, x, y, rr); this.arcTo(x, y, x + w, y, rr);
+    this.closePath();
+    return this;
+  };
+}
