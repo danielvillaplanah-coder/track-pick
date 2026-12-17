@@ -187,6 +187,7 @@ export class Escena3D {
     this.scene = new THREE.Scene();
     this.noche = factores.horario === '21:00';
     this.lluvia = factores.clima === 'lluvia';
+    this.tifo = !!factores.tifo; // derbi: tifo y bengalas
     this.aforo = factores.aforo || 'grande'; // tamaño de las gradas según la categoría
     const cielo = this.noche ? 0x0b1430 : this.lluvia ? 0x8d99a3 : 0xa9d4f0;
     // cielo con degradado (y halo de focos de noche)
@@ -351,7 +352,7 @@ export class Escena3D {
   }
 
   _estadio() {
-    this.estadio = construirEstadio(this.scene, this.r, { aforo: this.aforo, noche: this.noche, lluvia: this.lluvia, calidad: this.calidad, colores: this.colAficion });
+    this.estadio = construirEstadio(this.scene, this.r, { aforo: this.aforo, noche: this.noche, lluvia: this.lluvia, calidad: this.calidad, colores: this.colAficion, tifo: this.tifo });
     this.tPrev = performance.now() / 1000;
   }
 

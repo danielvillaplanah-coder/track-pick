@@ -723,3 +723,11 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: v
 .pj-tabla-est tbody tr + tr { border-top: 1px solid var(--linea); }
 .pj-rotulo.repe { top: 6%; left: 14px; transform: none; font-size: 13px; letter-spacing: .2em; background: #c8202f; padding: 4px 10px; border-radius: 4px; text-shadow: none; }
 .pj-rotulo.repe.visible { transform: none; }
+
+/* Capítulo 5: resumen de la temporada */
+.resumen-temp { display: flex; flex-direction: column; gap: 14px; }
+.resumen-cifras { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.resumen-cifras > div { background: var(--sup); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 10px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.resumen-cifras b { font-size: 26px; color: var(--acento); }
+.resumen-cifras span { font-size: 13px; color: var(--sutil); }
+@media (max-width: 600px) { .resumen-cifras { grid-template-columns: repeat(3, 1fr); } .resumen-cifras b { font-size: 20px; } }

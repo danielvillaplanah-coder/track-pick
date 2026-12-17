@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega B3a + estadio nuevo)
+# Fut Simulator (Modo jugador, entrega B3 · capítulos 4 y 5)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -89,6 +89,18 @@ Entre tus jugadas, el partido se juega de verdad en 3D:
 - **Irene** se queda sin piso: puedes comprarle una casa, pagarle un alquiler o desentenderte.
 - **💰 Tu vida** suma la pestaña *Caprichos*: vacaciones y fiestas (una vez cada una por capítulo, con efectos en forma, ánimo, presión y seguidores) y barcos con gasto semanal. En *Ayudar* aparece la casa para Irene.
 - El capítulo está en `data/jugador.json` (apartado `cap4`); hereda del `cap3` las acciones, charlas, primas y patrocinios.
+
+### Capítulo 5 · El derbi (entrega B3b)
+
+- **Jornadas 17 (el derbi) y 18 (la última)**, con la clasificación del capítulo 4.
+- **La semana del derbi, día a día**: rueda de prensa con Carla (lunes), El Hoyo con un mural o una pintada según tu imagen (martes), los ultras rivales a la salida (miércoles), el plan de Aldana según tu papel (jueves) y la noche sin dormir (viernes: llamar a tu gente, estudiar vídeos —empiezas el derbi con mejor nota— o salir con el coche).
+- **El derbi**: de noche, estadio grande, tifo con los colores del club en el fondo local, bengalas y un momento de juego más. Después, la ciudad celebra o pide explicaciones.
+- **Última jornada**: lo que os jugáis depende de la tabla (título, Europa, descenso o nada) y el rival es el club de Yerai. **Santi Ferro se retira**: te deja el brazalete para la temporada que viene si os lleváis bien (relación 60 o más) o se despide con una última charla.
+- **Gala de premios**: Mejor jugador joven, Gol de la temporada y Favorito de la afición, según tus números de las 18 jornadas (nota media, goles, asistencias, seguidores e imagen). Puedes ganar, quedar finalista o no estar nominado. Cada premio da 25.000 € y 15.000 seguidores.
+- **Resumen de la temporada**: partidos, goles, asistencias, nota media, mejor partido, dinero, patrimonio, relaciones y tu carácter.
+- **Julián Herrero, el seleccionador**: te convoca, te sigue de cerca o no cuenta contigo todavía.
+- **Verano**: pueblo con tu familia, preparador privado o yate en Ibiza. Y Olivia te cuenta que 2 o 3 clubes grandes de otros países preguntan por ti (se decidirá en la próxima entrega).
+- Está en `data/jugador.json` (apartado `cap5` y escenas `c5_*`).
 
 Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 

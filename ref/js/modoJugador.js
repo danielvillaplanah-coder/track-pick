@@ -37,7 +37,7 @@ export const partida = () => { const p = X.G.cargarDe('jugador'); return p && p.
 export function resumenPortada(p) {
   const pos = J().posiciones[p.posicion]?.nombre || '';
   const club = buscarClub(p.clubDestino);
-  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap4' ? `Capítulo 4 · Semana ${p.c4?.semana || 1}` : p.paso === 'cap4fin' ? 'Capítulo 4 completado' : p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
+  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap5' ? `Capítulo 5 · Semana ${p.c5?.semana || 1}` : p.paso === 'cap5fin' ? 'Primera temporada completada' : p.paso === 'cap4' ? `Capítulo 4 · Semana ${p.c4?.semana || 1}` : p.paso === 'cap4fin' ? 'Capítulo 4 completado' : p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
 }
 export function continuar(p) { X.G.usarRanura('jugador'); j = p; avanzar(); }
 export function nueva() {
@@ -319,7 +319,7 @@ function pHub() {
   const car = j.caracter, totC = car.humilde + car.ambicioso + car.rebelde || 1;
   const dom = Object.entries(car).sort((a, b) => b[1] - a[1])[0][0];
   const DOM = { humilde: '🤝 Humilde: la gente confía en ti', ambicioso: '🔥 Ambicioso: quieres comerte el mundo', rebelde: '⚡ Rebelde: nadie te dice qué hacer' };
-  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro', 'olivia'].filter((id) => j.rel[id] != null);
+  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro', 'olivia', 'herrero'].filter((id) => j.rel[id] != null);
   const jugados = j.partidos.filter((p) => p.nota != null);
   const media = jugados.length ? jugados.reduce((s, p) => s + p.nota, 0) / jugados.length : 0;
   X.pantalla(`
@@ -366,9 +366,14 @@ function pHub() {
       <p><b>${esc(J().cap4.titulo)}</b></p>
       <p class="sutil">${esc(J().cap4.objetivo)}</p>
       <button class="btn primario" data-a="cap4">Empezar el capítulo 4</button>
-    </article>` : j.paso === 'cap4fin' ? `<article class="tarjeta proximo-cap">
+    </article>` : j.paso === 'cap4fin' ? `<article class="tarjeta proximo-cap listo">
       <h3>Capítulo 4 completado · ${posicionTabla()}.º en la liga tras 16 jornadas</h3>
-      <p class="sutil">Capítulo 5 · El derbi: la semana más larga del año, el final de la liga y la gala de premios llegarán en la próxima entrega.</p>
+      <p><b>${esc(J().cap5.titulo)}</b></p>
+      <p class="sutil">${esc(J().cap5.objetivo)}</p>
+      <button class="btn primario" data-a="cap5">Empezar el capítulo 5</button>
+    </article>` : j.paso === 'cap5fin' ? `<article class="tarjeta proximo-cap">
+      <h3>🏁 Primera temporada completada · ${posicionTabla()}.º en la liga</h3>
+      <p class="sutil">${j.seleccion === 'convocado' ? '🇪🇸 Estás en la lista de la selección. ' : ''}${(j.interes || []).length ? `Clubes interesados: ${esc((j.interes || []).map((r) => buscarClub(r)?.nombre).filter(Boolean).join(', '))}. ` : ''}El mercado de fichajes y tu segunda temporada llegarán en la próxima entrega.</p>
       <span class="chip">Próximamente</span>
     </article>` : ''}
     <div class="acciones">${j.paso === 'cap2' || enSemanaPro() ? '<button class="btn primario" data-a="semana">Volver a la semana</button>' : ''}${j.vida ? '<button class="btn sec" data-a="vida">💰 Tu vida</button>' : ''}<button class="btn sec" data-a="portada">Volver a la portada</button></div>
@@ -378,6 +383,7 @@ function pHub() {
     cap2: () => { iniciarC2(); avanzar(); },
     cap3: () => { iniciarC3(); avanzar(); },
     cap4: () => { iniciarC4(); avanzar(); },
+    cap5: () => { iniciarC5(); avanzar(); },
     vida: () => pVida(),
   });
 }
@@ -385,12 +391,15 @@ function pHub() {
 // ================= Capítulos 2 y 3 (mismo motor de semanas) =================
 const enC3 = () => j.paso === 'cap3' || j.paso === 'cap3fin';
 const enC4 = () => j.paso === 'cap4' || j.paso === 'cap4fin';
-// capítulos 3 y 4: primer equipo, sueldo y «Tu vida»
-const pro = () => enC3() || enC4();
-const enSemanaPro = () => j.paso === 'cap3' || j.paso === 'cap4';
-const CK = () => (enC4() ? j.c4 : enC3() ? j.c3 : j.c2);
-// el capítulo 4 hereda acciones, charlas y quedadas del 3
-const CF = () => (enC4() ? { ...J().cap3, ...J().cap4 } : enC3() ? J().cap3 : J().cap2);
+const enC5 = () => j.paso === 'cap5' || j.paso === 'cap5fin';
+// capítulos 3, 4 y 5: primer equipo, sueldo y «Tu vida»
+const pro = () => enC3() || enC4() || enC5();
+// capítulos 4 y 5: presión mediática y lesiones
+const c45 = () => enC4() || enC5();
+const enSemanaPro = () => j.paso === 'cap3' || j.paso === 'cap4' || j.paso === 'cap5';
+const CK = () => (enC5() ? j.c5 : enC4() ? j.c4 : enC3() ? j.c3 : j.c2);
+// los capítulos 4 y 5 heredan acciones, charlas, quedadas, primas y muro de los anteriores
+const CF = () => (enC5() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC4() ? { ...J().cap3, ...J().cap4 } : enC3() ? J().cap3 : J().cap2);
 const C2 = CF;
 const FIN_TXT = { campeon: '🏆 Campeones de la Copa juvenil', final: '🥈 Subcampeones de la Copa juvenil', semi: 'Eliminados en semifinales', fuera: 'Sin clasificar para la Copa' };
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [b[i], b[k]] = [b[k], b[i]]; } return b; };
@@ -405,7 +414,7 @@ const yeraiCompa = () => j.club.id === j.clubDestino.id;
 const rolDe = (conf) => (conf >= CF().titular ? 'titular' : conf >= CF().suplente ? 'suplente' : 'fuera');
 // en el capítulo 3 debutas sí o sí en la semana 3
 const rolSemana = () => {
-  if (enC4() && CK().lesion > 0) return 'lesionado';
+  if (c45() && CK().lesion > 0) return 'lesionado';
   const r = rolDe(CK().confianza); return enC3() && CK().semana === 3 && r === 'fuera' ? 'debut' : r;
 };
 const ROL_TXT = { titular: '🟢 Titular', suplente: '🟡 Suplente (entras en la 2.ª parte)', debut: '🟡 Convocado: debutas en los últimos minutos', fuera: '🔴 No convocado', lesionado: '🩹 Lesionado: no puedes jugar' };
@@ -464,6 +473,43 @@ function iniciarC4() {
   guardar();
 }
 
+function iniciarC5() {
+  j.paso = 'cap5';
+  const dest = buscarClub(j.clubDestino), liga = X.D.ligas[j.clubDestino.liga];
+  const c4 = j.c4 || {};
+  const otros = liga.equipos.filter((e) => e.id !== dest.id);
+  const derbi = c4.derbi || otros[otros.length - 1].id;
+  // última jornada: la vuelta contra el club de Yerai
+  const ultimo = c4.clubYerai && c4.clubYerai !== derbi ? c4.clubYerai : otros.find((e) => e.id !== derbi).id;
+  const tabla = c4.tabla ? JSON.parse(JSON.stringify(c4.tabla)) : Object.fromEntries([dest, ...otros].map((e) => [e.id, { pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 }]));
+  j.c5 = {
+    semana: 1, jornada0: 16, confianza: clamp(c4.confianza ?? 60, 35, 90), forma: 90, animo: clamp(c4.animo ?? 60, 40, 85), acciones: 2,
+    equipos: c4.equipos?.length ? c4.equipos : [dest, ...otros].map((e) => ({ liga: liga.id, id: e.id })), calendario: [derbi, ultimo], tabla,
+    vistas: [], muro: (c4.muro || []).slice(0, 2), objetivo: null, polemica: false, fin: null, ultimoRival: '', balance: null,
+    presion: clamp(c4.presion ?? 35, 10, 90), lesion: 0, forzado: false, clubYerai: c4.clubYerai, derbi, caprichos: [],
+    derbiRes: null, estudio: false, finPaso: 0, premios: null,
+  };
+  guardar();
+}
+
+// partidos de la temporada en Primera: las 18 últimas jornadas de liga jugadas
+function temporada() {
+  const liga = j.partidos.filter((p) => p.tipo === 'liga' && /^Jornada/.test(p.etiqueta || ''));
+  const t = liga.slice(-18), jug = t.filter((p) => p.nota != null);
+  const goles = jug.reduce((a, p) => a + p.goles, 0), asist = jug.reduce((a, p) => a + p.asist, 0);
+  const media = jug.length ? jug.reduce((a, p) => a + p.nota, 0) / jug.length : 0;
+  const mejor = jug.slice().sort((a, b) => b.nota - a.nota)[0] || null;
+  return { pj: jug.length, total: t.length, goles, asist, media, mejor, victorias: t.filter((p) => p.gana).length };
+}
+// premios de la gala: 'gana' | 'finalista' | null
+function calcularPremios() {
+  const T = temporada(), im = imagen();
+  const joven = T.media >= 6.7 && T.goles + T.asist >= 6 ? 'gana' : T.media >= 6.1 ? 'finalista' : null;
+  const gol = T.goles >= 5 ? 'gana' : T.goles >= 2 ? 'finalista' : null;
+  const aficion = j.seguidores >= 140000 && im <= 55 ? 'gana' : j.seguidores >= 70000 ? 'finalista' : null;
+  return { joven, gol, aficion };
+}
+
 function varsC2(ry) {
   const c = CK();
   if (!c) return {};
@@ -489,6 +535,7 @@ function varsC2(ry) {
     introFinSemi: c2.fin === 'fuera' ? `Última jornada de liga. Acabáis ${pos}.º: fuera de la Copa juvenil.` : 'Semifinal perdida. A un solo paso de la final.',
     ...varsC3(),
     ...varsC4(ry),
+    ...varsC5(ry),
   };
 }
 
@@ -537,6 +584,49 @@ function varsC4(ry) {
   };
 }
 
+function varsC5(ry) {
+  const v = j.vida, c = j.c5;
+  if (!v || !c) return {};
+  const rf = j.rel.ferro ?? 50, im = imagen(), pos = posicionTabla(), rq = j.rel.quique ?? 50;
+  const rol = rolDe(c.confianza), clubD = clubC2(c.derbi), cy = clubC2(c.calendario[1]);
+  const P = c.premios || {}, T = temporada();
+  const PREM = [['joven', 'Mejor jugador joven'], ['gol', 'Gol de la temporada'], ['aficion', 'Favorito de la afición']];
+  const ganados = PREM.filter(([k]) => P[k] === 'gana').map(([, n]) => n), finales = PREM.filter(([k]) => P[k] === 'finalista').map(([, n]) => n);
+  const lista = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} y ${a[a.length - 1]}` : a[0] || '');
+  const sel = j.seleccion;
+  return {
+    clubDerbi5: clubD?.nombre || 'el vecino', clubUltimo: cy?.nombre || 'el rival',
+    lineaMural: im >= 65 ? 'Han hecho una pintada en el muro de El Hoyo: «{nombre}, te has olvidado de dónde vienes». La gente está dolida.'
+      : rq >= 55 || im <= 40 ? 'Los chavales de la escuela han pintado un mural enorme contigo en El Hoyo. Con tu dorsal y todo. El barrio entero ha salido a verlo.'
+        : 'En El Hoyo hay división: unos han pintado tu cara en el muro y otros la han tachado. Así de grande es este derbi.',
+    exprQuiqueMural: im >= 65 ? 'triste' : 'feliz',
+    planAldana: rol === 'titular' ? 'Sales de inicio. Quiero que te pegues a su central lento y le hagas correr hasta que no pueda más. Este derbi lo vas a decidir tú.'
+      : rol === 'suplente' ? 'Empiezas en el banquillo. En la segunda parte, cuando estén cansados, entras tú. Esos minutos pueden ser los más importantes del año.'
+        : 'Ahora mismo no entras en mis planes para el sábado. Pero en un derbi pasa de todo. Entrena como si fueras a jugar.',
+    exprAldanaPlan: rol === 'titular' ? 'sonrisa' : rol === 'suplente' ? 'neutral' : 'serio',
+    lineaDerbi: c.derbiRes === 'gana' ? '¡Ganasteis el derbi! La ciudad es vuestra. Hasta el autobús del equipo se para cada dos calles porque la gente no deja pasar.'
+      : c.derbiRes === 'empate' ? 'Empate en el derbi. Nadie celebra, nadie llora. La ciudad se queda con ganas de más.'
+        : 'Derbi perdido. Las portadas no perdonan y la grada pide explicaciones. Duele más que cualquier otra derrota.',
+    exprDerbi: c.derbiRes === 'gana' ? 'feliz' : c.derbiRes === 'empate' ? 'neutral' : 'triste',
+    lineaUltima: pos === 1 ? 'Llegáis líderes a la última jornada. Si ganáis, sois campeones de liga.'
+      : pos <= 3 ? `Vais ${pos}.º. Una victoria os asegura jugar en Europa la temporada que viene.`
+        : pos >= 9 ? `Vais ${pos}.º. Hay que ganar para no bajar a Segunda.`
+          : `Vais ${pos}.º. No os jugáis nada en la tabla… salvo el orgullo. Y Yerai está enfrente.`,
+    lineaFinLiga: pos === 1 ? '🏆 ¡Campeones de liga! Nadie lo esperaba al empezar la temporada.' : pos <= 3 ? `Terminais ${pos}.º: la temporada que viene, Europa.` : pos >= 9 ? `Terminais ${pos}.º. Un final amargo.` : `Terminais ${pos}.º, en mitad de la tabla.`,
+    exprFerro5: rf >= 60 ? 'sonrisa' : 'serio',
+    lineaGala: ganados.length ? `El presentador abre un sobre… y dice tu nombre. Ganas: ${lista(ganados)}.${finales.length ? ` Además, finalista a ${lista(finales)}.` : ''}`
+      : finales.length ? `Eres finalista a ${lista(finales)}, pero esta noche el premio se lo llevan otros. Aplaudes con una sonrisa que te cuesta.` : 'Esta vez no estás nominado a nada. Vas como invitado, en la tercera fila, y te prometes que el año que viene estarás arriba.',
+    queDices: ganados.length ? 'Te dan el micrófono. Todo el país te está viendo.' : 'A la salida, los periodistas te rodean en la alfombra roja.',
+    lookGala: im >= 65 ? 'Llegas en tu coche más caro, con gafas de sol de noche y joyas que brillan más que los focos.' : im <= 30 ? 'Llegas con un traje sencillo que te ha ayudado a elegir Irene. Algunos se ríen. La mayoría lo aplaude.' : 'Llegas con un traje elegante, sin pasarte.',
+    lineaSeleccion: sel === 'convocado' ? 'Te he visto todo el año. En la próxima lista vas a estar tú. Prepárate, porque la camiseta de la selección pesa.'
+      : sel === 'seguimiento' ? 'Te estoy siguiendo de cerca. Todavía no es tu momento, pero vas por el buen camino. Sigue así y nos veremos pronto.'
+        : 'He venido a ver a otros chicos, no te voy a engañar. Pero me quedo con tu nombre. Demuéstrame algo la temporada que viene.',
+    exprSeleccion: sel === 'convocado' ? 'feliz' : sel === 'seguimiento' ? 'sonrisa' : 'serio',
+    ofertasTxt: (j.interes || []).map((r) => buscarClub(r)?.nombre).filter(Boolean).join(', ') || 'varios clubes grandes',
+    temporadaTxt: `${T.pj} partidos, ${T.goles} goles y ${T.asist} asistencias`,
+  };
+}
+
 function posicionTabla() {
   const c = CK();
   if (!c) return 0;
@@ -563,7 +653,8 @@ function infoSemana() {
   const c = CK();
   if (pro()) {
     const liga = X.D.ligas[j.clubDestino.liga], jn = c.semana + (c.jornada0 || 0);
-    return { comp: `${liga.nombre} · Jornada ${jn}`, corto: `Jornada ${jn}`, rival: c.calendario[c.semana - 1], tipo: 'liga' };
+    const derbi = enC5() && c.semana === 1, ultima = enC5() && c.semana === 2;
+    return { comp: `${liga.nombre} · Jornada ${jn}${derbi ? ' · DERBI' : ultima ? ' · Última jornada' : ''}`, corto: `Jornada ${jn}${derbi ? ' (derbi)' : ''}`, rival: c.calendario[c.semana - 1], tipo: 'liga', derbi };
   }
   if (c.semana <= 7) return { comp: `Liga juvenil · Jornada ${c.semana}`, corto: `Jornada ${c.semana}`, rival: c.calendario[c.semana - 1], tipo: 'liga' };
   if (c.semana === 8) return { comp: 'Copa juvenil · Semifinal', corto: 'Copa · Semifinal', rival: c.semi, tipo: 'semi' };
@@ -574,8 +665,11 @@ function escenaPendiente() {
   const c = CK();
   const visto = (k) => { if (c.vistas.includes(k)) return true; c.vistas.push(k); guardar(); return false; };
   if (c.fin) return null;
-  const fija = CF().escenasFijas[c.semana];
+  let fija = CF().escenasFijas[c.semana];
+  // una semana puede tener varias escenas seguidas (capítulo 5: de lunes a viernes)
+  if (Array.isArray(fija)) fija = fija.find((f) => !c.vistas.includes(`${c.semana}:${f}`));
   if (fija && !visto(`${c.semana}:${fija}`)) {
+    if (fija === 'c5_ferro') return (j.rel.ferro ?? 50) >= 60 ? 'c5_ferro_brazalete' : 'c5_ferro_adios';
     if (fija === 'c4_golpe') return c.forma < 60 || Math.random() < 0.55 ? 'c4_lesion' : 'c4_racha';
     if (fija === 'c4_yerai' && c.lesion > 0) return 'c4_yerai_grada';
     if (fija === 'c4_ferro' && c.lesion > 0) return null;
@@ -584,7 +678,7 @@ function escenaPendiente() {
     return fija;
   }
   if (c.polemica) { c.polemica = false; guardar(); return pro() ? 'c3_polemica' : 'c2_polemica'; }
-  if (enC4()) {
+  if (c45()) {
     if (!c.presionAlta && c.presion >= 80) { c.presionAlta = true; guardar(); return 'c4_presion'; }
   } else if (enC3()) {
     const v = j.vida;
@@ -616,7 +710,9 @@ function trasEscena(id, el) {
     const a = J().tienda.ayudas.find((x) => x.id === 'alquiler');
     if (v.dinero >= a.precio) { v.dinero -= a.precio; v.ayudas.push('alquiler'); v.imagenBase += a.imagen; return { html: `<h3>🏠 Alquiler pagado</h3><p>Has pagado un año de alquiler a Irene: <b>−${euros(a.precio)}</b>.</p>` }; }
   }
-  const c4 = j.c4;
+  const c4 = j.c4, c5 = j.c5;
+  if (id === 'c5_viernes' && t === 'ambicioso') { c5.estudio = true; return { html: '<h3>📺 Deberes hechos</h3><p>Te sabes de memoria cómo defiende el rival. Empezarás el derbi con algo más de confianza.</p>' }; }
+  if (id === 'c5_ferro_brazalete' && t !== 'rebelde') { j.capitan = true; j.capitanProximo = true; return { html: '<h3>©️ El brazalete es tuyo</h3><p>La temporada que viene serás el capitán del equipo.</p>' }; }
   if (id === 'c4_olivia') {
     v.agente = t !== 'humilde'; v.comision = t === 'rebelde' ? 0.08 : 0.1;
     return v.agente ? { html: `<h3>🤝 Olivia Brandt es tu agente</h3><p>Se queda con el <b>${Math.round(v.comision * 100)} %</b> de tu sueldo y tus patrocinios cada semana. A cambio, negociará por ti.</p>` }
@@ -651,9 +747,10 @@ function trasEscena(id, el) {
 function medidorC2(nombre, v, clase = '') { return `<div class="medidor"><span>${nombre}</span><div class="barra ${clase}"><i style="width:${v}%"></i></div><b>${Math.round(v)}</b></div>`; }
 
 function pSemana() {
-  if (!CK()) { if (enC4()) iniciarC4(); else if (enC3()) iniciarC3(); else iniciarC2(); }
+  if (!CK()) { if (enC5()) iniciarC5(); else if (enC4()) iniciarC4(); else if (enC3()) iniciarC3(); else iniciarC2(); }
   const C = CK();
   if (C.fin) {
+    if (enC5()) return finalC5();
     if (enC4()) return escena('c4_fin', 'cap4fin');
     if (enC3()) return escena('c3_fin', 'cap3fin');
     const id = { campeon: 'c2_fin_campeon', final: 'c2_fin_final', semi: 'c2_fin_semi', fuera: 'c2_fin_semi' }[C.fin];
@@ -721,7 +818,7 @@ function pSemana() {
         <table class="tabla-jug"><thead><tr><th></th><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody>
           ${orden.map(([id, t], k) => { const e = clubC2(id); return `<tr class="${id === dest.id ? 'mio' : ''} ${k === 3 && !c3 ? 'corte' : ''}"><td>${k + 1}</td><td>${esc(e.corto)}</td><td>${t.pj}</td><td>${t.gf - t.gc}</td><td><b>${t.pts}</b></td></tr>`; }).join('')}
         </tbody></table>
-        <p class="sutil peq">${enC4() ? 'Tras estas 8 jornadas llega el derbi.' : c3 ? 'La liga sigue en el próximo capítulo.' : 'Los 4 primeros juegan la Copa juvenil.'}</p>
+        <p class="sutil peq">${enC5() ? 'Las dos últimas jornadas de la temporada.' : enC4() ? 'Tras estas 8 jornadas llega el derbi.' : c3 ? 'La liga sigue en el próximo capítulo.' : 'Los 4 primeros juegan la Copa juvenil.'}</p>
       </article>
     </div>
     <div class="acciones"><button class="btn sec" data-a="ficha">Ficha del jugador</button><button class="btn sec" data-a="portada">Portada</button></div>
@@ -732,6 +829,90 @@ function pSemana() {
     ficha: () => pHub(),
     portada: () => X.pInicio(),
   });
+}
+
+// ---------- Final de temporada (capítulo 5) ----------
+const PASOS_FIN5 = ['c5_fiesta', 'gala', 'resumen', 'c5_seleccion', 'c5_verano', 'c5_fin'];
+function finalC5() {
+  const C = j.c5, paso = PASOS_FIN5[C.finPaso || 0];
+  const sigue = () => { C.finPaso = (C.finPaso || 0) + 1; guardar(); finalC5(); };
+  if (paso === 'gala') {
+    if (!C.premios) {
+      C.premios = calcularPremios();
+      const n = Object.values(C.premios).filter((x) => x === 'gana').length;
+      if (n) { j.vida.dinero += n * 25000; j.seguidores += n * 15000; }
+      guardar();
+    }
+    return escena('c5_gala', () => {
+      const n = Object.values(C.premios).filter((x) => x === 'gana').length;
+      if (n) aviso(`<h3>🏆 ${n === 1 ? 'Premio' : `${n} premios`}</h3><p>Cada premio trae <b>${euros(25000)}</b> de prima del club y <b>15.000 seguidores</b> nuevos.</p>`, sigue);
+      else sigue();
+    });
+  }
+  if (paso === 'resumen') return pResumen(sigue);
+  if (paso === 'c5_seleccion') {
+    if (j.seleccion === undefined) {
+      const T = temporada();
+      j.seleccion = T.media >= 6.7 && C.confianza >= CF().titular && C.presion < 75 ? 'convocado' : T.media >= 6.1 ? 'seguimiento' : null;
+      // otros clubes preguntan por ti: los más fuertes de otras ligas
+      const otros = shuffle(X.D.paises.filter((pa) => pa.id !== j.pais));
+      j.interes = otros.slice(0, 3).map((pa) => { const lg = primera(pa.id); const e = [...lg.equipos].sort((a, b) => b.nivel - a.nivel)[Math.floor(Math.random() * 3)]; return ref(lg, e); });
+      guardar();
+    }
+    return escena('c5_seleccion', sigue);
+  }
+  if (paso === 'c5_fin') return escena('c5_fin', 'cap5fin');
+  if (paso) return escena(paso, sigue);
+  j.paso = 'cap5fin'; guardar(); avanzar();
+}
+
+function pResumen(despues) {
+  const T = temporada(), v = j.vida, C = j.c5, P = C.premios || {};
+  const car = j.caracter, dom = Object.entries(car).sort((a, b) => b[1] - a[1])[0][0];
+  const DOM = { humilde: '🤝 Humilde: has sido uno más, dentro y fuera del campo.', ambicioso: '🔥 Ambicioso: siempre has querido más.', rebelde: '⚡ Rebelde: has hecho las cosas a tu manera.' };
+  const PREM = [['joven', 'Mejor jugador joven'], ['gol', 'Gol de la temporada'], ['aficion', 'Favorito de la afición']];
+  const ids = ['irene', 'tomas', 'quique', 'aldana', 'ferro', 'olivia', 'yerai', 'lanza', 'carla'].filter((id) => j.rel[id] != null);
+  const dest = buscarClub(j.clubDestino);
+  X.pantalla(`
+  <section class="resumen-temp">
+    <div class="semana-cab" style="--c1:${dest.colores[0]};--c2:${dest.colores[1]}">
+      <div>
+        <p class="eyebrow">Capítulo 5 · Fin de temporada</p>
+        <h2>Tu temporada en números</h2>
+        <p class="sutil peq">${esc(dest.nombre)} · ${posicionTabla()}.º en la liga</p>
+      </div>
+      <div class="semana-ret">${retrato(personaje('tu').aspecto, 'sonrisa')}</div>
+    </div>
+    <div class="resumen-cifras">
+      <div><b>${T.pj}</b><span>partidos</span></div>
+      <div><b>${T.goles}</b><span>goles</span></div>
+      <div><b>${T.asist}</b><span>asistencias</span></div>
+      <div><b>${fmt(T.media)}</b><span>nota media</span></div>
+      <div><b>${T.victorias}</b><span>victorias del equipo</span></div>
+      <div><b>${miles(j.seguidores)}</b><span>seguidores</span></div>
+    </div>
+    <div class="semana-grid">
+      <article class="tarjeta">
+        <h3>Lo mejor</h3>
+        ${T.mejor ? `<p>⭐ Tu mejor partido: <b>${esc(T.mejor.etiqueta)}</b> (${T.mejor.marcador}) con un <b>${fmt(T.mejor.nota)}</b>.</p>` : ''}
+        <p>${C.derbiRes === 'gana' ? '🔥 Ganaste el derbi.' : C.derbiRes === 'empate' ? '🤝 Empataste el derbi.' : '💔 Perdiste el derbi.'}</p>
+        <ul class="lista-ef">${PREM.map(([k, n]) => `<li class="${P[k] === 'gana' ? 'bueno' : 'neutro'}">${P[k] === 'gana' ? '🏆' : P[k] === 'finalista' ? '🥈' : '·'} ${esc(n)}: ${P[k] === 'gana' ? 'ganador' : P[k] === 'finalista' ? 'finalista' : 'sin nominación'}</li>`).join('')}</ul>
+        <p class="sutil">${DOM[dom]}</p>
+      </article>
+      <article class="tarjeta">
+        <h3>💶 Dinero</h3>
+        <p>En la cuenta: <b>${euros(v.dinero)}</b></p>
+        <p>Patrimonio total: <b>${euros(patrimonio())}</b></p>
+        <p>Sueldo: <b>${euros(v.sueldo)}/semana</b>${v.agente ? ` · Olivia se lleva un ${Math.round(v.comision * 100)} %` : ''}</p>
+        <p class="sutil peq">Coche: ${esc(cocheDe(v.coche)?.nombre || 'ninguno')} · Casa: ${esc(casaDe(v.casa).nombre)}${yateDe(v.yate) ? ` · ${esc(yateDe(v.yate).nombre)}` : ''}</p>
+      </article>
+    </div>
+    <article class="tarjeta">
+      <h3>Tu gente al final del año</h3>
+      <div class="rel-lista">${ids.map((id) => { const pp = personaje(id), r = j.rel[id]; return `<div class="rel-jug"><span class="mini-ret">${retrato(pp.aspecto, r >= 60 ? 'sonrisa' : r <= 40 ? 'serio' : 'neutral')}</span><span><b>${esc(pp.nombre)}</b><span class="sutil peq">${esc(pp.rol)}</span></span><div class="barra ${r >= 60 ? '' : r <= 40 ? 'roja' : 'azul'}"><i style="width:${r}%"></i></div></div>`; }).join('')}</div>
+    </article>
+    <div class="acciones"><button class="btn primario" data-a="seguir">Continuar</button></div>
+  </section>`, { seguir: () => despues() });
 }
 
 // primero se pinta la pantalla siguiente y encima se muestra el aviso
@@ -809,7 +990,9 @@ function partidoC2() {
   const k = C.forma / 100;
   const forz = C.forzado === true ? 0.85 : C.forzado ? 0.93 : 1;
   const hab = Object.fromEntries(Object.entries(j.hab).map(([h, v]) => [h, Math.round(v * (0.82 + 0.18 * k) * forz)]));
-  const factores = pro() ? {
+  const factores = inf.derbi ? {
+    horario: '21:00', clima: pick(['soleado', 'nublado']), cesped: 'bueno', aforo: 'grande', tifo: true,
+  } : pro() ? {
     horario: pick(['16:15', '18:30', '21:00']), clima: pick(['soleado', 'nublado', 'nublado', 'lluvia']), cesped: 'bueno', aforo: 'grande',
   } : {
     horario: inf.tipo === 'final' ? '20:45' : pick(['11:00', '12:00', '17:00']),
@@ -819,8 +1002,8 @@ function partidoC2() {
   X.pantalla('<section class="pj-cont"></section>', {});
   const pj = new PartidoJugador(document.querySelector('.pj-cont'), {
     local, visitante, mio: 'L', titulo: inf.comp, duracion: 90,
-    momentos: (rol === 'titular' ? (inf.tipo === 'liga' ? 4 : 5) : 2) + (j.capitanHoy ? 1 : 0), minutos: rol === 'titular' ? [0, 90] : rol === 'debut' ? [75, 90] : [60, 90],
-    nivelPropio: nivelCap(dest) + 2, nivelRival: rivalNivel(inf.rival), factores, notaInicial: 6 + (C.animo - 50) / 100,
+    momentos: (rol === 'titular' ? (inf.tipo === 'liga' ? 4 : 5) : 2) + (j.capitanHoy ? 1 : 0) + (inf.derbi ? 1 : 0), minutos: rol === 'titular' ? [0, 90] : rol === 'debut' ? [75, 90] : [60, 90],
+    nivelPropio: nivelCap(dest) + 2, nivelRival: rivalNivel(inf.rival), factores, notaInicial: 6 + (C.animo - 50) / 100 + (inf.derbi && C.estudio ? 0.3 : 0),
     yo: { nombre: j.nombre, dorsal: j.dorsal, posicion: j.posicion, hab, aspecto: aspecto3d() },
   }, (r) => trasPartidoC2(r, inf, local, visitante, rol));
   X.limpiar(() => pj.destruir());
@@ -834,7 +1017,7 @@ function cerrarSemana(inf, gf, gc, ganaPen) {
   if (pro()) {
     sumar(j.clubDestino.id, gf, gc); sumar(inf.rival, gc, gf); simularJornada(inf.rival);
     semanaDinero();
-    if (enC4()) {
+    if (c45()) {
       if (C.lesion > 0) C.lesion--;
       C.presion = clamp(C.presion + (imagen() >= 65 ? 3 : 0) - 2, 0, 100);
       if (C.presion >= 70) C.animo = clamp(C.animo - 5, 0, 100);
@@ -876,7 +1059,7 @@ function generarMuro(nota, rivalCorto) {
   // con mucha imagen de lujo, la prensa habla más de tu vida que de tu fútbol
   if (pro() && imagen() >= 65 && Math.random() < 0.6) C.muro.unshift({ tipo: 'prensa', quien: 'Corazón y Balón', texto: `${j.nombre}, visto de compras de lujo dos días antes del partido. ¿Está centrado?` });
   if (pro() && imagen() <= 30 && Math.random() < 0.5) C.muro.unshift({ tipo: 'aficionado', quien: '@orgullo_de_barrio', texto: `${j.nombre} sigue viniendo a El Hoyo cada domingo. Así se hace 💙` });
-  if (enC4() && C.presion >= 65 && Math.random() < 0.6) C.muro.unshift({ tipo: 'prensa', quien: 'El Tertuliano', texto: pick([`¿Es ${j.nombre} el fichaje más sobrevalorado del año? Debate abierto.`, `Fuentes del vestuario: «${j.nombre} está desbordado».`, `${j.nombre}, señalado por la grada tras otro partido gris.`]) });
+  if (c45() && C.presion >= 65 && Math.random() < 0.6) C.muro.unshift({ tipo: 'prensa', quien: 'El Tertuliano', texto: pick([`¿Es ${j.nombre} el fichaje más sobrevalorado del año? Debate abierto.`, `Fuentes del vestuario: «${j.nombre} está desbordado».`, `${j.nombre}, señalado por la grada tras otro partido gris.`]) });
   C.muro = C.muro.slice(0, 8);
 }
 
@@ -886,6 +1069,7 @@ function sinJugar(lesionado = false) {
   const gf = poisson(1.3), gc = poisson(clamp(1.1 + (rival.nivel - buscarClub(j.clubDestino).nivel) / 40, 0.4, 2.4));
   const ganaPen = gf === gc && Math.random() < 0.5;
   C.ultimoRival = rival.corto;
+  if (inf.derbi) C.derbiRes = gf > gc ? 'gana' : gf < gc ? 'pierde' : 'empate';
   aplicar(lesionado ? { animo: -4, forma: 10 } : { animo: -8, confianza: 4 });
   j.partidos.push({ tipo: inf.tipo, etiqueta: `${inf.corto} · ${lesionado ? 'lesionado' : 'no convocado'}`, nota: null, goles: 0, asist: 0, marcador: `${gf} - ${gc}`, rival: rival.corto, gana: gf > gc });
   cerrarSemana(inf, gf, gc, ganaPen);
@@ -911,7 +1095,7 @@ function trasPartidoC2(r, inf, local, visitante, rol) {
   const sube = nota >= 7.5 ? 2 : nota >= 6 ? 1 : 0;
   if (sube) j.hab[mejora] = clamp(j.hab[mejora] + sube, 1, 99);
   const mult = pro() ? 2.5 : inf.tipo === 'liga' ? 1 : 1.8;
-  const ganSeg = Math.round(Math.max(0, (nota - 5) * 400 + r.goles * 1100 + r.asist * 500 + (gana ? 300 : 0)) * mult);
+  const ganSeg = Math.round(Math.max(0, (nota - 5) * 400 + r.goles * 1100 + r.asist * 500 + (gana ? 300 : 0)) * mult * (inf.derbi ? 1.6 : 1));
   j.seguidores += ganSeg;
   // primas del contrato profesional
   let primas = 0;
@@ -922,7 +1106,8 @@ function trasPartidoC2(r, inf, local, visitante, rol) {
   }
   // capítulo 4: presión de los medios y riesgo de recaída si forzaste
   let recaida = false, dPres = 0;
-  if (enC4()) {
+  if (inf.derbi) C.derbiRes = gf > gc ? 'gana' : gf < gc ? 'pierde' : 'empate';
+  if (c45()) {
     // un mal partido pesa más que uno bueno: la prensa olvida rápido lo bueno
     dPres = Math.round(nota < 6.4 ? (6.4 - nota) * 10 : -((nota - 6.4) * 4 + r.goles * 2));
     C.presion = clamp(C.presion + dPres, 0, 100);
@@ -1175,5 +1360,7 @@ const PASOS = {
   cap3fin: () => pHub(),
   cap4: () => pSemana(),
   cap4fin: () => pHub(),
+  cap5: () => pSemana(),
+  cap5fin: () => pHub(),
 };
 function avanzar() { (PASOS[j.paso] || PASOS.hub)(); }

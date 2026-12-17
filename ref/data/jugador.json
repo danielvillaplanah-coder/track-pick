@@ -186,6 +186,20 @@
         "ropa": "#f4f4f2",
         "ropa2": "#5b7fa6"
       }
+    },
+    "herrero": {
+      "nombre": "Julián Herrero",
+      "rol": "Seleccionador nacional",
+      "aspecto": {
+        "piel": "#e0b08a",
+        "pelo": "#b8b8b8",
+        "peinado": "corto",
+        "ojos": "#4a3a2a",
+        "edad": 58,
+        "ropa": "#1d2a4a",
+        "ropa2": "#c8202f",
+        "barba": true
+      }
     }
   },
   "posiciones": {
@@ -3970,6 +3984,991 @@
           ]
         }
       ]
+    },
+    "c5_lunes": {
+      "fondo": "prensa",
+      "titulo": "Capítulo 5 · Lunes: la rueda de prensa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Semana de derbi contra el {clubDerbi5}. La sala de prensa está llena, con cámaras de cadenas que nunca habían venido."
+        ],
+        [
+          "carla",
+          "sonrisa",
+          "{nombre}, el {clubDerbi5} dice que este sábado os van a pasar por encima. ¿Qué les respondes?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Respeto mucho al rival. Hablaremos en el campo.",
+          "efectos": {
+            "presion": -8,
+            "rel": {
+              "carla": 3,
+              "aldana": 3
+            }
+          },
+          "respuesta": [
+            [
+              "carla",
+              "neutral",
+              "Respuesta de manual. Aldana estará contento."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Que lo digan. El sábado la ciudad va a ser nuestra.",
+          "efectos": {
+            "presion": 6,
+            "seguidores": 6000,
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "carla",
+              "sorpresa",
+              "Eso va a ser portada mañana. Espero que lo puedas cumplir."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "¿Pasarnos por encima? Si no saben ni ganar en su campo.",
+          "efectos": {
+            "presion": 12,
+            "seguidores": 12000,
+            "imagen": 4,
+            "rel": {
+              "aldana": -5
+            }
+          },
+          "respuesta": [
+            [
+              "carla",
+              "feliz",
+              "Madre mía. Acabas de encender el derbi tú solo."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_martes": {
+      "fondo": "barrio",
+      "titulo": "Capítulo 5 · Martes: El Hoyo",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Martes por la tarde. Quique te ha pedido que vayas al barrio, que tiene algo que enseñarte."
+        ],
+        [
+          "quique",
+          "{exprQuiqueMural}",
+          "{lineaMural}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Voy a saludar a todos. Este barrio es mi casa.",
+          "efectos": {
+            "rel": {
+              "quique": 6
+            },
+            "imagen": -6,
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "Así me gusta. Que vean que sigues siendo el de siempre."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Graba un vídeo. Esto tiene que verlo todo el mundo.",
+          "efectos": {
+            "seguidores": 9000,
+            "rel": {
+              "quique": 2
+            }
+          },
+          "respuesta": [
+            [
+              "quique",
+              "sonrisa",
+              "Ya está subido. En una hora lo ha visto media ciudad."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Me da igual lo que piensen. Yo sé lo que he hecho.",
+          "efectos": {
+            "rel": {
+              "quique": -5
+            },
+            "imagen": 3
+          },
+          "respuesta": [
+            [
+              "quique",
+              "triste",
+              "No te reconozco a veces, ¿sabes?"
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_miercoles": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 5 · Miércoles: a la salida",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Sales del entrenamiento y en la puerta te esperan unos veinte ultras con bufandas del {clubDerbi5}. Gritan tu nombre, y no para pedirte un autógrafo."
+        ],
+        [
+          "narrador",
+          null,
+          "Uno golpea la ventanilla de tu coche. La seguridad del club tarda en llegar."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Bajas la cabeza y te vas despacio, sin mirar.",
+          "efectos": {
+            "presion": -3,
+            "rel": {
+              "aldana": 3
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "No pasa nada más. Al día siguiente el club pone más vigilancia en la puerta."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Bajas la ventanilla y les dices: «El sábado nos vemos».",
+          "efectos": {
+            "presion": 5,
+            "seguidores": 5000,
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El vídeo corre por todas partes. Unos te llaman valiente; otros, provocador."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Sales del coche a encararte con ellos.",
+          "efectos": {
+            "presion": 10,
+            "imagen": 5,
+            "seguidores": 10000,
+            "rel": {
+              "aldana": -6
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Los de seguridad te meten dentro a tiempo. Aldana te llama a su despacho. No está contento."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_jueves": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 5 · Jueves: el plan",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Jueves. Aldana ha pintado el campo entero en la pizarra. Te llama aparte."
+        ],
+        [
+          "aldana",
+          "{exprAldanaPlan}",
+          "{planAldana}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Haré lo que el equipo necesite, míster.",
+          "efectos": {
+            "confianza": 4,
+            "rel": {
+              "aldana": 4
+            }
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "sonrisa",
+              "Eso es lo que quiero oír."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Deme más balón y le gano el partido.",
+          "efectos": {
+            "confianza": 2,
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "neutral",
+              "El balón se gana corriendo. Ya veremos."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Creo que se equivoca con el plan.",
+          "efectos": {
+            "confianza": -6,
+            "rel": {
+              "aldana": -6
+            }
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "enfadado",
+              "Cuando seas entrenador, haces tú la pizarra."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_viernes": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 5 · Viernes: la noche antes",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Viernes, dos de la madrugada. No puedes dormir. Mañana juegas el partido más importante de tu vida."
+        ],
+        [
+          "narrador",
+          null,
+          "Tienes el móvil en la mano."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Llamar a Irene y a Tomás.",
+          "efectos": {
+            "rel": {
+              "irene": 5,
+              "tomas": 5
+            },
+            "animo": 8,
+            "presion": -6
+          },
+          "respuesta": [
+            [
+              "irene",
+              "sonrisa",
+              "Pase lo que pase mañana, para nosotros ya has ganado. Ahora duérmete, cabezota."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Ponerte los vídeos del rival hasta que te sepas cada movimiento.",
+          "efectos": {
+            "animo": 2,
+            "forma": -4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "A las cuatro apagas la tele. Te sabes de memoria cómo defienden."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Salir a dar una vuelta con el coche por la ciudad.",
+          "efectos": {
+            "forma": -10,
+            "imagen": 3,
+            "presion": 4
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Alguien te reconoce en una gasolinera a las tres de la mañana. La foto llega a las redes antes que tú a casa."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_tras_derbi": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 5 · Después del derbi",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "{lineaDerbi}"
+        ],
+        [
+          "quique",
+          "{exprDerbi}",
+          "Tío, no se habla de otra cosa. Ni en el barrio, ni en la tele, ni en ningún sitio."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Es mérito de todo el equipo.",
+          "efectos": {
+            "rel": {
+              "ferro": 3,
+              "quique": 2
+            },
+            "presion": -4
+          },
+          "respuesta": [
+            [
+              "quique",
+              "sonrisa",
+              "Siempre igual. Pero por eso te quiere la gente."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Esto es solo el principio.",
+          "efectos": {
+            "seguidores": 6000,
+            "animo": 3
+          },
+          "respuesta": [
+            [
+              "quique",
+              "feliz",
+              "¡Ese es mi chaval!"
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Publica algo para picar a los del {clubDerbi5}.",
+          "efectos": {
+            "seguidores": 12000,
+            "imagen": 4,
+            "presion": 6
+          },
+          "respuesta": [
+            [
+              "quique",
+              "sorpresa",
+              "Lo subo… pero esto va a traer cola."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_ferro_brazalete": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 5 · La despedida de Ferro",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Semana de la última jornada. Santi Ferro se despide del vestuario después de dieciséis años en el club."
+        ],
+        [
+          "ferro",
+          "{exprFerro5}",
+          "Me voy tranquilo. Hay alguien que puede llevar esto. {nombre}, la temporada que viene el brazalete es tuyo. Ya lo he hablado con el míster."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Lo cuidaré como lo has cuidado tú.",
+          "efectos": {
+            "rel": {
+              "ferro": 8
+            },
+            "confianza": 4,
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "feliz",
+              "Lo sé. Por eso te lo doy."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Voy a ganar títulos con él.",
+          "efectos": {
+            "rel": {
+              "ferro": 4
+            },
+            "animo": 8
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "sonrisa",
+              "Más te vale. Vendré a verlo desde la grada."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Prefiero ganármelo yo, no que me lo regalen.",
+          "efectos": {
+            "rel": {
+              "ferro": -6
+            }
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "serio",
+              "Nadie te regala nada. Pero tú sabrás."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_ferro_adios": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 5 · La despedida de Ferro",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Semana de la última jornada. Santi Ferro se despide del vestuario después de dieciséis años en el club."
+        ],
+        [
+          "ferro",
+          "{exprFerro5}",
+          "No hemos sido los mejores amigos, chaval. Pero te digo una cosa: talento te sobra. Lo que te falta es entender que esto va de equipo."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Tienes razón. Gracias por todo, capitán.",
+          "efectos": {
+            "rel": {
+              "ferro": 10
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "sonrisa",
+              "Eso ya es un paso. Suerte, chaval."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Ya lo entenderé cuando gane algo.",
+          "efectos": {
+            "rel": {
+              "ferro": -2
+            }
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "neutral",
+              "Ojalá. De verdad."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Sin consejos, Santi. Ya no eres mi capitán.",
+          "efectos": {
+            "rel": {
+              "ferro": -8
+            },
+            "imagen": 2
+          },
+          "respuesta": [
+            [
+              "ferro",
+              "serio",
+              "Ya. Pues que te vaya bien."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_ultima": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 5 · La última jornada",
+      "lineas": [
+        [
+          "aldana",
+          "serio",
+          "{lineaUltima}"
+        ],
+        [
+          "narrador",
+          null,
+          "El rival es el {clubUltimo}. Yerai te escribe: «Último baile, barrio. Que gane el mejor»."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "«Que gane el mejor. Abrazo, hermano».",
+          "efectos": {
+            "rel": {
+              "yerai": 6
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "sonrisa",
+              "«Abrazo. Pero no te voy a regalar nada»."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "«El mejor voy a ser yo».",
+          "efectos": {
+            "rel": {
+              "yerai": -2
+            },
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "neutral",
+              "«Eso ya lo veremos»."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No contestas.",
+          "efectos": {
+            "rel": {
+              "yerai": -6
+            }
+          },
+          "respuesta": [
+            [
+              "yerai",
+              "serio",
+              "«Visto. Muy bonito»."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_fiesta": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 5 · Fin de liga",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Se acabó la liga. {lineaFinLiga}"
+        ],
+        [
+          "quique",
+          "feliz",
+          "El equipo ha montado una fiesta en una terraza del centro. ¿Te apuntas?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Un rato con el equipo y a casa pronto.",
+          "efectos": {
+            "rel": {
+              "ferro": 3,
+              "aldana": 2
+            },
+            "animo": 5
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Brindas con todos, te haces fotos con los utilleros y a la una ya estás en la cama."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Voy, pero me llevo a un fotógrafo.",
+          "efectos": {
+            "seguidores": 8000,
+            "dinero": -3000
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Las fotos quedan de revista. Alguno del vestuario te mira raro."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Me monto mi propia fiesta. Más grande.",
+          "efectos": {
+            "dinero": -25000,
+            "seguidores": 14000,
+            "imagen": 6,
+            "forma": -6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Doscientos invitados, un DJ famoso y la policía a las cinco por el ruido. Mañana sales en todas partes."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_gala": {
+      "fondo": "prensa",
+      "titulo": "Capítulo 5 · La gala de premios",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Gala de la liga. Alfombra roja, flashes y medio país mirando. {lookGala}"
+        ],
+        [
+          "olivia",
+          "sonrisa",
+          "Sonríe a la cámara de la izquierda. Ahí están los patrocinadores."
+        ],
+        [
+          "yerai",
+          "neutral",
+          "Mira quién se ha puesto guapo. Que gane el mejor, barrio."
+        ],
+        [
+          "narrador",
+          null,
+          "{lineaGala}"
+        ],
+        [
+          "carla",
+          "sonrisa",
+          "{queDices}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Dar las gracias a tu familia, a Irene, a Tomás y al barrio.",
+          "efectos": {
+            "rel": {
+              "irene": 5,
+              "tomas": 5,
+              "quique": 4
+            },
+            "imagen": -5
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "En El Hoyo lo ven en el bar de siempre. Cuando dices su nombre, se oye el grito desde la otra punta de la ciudad."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "«Esto es solo el principio. El año que viene, a por todo».",
+          "efectos": {
+            "seguidores": 10000,
+            "rel": {
+              "olivia": 5
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "feliz",
+              "Perfecto. Mañana tengo tres llamadas de patrocinadores, seguro."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Una broma sobre el {clubDerbi5} y un guiño a la cámara.",
+          "efectos": {
+            "seguidores": 16000,
+            "imagen": 5,
+            "presion": 5,
+            "rel": {
+              "olivia": -3
+            }
+          },
+          "respuesta": [
+            [
+              "carla",
+              "feliz",
+              "Lo vas a pagar en el campo del {clubDerbi5} el año que viene. Pero qué titular."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_seleccion": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 5 · Una visita inesperada",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Días después de la gala, un hombre con traje azul marino te espera en la ciudad deportiva. Es Julián Herrero, el seleccionador nacional."
+        ],
+        [
+          "herrero",
+          "{exprSeleccion}",
+          "{lineaSeleccion}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Gracias, señor. Daré lo mejor de mí.",
+          "efectos": {
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "herrero",
+              "sonrisa",
+              "Eso es lo único que pido."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Quiero jugar con la selección. Y no de suplente.",
+          "efectos": {
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "herrero",
+              "neutral",
+              "Me gusta la ambición. Pero en la selección nadie tiene el sitio comprado."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Ya era hora de que alguien se fijara.",
+          "efectos": {
+            "imagen": 2
+          },
+          "respuesta": [
+            [
+              "herrero",
+              "serio",
+              "Cuidado con eso, chaval. He visto a muchos con talento quedarse en casa por su carácter."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_verano": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 5 · Vacaciones",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Por fin vacaciones. Cuatro semanas sin entrenamientos, sin cámaras y sin despertador. ¿Qué haces?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Volver al pueblo de tus abuelos con Irene y Tomás.",
+          "efectos": {
+            "dinero": -4000,
+            "rel": {
+              "irene": 8,
+              "tomas": 8
+            },
+            "animo": 10,
+            "imagen": -6
+          },
+          "respuesta": [
+            [
+              "irene",
+              "feliz",
+              "Mira cómo se ríe Tomás. Hacía años que no lo veía así."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Contratar un preparador y entrenar todo el verano.",
+          "efectos": {
+            "dinero": -20000,
+            "forma": 10,
+            "hab": {
+              "fisico": 2
+            },
+            "animo": -2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Vuelves en la mejor forma de tu vida. Algo cansado, eso sí."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Alquilar un yate en Ibiza con amigos famosos.",
+          "efectos": {
+            "dinero": -60000,
+            "seguidores": 20000,
+            "imagen": 8,
+            "rel": {
+              "irene": -6
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Tus fotos en el yate salen en todas las revistas. Irene no te contesta en una semana."
+            ]
+          ]
+        }
+      ]
+    },
+    "c5_fin": {
+      "fondo": "ciudad",
+      "titulo": "Capítulo 5 · Fin de la temporada",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Último día de vacaciones. Tu primera temporada en Primera: {temporadaTxt}."
+        ],
+        [
+          "olivia",
+          "sonrisa",
+          "Tengo noticias. Han llamado {ofertasTxt}. Preguntan por ti. Todavía no hay nada firmado, pero tu teléfono va a sonar mucho este verano."
+        ],
+        [
+          "olivia",
+          "neutral",
+          "No hace falta decidir nada ahora. Piénsalo."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Mi sitio está aquí. Pero escucharemos.",
+          "efectos": {
+            "rel": {
+              "olivia": -2,
+              "aldana": 4
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "neutral",
+              "Escuchar no cuesta dinero. Al contrario."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Quiero saber cuánto pagan. Todo.",
+          "efectos": {
+            "rel": {
+              "olivia": 6
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "feliz",
+              "Ese es mi cliente."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Que esperen. Que me demuestren cuánto me quieren.",
+          "efectos": {
+            "rel": {
+              "olivia": 3
+            },
+            "imagen": 2
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "sonrisa",
+              "Jugar duro. Me gusta."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Fin de tu primera temporada en Primera. Continuará en la próxima entrega: el mercado de fichajes."
+        ]
+      ]
     }
   },
   "cap2": {
@@ -4806,5 +5805,27 @@
         ]
       ]
     }
+  },
+  "cap5": {
+    "_nota": "Capítulo 5: jornadas 17 (derbi) y 18 (última). Hereda lo del 3 y el 4. Después: fiesta, gala, resumen, seleccionador, verano y llamada de Olivia.",
+    "titulo": "Capítulo 5 · El derbi",
+    "semanas": 2,
+    "semanasPrevias": 16,
+    "objetivo": "La semana del derbi, la última jornada, la gala de premios y el verano. El final de tu primera temporada en Primera.",
+    "escenasFijas": {
+      "1": [
+        "c5_lunes",
+        "c5_martes",
+        "c5_miercoles",
+        "c5_jueves",
+        "c5_viernes"
+      ],
+      "2": [
+        "c5_tras_derbi",
+        "c5_ferro",
+        "c5_ultima"
+      ]
+    },
+    "eventos": []
   }
 }

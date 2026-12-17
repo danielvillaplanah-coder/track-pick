@@ -92,7 +92,7 @@ function materialPublico(uni, opciones) {
 
 /**
  * Construye el estadio en la escena.
- * op: { aforo: pequeno|mediano|grande, noche, lluvia, calidad, colores:{local:[c1,c2], visitante:[c1,c2]} }
+ * op: { aforo: pequeno|mediano|grande, noche, lluvia, calidad, tifo (derbi), colores:{local:[c1,c2], visitante:[c1,c2]} }
  * Devuelve { animar(t, dt), celebrar(lado), marcador(datos) }
  */
 export function construirEstadio(scene, renderer, op) {
@@ -177,7 +177,7 @@ export function construirEstadio(scene, renderer, op) {
         const t = (k + 0.5) / n, x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t;
         // la afición visitante, en una esquina del fondo
         const visita = tamano > 0 && a.lado === 5 || (tamano > 0 && a.lado === 1 && a.z > 14);
-        (visita ? vis : loc).push({ x, z, y: fl.h, rot: Math.atan2(-a.nx, -a.nz), k: fl.k || 0 });
+        (visita ? vis : loc).push({ x, z, y: fl.h, rot: Math.atan2(-a.nx, -a.nz), k: fl.k || 0, lado: a.lado, f });
       }
     }
   }
@@ -194,7 +194,10 @@ export function construirEstadio(scene, renderer, op) {
       m4.compose(v3.set(p.x, p.y, p.z), q, uno.set(s, s, s));
       mT.setMatrixAt(i, m4); mC.setMatrixAt(i, m4);
       const luz = (1 - p.k) * (0.78 + Math.random() * 0.22);
-      mT.setColorAt(i, col.set(colores[Math.floor(Math.random() * colores.length)]).multiplyScalar(luz));
+      // tifo del derbi: el fondo local se viste de franjas con los colores del club
+      const tifo = op.tifo && u === uni && (p.lado === 3 || ((p.lado === 6 || p.lado === 7) && Math.abs(p.z) < 30));
+      const cRopa = tifo ? (Math.floor((p.z + 200) / 3.2) % 2 ? cL1 : cL2) : colores[Math.floor(Math.random() * colores.length)];
+      mT.setColorAt(i, col.set(cRopa).multiplyScalar(tifo ? 0.95 - p.k * 0.5 : luz));
       mC.setColorAt(i, col.set(pieles[Math.floor(Math.random() * pieles.length)]).multiplyScalar(luz));
     });
     raiz.add(mT, mC);
@@ -398,6 +401,23 @@ export function construirEstadio(scene, renderer, op) {
     raiz.add(copa, tronco);
   }
 
+  // bengalas en los fondos durante el derbi
+  const bengalas = [];
+  if (op.tifo) {
+    const texB = texturaCanvas(64, 64, (g, w, h) => {
+      const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      gr.addColorStop(0, 'rgba(255,255,230,1)'); gr.addColorStop(0.2, 'rgba(255,90,40,.95)'); gr.addColorStop(0.55, 'rgba(255,40,20,.35)'); gr.addColorStop(1, 'rgba(255,0,0,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    });
+    const mB = new THREE.SpriteMaterial({ map: texB, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
+    const zonas = [...loc.filter((p) => p.lado === 3), ...vis];
+    for (let k = 0; k < Math.min(12, zonas.length); k++) {
+      const p = zonas[Math.floor(Math.random() * zonas.length)];
+      const sp = new THREE.Sprite(mB.clone()); sp.position.set(p.x, p.y + 1.3, p.z); sp.scale.setScalar(3.4);
+      sp.userData.fase = Math.random() * 10; raiz.add(sp); bengalas.push(sp);
+    }
+  }
+
   let salto = 0, saltoV = 0, desplaz = 0;
   return {
     animar(t, dt) {
@@ -405,6 +425,7 @@ export function construirEstadio(scene, renderer, op) {
       salto = Math.max(0, salto - dt * 0.12); saltoV = Math.max(0, saltoV - dt * 0.12);
       uni.uSalto.value = salto; uniV.uSalto.value = saltoV;
       desplaz = (desplaz + dt * 0.035) % 1; texLed.offset.x = desplaz;
+      for (const b of bengalas) { const f = 0.75 + Math.sin(t * 23 + b.userData.fase) * 0.15 + Math.sin(t * 37 + b.userData.fase * 2) * 0.1; b.scale.setScalar(3.4 * f); b.material.opacity = 0.7 + 0.3 * f; }
       // los banderines ondean
       for (const b of banderines) {
         const a = b.geometry.attributes.position;
