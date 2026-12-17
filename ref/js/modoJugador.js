@@ -37,7 +37,7 @@ export const partida = () => { const p = X.G.cargarDe('jugador'); return p && p.
 export function resumenPortada(p) {
   const pos = J().posiciones[p.posicion]?.nombre || '';
   const club = buscarClub(p.clubDestino);
-  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap5' ? `Capítulo 5 · Semana ${p.c5?.semana || 1}` : p.paso === 'cap5fin' ? 'Primera temporada completada' : p.paso === 'cap4' ? `Capítulo 4 · Semana ${p.c4?.semana || 1}` : p.paso === 'cap4fin' ? 'Capítulo 4 completado' : p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
+  return `${esc(pos)} · ${club ? esc(club.nombre) : esc(paisDe(p.pais).nombre)} · ${p.paso === 'cap6' ? 'Capítulo 6 · El mercado' : p.paso === 'cap6fin' ? 'Capítulo 6 completado' : p.paso === 'cap5' ? `Capítulo 5 · Semana ${p.c5?.semana || 1}` : p.paso === 'cap5fin' ? 'Primera temporada completada' : p.paso === 'cap4' ? `Capítulo 4 · Semana ${p.c4?.semana || 1}` : p.paso === 'cap4fin' ? 'Capítulo 4 completado' : p.paso === 'cap3' ? `Capítulo 3 · Semana ${p.c3?.semana || 1}` : p.paso === 'cap3fin' ? 'Capítulo 3 completado' : p.paso === 'cap2' ? `Capítulo 2 · Semana ${p.c2?.semana || 1}` : p.paso === 'cap2fin' ? 'Capítulo 2 completado' : p.paso === 'hub' ? 'En la cantera' : 'Prólogo'}`;
 }
 export function continuar(p) { X.G.usarRanura('jugador'); j = p; avanzar(); }
 export function nueva() {
@@ -157,6 +157,11 @@ function personaje(id) {
     }
     return { nombre: j.nombre, rol: J().posiciones[j.posicion].nombre, aspecto: a };
   }
+  if (id === 'presidente' && j.c6?.clubAnterior) return { ...J().personajes.presidente, rol: `Presidente del ${buscarClub(j.c6.clubAnterior)?.nombre || 'club'}` };
+  if ((id === 'mister2' || id === 'compa2') && j.c6?.paisNuevo) {
+    const nm = J().cap6.paises[j.c6.paisNuevo] || {}, club = buscarClub(j.clubDestino);
+    return { ...J().personajes[id], nombre: id === 'mister2' ? nm.mister : nm.compa, rol: `${id === 'mister2' ? 'Entrenador' : 'Compañero'} del ${club?.corto || 'club'}` };
+  }
   return J().personajes[id] || { nombre: id, rol: '', aspecto: {} };
 }
 const NOMBRE_HAB = { tiro: 'Tiro', pase: 'Pase', regate: 'Regate', fisico: 'Físico', cabeza: 'Cabeza' };
@@ -177,6 +182,7 @@ function aplicar(ef) {
     // la presión de los medios: subir es malo
     if (ef.presion && c.presion != null) { c.presion = clamp(c.presion + ef.presion, 0, 100); out.push({ icono: '📰', texto: `Presión mediática ${ef.presion > 0 ? '+' : ''}${ef.presion}`, tono: ef.presion > 0 ? 'malo' : 'bueno' }); }
   }
+  if (ef.adaptacion && j.adaptacion != null) { j.adaptacion = clamp(j.adaptacion + ef.adaptacion, 0, 100); out.push({ icono: '🌍', texto: `Adaptación ${ef.adaptacion > 0 ? '+' : ''}${ef.adaptacion}`, tono: ef.adaptacion > 0 ? 'bueno' : 'malo' }); }
   for (const [h, v] of Object.entries(ef.hab || {})) { j.hab[h] = clamp(j.hab[h] + v, 1, 99); out.push({ icono: '📈', texto: `${NOMBRE_HAB[h]} ${v > 0 ? '+' : ''}${v}`, tono: v > 0 ? 'bueno' : 'malo' }); }
   guardar();
   return out;
@@ -319,7 +325,7 @@ function pHub() {
   const car = j.caracter, totC = car.humilde + car.ambicioso + car.rebelde || 1;
   const dom = Object.entries(car).sort((a, b) => b[1] - a[1])[0][0];
   const DOM = { humilde: '🤝 Humilde: la gente confía en ti', ambicioso: '🔥 Ambicioso: quieres comerte el mundo', rebelde: '⚡ Rebelde: nadie te dice qué hacer' };
-  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro', 'olivia', 'herrero'].filter((id) => j.rel[id] != null);
+  const relIds = ['irene', 'tomas', 'quique', 'montoro', 'lanza', 'yerai', 'ferreira', 'nico', 'vertice', 'aldana', 'ferro', 'olivia', 'herrero', 'presidente', 'mister2', 'compa2'].filter((id) => j.rel[id] != null);
   const jugados = j.partidos.filter((p) => p.nota != null);
   const media = jugados.length ? jugados.reduce((s, p) => s + p.nota, 0) / jugados.length : 0;
   X.pantalla(`
@@ -373,7 +379,13 @@ function pHub() {
       <button class="btn primario" data-a="cap5">Empezar el capítulo 5</button>
     </article>` : j.paso === 'cap5fin' ? `<article class="tarjeta proximo-cap">
       <h3>🏁 Primera temporada completada · ${posicionTabla()}.º en la liga</h3>
-      <p class="sutil">${j.seleccion === 'convocado' ? '🇪🇸 Estás en la lista de la selección. ' : ''}${(j.interes || []).length ? `Clubes interesados: ${esc((j.interes || []).map((r) => buscarClub(r)?.nombre).filter(Boolean).join(', '))}. ` : ''}El mercado de fichajes y tu segunda temporada llegarán en la próxima entrega.</p>
+      <p><b>${esc(J().cap6.titulo)}</b></p>
+      <p class="sutil">${j.seleccion === 'convocado' ? '⭐ Estás en la lista de la selección. ' : ''}${esc(J().cap6.objetivo)}</p>
+      <button class="btn primario" data-a="cap6">Empezar el capítulo 6</button>
+    </article>` : j.paso === 'cap6fin' ? `<article class="tarjeta proximo-cap">
+      <h3>${j.c6?.decision === 'casa' ? `🏠 Te quedas en el ${esc(club.nombre)}${j.capitan ? ' como capitán' : ''}` : `✈️ Nuevo club: ${esc(club.nombre)} (${esc(paisDe(j.c6?.paisNuevo).nombre)})`}</h3>
+      <p class="sutil">${j.adaptacion != null && j.c6?.decision !== 'casa' ? `🌍 Adaptación: <b>${j.adaptacion}/100</b>. Subirá con las semanas; al principio rendirás un poco menos. ` : ''}Sueldo: <b>${euros(j.vida.sueldo)}/semana</b>.</p>
+      <p class="sutil">Capítulo 7 · La pretemporada: entrenamientos, un amistoso de gira${j.seleccion === 'convocado' ? ', tu debut con la selección' : ''} y el arranque de la segunda temporada llegarán en la próxima entrega.</p>
       <span class="chip">Próximamente</span>
     </article>` : ''}
     <div class="acciones">${j.paso === 'cap2' || enSemanaPro() ? '<button class="btn primario" data-a="semana">Volver a la semana</button>' : ''}${j.vida ? '<button class="btn sec" data-a="vida">💰 Tu vida</button>' : ''}<button class="btn sec" data-a="portada">Volver a la portada</button></div>
@@ -384,6 +396,7 @@ function pHub() {
     cap3: () => { iniciarC3(); avanzar(); },
     cap4: () => { iniciarC4(); avanzar(); },
     cap5: () => { iniciarC5(); avanzar(); },
+    cap6: () => { iniciarC6(); avanzar(); },
     vida: () => pVida(),
   });
 }
@@ -392,14 +405,15 @@ function pHub() {
 const enC3 = () => j.paso === 'cap3' || j.paso === 'cap3fin';
 const enC4 = () => j.paso === 'cap4' || j.paso === 'cap4fin';
 const enC5 = () => j.paso === 'cap5' || j.paso === 'cap5fin';
+const enC6 = () => j.paso === 'cap6' || j.paso === 'cap6fin';
 // capítulos 3, 4 y 5: primer equipo, sueldo y «Tu vida»
 const pro = () => enC3() || enC4() || enC5();
 // capítulos 4 y 5: presión mediática y lesiones
 const c45 = () => enC4() || enC5();
 const enSemanaPro = () => j.paso === 'cap3' || j.paso === 'cap4' || j.paso === 'cap5';
-const CK = () => (enC5() ? j.c5 : enC4() ? j.c4 : enC3() ? j.c3 : j.c2);
+const CK = () => (enC6() ? j.c6 : enC5() ? j.c5 : enC4() ? j.c4 : enC3() ? j.c3 : j.c2);
 // los capítulos 4 y 5 heredan acciones, charlas, quedadas, primas y muro de los anteriores
-const CF = () => (enC5() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC4() ? { ...J().cap3, ...J().cap4 } : enC3() ? J().cap3 : J().cap2);
+const CF = () => (enC6() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC5() ? { ...J().cap3, ...J().cap4, ...J().cap5 } : enC4() ? { ...J().cap3, ...J().cap4 } : enC3() ? J().cap3 : J().cap2);
 const C2 = CF;
 const FIN_TXT = { campeon: '🏆 Campeones de la Copa juvenil', final: '🥈 Subcampeones de la Copa juvenil', semi: 'Eliminados en semifinales', fuera: 'Sin clasificar para la Copa' };
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [b[i], b[k]] = [b[k], b[i]]; } return b; };
@@ -536,6 +550,7 @@ function varsC2(ry) {
     ...varsC3(),
     ...varsC4(ry),
     ...varsC5(ry),
+    ...varsC6(),
   };
 }
 
@@ -629,7 +644,7 @@ function varsC5(ry) {
 
 function posicionTabla() {
   const c = CK();
-  if (!c) return 0;
+  if (!c?.tabla) return 0;
   return ordenTabla().findIndex(([id]) => id === j.clubDestino.id) + 1;
 }
 function ordenTabla() {
@@ -915,6 +930,229 @@ function pResumen(despues) {
   </section>`, { seguir: () => despues() });
 }
 
+// ================= Capítulo 6 · El mercado (verano) =================
+const PAPEL = { titular: 'Titular desde el primer día', rotacion: 'Rotación: tendrás que ganarte el sitio', promesa: 'Promesa: minutos poco a poco', capitan: 'Capitán y titular' };
+const paisDeLiga = (liga) => X.D.paises.find((pa) => pa.categorias.some((c) => c.liga === liga)) || paisDe(j.pais);
+function iniciarC6() {
+  j.paso = 'cap6';
+  const c5 = j.c5 || {};
+  // hereda los datos del capítulo 5 (tabla, equipos, derbi…) para que los textos de los capítulos anteriores sigan funcionando
+  j.c6 = { ...JSON.parse(JSON.stringify(c5)), fase: 0, decision: null, ofertas: null, forma: 90, confianza: c5.confianza ?? 60, animo: c5.animo ?? 65, presion: c5.presion ?? 30, muro: [], clubAnterior: { ...j.clubDestino }, paisNuevo: null, mudanza: null, fin: null };
+  guardar();
+}
+function generarMercado() {
+  const v = j.vida, T = temporada(), base = v.sueldo || 8000, dest = buscarClub(j.clubDestino);
+  let refs = (j.interes || []).filter((r) => r.id !== j.clubDestino.id && buscarClub(r));
+  if (!refs.length) {
+    refs = shuffle(X.D.paises.filter((pa) => pa.id !== j.pais && pa.id !== paisDeLiga(j.clubDestino.liga).id)).slice(0, 3)
+      .map((pa) => { const lg = primera(pa.id); return ref(lg, [...lg.equipos].sort((a, b) => b.nivel - a.nivel)[Math.floor(Math.random() * 3)]); });
+  }
+  // con una temporada floja llegan menos ofertas
+  const n = T.media >= 6.6 ? 3 : T.media >= 6.2 ? 2 : 1;
+  const red = (x, m) => Math.round(x / m) * m;
+  const of = refs.slice(0, n).map((r) => {
+    const eq = buscarClub(r), lg = X.D.ligas[r.liga], rank = [...lg.equipos].sort((a, b) => b.nivel - a.nivel).findIndex((e) => e.id === eq.id);
+    const fac = clamp(1.35 + (eq.nivel - dest.nivel) * 0.03 + (T.media - 6.5) * 0.4 + Math.random() * 0.25, 1.1, 2.6);
+    const sueldo = red(base * fac, 500);
+    const papel = T.media >= 7 ? 'titular' : T.media < 6.3 ? 'promesa' : rank === 0 ? 'rotacion' : 'titular';
+    return { ...r, pais: paisDeLiga(r.liga).id, sueldo, prima: red(sueldo * (10 + Math.random() * 6), 5000), papel, rondas: 0, estado: 'abierta' };
+  });
+  const cap = !!j.capitanProximo;
+  of.unshift({ ...j.clubDestino, casa: true, pais: paisDeLiga(j.clubDestino.liga).id, sueldo: red(base * (cap ? 1.3 : 1.2), 500), prima: red(base * 6, 5000), papel: cap ? 'capitan' : 'titular', rondas: 0, estado: 'abierta' });
+  return of;
+}
+const FASES6 = ['inicio', 'mercado', 'c6_familia', 'c6_barrio', 'c6_despacho', 'decision'];
+const FASES6_CASA = ['c6_quedarse'];
+const FASES6_FUERA = ['c6_despedida', 'c6_adios_hoyo', 'mudanza', 'dorsal', 'c6_presentacion', 'c6_vestuario'];
+function pCap6() {
+  const C = j.c6;
+  if (!C.ofertas) { C.ofertas = generarMercado(); guardar(); }
+  const lista = [...FASES6, ...(C.decision === 'casa' ? FASES6_CASA : C.decision === 'fuera' ? FASES6_FUERA : [])];
+  const fase = lista[C.fase];
+  const sigue = () => { C.fase++; guardar(); pCap6(); };
+  if (!fase) { j.paso = 'cap6fin'; guardar(); return avanzar(); }
+  if (fase === 'inicio') return escena(j.vida.agente ? 'c6_inicio' : 'c6_inicio_solo', sigue);
+  if (fase === 'mercado') return pMercado(false, sigue);
+  if (fase === 'decision') return pMercado(true, sigue);
+  if (fase === 'mudanza') return pMudanza(sigue);
+  if (fase === 'dorsal') return pDorsal(sigue);
+  const ultima = C.fase === lista.length - 1;
+  return escena(fase, ultima ? 'cap6fin' : sigue);
+}
+function ofertaHtml(o, k, decidir) {
+  const c = buscarClub(o), liga = X.D.ligas[o.liga], P = J().cap6.paises[o.pais] || {};
+  const fuera = o.estado !== 'abierta';
+  return `<div class="oferta-club oferta-merc ${fuera ? 'apagada' : ''}" style="--c1:${c.colores[0]};--c2:${c.colores[1]}">
+    <span class="franja"></span>
+    <span class="cab">${escudo(c)}<b>${esc(c.nombre)}</b>${o.casa ? '<span class="chip">🏠 Tu club</span>' : '<span class="chip">✈️ Extranjero</span>'}</span>
+    <span class="sutil peq">${esc(liga.nombre)} · ${esc(c.ciudad || '')} · nivel ${c.nivel}</span>
+    <span class="datos"><span>💶 Sueldo: <b>${euros(o.sueldo)}/sem.</b></span><span>✍️ Prima: <b>${euros(o.prima)}</b></span></span>
+    <span class="txt">⚽ ${esc(PAPEL[o.papel])}</span>
+    ${o.casa ? `<span class="sutil peq">${j.capitanProximo ? 'El brazalete de Ferro te espera. ' : ''}Sigues con tu gente, en tu ciudad.</span>` : `<span class="sutil peq">🗣️ Idioma: ${esc(P.idioma || '—')} · ${esc(P.ambiente || '')}</span>`}
+    ${o.estado === 'retirada' ? '<span class="chip rojo">❌ Han retirado la oferta</span>' : o.estado === 'rechazada' ? '<span class="chip">Rechazada</span>' : decidir
+    ? `<button class="btn primario" data-a="firmar" data-k="${k}">${o.casa ? 'Quedarme' : 'Fichar'}</button>`
+    : `<div class="fila">${o.rondas >= (o.casa ? 1 : 3) ? '<span class="sutil peq">Es su última oferta.</span>' : `<button class="btn primario" data-a="mas" data-k="${k}">Pedir más</button>`}${o.casa ? '' : `<button class="btn sec" data-a="rechazar" data-k="${k}">Rechazar</button>`}</div>`}
+  </div>`;
+}
+function muroMercado() {
+  const C = j.c6, M = J().cap6.muro;
+  if (!C.muro.length) {
+    const quedate = (j.rel.quique ?? 50) >= 50 || imagen() <= 45;
+    C.muro = [...shuffle(quedate ? M.quedate : M.vete).slice(0, 2), pick(M.prensa)].map(([tipo, quien, t]) => ({ tipo, quien: texto(quien), texto: texto(t) }));
+    guardar();
+  }
+  return C.muro.map((m) => `<div class="post-muro ${m.tipo}"><b>${esc(m.quien)}</b><p>${esc(m.texto)}</p></div>`).join('');
+}
+function pMercado(decidir, despues) {
+  const C = j.c6, v = j.vida, ag = !!v.agente;
+  X.pantalla(`
+  <section class="tarjeta mercado-jug">
+    <p class="eyebrow">Capítulo 6 · ${decidir ? 'La decisión' : 'El mercado'}</p>
+    <h2>${decidir ? '¿Te quedas o te vas?' : 'Las ofertas sobre la mesa'}</h2>
+    <p class="sutil">${decidir ? 'Ya has escuchado a todos. Ahora decides tú. No hay vuelta atrás.'
+      : ag ? `Negocia Olivia. Si aprieta, el club puede cansarse y retirar la oferta. Se queda el ${Math.round(v.comision * 100)} % de la prima al firmar.`
+        : 'Negocias tú, sin agente: no pagas comisión, pero es más fácil que un club se canse y se retire.'}</p>
+    <p class="sutil peq">Ahora cobras <b>${euros(v.sueldo)}/semana</b>.</p>
+    <div class="ofertas-lista">${C.ofertas.map((o, k) => ofertaHtml(o, k, decidir)).join('')}</div>
+    ${decidir ? `<h3>Lo que dicen las redes</h3><div class="muro-merc">${muroMercado()}</div>` : ''}
+    ${decidir ? '' : '<div class="acciones"><button class="btn primario" data-a="seguir">Hablar con tu gente antes de decidir</button></div>'}
+  </section>`, {
+    seguir: () => despues(),
+    mas: (b) => {
+      const o = C.ofertas[+b.dataset.k];
+      if (o.casa) {
+        o.rondas++; o.sueldo = Math.round((o.sueldo * 1.06) / 500) * 500;
+        guardar();
+        return X.abrirModal(`<h3>El club sube un poco</h3><p>«Es lo máximo que podemos hacer, ${esc(j.nombre)}»: <b>${euros(o.sueldo)}/semana</b>.</p><div class="fila"><button class="btn primario" data-c="ok">Vale</button></div>`, () => pMercado(false, despues));
+      }
+      const riesgo = (ag ? 0.1 : 0.22) + o.rondas * (ag ? 0.08 : 0.12);
+      o.rondas++;
+      let html;
+      if (Math.random() < riesgo) {
+        o.estado = 'retirada';
+        html = `<h3>❌ Se han cansado</h3><p>${ag ? 'Olivia ha apretado demasiado.' : 'Has apretado demasiado.'} El ${esc(buscarClub(o).nombre)} retira la oferta.</p>`;
+      } else {
+        o.sueldo = Math.round((o.sueldo * (ag ? 1.12 : 1.1)) / 500) * 500; o.prima = Math.round((o.prima * 1.15) / 5000) * 5000;
+        html = `<h3>✅ Suben la oferta</h3><p>${ag ? 'Olivia lo ha conseguido.' : 'Lo has conseguido tú solo.'} Ahora: <b>${euros(o.sueldo)}/semana</b> y <b>${euros(o.prima)}</b> de prima.</p>${o.rondas >= 3 ? '<p class="sutil">Dicen que es su última oferta.</p>' : ''}`;
+      }
+      guardar();
+      X.abrirModal(`${html}<div class="fila"><button class="btn primario" data-c="ok">Continuar</button></div>`, () => pMercado(false, despues));
+    },
+    rechazar: (b) => { C.ofertas[+b.dataset.k].estado = 'rechazada'; guardar(); pMercado(false, despues); },
+    firmar: (b) => {
+      const o = C.ofertas[+b.dataset.k], c = buscarClub(o);
+      X.abrirModal(`<h3>${o.casa ? `¿Quedarte en el ${esc(c.nombre)}?` : `¿Fichar por el ${esc(c.nombre)}?`}</h3><p>${euros(o.sueldo)}/semana · ${euros(o.prima)} de prima · ${esc(PAPEL[o.papel])}.</p>
+        <div class="fila"><button class="btn sec" data-c="no">Pensarlo</button><button class="btn primario" data-c="si">${o.casa ? 'Quedarme' : 'Firmar'}</button></div>`,
+      (r) => { if (r === 'si') firmarC6(o, despues); });
+    },
+  });
+}
+function firmarC6(o, despues) {
+  const C = j.c6, v = j.vida, antes = v.sueldo, teniaBrazalete = !!j.capitanProximo;
+  const com = v.agente ? Math.round(o.prima * v.comision) : 0;
+  v.sueldo = o.sueldo; v.dinero += o.prima - com;
+  C.firmado = { ...o };
+  let extra = '';
+  if (o.casa) {
+    C.decision = 'casa';
+    if (j.capitanProximo) { j.capitan = true; extra = '<p>©️ Desde hoy eres el <b>capitán</b>.</p>'; }
+    aplicar({ rel: { quique: 8, aldana: 6, irene: 4 }, seguidores: 8000 });
+  } else {
+    C.decision = 'fuera'; C.paisNuevo = o.pais;
+    j.clubDestino = { liga: o.liga, id: o.id }; j.fuera = true; j.capitan = false; j.capitanProximo = false;
+    j.adaptacion = 30;
+    aplicar({ rel: { quique: -6, aldana: -8, olivia: v.agente ? 6 : 0 }, seguidores: 25000 });
+    extra = `<p>🌍 Empiezas con una <b>adaptación de 30/100</b>: idioma, ciudad y vestuario nuevos. Irá subiendo.</p>${teniaBrazalete ? '<p class="sutil">El brazalete de Ferro se queda en casa.</p>' : ''}`;
+  }
+  guardar();
+  aviso(`<h3>✍️ ${o.casa ? 'Renovación firmada' : 'Fichaje firmado'}</h3><p>Sueldo: <b>${euros(antes)}</b> → <b>${euros(v.sueldo)}/semana</b>.</p><p>Prima: <b>${euros(o.prima)}</b>${com ? ` (Olivia se queda ${euros(com)})` : ''}.</p>${extra}`, despues);
+}
+function pMudanza(despues) {
+  const C = j.c6, v = j.vida, club = buscarClub(j.clubDestino), act = casaDe(v.casa), coche = cocheDe(v.coche);
+  const sel = { casa: act.precio ? 'vender' : 'nada', coche: coche ? 'llevar' : 'nada', nueva: 'apartamento' };
+  const opcionesCasa = T().casas.filter((x) => x.id !== 'compartido');
+  const pintar = () => {
+    const ingreso = (sel.casa === 'vender' ? act.precio * 0.9 : 0) + (sel.coche === 'vender' ? coche.precio * 0.5 : 0);
+    const coste = sel.nueva === 'apartamento' ? 0 : casaDe(sel.nueva).precio;
+    const ok = v.dinero + ingreso >= coste;
+    X.pantalla(`
+    <section class="tarjeta mudanza-jug">
+      <p class="eyebrow">Capítulo 6 · La mudanza</p>
+      <h2>Rumbo a ${esc(club.ciudad || club.nombre)}</h2>
+      <p class="sutil">Tienes <b>${euros(v.dinero)}</b>. Decide qué haces con lo que tienes aquí y dónde vas a vivir.</p>
+      ${act.precio ? `<h3>🏠 Tu casa: ${esc(act.nombre)}</h3><div class="fila elegir">
+        <button class="btn ${sel.casa === 'vender' ? 'primario' : 'sec'}" data-a="casa" data-v="vender">Venderla (+${euros(act.precio * 0.9)})</button>
+        <button class="btn ${sel.casa === 'familia' ? 'primario' : 'sec'}" data-a="casa" data-v="familia">Dejársela a Irene y Tomás</button></div>` : ''}
+      ${coche ? `<h3>🚗 Tu coche: ${esc(coche.nombre)}</h3><div class="fila elegir">
+        <button class="btn ${sel.coche === 'llevar' ? 'primario' : 'sec'}" data-a="coche" data-v="llevar">Llevármelo</button>
+        <button class="btn ${sel.coche === 'vender' ? 'primario' : 'sec'}" data-a="coche" data-v="vender">Venderlo (+${euros(coche.precio * 0.5)})</button></div>` : ''}
+      <h3>🔑 Dónde vives en ${esc(club.ciudad || 'tu nueva ciudad')}</h3>
+      <div class="vida-cartas">${opcionesCasa.map((x) => `<button class="vida-carta ${sel.nueva === x.id ? 'mio' : ''}" data-a="nueva" data-v="${x.id}">${dibujoCasa(x.id)}<b>${esc(x.nombre)}</b><span class="sutil peq">${x.id === 'apartamento' ? 'Lo paga el club el primer año' : euros(x.precio)}</span></button>`).join('')}</div>
+      <p class="${ok ? 'sutil' : 'malo'}">${ok ? `Después de la mudanza te quedarán <b>${euros(v.dinero + ingreso - coste)}</b>.` : 'No te llega el dinero para esa casa.'}</p>
+      <div class="acciones"><button class="btn primario" data-a="ok" ${ok ? '' : 'disabled'}>Hacer la mudanza</button></div>
+    </section>`, {
+      casa: (b) => { sel.casa = b.dataset.v; pintar(); },
+      coche: (b) => { sel.coche = b.dataset.v; pintar(); },
+      nueva: (b) => { sel.nueva = b.dataset.v; pintar(); },
+      ok: () => {
+        v.dinero += ingreso - coste;
+        if (sel.casa === 'familia') { v.casaFamilia = act.id; aplicar({ rel: { irene: 10, tomas: 8 }, imagen: -4 }); }
+        if (sel.coche === 'vender') v.coche = null;
+        v.casa = sel.nueva;
+        C.mudanza = { ...sel };
+        guardar(); despues();
+      },
+    });
+  };
+  pintar();
+}
+function pDorsal(despues) {
+  const club = buscarClub(j.clubDestino), compa = personaje('compa2');
+  const ocupado = Math.random() < 0.5 ? j.dorsal : null;
+  const libres = [...new Set([j.dorsal, 7, 9, 10, 11, 14, 17, 19, 21, 23, 99])].filter((n) => n !== ocupado);
+  X.pantalla(`
+  <section class="tarjeta dorsal-jug" style="--c1:${club.colores[0]};--c2:${club.colores[1]}">
+    <p class="eyebrow">Capítulo 6 · Tu nuevo dorsal</p>
+    <h2>${escudo(club)} ¿Qué número llevarás en el ${esc(club.nombre)}?</h2>
+    <p class="sutil">${ocupado ? `Tu ${ocupado} lo lleva ${esc(compa.nombre)}. Elige otro.` : `Tu ${j.dorsal} está libre. ¿Lo mantienes?`}</p>
+    <div class="dorsales">${libres.map((n) => `<button class="dorsal-op" data-a="d" data-v="${n}">${n}</button>`).join('')}</div>
+  </section>`, {
+    d: (b) => { j.dorsal = +b.dataset.v; j.c6.dorsalOcupado = ocupado; guardar(); despues(); },
+  });
+}
+function varsC6() {
+  const C = j.c6;
+  if (!C || !j.vida) return {};
+  const abiertas = (C.ofertas || []).filter((o) => !o.casa && o.estado === 'abierta').sort((a, b) => b.sueldo - a.sueldo);
+  const mejor = C.firmado && !C.firmado.casa ? C.firmado : abiertas[0];
+  const cm = mejor ? buscarClub(mejor) : null, P = mejor ? J().cap6.paises[mejor.pais] || {} : {};
+  const casa = (C.ofertas || []).find((o) => o.casa);
+  const ant = buscarClub(C.clubAnterior), ri = j.rel.irene ?? 50, rt = j.rel.tomas ?? 50, rq = j.rel.quique ?? 50;
+  const club = buscarClub(j.clubDestino);
+  return {
+    mejorClub: cm?.nombre || 'un club de fuera', mejorPais: mejor ? paisDe(mejor.pais).nombre : 'el extranjero', mejorSueldo: mejor ? euros(mejor.sueldo) : '',
+    clubAnterior: ant?.nombre || 'tu club', clubNuevo: club?.nombre || 'el club', ciudadNueva: club?.ciudad || 'la ciudad', idiomaNuevo: P.idioma || 'otro idioma',
+    sueldoCasa: casa ? euros(casa.sueldo) : '',
+    numOfertas: String(abiertas.length),
+    lineaInicio: abiertas.length >= 2 ? `Tengo ${abiertas.length} clubes de fuera encima de la mesa y tu club también quiere renovarte.`
+      : abiertas.length ? `Hay un club de fuera que va en serio: el ${cm?.nombre}. Y tu club quiere renovarte.` : 'Al final solo tu club ha puesto algo sobre la mesa. Ha sido un año irregular.',
+    exprIrene6: ri >= 60 ? 'sonrisa' : 'preocupado',
+    lineaIrene6: ri >= 60 ? `Si te vas a ${mejor ? paisDe(mejor.pais).nombre : 'fuera'}, te voy a echar muchísimo de menos. Pero no quiero ser yo la que te frene. Haz lo que te haga feliz.`
+      : 'Últimamente casi no te veo. Si encima te vas a otro país… dime al menos que lo has pensado de verdad.',
+    exprTomas6: rt >= 55 ? 'sonrisa' : 'serio',
+    lineaTomas6: rt >= 55 ? 'Yo me fui una vez a jugar fuera y fue lo mejor que me pasó. Y también lo más duro. El idioma, la soledad… prepárate para eso.'
+      : 'El dinero no te va a hacer mejor jugador, chaval. Mira dónde vas a jugar, no lo que vas a cobrar.',
+    exprQuique6: rq >= 55 ? 'triste' : 'serio',
+    lineaQuique6: rq >= 55 ? 'En El Hoyo no se habla de otra cosa. Los chavales de la escuela han hecho una pancarta: «Quédate». No te digo nada… pero mírala.'
+      : 'El barrio está dividido. Unos dicen que te lo has ganado. Otros, que ya te habías ido hace tiempo, aunque sigas aquí.',
+    lineaPresi: j.capitanProximo ? `Te ofrezco ${casa ? euros(casa.sueldo) : 'más'} a la semana y el brazalete. Quiero que seas la cara de este club durante diez años.`
+      : `Te ofrezco ${casa ? euros(casa.sueldo) : 'más'} a la semana. Aquí eres importante. Fuera serás uno más.`,
+    lineaPapelNuevo: C.firmado ? { titular: 'Te he pedido yo. Vas a jugar desde el primer día.', rotacion: 'Aquí nadie tiene el sitio regalado. Tendrás minutos, pero el puesto te lo ganas tú.', promesa: 'Vienes a crecer. Tendrás minutos poco a poco, sin prisa.' }[C.firmado.papel] || '' : '',
+    lineaDorsal: C.dorsalOcupado ? `Tu número de siempre ya lo tenía ${J().cap6.paises[C.paisNuevo]?.compa || 'un compañero'}, así que estrenas el ${j.dorsal}.` : `Mantienes el ${j.dorsal} en la espalda.`,
+    lineaCasaFamilia: C.mudanza?.casa === 'familia' ? 'Irene y Tomás se quedan en tu casa. Te prometen cuidarla.' : 'Has vendido tu casa. Ya no queda nada tuyo en la ciudad… salvo tu gente.',
+  };
+}
+
 // primero se pinta la pantalla siguiente y encima se muestra el aviso
 function aviso(html, despues) {
   if (despues) despues();
@@ -1176,7 +1414,7 @@ function imagen() {
 function patrimonio() {
   const v = j.vida;
   const inv = Object.values(v.inversiones).reduce((a, b) => a + b, 0);
-  return v.dinero + inv + (cocheDe(v.coche)?.precio || 0) * 0.5 + casaDe(v.casa).precio * 0.9 + (yateDe(v.yate)?.precio || 0) * 0.6;
+  return v.dinero + inv + (cocheDe(v.coche)?.precio || 0) * 0.5 + casaDe(v.casa).precio * 0.9 + (v.casaFamilia ? casaDe(v.casaFamilia).precio * 0.9 : 0) + (yateDe(v.yate)?.precio || 0) * 0.6;
 }
 function semanaDinero() {
   const v = j.vida, C = CK();
@@ -1362,5 +1600,7 @@ const PASOS = {
   cap4fin: () => pHub(),
   cap5: () => pSemana(),
   cap5fin: () => pHub(),
+  cap6: () => pCap6(),
+  cap6fin: () => pHub(),
 };
 function avanzar() { (PASOS[j.paso] || PASOS.hub)(); }

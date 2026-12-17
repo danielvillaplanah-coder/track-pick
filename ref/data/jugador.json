@@ -200,6 +200,47 @@
         "ropa2": "#c8202f",
         "barba": true
       }
+    },
+    "presidente": {
+      "nombre": "Ignacio Valcárcel",
+      "rol": "Presidente del club",
+      "aspecto": {
+        "piel": "#e8c09a",
+        "pelo": "#d8d8d8",
+        "peinado": "corto",
+        "ojos": "#3a3a3a",
+        "edad": 64,
+        "ropa": "#22262e",
+        "ropa2": "#8a1c1c",
+        "gafas": true
+      }
+    },
+    "mister2": {
+      "nombre": "Entrenador",
+      "rol": "Entrenador",
+      "aspecto": {
+        "piel": "#d9a577",
+        "pelo": "#4a3a2a",
+        "peinado": "corto",
+        "ojos": "#3a4a5a",
+        "edad": 50,
+        "ropa": "#1f2a36",
+        "ropa2": "#f4f4f2",
+        "barba": true
+      }
+    },
+    "compa2": {
+      "nombre": "Compañero",
+      "rol": "Compañero",
+      "aspecto": {
+        "piel": "#b57a4f",
+        "pelo": "#151010",
+        "peinado": "rapado",
+        "ojos": "#2a1a10",
+        "edad": 24,
+        "ropa": "#2a2a2a",
+        "ropa2": "#f4f4f2"
+      }
     }
   },
   "posiciones": {
@@ -4969,6 +5010,728 @@
           "Fin de tu primera temporada en Primera. Continuará en la próxima entrega: el mercado de fichajes."
         ]
       ]
+    },
+    "c6_inicio": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 6 · El mercado",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Verano. El mercado de fichajes está abierto y tu teléfono no para de sonar."
+        ],
+        [
+          "olivia",
+          "sonrisa",
+          "{lineaInicio}"
+        ],
+        [
+          "olivia",
+          "neutral",
+          "Yo negocio. Tú solo dime cuánto quieres arriesgar. Si aprieto mucho, alguno se puede levantar de la mesa."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Lo importante es jugar. El dinero, después.",
+          "efectos": {
+            "rel": {
+              "olivia": -2
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "neutral",
+              "Anotado. Aunque el dinero también juega, créeme."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Aprieta todo lo que puedas.",
+          "efectos": {
+            "rel": {
+              "olivia": 5
+            }
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "feliz",
+              "Música para mis oídos."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Primero quiero que me llamen ellos a mí.",
+          "efectos": {
+            "rel": {
+              "olivia": 2
+            },
+            "imagen": 2
+          },
+          "respuesta": [
+            [
+              "olivia",
+              "sonrisa",
+              "Te estás volviendo caro. Me gusta."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_inicio_solo": {
+      "fondo": "micasa",
+      "titulo": "Capítulo 6 · El mercado",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Verano. El mercado de fichajes está abierto. No tienes agente, así que las llamadas te llegan directamente a ti."
+        ],
+        [
+          "narrador",
+          null,
+          "{lineaInicio}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Lo importante es jugar. El dinero, después.",
+          "efectos": {
+            "animo": 3
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Apuntas cada oferta en una libreta, como hacía tu padre con las facturas."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Voy a sacar hasta el último euro.",
+          "efectos": {
+            "animo": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Te pasas la noche leyendo cómo se negocia un contrato. Mañana empieza el juego."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Que me llamen ellos. Yo no persigo a nadie.",
+          "efectos": {
+            "imagen": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Dejas el móvil boca abajo. Suena otra vez."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_familia": {
+      "fondo": "casa",
+      "titulo": "Capítulo 6 · En casa",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Cena en casa de Irene. Tomás también ha venido. Nadie quiere sacar el tema, pero todos lo están pensando."
+        ],
+        [
+          "irene",
+          "{exprIrene6}",
+          "{lineaIrene6}"
+        ],
+        [
+          "tomas",
+          "{exprTomas6}",
+          "{lineaTomas6}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Pase lo que pase, vosotros sois lo primero.",
+          "efectos": {
+            "rel": {
+              "irene": 6,
+              "tomas": 5
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "feliz",
+              "Ya lo sé, tonto. Pero gracias por decirlo."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Es la oportunidad de mi vida. No puedo dejarla pasar.",
+          "efectos": {
+            "rel": {
+              "tomas": 3
+            }
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "sonrisa",
+              "Entonces ve a por ella. Pero ve preparado."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Es mi carrera. La decisión es mía.",
+          "efectos": {
+            "rel": {
+              "irene": -6,
+              "tomas": -4
+            }
+          },
+          "respuesta": [
+            [
+              "irene",
+              "triste",
+              "Nadie te ha dicho lo contrario."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_barrio": {
+      "fondo": "barrio",
+      "titulo": "Capítulo 6 · El Hoyo",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Domingo por la mañana en El Hoyo. Hay más gente de la normal. Todos te miran."
+        ],
+        [
+          "quique",
+          "{exprQuique6}",
+          "{lineaQuique6}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Les firmo la pancarta a todos. Y me quedo a jugar con los chavales.",
+          "efectos": {
+            "rel": {
+              "quique": 6
+            },
+            "seguidores": 5000,
+            "imagen": -3
+          },
+          "respuesta": [
+            [
+              "quique",
+              "sonrisa",
+              "Esto no lo olvidarán en la vida."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Decid a los chavales que, me vaya donde me vaya, jugaré por ellos.",
+          "efectos": {
+            "rel": {
+              "quique": 2
+            },
+            "seguidores": 4000
+          },
+          "respuesta": [
+            [
+              "quique",
+              "neutral",
+              "Se lo diré. Aunque no sé si es lo que quieren oír."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "No puedo vivir pendiente de lo que opine el barrio.",
+          "efectos": {
+            "rel": {
+              "quique": -8
+            },
+            "imagen": 3
+          },
+          "respuesta": [
+            [
+              "quique",
+              "enfadado",
+              "El barrio te hizo. No lo olvides."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_despacho": {
+      "fondo": "despacho",
+      "titulo": "Capítulo 6 · El despacho",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "El presidente del {clubAnterior}, Ignacio Valcárcel, te recibe con Aldana a su lado."
+        ],
+        [
+          "presidente",
+          "sonrisa",
+          "{lineaPresi}"
+        ],
+        [
+          "aldana",
+          "serio",
+          "Yo no te voy a suplicar. Pero te digo una cosa: aquí sé lo que tengo contigo. Fuera empiezas de cero."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Les agradezco la confianza. Lo voy a pensar en serio.",
+          "efectos": {
+            "rel": {
+              "presidente": 6,
+              "aldana": 4
+            }
+          },
+          "respuesta": [
+            [
+              "presidente",
+              "feliz",
+              "Es todo lo que pedimos."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Si me quieren de verdad, que se note en el contrato.",
+          "efectos": {
+            "rel": {
+              "presidente": -2
+            }
+          },
+          "respuesta": [
+            [
+              "presidente",
+              "neutral",
+              "Ya hemos hecho un esfuerzo. Pero lo entiendo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Ya veremos. Tengo ofertas mejores.",
+          "efectos": {
+            "rel": {
+              "presidente": -8,
+              "aldana": -5
+            }
+          },
+          "respuesta": [
+            [
+              "aldana",
+              "enfadado",
+              "Pues que te aproveche."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_quedarse": {
+      "fondo": "barrio",
+      "titulo": "Capítulo 6 · Me quedo",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Lo anuncias con un vídeo que graba Quique en El Hoyo: «Me quedo»."
+        ],
+        [
+          "quique",
+          "feliz",
+          "¡Está explotando todo! Los chavales están llorando. Mi madre está llorando. ¡Yo estoy llorando!"
+        ],
+        [
+          "irene",
+          "feliz",
+          "Esta noche, fiesta en el barrio. Y esta vez no te escapas a la una."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "La fiesta, en el bar de siempre. Invito yo.",
+          "efectos": {
+            "dinero": -3000,
+            "rel": {
+              "quique": 4,
+              "irene": 4
+            },
+            "animo": 6
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Acabáis cantando el himno del club subidos a las sillas. El dueño del bar no os cobra ni las patatas."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Esto lo celebro con la afición en el estadio.",
+          "efectos": {
+            "seguidores": 10000,
+            "rel": {
+              "presidente": 4
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Diez mil personas en la puerta del estadio. El club lo retransmite en directo."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Me quedo, pero que nadie piense que ha sido por ellos.",
+          "efectos": {
+            "imagen": 3,
+            "rel": {
+              "quique": -3
+            }
+          },
+          "respuesta": [
+            [
+              "quique",
+              "neutral",
+              "Lo que tú digas, crack. Pero te quedas. Eso es lo que cuenta."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Te quedas en casa. Continuará en la entrega C2: la pretemporada."
+        ]
+      ]
+    },
+    "c6_despedida": {
+      "fondo": "prensa",
+      "titulo": "Capítulo 6 · La despedida",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Rueda de prensa de despedida en el {clubAnterior}. Mañana vuelas a {ciudadNueva}."
+        ],
+        [
+          "carla",
+          "serio",
+          "{nombre}, mucha gente se siente traicionada. ¿Qué les dices?"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Gracias por todo. Este club será siempre mi casa.",
+          "efectos": {
+            "seguidores": 4000,
+            "rel": {
+              "carla": 4,
+              "presidente": 4
+            },
+            "imagen": -3
+          },
+          "respuesta": [
+            [
+              "carla",
+              "sonrisa",
+              "Pocos se van así. Te lo reconocerán."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Quiero ser el mejor. Y para eso necesito este paso.",
+          "efectos": {
+            "seguidores": 6000
+          },
+          "respuesta": [
+            [
+              "carla",
+              "neutral",
+              "Honesto, por lo menos."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Aquí nunca me valoraron como merecía.",
+          "efectos": {
+            "seguidores": 9000,
+            "imagen": 4,
+            "rel": {
+              "presidente": -10,
+              "aldana": -6
+            }
+          },
+          "respuesta": [
+            [
+              "carla",
+              "sorpresa",
+              "Eso va a doler mucho en el club."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_adios_hoyo": {
+      "fondo": "barrio",
+      "titulo": "Capítulo 6 · Adiós, Hoyo",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Última tarde en El Hoyo antes del vuelo. El sol se pone detrás de los bloques, como siempre."
+        ],
+        [
+          "tomas",
+          "sonrisa",
+          "Aquí empezó todo, chaval. Con un balón pinchado y unas porterías torcidas."
+        ],
+        [
+          "narrador",
+          null,
+          "{lineaCasaFamilia}"
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Le das a Tomás tu primera camiseta de Primera.",
+          "efectos": {
+            "rel": {
+              "tomas": 8,
+              "quique": 4
+            }
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "feliz",
+              "Esta va a estar colgada en el vestuario de El Hoyo hasta que me muera."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Prometes volver con un título.",
+          "efectos": {
+            "rel": {
+              "tomas": 4
+            },
+            "animo": 4
+          },
+          "respuesta": [
+            [
+              "tomas",
+              "sonrisa",
+              "Aquí te esperamos. Con título o sin él."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Te vas sin despedirte de nadie.",
+          "efectos": {
+            "rel": {
+              "tomas": -6,
+              "quique": -6,
+              "irene": -4
+            }
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Quique te escribe a medianoche: «Ni un adiós, tío»."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_presentacion": {
+      "fondo": "estadio",
+      "titulo": "Capítulo 6 · La presentación",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "{ciudadNueva}. Quince mil personas en el estadio del {clubNuevo} solo para verte con la camiseta. {lineaDorsal}"
+        ],
+        [
+          "narrador",
+          null,
+          "Te dan el micrófono. Te han enseñado una frase en {idiomaNuevo}."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Dices la frase en {idiomaNuevo}, con un acento horrible.",
+          "efectos": {
+            "adaptacion": 8,
+            "seguidores": 12000
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "La grada se ríe… y aplaude. Te acaban de adoptar."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "«He venido a ganar títulos». En tu idioma.",
+          "efectos": {
+            "seguidores": 15000,
+            "adaptacion": 2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "Lo traducen por los altavoces. La grada ruge."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "Haces unos toques, chutas el balón a la grada y te vas.",
+          "efectos": {
+            "seguidores": 20000,
+            "imagen": 3,
+            "adaptacion": -2
+          },
+          "respuesta": [
+            [
+              "narrador",
+              null,
+              "El vídeo da la vuelta al mundo. En el club no saben si reír o llorar."
+            ]
+          ]
+        }
+      ]
+    },
+    "c6_vestuario": {
+      "fondo": "vestuario",
+      "titulo": "Capítulo 6 · Vestuario nuevo",
+      "lineas": [
+        [
+          "narrador",
+          null,
+          "Primer día en la ciudad deportiva del {clubNuevo}. No entiendes la mitad de lo que se dice."
+        ],
+        [
+          "mister2",
+          "serio",
+          "{lineaPapelNuevo}"
+        ],
+        [
+          "compa2",
+          "sonrisa",
+          "Yo también llegué de fuera. Si necesitas algo (piso, idioma, dónde comer bien), me lo dices."
+        ]
+      ],
+      "opciones": [
+        {
+          "tono": "humilde",
+          "texto": "Aceptas su ayuda y quedáis para cenar con su familia.",
+          "efectos": {
+            "adaptacion": 10,
+            "rel": {
+              "compa2": 10
+            }
+          },
+          "respuesta": [
+            [
+              "compa2",
+              "feliz",
+              "Mi mujer cocina mejor que cualquier restaurante. Ya verás."
+            ]
+          ]
+        },
+        {
+          "tono": "ambicioso",
+          "texto": "Le pides que te ayude con el idioma cada día, después del entreno.",
+          "efectos": {
+            "adaptacion": 7,
+            "rel": {
+              "compa2": 5,
+              "mister2": 4
+            }
+          },
+          "respuesta": [
+            [
+              "mister2",
+              "sonrisa",
+              "Eso me gusta. Querer entender es querer jugar."
+            ]
+          ]
+        },
+        {
+          "tono": "rebelde",
+          "texto": "«Me apaño solo, gracias».",
+          "efectos": {
+            "adaptacion": -4,
+            "rel": {
+              "compa2": -6
+            }
+          },
+          "respuesta": [
+            [
+              "compa2",
+              "neutral",
+              "Como quieras. La puerta está abierta."
+            ]
+          ]
+        }
+      ],
+      "cierre": [
+        [
+          "narrador",
+          null,
+          "Nueva ciudad, nuevo club, nueva vida. Continuará en la entrega C2: la pretemporada."
+        ]
+      ]
     }
   },
   "cap2": {
@@ -5827,5 +6590,120 @@
       ]
     },
     "eventos": []
+  },
+  "cap6": {
+    "_nota": "Capítulo 6: el mercado de verano. Ofertas de clubes extranjeros (los que preguntaron en el capítulo 5) y la renovación de tu club. Al irte, la adaptación empieza en 30/100. 'paises' da idioma, ambiente y nombres del entrenador y del compañero del club nuevo.",
+    "titulo": "Capítulo 6 · El mercado",
+    "objetivo": "Verano. Los clubes de fuera llaman, tu club quiere renovarte y todos opinan. ¿Te quedas o te vas?",
+    "paises": {
+      "iberica": {
+        "idioma": "español",
+        "ambiente": "Afición exigente y fútbol de toque.",
+        "mister": "Paco Llorente",
+        "compa": "Álvaro Sanz"
+      },
+      "albion": {
+        "idioma": "inglés",
+        "ambiente": "Estadios llenos, mucho contacto y lluvia.",
+        "mister": "Graham Whitlock",
+        "compa": "Danny Okafor"
+      },
+      "galia": {
+        "idioma": "francés",
+        "ambiente": "Vestuario joven y ciudad con mucha vida.",
+        "mister": "Laurent Mercier",
+        "compa": "Théo Barbier"
+      },
+      "germania": {
+        "idioma": "alemán",
+        "ambiente": "Orden, gradas de pie y mucha disciplina.",
+        "mister": "Jürgen Falk",
+        "compa": "Lukas Brandl"
+      },
+      "italica": {
+        "idioma": "italiano",
+        "ambiente": "Táctica, defensa y tifosi apasionados.",
+        "mister": "Massimo Ferrandi",
+        "compa": "Luca Bellotti"
+      },
+      "lusitania": {
+        "idioma": "portugués",
+        "ambiente": "Fútbol técnico y un idioma que entenderás pronto.",
+        "mister": "Rui Albuquerque",
+        "compa": "Tiago Mendes"
+      },
+      "batavia": {
+        "idioma": "neerlandés",
+        "ambiente": "Apuestan por los jóvenes y juegan al ataque.",
+        "mister": "Pieter van Dam",
+        "compa": "Daan Hoekstra"
+      },
+      "flandria": {
+        "idioma": "neerlandés y francés",
+        "ambiente": "Liga escaparate: muchos dan aquí el salto.",
+        "mister": "Koen Verbeke",
+        "compa": "Wout De Smet"
+      },
+      "caledonia": {
+        "idioma": "inglés (con un acento muy cerrado)",
+        "ambiente": "Derbis eternos y frío de verdad.",
+        "mister": "Angus McRae",
+        "compa": "Callum Reid"
+      },
+      "anatolia": {
+        "idioma": "turco",
+        "ambiente": "Las aficiones más ruidosas que hayas oído.",
+        "mister": "Selim Aydın",
+        "compa": "Emre Kaya"
+      }
+    },
+    "muro": {
+      "quedate": [
+        [
+          "aficionado",
+          "@lariberaforever",
+          "{nombre}, quédate. Esto sin ti no es lo mismo 💙"
+        ],
+        [
+          "aficionado",
+          "@orgullo_de_barrio",
+          "En El Hoyo ya hay pancarta: QUÉDATE. Firmado: todos."
+        ],
+        [
+          "aficionado",
+          "@grada_{clubCorto}",
+          "El año que viene con el brazalete. Venga, que lo estás deseando."
+        ]
+      ],
+      "vete": [
+        [
+          "aficionado",
+          "@critico_99",
+          "Que se vaya y que dejen la pasta. Nadie es imprescindible 🙄"
+        ],
+        [
+          "aficionado",
+          "@futbolsinfiltros",
+          "Si fuera él, me iba mañana. Hay trenes que pasan una vez."
+        ],
+        [
+          "rival",
+          "@yerai_oficial",
+          "Dicen que el barrio se queda pequeño… 👀"
+        ]
+      ],
+      "prensa": [
+        [
+          "prensa",
+          "Diario Balón",
+          "El {mejorClub} pone {mejorSueldo} a la semana sobre la mesa por {nombre}."
+        ],
+        [
+          "prensa",
+          "El Tertuliano",
+          "¿Ídolo local o estrella fuera? El verano de {nombre} divide a la ciudad."
+        ]
+      ]
+    }
   }
 }

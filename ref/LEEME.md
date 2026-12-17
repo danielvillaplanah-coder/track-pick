@@ -1,4 +1,4 @@
-# Fut Simulator (Modo jugador, entrega B3 · capítulos 4 y 5)
+# Fut Simulator (Modo jugador, entrega C1 · el mercado)
 
 Juego de navegador hecho con HTML, CSS y JavaScript, sin instalaciones.
 
@@ -101,6 +101,16 @@ Entre tus jugadas, el partido se juega de verdad en 3D:
 - **Julián Herrero, el seleccionador**: te convoca, te sigue de cerca o no cuenta contigo todavía.
 - **Verano**: pueblo con tu familia, preparador privado o yate en Ibiza. Y Olivia te cuenta que 2 o 3 clubes grandes de otros países preguntan por ti (se decidirá en la próxima entrega).
 - Está en `data/jugador.json` (apartado `cap5` y escenas `c5_*`).
+
+### Capítulo 6 · El mercado (entrega C1)
+
+- **Las ofertas**: los clubes extranjeros que preguntaron por ti en el capítulo 5 (de 1 a 3, según tu nota media de la temporada) y la renovación de tu club (con el brazalete si Ferro te lo dejó). Cada oferta muestra sueldo, prima, papel en el equipo, ciudad, idioma y ambiente.
+- **La negociación**: «Pedir más» sube sueldo y prima, pero el club puede retirar la oferta. Con Olivia el riesgo es menor y ella se queda su comisión de la prima; sin agente, más riesgo y sin comisión. Tras tres subidas es su última oferta. Tu club solo sube una vez, pero nunca se retira.
+- **Lo que opina tu gente**: cena con Irene y Tomás, El Hoyo con Quique y el despacho del presidente (Ignacio Valcárcel) y Aldana. En la pantalla de la decisión, lo que dicen las redes.
+- **Quedarte**: fiesta en el barrio, más sueldo y, si tenías el brazalete prometido, eres capitán.
+- **Irte**: rueda de prensa de despedida, último adiós en El Hoyo, mudanza (vender tu casa o dejársela a Irene y Tomás, vender o llevarte el coche, elegir casa en la nueva ciudad), elección de dorsal, presentación ante la nueva afición y primer día con el nuevo entrenador y un compañero que te ayuda.
+- **🌍 Adaptación** (nueva barra, solo si te vas): empieza en 30/100. En la entrega C2 hará que rindas un poco menos al principio.
+- Está en `data/jugador.json` (apartado `cap6`, con idioma, ambiente y nombres por país, y escenas `c6_*`).
 
 Los gráficos 3D también se han mejorado: luz y sombras más suaves, césped con más detalle, gradas con público, cubierta y focos, y jugadores con cuerpo, pelo, botas y sombra.
 
